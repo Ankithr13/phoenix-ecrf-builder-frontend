@@ -1,115 +1,100 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ThemeToggle } from './components/ThemeToggle';
-import { Button } from './components/Button';
-import { FeatureCard, FeatureCardProps } from './components/FeatureCard';
-import {
-  ModernStackDetails,
-  StylingFreedomDetails,
-  DevToolsDetails,
-  ResponsiveDesignDetails,
-} from './components/FeatureCard/details';
-import styles from './page.module.css';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
-type FeatureData = Omit<FeatureCardProps, 'onClick' | 'isExpanded'>;
+export default function LoginPage() {
+  const [view, setView] = useState<'selection' | 'credentials'>('selection');
+  const [role, setRole] = useState('');
+  const router = useRouter();
 
-const featureData: FeatureData[] = [
-  {
-    id: 'modern-stack',
-    icon: '🚀',
-    title: 'Modern Stack',
-    description: 'Next.js 15, React 19, TypeScript. Fast, efficient, and type-safe development.',
-    details: <ModernStackDetails />,
-  },
-  {
-    id: 'styling-freedom',
-    icon: '🎨',
-    title: 'Styling Freedom',
-    description: 'Styling agnostic! Choose Tailwind, CSS Modules, Emotion, or your favorite solution.',
-    details: <StylingFreedomDetails />,
-  },
-  {
-    id: 'dev-tools',
-    icon: '🛠️',
-    title: 'Dev Tools Ready',
-    description: 'ESLint, Prettier, Husky hooks, and Jest testing pre-configured for quality code.',
-    details: <DevToolsDetails />,
-  },
-  {
-    id: 'responsive-design',
-    icon: '📱',
-    title: 'Responsive Design',
-    description: 'Built with a responsive layout in mind. Looks great on all devices.',
-    details: <ResponsiveDesignDetails />,
-  },
-];
-
-export default function HomePage() {
-  const openLink = (url: string) => window.open(url, '_blank');
-  const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
-
-  const handleCardClick = (cardId: string) => {
-    setExpandedCardId((prevId) => (prevId === cardId ? null : cardId));
+  const handleRoleClick = (selectedRole: string) => {
+    setRole(selectedRole);
+    setView('credentials');
   };
 
-  // Split featureData into two columns
-  const column1Features = featureData.filter((_, index) => index % 2 === 0);
-  const column2Features = featureData.filter((_, index) => index % 2 === 1);
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    // This will take you to the dashboard route we just set up
+    router.push('/dashboard');
+  };
 
   return (
-    <div className={styles.container}>
-      <div className={styles.themeToggleContainer}>
-        <ThemeToggle />
-      </div>
-
-      <main className={styles.pageMain}>
-        <section className={styles.heroSection}>
-          <h1 className={styles.title}>Spark Your Next Creation! ✨</h1>
-          <p className={styles.subtitle}>
-            A Next.js & TypeScript template designed for rapid development and learning industry best practices.
-          </p>
-          <div className={styles.ctaButtons}>
-            <Button variant="primary" size="large" onClick={() => openLink('https://nextjs.org/docs')}>
-              Explore Next.js Docs
-            </Button>
-            <Button
-              variant="secondary"
-              size="large"
-              onClick={() => openLink('https://github.com/BU-Spark/TEMPLATE-next-js-starter')}
-            >
-              View on GitHub
-            </Button>
+    <div className="login">
+      {/* Left Panel: Branding */}
+      <section className="left">
+        <div className="brand">
+          <Image src="/logo.png" alt="Logo" width={48} height={48} />
+          <div>
+            <h1>Phoenix Engage</h1>
+            <span>Clinical Matching Service</span>
           </div>
-        </section>
+        </div>
+        <h2 className="headline">Securely store files and find clinical sites.</h2>
+        <p className="subtext">Log in to get started</p>
+      </section>
 
-        <section className={styles.featuresContainer}>
-          <div className={styles.featureColumn}>
-            {column1Features.map((feature) => (
-              <FeatureCard
-                key={feature.id}
-                {...feature}
-                isExpanded={expandedCardId === feature.id}
-                onClick={handleCardClick}
-              />
-            ))}
-          </div>
-          <div className={styles.featureColumn}>
-            {column2Features.map((feature) => (
-              <FeatureCard
-                key={feature.id}
-                {...feature}
-                isExpanded={expandedCardId === feature.id}
-                onClick={handleCardClick}
-              />
-            ))}
-          </div>
-        </section>
-      </main>
+      {/* Right Panel: Interactive Area */}
+      <section className="right">
+        {/* The form-container ensures the width stays consistent with the Figma buttons */}
+        <div className="form-container" style={{ maxWidth: '400px', width: '100%', margin: '0 auto' }}>
+          {view === 'selection' ? (
+            <>
+              <h2 className="signin">Sign In</h2>
+              <div className="actions">
+                <button onClick={() => handleRoleClick('Sponsor')}>Sponsors</button>
+                <button onClick={() => handleRoleClick('Sponsor Reviewer')}>Sponsor Reviewer</button>
+                <button onClick={() => handleRoleClick('Site Lead')}>Site Lead</button>
+                <button onClick={() => handleRoleClick('Site Staff')}>Site Staff</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <h2 className="signin">{role} Login</h2>
+              <form className="credential-form" onSubmit={handleLogin}>
+                <div
+                  className="input-group"
+                  style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '20px' }}
+                >
+                  <label htmlFor="username" style={{ fontWeight: '600', textAlign: 'left' }}>
+                    Username
+                  </label>
+                  <input type="text" id="username" placeholder="Enter your username" className="login-input" required />
+                </div>
 
-      <footer className={styles.footer}>
-        <p>This template is a launchpad for your amazing projects. Happy coding!</p>
-      </footer>
+                <div
+                  className="input-group"
+                  style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '24px' }}
+                >
+                  <label htmlFor="password" style={{ fontWeight: '600', textAlign: 'left' }}>
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    className="login-input"
+                    required
+                  />
+                </div>
+
+                <button type="submit" className="login-submit-btn">
+                  Login
+                </button>
+
+                <p
+                  className="back-link"
+                  onClick={() => setView('selection')}
+                  style={{ cursor: 'pointer', marginTop: '20px', textAlign: 'center' }}
+                >
+                  ← Back to role selection
+                </p>
+              </form>
+            </>
+          )}
+        </div>
+      </section>
     </div>
   );
 }
