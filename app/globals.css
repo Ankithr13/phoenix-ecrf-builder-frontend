@@ -1,57 +1,49 @@
+@font-face {
+  font-family: 'PT Sans';
+  src: url('/fonts/pt-sans.woff2') format('woff2'),
+       url('/fonts/pt-sans.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Mukta Vaani';
+  src: url('/fonts/mukta-vaani.woff2') format('woff2'),
+       url('/fonts/mukta-vaani.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
 :root {
-  /* Global Theme Variables (Light Mode is default) */
-  --page-bg: #f0f4f8;
-  --page-bg-gradient-start: #e6f4ff;
-  --page-bg-gradient-end: #89b2fa;
-  --text-color: #2c3e50;
-  --primary-accent: #0060c7;
-  --secondary-accent: #28a745;
-  --card-bg: #bdd5ff;
-  --card-border: #78a0c8;
+  --text-color: #1f2937;          /* dark gray text */
+  --primary-accent: #FFBF65;      /* orange for links, buttons, highlights */
+  --secondary-accent: #fb923c;    /* lighter orange for headings, highlights */
+  --card-bg: #ffffff;              /* white cards / panels */
+  --card-border: #fcd34d;          /* soft yellow-orange border for subtle contrast */
   --link-color: var(--primary-accent);
-  --code-bg: #e9ecef;
+  --code-bg: #fef3c7;   /* very light cream for code/error boxes */
+  --font-pt-sans: 'PT Sans', sans-serif;
+  --font-mukta-vaani: 'Mukta Vaani', sans-serif;
 }
 
-html {
-  color-scheme: light;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-html.dark {
-  color-scheme: dark;
-  /* Dark Mode Theme Overrides */
-  --page-bg: #1a202c;
-  --page-bg-gradient-start: #191425;
-  --page-bg-gradient-end: #0D1117;
-  --text-color: #e2e8f0;
-  --primary-accent: #a246f8;
-  --secondary-accent: #f595c6;
-  --card-bg: #191425;
-  --card-border: #2c3034;
-  --link-color: var(--primary-accent);
-  --code-bg: #2c3034;
-}
-
-body {
-  background-image: linear-gradient(to bottom, var(--page-bg-gradient-start), var(--page-bg-gradient-end));
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  color: var(--text-color);
-  font-family: var(--font-outfit), Arial, Helvetica, sans-serif;
+html, body, #__next {
+  height: 100%;       /* full height for grid layouts */
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-pt-sans), Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-/* Apply dark mode variables to body when html.dark is present */
-html.dark body {
+  background-color: #ffffff;
   color: var(--text-color);
 }
 
+/* MAIN CONTAINER STYLING */
 .main-content-container {
   width: 100%;
   max-width: 70rem;
@@ -59,9 +51,9 @@ html.dark body {
   margin-right: auto;
   padding-left: 1rem;
   padding-right: 1rem;
-  flex-grow: 1; /* Ensure main content can grow */
-  display: flex; /* Added to allow children to flex if needed */
-  flex-direction: column; /* Added for default stacking */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 @media (min-width: 640px) {
@@ -78,46 +70,30 @@ html.dark body {
   }
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* ErrorBoundary Fallback UI Styling */
+/* ERROR BOUNDARY STYLING */
 .error-boundary {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-grow: 1; /* Ensure it can take up space if it's the main content */
+  flex-grow: 1;
   padding: 2rem;
   text-align: center;
   background-color: var(--card-bg);
   color: var(--text-color);
   border: 1px solid var(--card-border);
   border-radius: 8px;
-  margin: 2rem; /* Add some margin if it's inside another container */
-}
-
-html.dark .error-boundary {
-  background-color: var(--card-bg);
-  color: var(--text-color);
-  border-color: var(--card-border);
+  margin: 2rem;
 }
 
 .error-boundary h2 {
   font-size: 1.75rem;
   margin-bottom: 1rem;
-  color: var(--secondary-accent);
-}
-
-html.dark .error-boundary h2 {
   color: var(--secondary-accent);
 }
 
@@ -128,12 +104,7 @@ html.dark .error-boundary h2 {
   border: 1px solid var(--card-border);
   border-radius: 4px;
   max-width: 600px;
-  overflow-x: auto; /* For long error messages */
-}
-
-html.dark .error-boundary details {
-  background-color: var(--code-bg);
-  border-color: var(--card-border);
+  overflow-x: auto;
 }
 
 .error-boundary summary {
@@ -143,8 +114,186 @@ html.dark .error-boundary details {
 }
 
 .error-boundary pre {
-  white-space: pre-wrap; /* Wrap long lines */
-  word-break: break-all; /* Break long words/strings */
+  white-space: pre-wrap;
+  word-break: break-all;
   font-size: 0.875rem;
   text-align: left;
+}
+
+/* ===== LOGIN PAGE STYLING ===== */
+.login {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  height: 100%;
+  width: 100%;
+}
+
+/* LEFT PANEL */
+.left {
+  background: #fde7c8; /* peach */
+  padding: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertical center content */
+}
+
+/* Brand & Text */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 80px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand span {
+  font-size: 12px;
+  color: #444;
+}
+
+.headline {
+  font-size: 36px;
+  font-weight: 700;
+  max-width: 520px;
+  line-height: 1.2;
+}
+
+.subtext {
+  margin-top: 24px;
+  color: #444;
+}
+
+/* RIGHT PANEL */
+.right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 32px;
+}
+
+/* Sign-in heading */
+.signin {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 48px;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Space between buttons */
+  width: 100%;
+  max-width: 400px; /* Prevents buttons from getting too wide on huge screens */
+}
+
+.actions button {
+  height: 64px;
+  width: 100%;
+  background-color: var(--primary-accent);
+  border: none;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #000;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background-color: var(--secondary-accent);
+}
+
+/* RESPONSIVE: stack panels on mobile */
+@media (max-width: 768px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+  .left, .right {
+    padding: 32px;
+    text-align: center;
+  }
+}
+
+.form-container {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Form Layout */
+.credential-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* Matches the vertical rhythm of the Figma buttons */
+  width: 100%;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Space between Label and Input */
+}
+
+.input-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151; /* Dark gray for readability */
+}
+
+.login-input {
+  height: 56px; /* Matches the visual weight of your buttons */
+  width: 100%;
+  padding: 0 16px;
+  border: 1px solid #d1d5db; /* Subtle light gray border */
+  border-radius: 4px;
+  font-size: 16px;
+  background-color: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-input:focus {
+  outline: none;
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 0 3px rgba(255, 191, 101, 0.2); /* Soft orange glow */
+}
+
+/* Submit Button styling to match the selection buttons */
+.login-submit-btn {
+  height: 64px;
+  width: 100%;
+  background-color: var(--primary-accent);
+  border: none;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: filter 0.2s;
+}
+
+.login-submit-btn:hover {
+  filter: brightness(0.95);
+}
+
+.back-link {
+  margin-top: 16px;
+  text-align: center;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+  color: #111827;
 }
