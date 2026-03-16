@@ -3,38 +3,27 @@ import Image from 'next/image';
 
 export default function DashboardLayout({ children, role }: { children: React.ReactNode; role: string }) {
   return (
-    <div className="flex min-h-screen w-full bg-white">
-      {/* SIDEBAR */}
-      <aside className="w-64 bg-[#fde7c8] p-8 flex flex-col gap-12">
-        <div className="flex flex-col gap-2">
+    <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#F9FAFB' }}>
+      {/* Sidebar - Persistent Global Navigation */}
+      <aside style={{ width: '280px', backgroundColor: '#FFECDA', padding: '40px 30px', flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '60px' }}>
           <Image src="/logo.png" alt="Logo" width={40} height={40} />
-          <h1 className="font-bold text-lg leading-tight">Phoenix Engage</h1>
-          <span className="text-xs opacity-70">Clinical Matching Service</span>
+          <div>
+            <h1 style={{ fontSize: '18px', fontWeight: '700', margin: 0 }}>Phoenix Engage</h1>
+            <p style={{ fontSize: '11px', color: '#666' }}>Clinical Matching Service</p>
+          </div>
         </div>
-
-        <nav className="flex flex-col gap-6 font-semibold text-lg">
-          <a href="#" className="hover:underline">
-            • Home
-          </a>
-          <a href="#" className="hover:underline">
-            • Account
-          </a>
-          <a href="#" className="hover:underline">
-            • My Trials
-          </a>
+        <nav style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {['Home', 'Account', 'My Trials'].map((item) => (
+            <a key={item} href="#" style={{ padding: '12px', fontWeight: '700', color: '#333', textDecoration: 'none' }}>
+              {item}
+            </a>
+          ))}
         </nav>
       </aside>
 
-      {/* MAIN CONTENT */}
-      <main className="flex-1 p-12">
-        <header className="flex justify-between items-center mb-12">
-          <h2 className="text-4xl font-bold">Welcome back, {role}</h2>
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-gray-300 rounded-full"></div>
-            <span className="font-bold">{role}</span>
-          </div>
-        </header>
-
+      {/* Main Content Area */}
+      <main style={{ flex: 1, padding: '40px 60px', overflowY: 'auto' }}>
         {children}
       </main>
     </div>
