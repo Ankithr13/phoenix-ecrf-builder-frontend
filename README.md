@@ -1,133 +1,137 @@
-This is a template for Spark! DS 519 projects. It has pre-configured eslint.config.mjs - ([`ESLint`](https://eslint.org/)) and .prettierrc - ([`Prettier`](https://prettier.io/)) to reflect industry standard development guidelines.
+# DocuSign Integration — Module 2
 
-## Setting Up Your Developer Experience
+Built as part of the Phoenix Clinical platform to automate the regulatory document signing process for clinical trial sites.
 
-To get the most out of ESLint and Prettier, It is recommended to make the changes to you IDE:
+## What it does
 
-#### Add this code to your _.vscode/settings.json_
+When a site is invited into a study, the sponsor needs to collect signed regulatory documents from the site. This integration handles that entire process — the sponsor uploads the documents, DocuSign emails the site to sign, and once signed the documents are automatically saved and the site profile updates to show completion.
 
-```json
-{
-  "editor.formatOnSave": true,
-  "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }
-}
+## The flow
+
+1. Sponsor uploads a document through the web interface
+2. Sponsor sends it to the site for signature
+3. Site receives an email from DocuSign with a signing link
+4. Site signs the document
+5. Signed PDF is automatically saved to the Trial Master File with a standard naming convention
+6. Site profile page shows a green checkmark when all documents are complete
+
+---
+
+## First time setup
+
+Follow these steps if you are running this for the first time.
+
+### Step 1 — Create a free DocuSign developer account
+
+Go to [developers.docusign.com](https://developers.docusign.com) and click **Create a Free Account**. Fill in your details — no credit card needed. This gives you a sandbox environment for testing.
+
+### Step 2 — Get your API credentials
+
+1. Log into [admindemo.docusign.com](https://admindemo.docusign.com)
+2. Click **Settings** in the left menu
+3. Click **Apps and Keys**
+4. At the top of the page, copy your **API Account ID** and **User ID** — save these somewhere
+5. Click **Add App and Integration Key**, name it anything (e.g. `phoenix-demo`), click Create
+6. Copy the **Integration Key** that appears
+
+### Step 3 — Generate your RSA key pair
+
+1. Still on the Apps and Keys page, click **Actions → Edit** on your app
+2. Scroll down to **Authentication**
+3. Click **Generate RSA Keypair**
+4. A popup shows two keys — copy the entire **Private Key** (starts with `-----BEGIN RSA PRIVATE KEY-----`)
+5. Create a file called `private.key` in the root of the project and paste the private key in
+
+### Step 4 — Create your environment file
+
+Create a file called `.env.local` in the root of the project and add your credentials:
+
+```
+DOCUSIGN_INTEGRATION_KEY=paste-your-integration-key-here
+DOCUSIGN_USER_ID=paste-your-user-id-here
+DOCUSIGN_ACCOUNT_ID=paste-your-account-id-here
 ```
 
-#### Download these VSCode extensions:
+> Both `private.key` and `.env.local` are in `.gitignore` and will never be pushed to GitHub.
 
-- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-- [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+### Step 5 — Grant consent (one time only)
 
-## Getting Started
+Copy this URL, replace `YOUR_INTEGRATION_KEY` with your actual key, and paste it in your browser:
 
-This template uses Next.js. If you havent used Next before or need more information, take a look here:
+```
+https://account-d.docusign.com/oauth/auth?response_type=code&scope=signature%20impersonation&client_id=YOUR_INTEGRATION_KEY&redirect_uri=https://example.com
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Click **Accept** when it asks for permission. It will redirect to example.com — that is expected, just close the tab. You only need to do this once.
 
-To run the development server:
+### Step 6 — Install dependencies
 
+```bash
+npm install
+```
+
+### Step 7 — Set up ngrok
+
+DocuSign needs a public URL to send webhook events to your local machine. ngrok creates that tunnel.
+
+```bash
+npx ngrok config add-authtoken YOUR_NGROK_TOKEN
+```
+
+Get your token from [dashboard.ngrok.com/get-started/your-authtoken](https://dashboard.ngrok.com/get-started/your-authtoken) after creating a free ngrok account.
+
+### Step 8 — Register the webhook in DocuSign
+
+1. Go to [admindemo.docusign.com](https://admindemo.docusign.com) → **Settings → Connect → Add Configuration → Custom**
+2. Start ngrok first: `npx ngrok http 3000` — copy the `https://` URL it gives you
+3. Set the webhook URL to: `https://YOUR-NGROK-URL.ngrok-free.app/api/docusign/webhook`
+4. Check these events: **Envelope Sent**, **Envelope Signed/Completed**, **Recipient Signed/Completed**
+5. Click **Save**
+
+---
+
+## How to run
+
+Every time you want to run the project, open two terminal tabs.
+
+**Terminal 1**
+```bash
+npx ngrok http 3000
+```
+
+**Terminal 2**
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the result. Do not use Microsoft Edge 🤮
+Then open `http://localhost:3000` in the browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> If ngrok gives you a different URL than last time, go to DocuSign Connect and update the webhook URL.
 
-## Testing Your Application
+---
 
-This template comes pre-configured with a robust testing setup to help you ensure code quality and maintainability. We use [Jest](https://jestjs.io/) as the testing framework and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for testing React components.
+## Using the interface
 
-<details>
-  <summary><strong>Key Testing Features & Configuration</strong></summary>
+The homepage has three tabs:
 
-#### Integrated Tools
+**Upload** — pick a PDF, choose the document type, upload it to the study. You'll get a document ID back.
 
-- **Jest:** A delightful JavaScript Testing Framework with a focus on simplicity. It works out of the box for most Next.js projects.
-- **React Testing Library (RTL):** Provides light-weight utility functions on top of `react-dom` and `react-dom/test-utils`, in a way that encourages better testing practices. Its primary guiding principle is: _"The more your tests resemble the way your software is used, the more confidence they can give you."_
-- **`@testing-library/jest-dom`:** Custom Jest matchers to extend Jest with useful assertions for DOM states (e.g., `toBeInTheDocument()`, `toHaveClass()`).
+**Send** — enter the document ID, add the signer's name and email, click send. The signer gets an email from DocuSign.
 
-#### Configuration Files
+**Site Profile** — shows the current status of all documents and whether Module 2 is complete.
 
-- **`jest.config.ts`:** The main configuration file for Jest. It defines how Jest discovers and runs your tests, what environment to use (e.g., `jsdom` for browser-like environment), and any transformations needed (e.g., using `ts-node` for TypeScript).
-- **`jest.setup.ts`:** This file is run before each test suite. It's used for global test setup, such as importing `@testing-library/jest-dom` to make its matchers available in all tests, or for setting up global mocks (like the `window.matchMedia` mock included in this template).
+---
 
-#### Test File Location
+## Resetting test data
 
-- Tests are co-located with the components or modules they are testing. For example, tests for `MyComponent.tsx` would typically be in a file named `MyComponent.test.tsx` within the same directory. This makes it easy to find and manage tests alongside the code they cover. Our `jest.config.ts` is set up to discover these `*.test.tsx` (and `*.test.ts`) files.
+```bash
+node -e "const db = require('better-sqlite3')('demo.db'); db.prepare('DELETE FROM documents').run(); db.prepare('UPDATE sites SET module2_status = ?').run('pending'); console.log('Cleared');"
+```
 
-</details>
+---
 
-<details>
-  <summary><strong>Running Tests</strong></summary>
+## Notes
 
-You can run your tests using the following npm scripts:
-
-- **`npm test`**: Runs all tests once. This is also the command used by the automated pre-commit and pre-push hooks.
-  ```bash
-  npm test
-  ```
-- **`npm run test:watch`**: Runs tests in watch mode. Jest will re-run tests related to changed files, which is very useful during development.
-  ```bash
-  npm run test:watch
-  ```
-- **`npm run test:coverage`**: Runs all tests and generates a code coverage report. This helps you see what percentage of your codebase is covered by tests. The report will be generated in a `coverage/` directory.
-  ```bash
-  npm run test:coverage
-  ```
-  </details>
-
-<details>
-  <summary><strong>Automated Testing with Husky</strong></summary>
-
-To maintain code quality and prevent regressions, this template uses [Husky](https://typicode.github.io/husky/) to manage Git hooks. The following hooks are configured:
-
-- **`pre-commit`**: Before any commit is finalized, this hook runs:
-
-  1.  `npx lint-staged`: Lints and formats staged files (`*.{js,jsx,ts,tsx}`) using ESLint and Prettier.
-  2.  `npm test`: Runs the entire test suite.
-      If either linting/formatting fails or any test fails, the commit will be aborted, allowing you to fix the issues before committing.
-
-- **`pre-push`**: Before any push to a remote repository, this hook runs:
-  1.  `npm test`: Runs the entire test suite.
-      If any test fails, the push will be aborted.
-
-This ensures that your codebase remains well-formatted, lint-free, and that all tests are passing before changes are shared or integrated.
-
-</details>
-
-<details>
-  <summary><strong>Testing Philosophy</strong></summary>
-
-- **Focus on User Behavior:** Write tests that verify the functionality of your components from a user's perspective. React Testing Library encourages this by providing utilities to query and interact with the DOM in a way similar to how a user would.
-- **Unit & Integration Tests:** Aim for a healthy mix of unit tests (testing individual functions or components in isolation) and integration tests (testing how multiple components work together).
-- **Confidence, Not Coverage Alone:** While code coverage is a useful metric, the primary goal of testing is to give you confidence that your application works as expected. Prioritize tests that cover critical user flows and complex logic.
-- **Readable and Maintainable Tests:** Write clear, concise, and well-structured tests. Like your application code, test code should also be maintainable.
-</details>
-
-## Managing Environment Variables
-
-Properly managing environment variables is crucial for security and for configuring your application differently across various environments (development, testing, production). Next.js has built-in support for environment variables.
-
-- **Key File: `.env.local`**: Use this for your local development. It **must** be added to `.gitignore` to protect sensitive information like API keys.
-- **Client-Side Variables**: To expose a variable to the browser, prefix it with `NEXT_PUBLIC_` (e.g., `NEXT_PUBLIC_ANALYTICS_ID`). These are accessible via `process.env.NEXT_PUBLIC_YOUR_VARIABLE`. **Never store secrets in `NEXT_PUBLIC_` variables.**
-- **Server-Side Variables**: Variables without the `NEXT_PUBLIC_` prefix (e.g., `DATABASE_URL`) are only available server-side via `process.env.YOUR_VARIABLE`.
-- **Best Practice: `.env.example`**: Create an `.env.example` file in your project root. This file should list all environment variables your application needs, with placeholder values. It **should be committed to version control** as a template for other developers.
-
-For more comprehensive details, refer to the [official Next.js documentation on environment variables](https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables).
-
-## Adding Additional Tech
-
-Most projects will require the use of other technologies. Below are a few guides and recommedations for integrating commonly used software into your Next.js project.
-
-- [Next.js Setup w/ Prisma](https://www.dhiwise.com/post/the-ultimate-guide-to-next-js-prisma-setup)
-- [Emotion & Next.js](https://www.dhiwise.com/post/implementing-nextjs-emotions-in-your-project) - Emotion is the default CSS-in JS library for all new Spark! projects. Use Emotion instead of styled-components, as styled-components is not as easily compatible with Server Side Rendering, or Typed CSS variables. Emotion is also more readily compatible with a wide array of component libraries.
-- [Clerk Setup w/ Next.js](https://clerk.com/docs/quickstarts/nextjs) - Clerk will be the default user authentication software for all new Spark! projects. Please reach out to Omar for creating and retrieving API keys for your project. Do NOT use firebase/auth even if your project uses Firestore.
-- ### Component Libraries
-  All new projects will be required to use a [design system](https://www.figma.com/blog/design-systems-101-what-is-a-design-system/) You will receive designs from your DS488 design team which will utilize a design kit. Use the corresponding component library to implement those designs on the front end of your project.
+- Currently running on DocuSign sandbox (demo environment)
+- Database is SQLite for now, can be swapped out later
+- Each person on the team needs their own DocuSign sandbox account and credentials
