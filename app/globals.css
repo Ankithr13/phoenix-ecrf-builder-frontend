@@ -297,3 +297,49 @@ a {
   text-decoration: underline;
   color: #111827;
 }
+
+/* Sidebar and Layout Classes */
+.dashboard-sidebar {
+  width: 280px;
+  background-color: #fde7c8; /* Matches your login peach */
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 30px;
+  border-right: 1px solid #f9d8a9;
+  flex-shrink: 0; /* Prevents squashing */
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 60px;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  background-color: var(--primary-accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #000;
+}
+
+.nav-link {
+  padding: 12px 20px;
+  border-radius: 12px;
+  color: #444;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 8px;
+  font-family: var(--font-pt-sans);
+}
+
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.5);
+  color: #000;
+}
