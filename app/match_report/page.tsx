@@ -1,149 +1,111 @@
 'use client';
 import { useRouter } from 'next/navigation';
+import { useState, useEffect } from 'react';
 import DashboardLayout from '../components/dashboardlayout';
-import { ArrowLeft, ExternalLink, Bookmark, CheckCircle2, AlertCircle, Info } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Bookmark, CheckCircle2, AlertCircle, Info, Trash2 } from 'lucide-react';
 
 export default function MatchReportPage() {
   const router = useRouter();
+  const [deletedIds, setDeletedIds] = useState<number[]>([]);
+  const [bookmarks, setBookmarks] = useState<number[]>([]);
 
-  // Mock data representing the LLM's parsed output
+  // Load persistence on mount
+  useEffect(() => {
+    const savedDeleted = JSON.parse(localStorage.getItem('deletedSites') || '[]');
+    const savedBookmarks = JSON.parse(localStorage.getItem('bookmarkedSites') || '[]');
+    setDeletedIds(savedDeleted);
+    setBookmarks(savedBookmarks);
+  }, []);
+
   const topMatches = [
-    {
-      id: 1,
-      name: "Site 1 | Boston, MA",
-      score: 94,
-      reasoning: "High historical enrollment in Phase III Oncology. Facility has the required -80C cold chain storage specified in your protocol.",
-      status: "Verified Capacity",
-    },
-    {
-      id: 2,
-      name: "Site 2 | Austin, TX",
-      score: 88,
-      reasoning: "PI has 12 years of experience in immunotherapy. Matches 90% of your exclusion criteria keywords.",
-      status: "Highly Compatible",
-    },
-    {
-      id: 3,
-      name: "Site 3 | Chicago, IL",
-      score: 82,
-      reasoning: "Good match for patient demographics, though facility equipment list is pending a manual update check.",
-      status: "Matches Specs",
-    }
+    { id: 1, name: "Mayo Clinic", location: "Rochester, MN", score: 94, reasoning: "High historical enrollment in Phase III Oncology. Facility has required -80C cold chain.", status: "Verified Capacity" },
+    { id: 2, name: "MD Anderson", location: "Houston, TX", score: 88, reasoning: "PI has 12 years of immunotherapy experience. Matches 90% exclusion criteria.", status: "Highly Compatible" },
+    { id: 3, name: "Johns Hopkins", location: "Baltimore, MD", score: 82, reasoning: "Good match for patient demographics. Equipment list pending update.", status: "Matches Specs" }
   ];
+
+  const handleDelete = (id: number) => {
+    if (confirm("Delete this site from consideration? It will not appear in future reports.")) {
+      const newDeleted = [...deletedIds, id];
+      setDeletedIds(newDeleted);
+      localStorage.setItem('deletedSites', JSON.stringify(newDeleted));
+    }
+  };
+
+  const toggleBookmark = (id: number) => {
+    const newBookmarks = bookmarks.includes(id) 
+      ? bookmarks.filter(b => b !== id) 
+      : [...bookmarks, id];
+    setBookmarks(newBookmarks);
+    localStorage.setItem('bookmarkedSites', JSON.stringify(newBookmarks));
+  };
+
+  // Filter out deleted sites
+  const visibleMatches = topMatches.filter(site => !deletedIds.includes(site.id));
 
   return (
     <DashboardLayout role="Sponsor">
-      {/* Navigation Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
-        <button 
-          onClick={() => router.back()}
-          style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', cursor: 'pointer', color: '#6B7280', fontWeight: '600' }}
-        >
-          <ArrowLeft size={18} /> Edit Criteria
-        </button>
-        <div style={{ display: 'flex', gap: '12px' }}>
-          <span style={{ fontSize: '14px', color: '#6B7280' }}>Report ID: **PHX-8821**</span>
-        </div>
+        <button onClick={() => router.back()} style={backBtnStyle}><ArrowLeft size={18} /> Edit Criteria</button>
+        <span style={{ fontSize: '14px', color: '#6B7280' }}>Report ID: **PHX-8821**</span>
       </div>
 
       <header style={{ marginBottom: '40px' }}>
         <h2 style={{ fontSize: '32px', fontWeight: '800' }}>Your Top Matches</h2>
-        <p style={{ color: '#6B7280' }}>Based on your uploaded protocol and specific requirements, these sites show the highest compatibility scores.</p>
+        <p style={{ color: '#6B7280' }}>Based on Protocol PX-2026 requirements.</p>
       </header>
 
       <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '32px' }}>
-        
-        {/* Main Results List */}
         <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          {topMatches.map((site) => (
-            <div 
-              key={site.id}
-              style={{
-                backgroundColor: 'white',
-                padding: '24px',
-                borderRadius: '20px',
-                border: '1px solid #E5E7EB',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '16px',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+          {visibleMatches.map((site) => (
+            <div key={site.id} style={cardStyle}>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <div>
                   <h3 style={{ fontSize: '20px', fontWeight: '700', margin: 0 }}>{site.name}</h3>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
-                    <CheckCircle2 size={16} color="#10B981" />
-                    <span style={{ fontSize: '14px', color: '#10B981', fontWeight: '600' }}>{site.status}</span>
-                  </div>
+                  <p style={{ fontSize: '12px', color: '#6B7280', margin: '4px 0' }}>{site.location}</p>
                 </div>
-                
-                {/* Match Score Gauge */}
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '28px', fontWeight: '800', color: site.score > 90 ? '#10B981' : '#FFBF65' }}>
-                    {site.score}%
-                  </div>
-                  <div style={{ fontSize: '12px', fontWeight: '700', color: '#9CA3AF', textTransform: 'uppercase' }}>Match Score</div>
+                  <div style={{ fontSize: '28px', fontWeight: '800', color: site.score > 90 ? '#10B981' : '#FFBF65' }}>{site.score}%</div>
                 </div>
               </div>
 
-              {/* LLM Reasoning Box */}
-              <div style={{ backgroundColor: '#F9FAFB', padding: '16px', borderRadius: '12px', borderLeft: '4px solid #FFBF65' }}>
-                <p style={{ margin: 0, fontSize: '14px', color: '#4B5563', lineHeight: '1.5' }}>
-                  <strong>LLM Analysis:</strong> {site.reasoning}
-                </p>
+              <div style={reasoningBox}>
+                <p style={{ margin: 0, fontSize: '14px', color: '#4B5563' }}><strong>Analysis:</strong> {site.reasoning}</p>
               </div>
 
-              <div style={{ display: 'flex', gap: '12px', marginTop: '8px' }}>
-                <button style={{ flex: 1, padding: '12px', backgroundColor: '#FFBF65', border: 'none', borderRadius: '10px', fontWeight: '700', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-                  View Site Profile <ExternalLink size={16} />
+              <div style={{ display: 'flex', gap: '12px' }}>
+                <button 
+                  onClick={() => router.push(`/dashboard/site/${site.id}`)}
+                  style={primaryBtn}
+                >
+                  View Profile & Invite <ExternalLink size={16} />
                 </button>
-                <button style={{ padding: '12px', backgroundColor: 'white', border: '1px solid #E5E7EB', borderRadius: '10px', cursor: 'pointer' }}>
-                  <Bookmark size={20} color="#6B7280" />
+                <button onClick={() => toggleBookmark(site.id)} style={secondaryBtn}>
+                  <Bookmark size={20} fill={bookmarks.includes(site.id) ? "#6B7280" : "none"} />
+                </button>
+                <button onClick={() => handleDelete(site.id)} style={{ ...secondaryBtn, color: '#EF4444' }}>
+                  <Trash2 size={20} />
                 </button>
               </div>
             </div>
           ))}
         </section>
 
-        {/* Sidebar: Match Summary */}
-        <aside style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          <div style={{ backgroundColor: '#FFF7ED', padding: '24px', borderRadius: '20px', border: '1px solid #FFEDD5' }}>
-            <h4 style={{ fontWeight: '700', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Info size={18} /> Analysis Overview
-            </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <div style={statRow}>
-                <span style={{ color: '#6B7280' }}>Sites Analyzed</span>
-                <span style={{ fontWeight: '700' }}>1,284</span>
-              </div>
-              <div style={statRow}>
-                <span style={{ color: '#6B7280' }}>Protocol Match</span>
-                <span style={{ fontWeight: '700' }}>High</span>
-              </div>
-              <div style={statRow}>
-                <span style={{ color: '#6B7280' }}>Specs Compliance</span>
-                <span style={{ fontWeight: '700' }}>Verified</span>
-              </div>
-            </div>
-          </div>
-
-          <div style={{ padding: '20px', backgroundColor: '#F9FAFB', borderRadius: '20px', border: '1px solid #E5E7EB' }}>
-            <h4 style={{ fontSize: '14px', fontWeight: '700', color: '#374151', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <AlertCircle size={16} color="#6B7280" /> Recommendation
-            </h4>
-            <p style={{ fontSize: '13px', color: '#6B7280', lineHeight: '1.5', margin: 0 }}>
-              Based on the **94% score** for Site 1, we recommend initiating contact for feasibility within the next **48 hours**.
-            </p>
-          </div>
+        {/* Sidebar Summary (Optional) */}
+        <aside>
+           <div style={sidebarBox}>
+              <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 12px 0' }}><Info size={18}/> Summary</h4>
+              <p style={{ fontSize: '13px', margin: 0 }}>Showing {visibleMatches.length} of {topMatches.length} potential matches.</p>
+           </div>
         </aside>
       </div>
     </DashboardLayout>
   );
 }
 
-const statRow = {
-  display: 'flex',
-  justifyContent: 'space-between',
-  fontSize: '14px',
-};
+// Styles
+const cardStyle = { backgroundColor: 'white', padding: '24px', borderRadius: '20px', border: '1px solid #E5E7EB' };
+const reasoningBox = { backgroundColor: '#F9FAFB', padding: '16px', borderRadius: '12px', borderLeft: '4px solid #FFBF65', margin: '16px 0' };
+const primaryBtn = { flex: 1, padding: '12px', backgroundColor: '#FFBF65', border: 'none', borderRadius: '10px', fontWeight: '700', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' };
+const secondaryBtn = { padding: '12px', backgroundColor: 'white', border: '1px solid #E5E7EB', borderRadius: '10px', cursor: 'pointer' };
+const backBtnStyle = { display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', cursor: 'pointer', color: '#6B7280', fontWeight: '600' };
+const sidebarBox = { backgroundColor: '#FFF7ED', padding: '24px', borderRadius: '20px', border: '1px solid #FFEDD5' };
