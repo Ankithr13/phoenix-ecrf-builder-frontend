@@ -50,6 +50,15 @@ export default function SiteProfilePage() {
     }
   };
 
+  // used for questionnaire
+  
+  const [hasQuestionnaire, setHasQuestionnaire] = useState(false);
+  
+  useEffect(() => {
+    const saved = localStorage.getItem(`questionnaire_${params.id}`);
+    setHasQuestionnaire(!!saved);
+  }, [params.id]);
+
   return (
     <DashboardLayout role="Sponsor">
       {/* Top Navigation */}
@@ -149,11 +158,11 @@ export default function SiteProfilePage() {
             <p style={{ fontSize: '13px', color: '#6B7280', marginBottom: '20px', lineHeight: '1.5' }}>
               Complete the site assessment to verify enrollment capabilities and facility equipment.
             </p>
-            <button 
-              onClick={() => router.push(`/dashboard/site/${params.id}/questionnaire`)} 
+            <button
+              onClick={() => router.push(`/dashboard/site/${params.id}/questionnaire`)}
               style={primaryBtn}
             >
-              Start Questionnaire
+              {hasQuestionnaire ? 'Edit Questionnaire' : 'Start Questionnaire'}
             </button>
           </div>
 
