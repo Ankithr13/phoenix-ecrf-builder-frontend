@@ -1,0 +1,18 @@
+/* FeasibilityTracking.css */
+
+.tracker-search {
+    margin-bottom: 48px;
+}
+
+.ml-auto {
+    margin-left: auto;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+}
+
+.gap-8 {
+    gap: 8px;
+}
