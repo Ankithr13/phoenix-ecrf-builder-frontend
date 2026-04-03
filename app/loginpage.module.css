@@ -1,0 +1,94 @@
+/* CONTAINER */
+.login * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.login {
+  display: grid;
+  /* Adjusted to 50/50 to match the Figma visual weight better */
+  grid-template-columns: 1fr 1fr; 
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* Prevents accidental scrollbars */
+}
+
+/* LEFT PANEL */
+.left {
+  background: #fde7c8;
+  padding: 80px; /* Increased padding for that "airy" Figma look */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.brand div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand span {
+  font-size: 12px;
+  color: #444;
+}
+
+.headline {
+  font-size: 36px;
+  font-weight: 700;
+  max-width: 520px;
+  line-height: 1.2;
+}
+
+.subtext {
+  margin-top: 24px;
+  color: #444;
+}
+
+/* RIGHT SIDE */
+.right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* center vertically */
+  align-items: center;       /* center horizontally */
+  padding: 32px;             /* optional spacing */
+}
+
+.signin {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 48px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 360px; 
+}
+
+.actions button {
+  all: unset; /* Resets browser button styling */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  width: 100%;
+  background-color: #ffc46b;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.actions button:hover {
+  background-color: #f3b24f;
+}
