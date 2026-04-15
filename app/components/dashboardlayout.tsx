@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation'; // Added to detect "Active" page
+import { usePathname } from 'next/navigation'; 
 
 export default function DashboardLayout({ children, role }: { children: React.ReactNode; role: string }) {
   const pathname = usePathname();
@@ -50,11 +50,9 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
     borderRadius: '12px',
     display: 'block',
     transition: 'all 0.2s ease',
-    // Logic: If active, dark orange. If hovered, light orange. Otherwise, transparent.
     backgroundColor: active 
       ? '#FFD8B4' 
       : (isHovered ? '#FFF3E6' : 'transparent'),
-    // Move the text slightly right on hover for a "pro" feel
     transform: isHovered ? 'translateX(4px)' : 'translateX(0)',
   };
 

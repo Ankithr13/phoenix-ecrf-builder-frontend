@@ -3,12 +3,18 @@ import { useParams, useRouter } from 'next/navigation';
 import DashboardLayout from '../../../components/dashboardlayout';
 import { 
   ArrowLeft, FileText, Upload, Users, 
-  Search, Download, MoreVertical, Plus, ExternalLink
+  Search, Download, MoreVertical, Plus, 
+  ExternalLink, Globe, Activity, ShieldCheck, 
+  FolderLock, Send
 } from 'lucide-react';
 
 export default function TrialDetailPage() {
   const params = useParams();
   const router = useRouter();
+
+  const phoenixOrange = '#FB923C';
+  const phoenixBlack = '#111827';
+  const phoenixGray = '#6B7280';
 
   const trialFiles = [
     { name: 'Protocol_Final_V2.pdf', size: '2.4 MB', date: 'Oct 12, 2025' },
@@ -17,107 +23,117 @@ export default function TrialDetailPage() {
   ];
 
   const activeSites = [
-    { id: '1', name: 'Mayo Clinic', pi: 'Dr. Sarah Jenkins', status: 'Active', patients: 42 },
-    { id: '2', name: 'MD Anderson', pi: 'Dr. James Aris', status: 'Onboarding', patients: 0 },
+    { id: '1', name: 'Mayo Clinic', pi: 'Dr. Sarah Jenkins', status: 'Active', patients: 42, score: 94 },
+    { id: '2', name: 'MD Anderson', pi: 'Dr. James Aris', status: 'Onboarding', patients: 0, score: 88 },
   ];
 
   return (
     <DashboardLayout role="Sponsor">
-      {/* Back Navigation */}
-      <button onClick={() => router.push('/dashboard/trials')} style={backBtnStyle}>
-        <ArrowLeft size={18} /> Back to Portfolio
-      </button>
-
-      {/* Header Section */}
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '40px' }}>
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
-            <h2 style={{ fontSize: '32px', fontWeight: '800', margin: 0 }}>{params.id}</h2>
+      {/* Integrated Header System */}
+      <header style={headerSection}>
+        <div style={{ flex: 1 }}>
+          <button onClick={() => router.push('/dashboard/trials')} style={backBtnStyle}>
+            <ArrowLeft size={14} /> Back to Portfolio
+          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <h1 style={siteTitle}>{params.id}</h1>
             <span style={statusBadge}>Enrolling</span>
           </div>
-          <p style={{ color: '#6B7280', fontSize: '18px', margin: 0 }}>Phase III Oncology: EGFR+ NSCLC</p>
+          <div style={metaGrid}>
+            <div style={metaItem}><Activity size={14} color={phoenixOrange} /> Phase III Oncology</div>
+            <div style={metaItem}><Globe size={14} color={phoenixOrange} /> EGFR+ NSCLC Indication</div>
+            <div style={metaItem}><ShieldCheck size={14} color={phoenixOrange} /> GXP Compliant</div>
+          </div>
         </div>
-        <button onClick={() => router.push('/create_new_study')} style={addSiteBtn}>
-          <Search size={18} /> Find New Sites
-        </button>
+        
+        <div style={{ display: 'flex', gap: '12px' }}>
+          <button onClick={() => router.push('/create_new_study')} style={outlineActionBtn}>
+             Export Data
+          </button>
+          <button onClick={() => router.push('/create_new_study')} style={orangeActionBtn}>
+            <Search size={18} /> Find New Sites
+          </button>
+        </div>
       </header>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: '32px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: '48px' }}>
         
-        {/* Left: Study Sites Table */}
+        {/* Left: Study Sites Section */}
         <section>
-          <div style={tableCard}>
-            <div style={{ padding: '24px', borderBottom: '1px solid #F3F4F6' }}>
-              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '800' }}>Study Sites</h3>
-            </div>
-            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-              <thead>
-                <tr style={tableHeader}>
-                  <th style={thStyle}>Site Name</th>
-                  <th style={thStyle}>Principal Investigator</th>
-                  <th style={thStyle}>Status</th>
-                  <th style={thStyle}>Patients</th>
-                  <th style={thStyle}></th>
-                </tr>
-              </thead>
-              <tbody>
-                {activeSites.map((site) => (
-                  <tr key={site.id} style={tableRow} onClick={() => router.push(`/dashboard/site/${site.id}`)}>
-                    <td style={tdStyle}><strong>{site.name}</strong></td>
-                    <td style={tdStyle}>{site.pi}</td>
-                    <td style={tdStyle}>
-                       <span style={{ 
-                         color: site.status === 'Active' ? '#10B981' : '#FFBF65', 
-                         fontWeight: '700',
-                         backgroundColor: site.status === 'Active' ? '#10B98110' : '#FFBF6510',
-                         padding: '4px 10px',
-                         borderRadius: '6px',
-                         fontSize: '12px'
-                       }}>
-                         {site.status}
-                       </span>
-                    </td>
-                    <td style={tdStyle}>{site.patients}</td>
-                    <td style={tdStyle}><MoreVertical size={16} color="#9CA3AF" /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div style={sectionHeader}>
+            <h3 style={sectionTitleFixed}>Study Sites</h3>
+            <span style={countBadge}>{activeSites.length} Sites</span>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {activeSites.map((site) => (
+              <div 
+                key={site.id} 
+                style={siteRow} 
+                onClick={() => router.push(`/dashboard/site/${site.id}`)}
+              >
+                <div style={{ flex: 1 }}>
+                  <div style={siteName}>{site.name}</div>
+                  <div style={piText}><Users size={12} /> {site.pi}</div>
+                </div>
+
+                <div style={statGroup}>
+                    <div style={statLabel}>Patients</div>
+                    <div style={statValue}>{site.patients}</div>
+                </div>
+
+                <div style={{ width: '120px' }}>
+                    <span style={{ 
+                        ...statusTag, 
+                        backgroundColor: site.status === 'Active' ? '#10B98115' : '#FB923C15', 
+                        color: site.status === 'Active' ? '#10B981' : '#FB923C'
+                    }}>
+                        {site.status}
+                    </span>
+                </div>
+
+                <div style={scoreCircle}>
+                    {site.score}%
+                </div>
+                
+                <MoreVertical size={18} color={phoenixGray} style={{ marginLeft: '12px' }} />
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* Right: Sidebar */}
-        <aside style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        {/* Right: Sidebar Infrastructure */}
+        <aside style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
           
-          {/* Invite Section (Replaced the black box) */}
-          <div style={cardStyle}>
-            <h4 style={{ margin: '0 0 12px 0', fontSize: '16px', fontWeight: '800' }}>Direct Invite</h4>
-            <p style={{ fontSize: '13px', color: '#6B7280', marginBottom: '16px', lineHeight: '1.4' }}>
-              Enter a Phoenix Site ID to send an immediate protocol invitation.
-            </p>
+          {/* Quick Invite Tool */}
+          <div style={sidebarCard}>
+            <div style={cardHeader}><Send size={16} color={phoenixOrange} /> Direct Invite</div>
+            <p style={cardBody}>Bypass search and send an immediate protocol invitation via Phoenix ID.</p>
             <div style={{ display: 'flex', gap: '8px' }}>
-              <input type="text" placeholder="PHX-ID" style={inputStyle} />
-              <button style={inviteBtn}>Invite</button>
+              <input type="text" placeholder="PHX-772..." style={inputStyle} />
+              <button style={inviteBtn}>Send</button>
             </div>
           </div>
 
           {/* Trial Vault */}
-          <div style={cardStyle}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-              <h4 style={{ margin: 0, fontSize: '16px', fontWeight: '800' }}>Trial Vault</h4>
-              <button style={uploadBtn}><Upload size={14} /></button>
+          <div style={sidebarCard}>
+            <div style={{ ...cardHeader, justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <FolderLock size={16} color={phoenixOrange} /> Trial Vault
+              </div>
+              <button style={uploadIconBtn}><Upload size={14} /></button>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '16px' }}>
               {trialFiles.map((file, i) => (
                 <div key={i} style={fileItem}>
                   <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                    <div style={fileIconBg}><FileText size={16} color="#FFBF65" /></div>
+                    <div style={fileIconBg}><FileText size={16} color={phoenixOrange} /></div>
                     <div>
-                      <div style={{ fontSize: '13px', fontWeight: '700', color: '#111827' }}>{file.name}</div>
-                      <div style={{ fontSize: '11px', color: '#9CA3AF' }}>{file.size}</div>
+                      <div style={fileNameText}>{file.name}</div>
+                      <div style={fileSizeText}>{file.size} • {file.date}</div>
                     </div>
                   </div>
-                  <Download size={14} color="#9CA3AF" style={{ cursor: 'pointer' }} />
+                  <Download size={14} color={phoenixGray} style={{ cursor: 'pointer' }} />
                 </div>
               ))}
             </div>
@@ -129,18 +145,38 @@ export default function TrialDetailPage() {
   );
 }
 
-// Styles
-const backBtnStyle = { display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', cursor: 'pointer', color: '#6B7280', marginBottom: '24px', fontWeight: '600' };
-const statusBadge = { backgroundColor: '#ECFDF5', color: '#10B981', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '800', textTransform: 'uppercase' as const };
-const addSiteBtn = { display: 'flex', alignItems: 'center', gap: '10px', backgroundColor: '#FFBF65', border: 'none', padding: '12px 24px', borderRadius: '12px', fontWeight: '800', cursor: 'pointer' };
-const tableCard = { backgroundColor: 'white', borderRadius: '24px', border: '1px solid #E5E7EB', overflow: 'hidden' };
-const tableHeader = { textAlign: 'left' as const, backgroundColor: '#F9FAFB' };
-const thStyle = { padding: '16px 24px', fontSize: '11px', fontWeight: '800', color: '#9CA3AF', textTransform: 'uppercase' as const, letterSpacing: '0.5px' };
-const tableRow = { borderTop: '1px solid #F3F4F6', cursor: 'pointer', transition: 'background 0.2s' };
-const tdStyle = { padding: '20px 24px', fontSize: '14px', color: '#374151' };
-const cardStyle = { backgroundColor: 'white', padding: '24px', borderRadius: '24px', border: '1px solid #E5E7EB' };
+// Reusable Phoenix Design System Styles
+const headerSection = { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: '32px', borderBottom: '1px solid #F3F4F6', marginBottom: '32px' };
+const backBtnStyle = { display: 'flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF', fontWeight: '800', fontSize: '11px', textTransform: 'uppercase' as const, letterSpacing: '1px', marginBottom: '12px', padding: 0 };
+const siteTitle = { fontSize: '36px', fontWeight: '900', color: '#111827', margin: 0, letterSpacing: '-1px' };
+const metaGrid = { display: 'flex', gap: '24px', marginTop: '12px' };
+const metaItem = { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: '700', color: '#4B5563' };
+const statusBadge = { backgroundColor: '#10B98115', color: '#10B981', padding: '4px 12px', borderRadius: '8px', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase' as const, border: '1px solid #10B98130' };
+
+const orangeActionBtn = { backgroundColor: '#FB923C', color: '#111827', border: 'none', padding: '12px 24px', borderRadius: '12px', fontWeight: '900', fontSize: '14px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' };
+const outlineActionBtn = { backgroundColor: 'white', color: '#111827', border: '1.5px solid #111827', padding: '12px 24px', borderRadius: '12px', fontWeight: '900', fontSize: '14px', cursor: 'pointer' };
+
+const sectionHeader = { display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' };
+const sectionTitleFixed = { fontSize: '11px', fontWeight: '800', color: '#9CA3AF', textTransform: 'uppercase' as const, letterSpacing: '1px', margin: 0 };
+const countBadge = { backgroundColor: '#F3F4F6', color: '#6B7280', padding: '2px 8px', borderRadius: '6px', fontSize: '10px', fontWeight: '800' };
+
+const siteRow = { display: 'flex', alignItems: 'center', padding: '20px 24px', backgroundColor: 'white', borderRadius: '16px', border: '1px solid #E5E7EB', cursor: 'pointer', transition: 'all 0.2s ease' };
+const siteName = { fontSize: '16px', fontWeight: '800', color: '#111827', marginBottom: '4px' };
+const piText = { fontSize: '13px', color: '#6B7280', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '600' };
+const statGroup = { textAlign: 'center' as const, width: '100px' };
+const statLabel = { fontSize: '10px', fontWeight: '800', color: '#9CA3AF', textTransform: 'uppercase' as const };
+const statValue = { fontSize: '18px', fontWeight: '900', color: '#111827' };
+const statusTag = { fontSize: '10px', fontWeight: '900', padding: '4px 12px', borderRadius: '6px', textTransform: 'uppercase' as const };
+const scoreCircle = { width: '40px', height: '40px', borderRadius: '50%', border: '2px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '800', color: '#10B981' };
+
+const sidebarCard = { backgroundColor: 'white', padding: '24px', borderRadius: '20px', border: '1px solid #E5E7EB' };
+const cardHeader = { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: '800', color: '#111827', marginBottom: '12px' };
+const cardBody = { fontSize: '12px', color: '#6B7280', lineHeight: '1.5', marginBottom: '16px' };
+const inputStyle = { flex: 1, backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '10px', padding: '12px', fontSize: '14px', outline: 'none', fontWeight: '600' };
+const inviteBtn = { backgroundColor: '#111827', color: 'white', border: 'none', padding: '0 20px', borderRadius: '10px', fontWeight: '800', cursor: 'pointer' };
+
 const fileItem = { display: 'flex', justifyContent: 'space-between', alignItems: 'center' };
-const fileIconBg = { width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#FFF7ED', display: 'flex', alignItems: 'center', justifyContent: 'center' };
-const uploadBtn = { background: 'none', border: '1px solid #E5E7EB', borderRadius: '8px', padding: '6px', cursor: 'pointer', color: '#6B7280' };
-const inputStyle = { flex: 1, backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '10px', padding: '10px 14px', fontSize: '14px', outline: 'none' };
-const inviteBtn = { backgroundColor: '#111827', color: 'white', border: 'none', padding: '0 16px', borderRadius: '10px', fontWeight: '700', cursor: 'pointer', fontSize: '14px' };
+const fileIconBg = { width: '36px', height: '36px', borderRadius: '10px', backgroundColor: '#FFF7ED', display: 'flex', alignItems: 'center', justifyContent: 'center' };
+const fileNameText = { fontSize: '13px', fontWeight: '700', color: '#111827' };
+const fileSizeText = { fontSize: '11px', color: '#9CA3AF', fontWeight: '600' };
+const uploadIconBtn = { background: 'none', border: '1px solid #E5E7EB', borderRadius: '8px', padding: '6px', cursor: 'pointer', color: '#6B7280' };

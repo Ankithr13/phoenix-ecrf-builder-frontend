@@ -2,11 +2,18 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import DashboardLayout from '../../components/dashboardlayout';
-import { Beaker, Users, Calendar, ArrowRight, Activity, Plus, Search } from 'lucide-react';
+import { 
+  Beaker, Users, Calendar, ArrowRight, 
+  Activity, Plus, Search, Filter, Layers 
+} from 'lucide-react';
 
 export default function MyTrialsPage() {
   const router = useRouter();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+
+  const phoenixOrange = '#FB923C';
+  const phoenixBlack = '#111827';
+  const phoenixGray = '#6B7280';
 
   const trials = [
     {
@@ -25,7 +32,7 @@ export default function MyTrialsPage() {
       sites: 5,
       patients: 0,
       lastUpdated: '1 day ago',
-      color: '#FFBF65'
+      color: phoenixOrange
     },
     {
       id: 'PX-4410',
@@ -34,28 +41,48 @@ export default function MyTrialsPage() {
       sites: 24,
       patients: 310,
       lastUpdated: '3 weeks ago',
-      color: '#6B7280'
+      color: phoenixGray
     }
   ];
 
   return (
     <DashboardLayout role="Sponsor">
-      {/* Page Header */}
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px' }}>
-        <div>
-          <h2 style={{ fontSize: '32px', fontWeight: '800', margin: 0 }}>Clinical Trials Portfolio</h2>
-          <p style={{ color: '#6B7280', marginTop: '4px' }}>Manage oversight and site performance across all active protocols.</p>
+      {/* Integrated Header System */}
+      <header style={headerSection}>
+        <div style={{ flex: 1 }}>
+          <div style={breadcrumb}>Phoenix Clinical Intelligence</div>
+          <h1 style={siteTitle}>Trials Portfolio</h1>
+          <div style={metaGrid}>
+            <div style={metaItem}><Layers size={14} color={phoenixOrange} /> {trials.length} Active Protocols</div>
+            <div style={metaItem}><Users size={14} color={phoenixOrange} /> 452 Enrolled Patients</div>
+            <div style={metaItem}><Activity size={14} color={phoenixOrange} /> 94% Retention Avg.</div>
+          </div>
         </div>
-        <button 
-          onClick={() => router.push('/dashboard/criteria')}
-          style={newTrialBtn}
-        >
-          <Plus size={20} /> Create New Protocol
-        </button>
+        
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={searchWrapper}>
+            <Search size={16} color={phoenixGray} />
+            <input type="text" placeholder="Search ID or Indication..." style={searchField} />
+          </div>
+          <button 
+            onClick={() => router.push('/dashboard/create_new_study')}
+            style={orangeActionBtn}
+          >
+            <Plus size={18} /> New Protocol
+          </button>
+        </div>
       </header>
 
+      {/* Trial List Labels */}
+      <div style={tableHeaderRow}>
+        <div style={{ flex: 2 }}>Protocol Details</div>
+        <div style={{ flex: 1 }}>Metrics</div>
+        <div style={{ width: '150px' }}>Last Updated</div>
+        <div style={{ width: '120px', textAlign: 'right' }}>Actions</div>
+      </div>
+
       {/* Trials List */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {trials.map((trial) => (
           <div 
             key={trial.id} 
@@ -63,56 +90,55 @@ export default function MyTrialsPage() {
             onMouseEnter={() => setHoveredId(trial.id)}
             onMouseLeave={() => setHoveredId(null)}
             style={{
-              ...trialCardStyle,
-              transform: hoveredId === trial.id ? 'translateY(-2px)' : 'none',
-              borderColor: hoveredId === trial.id ? '#FFBF65' : '#E5E7EB',
-              boxShadow: hoveredId === trial.id ? '0 10px 15px -3px rgba(0,0,0,0.05)' : 'none'
+              ...trialRowStyle,
+              borderColor: hoveredId === trial.id ? phoenixOrange : '#E5E7EB',
+              backgroundColor: hoveredId === trial.id ? '#FFFBF9' : 'white',
             }}
           >
-            {/* Trial Info */}
+            {/* Left: Info */}
             <div style={{ flex: 2 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                <span style={{ fontSize: '12px', fontWeight: '800', color: '#9CA3AF', letterSpacing: '0.5px' }}>{trial.id}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                <span style={idBadge}>{trial.id}</span>
                 <span style={{ 
-                  fontSize: '10px', fontWeight: '900', padding: '3px 10px', borderRadius: '6px', 
-                  backgroundColor: `${trial.color}15`, color: trial.color, textTransform: 'uppercase' 
+                  ...statusTag, 
+                  backgroundColor: `${trial.color}15`, 
+                  color: trial.color,
+                  border: `1px solid ${trial.color}30`
                 }}>
                   {trial.status}
                 </span>
               </div>
-              <h3 style={{ fontSize: '22px', fontWeight: '700', margin: '0 0 16px 0', color: '#111827' }}>{trial.title}</h3>
-              
-              <div style={{ display: 'flex', gap: '24px' }}>
-                <div style={statItem}>
-                  <Beaker size={16} color="#9CA3AF" />
-                  <span><strong>{trial.sites}</strong> Active Sites</span>
-                </div>
-                <div style={statItem}>
-                  <Users size={16} color="#9CA3AF" />
-                  <span><strong>{trial.patients}</strong> Patients</span>
-                </div>
-                <div style={statItem}>
-                  <Calendar size={16} color="#9CA3AF" />
-                  <span>Updated {trial.lastUpdated}</span>
-                </div>
+              <h3 style={trialTitleText}>{trial.title}</h3>
+            </div>
+
+            {/* Middle: Stats */}
+            <div style={{ flex: 1, display: 'flex', gap: '24px' }}>
+              <div style={statColumn}>
+                <span style={statLabel}>Sites</span>
+                <span style={statValue}>{trial.sites}</span>
+              </div>
+              <div style={statColumn}>
+                <span style={statLabel}>Enrolled</span>
+                <span style={statValue}>{trial.patients}</span>
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            {/* Right: Meta & Actions */}
+            <div style={{ width: '150px', fontSize: '13px', color: phoenixGray, fontWeight: '600' }}>
+              {trial.lastUpdated}
+            </div>
+
+            <div style={{ width: '120px', display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
               <button 
-                onClick={(e) => {
-                  e.stopPropagation(); // Prevents clicking the card
-                  router.push('/dashboard'); 
-                }}
-                style={secondaryBtn}
+                onClick={(e) => { e.stopPropagation(); router.push('/dashboard'); }}
+                style={iconCircleBtn}
+                title="Analytics"
               >
-                <Activity size={18} /> Analytics
+                <Activity size={16} />
               </button>
               <div style={{ 
-                ...iconCircle, 
-                backgroundColor: hoveredId === trial.id ? '#FFBF65' : '#F3F4F6',
-                color: hoveredId === trial.id ? 'black' : '#6B7280'
+                ...navIcon, 
+                color: hoveredId === trial.id ? phoenixOrange : phoenixGray 
               }}>
                 <ArrowRight size={20} />
               </div>
@@ -124,61 +150,38 @@ export default function MyTrialsPage() {
   );
 }
 
-// Reusable Styles
-const trialCardStyle = {
+// Design System Constants
+const headerSection = { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: '32px', borderBottom: '1px solid #F3F4F6', marginBottom: '24px' };
+const siteTitle = { fontSize: '36px', fontWeight: '900', color: '#111827', margin: '0 0 12px 0', letterSpacing: '-1px' };
+const breadcrumb = { fontSize: '11px', fontWeight: '800', color: '#9CA3AF', textTransform: 'uppercase' as const, letterSpacing: '1px', marginBottom: '8px' };
+const metaGrid = { display: 'flex', gap: '24px' };
+const metaItem = { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: '700', color: '#4B5563' };
+
+const searchWrapper = { display: 'flex', alignItems: 'center', gap: '10px', backgroundColor: '#F3F4F6', padding: '10px 16px', borderRadius: '12px', border: '1px solid #E5E7EB' };
+const searchField = { background: 'none', border: 'none', outline: 'none', fontSize: '14px', fontWeight: '600', color: '#111827', width: '200px' };
+
+const orangeActionBtn = { backgroundColor: '#FB923C', color: '#111827', border: 'none', padding: '14px 24px', borderRadius: '12px', fontWeight: '900', fontSize: '14px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' };
+
+const tableHeaderRow = { display: 'flex', padding: '0 32px 16px 32px', fontSize: '11px', fontWeight: '800', color: '#9CA3AF', textTransform: 'uppercase' as const, letterSpacing: '1px' };
+
+const trialRowStyle = {
   backgroundColor: 'white',
-  padding: '30px 40px',
-  borderRadius: '24px',
+  padding: '24px 32px',
+  borderRadius: '16px',
   border: '1px solid #E5E7EB',
   display: 'flex',
-  justifyContent: 'space-between',
   alignItems: 'center',
   cursor: 'pointer',
-  transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+  transition: 'all 0.2s ease-in-out',
 };
 
-const statItem = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: '8px',
-  fontSize: '14px',
-  color: '#4B5563',
-};
+const idBadge = { fontSize: '11px', fontWeight: '900', color: '#9CA3AF', backgroundColor: '#F3F4F6', padding: '2px 8px', borderRadius: '4px' };
+const statusTag = { fontSize: '10px', fontWeight: '800', padding: '3px 10px', borderRadius: '6px', textTransform: 'uppercase' as const };
+const trialTitleText = { fontSize: '20px', fontWeight: '800', margin: 0, color: '#111827', letterSpacing: '-0.3px' };
 
-const newTrialBtn = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: '8px',
-  backgroundColor: '#FFBF65',
-  color: 'black',
-  padding: '14px 28px',
-  borderRadius: '14px',
-  fontWeight: '800',
-  border: 'none',
-  cursor: 'pointer',
-  boxShadow: '0 4px 6px -1px rgba(255, 191, 101, 0.2)'
-};
+const statColumn = { display: 'flex', flexDirection: 'column' as const, gap: '2px' };
+const statLabel = { fontSize: '10px', fontWeight: '800', color: '#9CA3AF', textTransform: 'uppercase' as const };
+const statValue = { fontSize: '18px', fontWeight: '900', color: '#111827' };
 
-const secondaryBtn = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: '8px',
-  backgroundColor: 'white',
-  border: '1px solid #E5E7EB',
-  padding: '12px 20px',
-  borderRadius: '12px',
-  fontWeight: '700',
-  fontSize: '14px',
-  cursor: 'pointer',
-  transition: 'background 0.2s'
-};
-
-const iconCircle = {
-  width: '48px',
-  height: '48px',
-  borderRadius: '50%',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  transition: 'all 0.2s ease'
-};
+const iconCircleBtn = { width: '36px', height: '36px', borderRadius: '10px', border: '1px solid #E5E7EB', backgroundColor: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'background 0.2s' };
+const navIcon = { transition: 'transform 0.2s ease', marginLeft: '12px' };
