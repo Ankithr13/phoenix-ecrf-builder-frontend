@@ -2,10 +2,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import DashboardLayout from '../components/dashboardlayout';
-import { 
-  ArrowLeft, Beaker, Upload, Target, 
-  MessageSquare, ShieldAlert, Hash, ChevronDown, MapPin 
-} from 'lucide-react';
+import { ArrowLeft, Beaker, Upload, Target, MessageSquare, ShieldAlert, Hash, ChevronDown, MapPin } from 'lucide-react';
 
 export default function CriteriaPage() {
   const router = useRouter();
@@ -30,28 +27,30 @@ export default function CriteriaPage() {
       </button>
 
       <header style={{ marginBottom: '40px' }}>
-        <h2 style={{ fontSize: '32px', fontWeight: '900', letterSpacing: '-0.5px', margin: 0 }}>Study Matching Criteria</h2>
+        <h2 style={{ fontSize: '32px', fontWeight: '750', letterSpacing: '-0.5px', margin: 0 }}>
+          Study Matching Criteria
+        </h2>
         <p style={{ color: phoenixGray, marginTop: '4px', fontSize: '16px' }}>
           Configure protocol parameters to initiate site identification and feasibility analysis.
         </p>
       </header>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1.8fr 1fr', gap: '40px' }}>
-        
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-          
           {/* UPLOAD SECTION */}
           <section style={uploadSection}>
             <div style={{ ...uploadIconCircle, backgroundColor: `${phoenixOrange}10` }}>
               <Upload size={24} color={phoenixOrange} />
             </div>
-            <h3 style={{ fontSize: '18px', fontWeight: '800', marginBottom: '8px', color: phoenixBlack }}>Automated Protocol Parsing</h3>
+            <h3 style={{ fontSize: '18px', fontWeight: '750', marginBottom: '8px', color: phoenixBlack }}>
+              Automated Protocol Parsing
+            </h3>
             <p style={{ fontSize: '14px', color: phoenixGray, marginBottom: '24px' }}>
               Upload your study protocol for AI-driven requirement extraction.
             </p>
             {/* FIXED: Explicit styling applied here */}
             <label style={uploadActionBtn}>
-              {isUploading ? "Processing Document..." : "Upload Protocol"}
+              {isUploading ? 'Processing Document...' : 'Upload Protocol'}
               <input type="file" style={{ display: 'none' }} onChange={() => setIsUploading(true)} />
             </label>
           </section>
@@ -117,21 +116,21 @@ export default function CriteriaPage() {
               </h3>
               <div style={inputGroup}>
                 <label style={labelStyle}>Additional Requirements</label>
-                <textarea 
-                  placeholder="Detail specific equipment, certifications..." 
-                  style={{ ...textareaStyle, height: '100px' }} 
+                <textarea
+                  placeholder="Detail specific equipment, certifications..."
+                  style={{ ...textareaStyle, height: '100px' }}
                 />
               </div>
             </div>
 
-            <button 
+            <button
               onClick={handleGenerate}
               disabled={isGenerating}
-              style={{ 
+              style={{
                 ...generateBtn,
                 backgroundColor: isGenerating ? '#F3F4F6' : phoenixOrange,
                 color: isGenerating ? phoenixGray : phoenixBlack,
-                cursor: isGenerating ? 'not-allowed' : 'pointer'
+                cursor: isGenerating ? 'not-allowed' : 'pointer',
               }}
             >
               {isGenerating ? 'Analyzing Requirements...' : 'Generate Site Match Report'}
@@ -142,11 +141,12 @@ export default function CriteriaPage() {
         <aside>
           <div style={complianceCard}>
             <div style={iconBox}>
-               <ShieldAlert size={20} color={phoenixBlack} />
+              <ShieldAlert size={20} color={phoenixBlack} />
             </div>
-            <h4 style={{ fontWeight: '800', marginBottom: '12px', color: phoenixBlack }}>Security Protocol</h4>
+            <h4 style={{ fontWeight: '750', marginBottom: '12px', color: phoenixBlack }}>Security Protocol</h4>
             <p style={{ fontSize: '13px', color: phoenixGray, lineHeight: '1.6', margin: 0 }}>
-              Phoenix utilizes enterprise-grade encryption. All protocol parsing is performed within a sandboxed environment to ensure data integrity.
+              Phoenix utilizes enterprise-grade encryption. All protocol parsing is performed within a sandboxed
+              environment to ensure data integrity.
             </p>
           </div>
         </aside>
@@ -156,45 +156,133 @@ export default function CriteriaPage() {
 }
 
 // FIXED STYLES: Removed 'margin' shorthands to prevent conflicting properties
-const backBtnStyle = { display: 'flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF', fontWeight: '700', fontSize: '13px', padding: 0, marginBottom: '20px' };
-const uploadSection = { backgroundColor: 'white', padding: '40px', borderRadius: '24px', border: '1px solid #E5E7EB', textAlign: 'center' as const };
+const backBtnStyle = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '6px',
+  background: 'none',
+  border: 'none',
+  cursor: 'pointer',
+  color: '#9CA3AF',
+  fontWeight: '700',
+  fontSize: '13px',
+  padding: 0,
+  marginBottom: '20px',
+};
+const uploadSection = {
+  backgroundColor: 'white',
+  padding: '40px',
+  borderRadius: '24px',
+  border: '1px solid #E5E7EB',
+  textAlign: 'center' as const,
+};
 
-const uploadIconCircle = { 
-  width: '52px', 
-  height: '52px', 
-  borderRadius: '16px', 
-  display: 'flex', 
-  alignItems: 'center', 
-  justifyContent: 'center', 
+const uploadIconCircle = {
+  width: '52px',
+  height: '52px',
+  borderRadius: '16px',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
   marginTop: '0px',
   marginBottom: '16px',
   marginLeft: 'auto',
-  marginRight: 'auto'
+  marginRight: 'auto',
 };
 
-const uploadActionBtn = { 
-  display: 'inline-block', 
+const uploadActionBtn = {
+  display: 'inline-block',
   paddingTop: '12px',
   paddingBottom: '12px',
   paddingLeft: '24px',
   paddingRight: '24px',
-  border: '1px solid #E5E7EB', 
-  borderRadius: '10px', 
-  fontWeight: '700', 
-  fontSize: '14px', 
-  cursor: 'pointer', 
-  color: '#111827' 
+  border: '1px solid #E5E7EB',
+  borderRadius: '10px',
+  fontWeight: '700',
+  fontSize: '14px',
+  cursor: 'pointer',
+  color: '#111827',
 };
 
 const formCard = { backgroundColor: 'white', padding: '40px', borderRadius: '24px', border: '1px solid #E5E7EB' };
-const sectionHeading = { fontSize: '16px', fontWeight: '800', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '10px', color: '#111827' };
+const sectionHeading = {
+  fontSize: '16px',
+  fontWeight: '750',
+  marginBottom: '24px',
+  display: 'flex',
+  alignItems: 'center',
+  gap: '10px',
+  color: '#111827',
+};
 const inputGroup = { display: 'flex', flexDirection: 'column' as const, gap: '8px' };
-const labelStyle = { fontSize: '11px', fontWeight: '800', color: '#9CA3AF', textTransform: 'uppercase' as const, letterSpacing: '0.5px' };
-const inputWrapper = { display: 'flex', alignItems: 'center', gap: '12px', backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '10px', paddingLeft: '14px', paddingRight: '14px' };
-const inputStyle = { width: '100%', paddingTop: '12px', paddingBottom: '12px', border: 'none', fontSize: '14px', outline: 'none', backgroundColor: 'transparent', color: '#111827', fontWeight: '600' };
-const selectStyle = { width: '100%', paddingTop: '12px', paddingBottom: '12px', border: 'none', fontSize: '14px', backgroundColor: 'transparent', fontWeight: '600', outline: 'none', appearance: 'none' as const, cursor: 'pointer', paddingRight: '30px' };
+const labelStyle = {
+  fontSize: '11px',
+  fontWeight: '750',
+  color: '#9CA3AF',
+  textTransform: 'uppercase' as const,
+  letterSpacing: '0.5px',
+};
+const inputWrapper = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '12px',
+  backgroundColor: '#F9FAFB',
+  border: '1px solid #E5E7EB',
+  borderRadius: '10px',
+  paddingLeft: '14px',
+  paddingRight: '14px',
+};
+const inputStyle = {
+  width: '100%',
+  paddingTop: '12px',
+  paddingBottom: '12px',
+  border: 'none',
+  fontSize: '14px',
+  outline: 'none',
+  backgroundColor: 'transparent',
+  color: '#111827',
+  fontWeight: '600',
+};
+const selectStyle = {
+  width: '100%',
+  paddingTop: '12px',
+  paddingBottom: '12px',
+  border: 'none',
+  fontSize: '14px',
+  backgroundColor: 'transparent',
+  fontWeight: '600',
+  outline: 'none',
+  appearance: 'none' as const,
+  cursor: 'pointer',
+  paddingRight: '30px',
+};
 const selectArrow = { position: 'absolute' as const, right: '14px', pointerEvents: 'none' as const };
-const textareaStyle = { width: '100%', padding: '14px', borderRadius: '10px', border: '1px solid #E5E7EB', fontSize: '14px', backgroundColor: '#F9FAFB', fontWeight: '600', outline: 'none', resize: 'none' as const, height: '80px', fontFamily: 'inherit' };
-const generateBtn = { width: '100%', padding: '16px', borderRadius: '12px', fontWeight: '900', border: 'none', fontSize: '15px', transition: '0.2s ease-in-out' };
-const complianceCard = { backgroundColor: '#F9FAFB', padding: '32px', borderRadius: '24px', border: '1px solid #E5E7EB' };
+const textareaStyle = {
+  width: '100%',
+  padding: '14px',
+  borderRadius: '10px',
+  border: '1px solid #E5E7EB',
+  fontSize: '14px',
+  backgroundColor: '#F9FAFB',
+  fontWeight: '600',
+  outline: 'none',
+  resize: 'none' as const,
+  height: '80px',
+  fontFamily: 'inherit',
+};
+const generateBtn = {
+  width: '100%',
+  padding: '16px',
+  borderRadius: '12px',
+  fontWeight: '750',
+  border: 'none',
+  fontSize: '15px',
+  transition: '0.2s ease-in-out',
+};
+const complianceCard = {
+  backgroundColor: '#F9FAFB',
+  padding: '32px',
+  borderRadius: '24px',
+  border: '1px solid #E5E7EB',
+};
 const iconBox = { marginBottom: '16px' };
