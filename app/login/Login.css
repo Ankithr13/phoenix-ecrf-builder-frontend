@@ -1,0 +1,209 @@
+/* Login.css */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-primary);
+    padding: 24px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 480px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+    box-shadow: var(--shadow-card);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.logo-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--status-active-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+}
+
+.login-header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.persona-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.persona-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.persona-group h3 {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+}
+
+.persona-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.persona-btn span {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.persona-btn small {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.persona-btn:hover {
+    background-color: var(--bg-surface);
+    border-color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-subtle);
+}
+
+.persona-btn.outline {
+    background-color: transparent;
+    border-style: dashed;
+}
+
+.persona-btn.outline:hover {
+    border-style: solid;
+    border-color: var(--text-secondary);
+}
+
+.divider {
+    height: 1px;
+    background-color: var(--border-light);
+    width: 100%;
+}
+
+.persona-btn.active-role {
+    border-color: var(--text-primary);
+    background-color: var(--bg-subtle);
+}
+
+.persona-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.cancel-switch {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding: 10px;
+    background: none;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cancel-switch:hover {
+    border-color: var(--border-medium);
+    color: var(--text-primary);
+}
+
+/* Org picker (multi-org users) */
+.org-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.org-option {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 20px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.org-option:hover {
+    border-color: var(--text-primary);
+    background-color: var(--bg-subtle);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-subtle);
+}
+
+.org-option-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.org-option-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.org-type-badge,
+.org-role-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.org-type-badge.sponsor {
+    background-color: var(--status-active-bg);
+    color: var(--status-active);
+}
+
+.org-type-badge.site {
+    background-color: var(--status-ready-bg);
+    color: var(--status-ready);
+}
+
+.org-role-badge {
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+}
