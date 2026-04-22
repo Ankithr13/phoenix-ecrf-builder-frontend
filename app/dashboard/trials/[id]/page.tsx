@@ -9,8 +9,6 @@ import {
   Search,
   Download,
   MoreVertical,
-  Plus,
-  ExternalLink,
   Globe,
   Activity,
   ShieldCheck,
@@ -23,7 +21,6 @@ export default function TrialDetailPage() {
   const router = useRouter();
 
   const phoenixOrange = '#FB923C';
-  const phoenixBlack = '#111827';
   const phoenixGray = '#6B7280';
 
   const trialFiles = [

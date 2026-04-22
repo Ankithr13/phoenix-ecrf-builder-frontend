@@ -1,7 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import DashboardLayout from '../components/dashboardlayout';
-import { ClipboardList, PlusCircle, Building2, User, ChevronRight, Briefcase, Activity, Globe } from 'lucide-react';
+import { ClipboardList, PlusCircle, Building2, ChevronRight, Briefcase, Activity, Globe } from 'lucide-react';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -167,7 +167,14 @@ export default function DashboardPage() {
   );
 }
 
-const MetricCard = ({ label, value, icon, color }: any) => (
+interface MetricProps {
+  label: string;
+  value: string;
+  icon: React.ReactNode;
+  color: string;
+}
+
+const MetricCard = ({ label, value, icon, color }: MetricProps) => (
   <div style={metricWrap}>
     <div style={{ ...metricIconBg, backgroundColor: `${color}12`, color: color }}>{icon}</div>
     <div>

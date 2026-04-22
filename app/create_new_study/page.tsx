@@ -155,7 +155,6 @@ export default function CriteriaPage() {
   );
 }
 
-// FIXED STYLES: Removed 'margin' shorthands to prevent conflicting properties
 const backBtnStyle = {
   display: 'flex',
   alignItems: 'center',

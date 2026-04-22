@@ -5,6 +5,13 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Building2, Hospital, ArrowRight, ArrowLeft } from 'lucide-react';
 
+interface PortalButtonProps {
+  title: string;
+  desc: string;
+  icon: React.ReactNode;
+  onClick: () => void;
+}
+
 export default function LoginPage() {
   const [view, setView] = useState<'selection' | 'credentials'>('selection');
   const [role, setRole] = useState('');
@@ -107,15 +114,24 @@ export default function LoginPage() {
                   router.push('/dashboard');
                 }}
               >
-                {/* Spaced out the input containers */}
                 <div style={{ marginBottom: '28px' }}>
-                  <label style={labelStyle}>Corporate Email</label>
-                  <input type="email" placeholder="name@organization.com" style={inputStyle} required />
+                  <label htmlFor="email-input" style={labelStyle}>
+                    Corporate Email
+                  </label>
+                  <input
+                    id="email-input"
+                    type="email"
+                    placeholder="name@organization.com"
+                    style={inputStyle}
+                    required
+                  />
                 </div>
 
                 <div style={{ marginBottom: '40px' }}>
-                  <label style={labelStyle}>Password</label>
-                  <input type="password" placeholder="••••••••" style={inputStyle} required />
+                  <label htmlFor="password-input" style={labelStyle}>
+                    Password
+                  </label>
+                  <input id="password-input" type="password" placeholder="••••••••" style={inputStyle} required />
                 </div>
 
                 <button type="submit" style={orangeSubmitBtn}>
@@ -130,7 +146,7 @@ export default function LoginPage() {
   );
 }
 
-const PortalButton = ({ title, desc, icon, onClick }: any) => (
+const PortalButton = ({ title, desc, icon, onClick }: PortalButtonProps) => (
   <button
     onClick={onClick}
     style={{
@@ -165,22 +181,31 @@ const PortalButton = ({ title, desc, icon, onClick }: any) => (
   </button>
 );
 
+// Styles
 const sectionLabel = {
   fontSize: '11px',
-  fontWeight: '750',
+  fontWeight: '750' as const,
   color: '#FB923C',
   textTransform: 'uppercase' as const,
   letterSpacing: '1.2px',
   marginBottom: '10px',
 };
+
 const formTitle = {
   fontSize: '28px',
-  fontWeight: '750',
+  fontWeight: '750' as const,
   marginBottom: '12px',
   color: '#111827',
   letterSpacing: '-0.5px',
 };
-const formSubtext = { color: '#6B7280', marginBottom: '40px', fontWeight: '500', fontSize: '15px' };
+
+const formSubtext = {
+  color: '#6B7280',
+  marginBottom: '40px',
+  fontWeight: '500',
+  fontSize: '15px',
+};
+
 const backBtnLink: React.CSSProperties = {
   background: 'none',
   border: 'none',
@@ -197,18 +222,17 @@ const backBtnLink: React.CSSProperties = {
   letterSpacing: '0.8px',
 };
 
-// Added more marginBottom to labelStyle
 const labelStyle = {
   display: 'block',
   fontSize: '11px',
-  fontWeight: '750',
+  fontWeight: '750' as const,
   marginBottom: '10px',
   color: '#4B5563',
   textTransform: 'uppercase' as const,
   letterSpacing: '0.8px',
 };
 
-const inputStyle = {
+const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '16px',
   borderRadius: '12px',
@@ -216,7 +240,7 @@ const inputStyle = {
   fontSize: '15px',
   fontWeight: '500',
   outline: 'none',
-  boxSizing: 'border-box' as const,
+  boxSizing: 'border-box',
 };
 
 const orangeSubmitBtn: React.CSSProperties = {

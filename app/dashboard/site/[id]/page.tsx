@@ -29,7 +29,16 @@ export default function SiteProfilePage() {
   const phoenixBlack = '#111827';
   const phoenixGray = '#6B7280';
 
-  const siteDatabase: Record<string, any> = {
+  interface Site {
+    name: string;
+    location: string;
+    pi: string;
+    score: number;
+    specialty: string;
+    experience: string;
+  }
+
+  const siteDatabase: Record<string, Site> = {
     '1': {
       name: 'Mayo Clinic',
       location: 'Rochester, MN',
@@ -57,7 +66,7 @@ export default function SiteProfilePage() {
 
   const toggleBookmark = () => {
     const savedBookmarks = JSON.parse(localStorage.getItem('bookmarkedSites') || '[]');
-    let newBookmarks = isBookmarked
+    const newBookmarks = isBookmarked
       ? savedBookmarks.filter((id: number) => id !== Number(params.id))
       : [...savedBookmarks, Number(params.id)];
     localStorage.setItem('bookmarkedSites', JSON.stringify(newBookmarks));

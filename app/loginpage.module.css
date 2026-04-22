@@ -7,17 +7,16 @@
 
 .login {
   display: grid;
-  /* Adjusted to 50/50 to match the Figma visual weight better */
   grid-template-columns: 1fr 1fr;
   height: 100vh;
   width: 100vw;
-  overflow: hidden; /* Prevents accidental scrollbars */
+  overflow: hidden;
 }
 
 /* LEFT PANEL */
 .left {
   background: #fde7c8;
-  padding: 80px; /* Increased padding for that "airy" Figma look */
+  padding: 80px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -56,9 +55,9 @@
 .right {
   display: flex;
   flex-direction: column;
-  justify-content: center; /* center vertically */
-  align-items: center; /* center horizontally */
-  padding: 32px; /* optional spacing */
+  justify-content: center;
+  align-items: center;
+  padding: 32px;
 }
 
 .signin {
@@ -75,7 +74,7 @@
 }
 
 .actions button {
-  all: unset; /* Resets browser button styling */
+  all: unset;
   display: flex;
   align-items: center;
   justify-content: center;

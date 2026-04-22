@@ -134,11 +134,11 @@ a {
 
 /* LEFT PANEL */
 .left {
-  background: #fde7c8; /* peach */
+  background: #fde7c8;
   padding: 64px;
   display: flex;
   flex-direction: column;
-  justify-content: center; /* vertical center content */
+  justify-content: center;
 }
 
 /* Brand & Text */
@@ -192,9 +192,9 @@ a {
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 20px; /* Space between buttons */
+  gap: 20px;
   width: 100%;
-  max-width: 400px; /* Prevents buttons from getting too wide on huge screens */
+  max-width: 400px;
 }
 
 .actions button {
@@ -213,7 +213,7 @@ a {
   background-color: var(--secondary-accent);
 }
 
-/* RESPONSIVE: stack panels on mobile */
+/* Stack panels on mobile */
 @media (max-width: 768px) {
   .login {
     grid-template-columns: 1fr;
@@ -237,27 +237,27 @@ a {
 .credential-form {
   display: flex;
   flex-direction: column;
-  gap: 24px; /* Matches the vertical rhythm of the Figma buttons */
+  gap: 24px;
   width: 100%;
 }
 
 .input-group {
   display: flex;
   flex-direction: column;
-  gap: 8px; /* Space between Label and Input */
+  gap: 8px;
 }
 
 .input-group label {
   font-size: 14px;
   font-weight: 600;
-  color: #374151; /* Dark gray for readability */
+  color: #374151;
 }
 
 .login-input {
-  height: 56px; /* Matches the visual weight of your buttons */
+  height: 56px;
   width: 100%;
   padding: 0 16px;
-  border: 1px solid #d1d5db; /* Subtle light gray border */
+  border: 1px solid #d1d5db;
   border-radius: 4px;
   font-size: 16px;
   background-color: #ffffff;
@@ -269,7 +269,7 @@ a {
 .login-input:focus {
   outline: none;
   border-color: var(--primary-accent);
-  box-shadow: 0 0 0 3px rgba(255, 191, 101, 0.2); /* Soft orange glow */
+  box-shadow: 0 0 0 3px rgba(255, 191, 101, 0.2);
 }
 
 /* Submit Button styling to match the selection buttons */
@@ -308,13 +308,13 @@ a {
 /* Sidebar and Layout Classes */
 .dashboard-sidebar {
   width: 280px;
-  background-color: #fde7c8; /* Matches your login peach */
+  background-color: #fde7c8;
   height: 100vh;
   display: flex;
   flex-direction: column;
   padding: 40px 30px;
   border-right: 1px solid #f9d8a9;
-  flex-shrink: 0; /* Prevents squashing */
+  flex-shrink: 0;
 }
 
 .brand-section {
