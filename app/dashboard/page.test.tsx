@@ -27,21 +27,21 @@ describe('DashboardPage', () => {
 
   it('displays the correct metric cards', () => {
     render(<DashboardPage />);
-    expect(screen.getByText('Active Tasks')).toBeInTheDocument();
+    expect(screen.getByText(/Active Tasks/i)).toBeInTheDocument();
     expect(screen.getByText('3')).toBeInTheDocument();
-    expect(screen.getByText('Active Sites')).toBeInTheDocument();
+    expect(screen.getByText(/Active Sites/i)).toBeInTheDocument();
     expect(screen.getByText('8')).toBeInTheDocument();
   });
 
   it('renders the list of clinical sites from data', () => {
     render(<DashboardPage />);
 
-    // Check for Mayo Clinic
+    // Mayo Clinic Check
     expect(screen.getByText('Mayo Clinic')).toBeInTheDocument();
     expect(screen.getByText('Dr. Sarah Jenkins')).toBeInTheDocument();
     expect(screen.getByText('$12,500')).toBeInTheDocument();
 
-    // Check for MD Anderson
+    // MD Anderson Check
     expect(screen.getByText('MD Anderson')).toBeInTheDocument();
     expect(screen.getByText('Immunotherapy')).toBeInTheDocument();
     expect(screen.getByText('$14,200')).toBeInTheDocument();
@@ -49,20 +49,20 @@ describe('DashboardPage', () => {
 
   it('navigates to "Create New Study" when button is clicked', () => {
     render(<DashboardPage />);
-    const newStudyBtn = screen.getByText(/New Study Criteria/i);
+    const newStudyBtn = screen.getByRole('button', { name: /New Study Criteria/i });
     fireEvent.click(newStudyBtn);
     expect(mockPush).toHaveBeenCalledWith('/create_new_study');
   });
 
   it('navigates to a specific site details page when clicking a site card', () => {
     render(<DashboardPage />);
-
-    // Clicking the Mayo Clinic card
     const siteCard = screen.getByText('Mayo Clinic').closest('div');
-    if (siteCard) fireEvent.click(siteCard);
-
-    // Matches the site.id from the site array
-    expect(mockPush).toHaveBeenCalledWith('/dashboard/site/1');
+    if (siteCard) {
+      fireEvent.click(siteCard);
+      expect(mockPush).toHaveBeenCalledWith('/dashboard/site/1');
+    } else {
+      throw new Error('Site card for Mayo Clinic not found');
+    }
   });
 
   it('displays urgent action tasks with correct status', () => {

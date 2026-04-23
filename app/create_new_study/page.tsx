@@ -48,10 +48,16 @@ export default function CriteriaPage() {
             <p style={{ fontSize: '14px', color: phoenixGray, marginBottom: '24px' }}>
               Upload your study protocol for AI-driven requirement extraction.
             </p>
-            {/* FIXED: Explicit styling applied here */}
-            <label style={uploadActionBtn}>
+
+            <label htmlFor="protocol-upload" style={uploadActionBtn}>
               {isUploading ? 'Processing Document...' : 'Upload Protocol'}
-              <input type="file" style={{ display: 'none' }} onChange={() => setIsUploading(true)} />
+              <input
+                id="protocol-upload"
+                data-testid="protocol-file-input"
+                type="file"
+                style={{ display: 'none' }}
+                onChange={() => setIsUploading(true)}
+              />
             </label>
           </section>
 
@@ -175,7 +181,6 @@ const uploadSection = {
   border: '1px solid #E5E7EB',
   textAlign: 'center' as const,
 };
-
 const uploadIconCircle = {
   width: '52px',
   height: '52px',
@@ -183,12 +188,10 @@ const uploadIconCircle = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  marginTop: '0px',
   marginBottom: '16px',
   marginLeft: 'auto',
   marginRight: 'auto',
 };
-
 const uploadActionBtn = {
   display: 'inline-block',
   paddingTop: '12px',
@@ -202,7 +205,6 @@ const uploadActionBtn = {
   cursor: 'pointer',
   color: '#111827',
 };
-
 const formCard = { backgroundColor: 'white', padding: '40px', borderRadius: '24px', border: '1px solid #E5E7EB' };
 const sectionHeading = {
   fontSize: '16px',

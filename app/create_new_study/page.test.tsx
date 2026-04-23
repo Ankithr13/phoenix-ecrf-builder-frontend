@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
 import CriteriaPage from './page';
 import '@testing-library/jest-dom';
 
@@ -46,14 +46,14 @@ describe('CriteriaPage', () => {
     expect(mockBack).toHaveBeenCalled();
   });
 
-  it('updates UI state when a file is uploaded', () => {
+  it('updates UI state when a file is uploaded', async () => {
     render(<CriteriaPage />);
-    const uploadLabel = screen.getByText('Upload Protocol');
-    expect(uploadLabel).toBeInTheDocument();
-    const fileInput = screen.getByLabelText('', { selector: 'input[type="file"]' });
-    const file = new File(['protocol content'], 'protocol.pdf', { type: 'application/pdf' });
+    const fileInput = screen.getByTestId('protocol-file-input');
+    const file = new File(['content'], 'protocol.pdf', { type: 'application/pdf' });
     fireEvent.change(fileInput, { target: { files: [file] } });
-    expect(screen.getByText('Processing Document...')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText(/Processing Document.../i)).toBeInTheDocument();
+    });
   });
 
   it('handles the report generation flow with a loading state and redirect', () => {

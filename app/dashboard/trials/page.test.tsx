@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import MyTrialsPage from './page';
 import '@testing-library/jest-dom';
 
@@ -67,16 +67,18 @@ describe('MyTrialsPage', () => {
     expect(mockPush).not.toHaveBeenCalledWith('/dashboard/trials/PX-8821');
   });
 
-  it('changes style on hover (visual state test)', () => {
+  it('changes style on hover (visual state test)', async () => {
     render(<MyTrialsPage />);
-
-    const trialRow = screen.getByText('PX-9902').closest('div');
-
+    const trialRow = screen.getByText(/PX-8821/i).closest('div[style*="cursor: pointer"]');
     if (trialRow) {
       fireEvent.mouseEnter(trialRow);
-      expect(trialRow).toHaveStyle('background-color: #FFFBF9');
+      await waitFor(() => {
+        expect(trialRow).toHaveStyle({ backgroundColor: 'rgb(255, 251, 249)' });
+      });
       fireEvent.mouseLeave(trialRow);
-      expect(trialRow).toHaveStyle('background-color: white');
+      await waitFor(() => {
+        expect(trialRow).toHaveStyle({ backgroundColor: 'white' });
+      });
     }
   });
 });

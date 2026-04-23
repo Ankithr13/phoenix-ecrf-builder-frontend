@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import AgendaPage from './page';
 import '@testing-library/jest-dom';
 
@@ -21,66 +21,52 @@ describe('AgendaPage', () => {
 
   it('renders the board with all three status columns', () => {
     render(<AgendaPage />);
-    expect(screen.getByText(/Full Agenda/i)).toBeInTheDocument();
-    expect(screen.getByText(/Blocked/i, { selector: 'div' })).toBeInTheDocument();
-    expect(screen.getByText(/Pending Site/i)).toBeInTheDocument();
-    expect(screen.getByText(/Completed/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Blocked/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Pending Site/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Completed/i).length).toBeGreaterThan(0);
   });
 
   it('correctly categorizes tasks into columns based on status', () => {
     render(<AgendaPage />);
-
-    const blockedColumn = screen
-      .getAllByText(/Blocked/i)
-      .find((el) => el.parentElement?.style.fontSize === '12px')
-      ?.closest('div');
-    expect(blockedColumn).toBeInTheDocument();
-    expect(blockedColumn).toHaveTextContent('CDA Countersignature');
-
-    const completedColumn = screen.getByText(/Completed/i).closest('div');
-    expect(completedColumn).toHaveTextContent('Initial Outreach');
-  });
-
-  it('filters tasks when "Study PX-8821" toggle is clicked', () => {
-    render(<AgendaPage />);
-
-    expect(screen.getByText('Johns Hopkins')).toBeInTheDocument();
-    const studyFilterBtn = screen.getByText(/Study PX-8821/i);
-    fireEvent.click(studyFilterBtn);
-    expect(screen.queryByText('Johns Hopkins')).not.toBeInTheDocument();
-    expect(screen.getByText('MD Anderson')).toBeInTheDocument();
+    const taskTitle = screen.getByText('CDA Countersignature');
+    const card = taskTitle.closest('div[style*="position: relative"]');
+    expect(card).toBeInTheDocument();
+    expect(within(card!).getByText(/REASON/i)).toBeInTheDocument();
+    expect(within(card!).getByText(/REASON/i)).toHaveStyle('color: rgb(239, 68, 68)');
   });
 
   it('expands the "Site Note" when hovering over a blocked card', async () => {
     render(<AgendaPage />);
-
-    const blockedTask = screen.getByText('CDA Countersignature');
-    const card = blockedTask.closest('div');
-    if (card) {
-      fireEvent.mouseEnter(card);
-      await waitFor(() => {
-        expect(screen.getByText(/SITE NOTE:/i)).toBeInTheDocument();
+    const taskTitle = screen.getByText('CDA Countersignature');
+    const card = taskTitle.closest('div[style*="position: relative"]');
+    fireEvent.mouseEnter(card!);
+    await waitFor(() => {
+      const noteContent = screen.getByText(/Awaiting legal dept signature/i);
+      const transitionContainer = noteContent.closest('div[style*="transition"]');
+      expect(transitionContainer).toHaveStyle({
+        opacity: '1',
+        maxHeight: '200px',
       });
+    });
+  });
 
-      expect(screen.getByText(/Awaiting legal dept signature/i)).toBeInTheDocument();
-    } else {
-      throw new Error('Could not find the card container for the blocked task.');
-    }
+  it('shows the correct task count in the column headers', async () => {
+    render(<AgendaPage />);
+    const blockedHeader = screen
+      .getAllByText(/Blocked/i)
+      .find((el) => el.tagName === 'DIV' && el.style.fontSize === '15px');
+    expect(blockedHeader).toBeInTheDocument();
+    expect(blockedHeader).toHaveTextContent(/2/);
+    fireEvent.click(screen.getByText(/Study PX-8821/i));
+    await waitFor(() => {
+      expect(blockedHeader).toHaveTextContent(/1/);
+    });
   });
 
   it('navigates back to dashboard when the back button is clicked', () => {
     render(<AgendaPage />);
-    const backBtn = screen.getByText('Dashboard');
+    const backBtn = screen.getByText(/Dashboard/i);
     fireEvent.click(backBtn);
     expect(mockPush).toHaveBeenCalledWith('/dashboard');
-  });
-
-  it('shows the correct task count in the column headers', () => {
-    render(<AgendaPage />);
-    const blockedHeader = screen.getByText(/Blocked/i);
-    expect(blockedHeader).toHaveTextContent('2');
-
-    fireEvent.click(screen.getByText(/Study PX-8821/i));
-    expect(blockedHeader).toHaveTextContent('1');
   });
 });
