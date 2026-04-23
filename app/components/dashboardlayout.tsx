@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-export default function DashboardLayout({ children, role }: { children: React.ReactNode; role: string }) {
+export default function DashboardLayout({ children }: { children: React.ReactNode; role: string }) {
   const pathname = usePathname();
 
   return (

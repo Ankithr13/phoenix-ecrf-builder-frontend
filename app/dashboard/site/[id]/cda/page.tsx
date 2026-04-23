@@ -51,11 +51,11 @@ export default function CDAPage() {
           <div style={docContent}>
             <p>
               <strong>1. Purpose:</strong> The parties wish to evaluate a potential clinical research collaboration
-              regarding Protocol PX-2026 (the "Authorized Purpose").
+              regarding Protocol PX-2026 (the &quot;Authorized Purpose&quot;).
             </p>
             <p>
-              <strong>2. Confidential Information:</strong> "Confidential Information" means all information disclosed
-              by Phoenix Clinical to {siteName}, including but not limited to study protocols, investigator brochures,
+              <strong>2. Confidential Information:</strong> &quot;Confidential Information&quot; means all information
+              disclosed disclosed disclosed disclosed by Phoenix Clinical to {siteName}, including but not limited to
               and drug formulations...
             </p>
             <p>
