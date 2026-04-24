@@ -23,19 +23,15 @@ export function getRoleLabel(orgType: OrgType, orgRole: OrgRole): string {
 
 export const PERMISSIONS = {
   // Member management — admins only
-  canManageMembers: (role: AppRole) =>
-    role === 'sponsor' || role === 'site_lead',
+  canManageMembers: (role: AppRole) => role === 'sponsor' || role === 'site_lead',
 
   // Sponsor permissions
   canApproveSites: (role: AppRole) => role === 'sponsor',
   canManageStudies: (role: AppRole) => role === 'sponsor',
-  canReviewDocuments: (role: AppRole) =>
-    role === 'sponsor' || role === 'sponsor_reviewer',
+  canReviewDocuments: (role: AppRole) => role === 'sponsor' || role === 'sponsor_reviewer',
 
   // Site permissions
   canManageTasks: (role: AppRole) => role === 'site_lead',
-  canCompleteTasks: (role: AppRole) =>
-    role === 'site_lead' || role === 'site_staff',
-  canUploadDocuments: (role: AppRole) =>
-    role === 'site_lead' || role === 'site_staff',
+  canCompleteTasks: (role: AppRole) => role === 'site_lead' || role === 'site_staff',
+  canUploadDocuments: (role: AppRole) => role === 'site_lead' || role === 'site_staff',
 };

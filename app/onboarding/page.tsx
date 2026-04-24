@@ -50,8 +50,7 @@ export default function Onboarding() {
     } catch (err: unknown) {
       const clerkErr = err as { errors?: { message: string }[] };
       setError(
-        clerkErr.errors?.[0]?.message ??
-          (err instanceof Error ? err.message : 'Failed to create organization.'),
+        clerkErr.errors?.[0]?.message ?? (err instanceof Error ? err.message : 'Failed to create organization.')
       );
       setLoading(false);
     }
@@ -66,8 +65,7 @@ export default function Onboarding() {
           </div>
           <h1>Create Your Organization</h1>
           <p className="onboarding-subtitle">
-            Set up your group account. You&apos;ll be the admin and can invite
-            teammates after.
+            Set up your group account. You&apos;ll be the admin and can invite teammates after.
           </p>
         </div>
 
@@ -114,11 +112,7 @@ export default function Onboarding() {
 
           {error && <p className="form-error">{error}</p>}
 
-          <button
-            type="submit"
-            className="submit-btn"
-            disabled={!orgName.trim() || !orgType || loading}
-          >
+          <button type="submit" className="submit-btn" disabled={!orgName.trim() || !orgType || loading}>
             {loading ? 'Creating…' : 'Create Organization'}
           </button>
         </form>

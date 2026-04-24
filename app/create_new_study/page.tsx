@@ -2,7 +2,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import DashboardLayout from '../components/dashboardlayout';
-import { ArrowLeft, Save, Beaker, Upload, FileCheck, Globe, Target, MessageSquare, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, Beaker, Upload, FileCheck, Target, MessageSquare, ShieldAlert } from 'lucide-react';
 
 export default function CriteriaPage() {
   const router = useRouter();
@@ -12,7 +12,7 @@ export default function CriteriaPage() {
   // Function to handle the navigation to the match report
   const handleGenerate = () => {
     setIsGenerating(true);
-    
+
     // Simulate a brief delay for the "AI Matching" process before navigating
     setTimeout(() => {
       router.push('/match_report');
@@ -21,9 +21,18 @@ export default function CriteriaPage() {
 
   return (
     <DashboardLayout role="Sponsor">
-      <button 
+      <button
         onClick={() => router.back()}
-        style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', cursor: 'pointer', color: '#6B7280', marginBottom: '20px' }}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          background: 'none',
+          border: 'none',
+          cursor: 'pointer',
+          color: '#6B7280',
+          marginBottom: '20px',
+        }}
       >
         <ArrowLeft size={18} /> Back to Dashboard
       </button>
@@ -34,37 +43,81 @@ export default function CriteriaPage() {
       </header>
 
       <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '32px' }}>
-        
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          
           {/* CONVEX FILE UPLOAD SECTION */}
-          <section style={{ backgroundColor: '#FFFFFF', padding: '32px', borderRadius: '20px', border: '2px dashed #FFBF65', textAlign: 'center' }}>
-            <div style={{ backgroundColor: '#FFF7ED', width: '56px', height: '56px', borderRadius: '15px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+          <section
+            style={{
+              backgroundColor: '#FFFFFF',
+              padding: '32px',
+              borderRadius: '20px',
+              border: '2px dashed #FFBF65',
+              textAlign: 'center',
+            }}
+          >
+            <div
+              style={{
+                backgroundColor: '#FFF7ED',
+                width: '56px',
+                height: '56px',
+                borderRadius: '15px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 16px',
+              }}
+            >
               <Upload size={28} color="#FFBF65" />
             </div>
             <h3 style={{ fontSize: '18px', fontWeight: '700', marginBottom: '8px' }}>Upload Study Protocol</h3>
-            <p style={{ fontSize: '14px', color: '#6B7280', marginBottom: '20px', maxWidth: '300px', margin: '0 auto 20px' }}>
+            <p
+              style={{
+                fontSize: '14px',
+                color: '#6B7280',
+                marginBottom: '20px',
+                maxWidth: '300px',
+                margin: '0 auto 20px',
+              }}
+            >
               Upload PDF or DOCX. Phoenix LLM will parse this for inclusion/exclusion data.
             </p>
-            
-            <label style={{ 
-              display: 'inline-block', padding: '12px 24px', backgroundColor: '#FFBF65', 
-              color: 'black', borderRadius: '10px', fontWeight: '700', cursor: 'pointer' 
-            }}>
-              {isUploading ? "Uploading to Convex..." : "Choose File"}
-              <input 
-                type="file" 
-                style={{ display: 'none' }} 
-                onChange={() => setIsUploading(true)} 
-              />
+
+            <label
+              style={{
+                display: 'inline-block',
+                padding: '12px 24px',
+                backgroundColor: '#FFBF65',
+                color: 'black',
+                borderRadius: '10px',
+                fontWeight: '700',
+                cursor: 'pointer',
+              }}
+            >
+              {isUploading ? 'Uploading to Convex...' : 'Choose File'}
+              <input type="file" style={{ display: 'none' }} onChange={() => setIsUploading(true)} />
             </label>
           </section>
 
-          <section style={{ backgroundColor: 'white', padding: '32px', borderRadius: '20px', border: '1px solid #E5E7EB', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}>
-            
+          <section
+            style={{
+              backgroundColor: 'white',
+              padding: '32px',
+              borderRadius: '20px',
+              border: '1px solid #E5E7EB',
+              boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+            }}
+          >
             {/* 1. Protocol & Phase */}
             <div style={{ marginBottom: '32px' }}>
-              <h3 style={{ fontSize: '18px', fontWeight: '700', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <h3
+                style={{
+                  fontSize: '18px',
+                  fontWeight: '700',
+                  marginBottom: '20px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                }}
+              >
                 <Beaker size={20} color="#FFBF65" /> 1. Study Fundamentals
               </h3>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
@@ -85,53 +138,85 @@ export default function CriteriaPage() {
 
             {/* 2. Target Enrollment */}
             <div style={{ marginBottom: '32px' }}>
-              <h3 style={{ fontSize: '18px', fontWeight: '700', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <h3
+                style={{
+                  fontSize: '18px',
+                  fontWeight: '700',
+                  marginBottom: '20px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                }}
+              >
                 <Target size={20} color="#FFBF65" /> 2. Patient Eligibility
               </h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <div className="input-group">
                   <label style={labelStyle}>Inclusion Keywords</label>
-                  <textarea placeholder="e.g. Stage III, Biopsy confirmed..." style={{ ...inputStyle, height: '80px', resize: 'none' }} />
+                  <textarea
+                    placeholder="e.g. Stage III, Biopsy confirmed..."
+                    style={{ ...inputStyle, height: '80px', resize: 'none' }}
+                  />
                 </div>
                 <div className="input-group">
                   <label style={labelStyle}>Exclusion Keywords</label>
-                  <textarea placeholder="e.g. Prior immunotherapy..." style={{ ...inputStyle, height: '80px', resize: 'none' }} />
+                  <textarea
+                    placeholder="e.g. Prior immunotherapy..."
+                    style={{ ...inputStyle, height: '80px', resize: 'none' }}
+                  />
                 </div>
               </div>
             </div>
 
             {/* 3. SPONSOR SPECIFICATIONS */}
-            <div style={{ marginBottom: '32px', padding: '20px', backgroundColor: '#F9FAFB', borderRadius: '12px', border: '1px solid #E5E7EB' }}>
-              <h3 style={{ fontSize: '18px', fontWeight: '700', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div
+              style={{
+                marginBottom: '32px',
+                padding: '20px',
+                backgroundColor: '#F9FAFB',
+                borderRadius: '12px',
+                border: '1px solid #E5E7EB',
+              }}
+            >
+              <h3
+                style={{
+                  fontSize: '18px',
+                  fontWeight: '700',
+                  marginBottom: '16px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                }}
+              >
                 <MessageSquare size={20} color="#FFBF65" /> 3. Additional Specifications
               </h3>
               <div className="input-group">
                 <label style={labelStyle}>Sponsor Special Requirements</label>
-                <textarea 
-                  placeholder="Type any additional site requirements here..." 
-                  style={{ ...inputStyle, height: '120px', resize: 'none', backgroundColor: 'white' }} 
+                <textarea
+                  placeholder="Type any additional site requirements here..."
+                  style={{ ...inputStyle, height: '120px', resize: 'none', backgroundColor: 'white' }}
                 />
               </div>
             </div>
 
             {/* UPDATED ACTION BUTTON */}
-            <button 
+            <button
               onClick={handleGenerate}
               disabled={isGenerating}
-              style={{ 
-                width: '100%', 
-                backgroundColor: isGenerating ? '#E5E7EB' : '#FFBF65', 
-                color: 'black', 
-                padding: '16px', 
-                borderRadius: '12px', 
-                fontWeight: '800', 
-                border: 'none', 
-                cursor: isGenerating ? 'not-allowed' : 'pointer', 
-                display: 'flex', 
-                justifyContent: 'center', 
-                alignItems: 'center', 
+              style={{
+                width: '100%',
+                backgroundColor: isGenerating ? '#E5E7EB' : '#FFBF65',
+                color: 'black',
+                padding: '16px',
+                borderRadius: '12px',
+                fontWeight: '800',
+                border: 'none',
+                cursor: isGenerating ? 'not-allowed' : 'pointer',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
                 gap: '10px',
-                transition: 'all 0.2s ease'
+                transition: 'all 0.2s ease',
               }}
             >
               {isGenerating ? (
@@ -147,12 +232,21 @@ export default function CriteriaPage() {
 
         {/* Sidebar Info */}
         <aside>
-          <div style={{ backgroundColor: '#FFF7ED', padding: '24px', borderRadius: '20px', border: '1px solid #FFEDD5', marginBottom: '20px' }}>
+          <div
+            style={{
+              backgroundColor: '#FFF7ED',
+              padding: '24px',
+              borderRadius: '20px',
+              border: '1px solid #FFEDD5',
+              marginBottom: '20px',
+            }}
+          >
             <h4 style={{ fontWeight: '700', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <ShieldAlert size={18} /> Compliance Note
             </h4>
             <p style={{ fontSize: '13px', color: '#6B7280', lineHeight: '1.5' }}>
-              All documents uploaded via Convex are encrypted. Phoenix LLM redacts PII before processing study criteria for matching.
+              All documents uploaded via Convex are encrypted. Phoenix LLM redacts PII before processing study criteria
+              for matching.
             </p>
           </div>
         </aside>
@@ -168,7 +262,7 @@ const labelStyle = {
   color: '#4B5563',
   textTransform: 'uppercase' as const,
   marginBottom: '8px',
-  letterSpacing: '0.5px'
+  letterSpacing: '0.5px',
 };
 
 const inputStyle = {
@@ -179,5 +273,5 @@ const inputStyle = {
   fontSize: '14px',
   outline: 'none',
   backgroundColor: '#F9FAFB',
-  boxSizing: 'border-box' as const
+  boxSizing: 'border-box' as const,
 };

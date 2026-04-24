@@ -19,9 +19,7 @@ export async function POST(req: NextRequest) {
   const memberships = await client.organizations.getOrganizationMembershipList({
     organizationId: orgId,
   });
-  const userMembership = memberships.data.find(
-    (m) => m.publicUserData?.userId === userId,
-  );
+  const userMembership = memberships.data.find((m) => m.publicUserData?.userId === userId);
   if (!userMembership || userMembership.role !== 'org:admin') {
     return NextResponse.json({ error: 'Must be org admin' }, { status: 403 });
   }

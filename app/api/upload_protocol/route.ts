@@ -12,8 +12,8 @@ const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 async function extractTextFromPDF(filePath: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const pdfParser = new PDFParser();
-    pdfParser.on('pdfParser_dataError', (err) => reject((err as any).parserError || err));
-    pdfParser.on('pdfParser_dataReady', (pdfData) => {
+    pdfParser.on('pdfParser_dataError', (errData: { parserError: Error }) => reject(errData.parserError || errData));
+    pdfParser.on('pdfParser_dataReady', () => {
       const text = pdfParser.getRawTextContent();
       resolve(text);
     });
@@ -473,14 +473,14 @@ Return ONLY the JSON object, no extra text.
     typeof result === 'object' &&
     result !== null &&
     'choices' in result &&
-    Array.isArray((result as any).choices) &&
-    (result as any).choices[0]?.message?.content
+    Array.isArray((result as { choices: unknown[] }).choices) &&
+    (result as { choices: Array<{ message: { content: string } }> }).choices[0]?.message?.content
   ) {
-    const content = (result as any).choices[0].message.content;
+    const content = (result as { choices: Array<{ message: { content: string } }> }).choices[0].message.content;
 
     try {
       return JSON.parse(content);
-    } catch (e) {
+    } catch {
       console.error('JSON parse failed:', content);
       return { error: 'Invalid JSON from LLM', raw: content };
     }

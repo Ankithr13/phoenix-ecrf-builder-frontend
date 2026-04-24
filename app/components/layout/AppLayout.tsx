@@ -4,14 +4,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useUser, useClerk } from '@clerk/nextjs';
 import { useAppRole } from '@/lib/useAppRole';
 import { ROLE_LABELS } from '@/lib/permissions';
-import {
-  LogOut,
-  Activity,
-  BriefcaseMedical,
-  LayoutDashboard,
-  Search,
-  Users,
-} from 'lucide-react';
+import { LogOut, Activity, BriefcaseMedical, LayoutDashboard, Search, Users } from 'lucide-react';
 import './AppLayout.css';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
@@ -23,7 +16,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   const noLayoutRoutes = ['/login', '/', '/sign-in', '/sign-up', '/sso-callback', '/onboarding'];
   const noLayoutPrefixes = ['/dashboard', '/create_new_study', '/match_report', '/admin'];
-  if (noLayoutRoutes.includes(pathname) || noLayoutPrefixes.some(p => pathname.startsWith(p))) {
+  if (noLayoutRoutes.includes(pathname) || noLayoutPrefixes.some((p) => pathname.startsWith(p))) {
     return <main className="main-content">{children}</main>;
   }
 
@@ -32,10 +25,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const displayName = user?.firstName
     ? `${user.firstName}${user.lastName ? ` ${user.lastName}` : ''}`
     : (user?.primaryEmailAddress?.emailAddress ?? '—');
-  const avatarInitials = user?.firstName
-    ? `${user.firstName[0]}${user.lastName?.[0] ?? ''}`.toUpperCase()
-    : '??';
-  const roleLabel = role ? ROLE_LABELS[role] : (isSponsor ? 'Sponsor' : 'Site');
+  const avatarInitials = user?.firstName ? `${user.firstName[0]}${user.lastName?.[0] ?? ''}`.toUpperCase() : '??';
+  const roleLabel = role ? ROLE_LABELS[role] : isSponsor ? 'Sponsor' : 'Site';
   const canManage = role ? permissions.canManageMembers(role) : false;
 
   const handleSignOut = () => signOut(() => router.push('/sign-in'));

@@ -63,12 +63,13 @@ export default function FeasibilityTracking() {
                       {doc.feasibilityStatus === 'Pending' && <Clock size={16} className="text-pending" />}
                       {doc.feasibilityStatus === 'Rejected' && <XCircle size={16} className="text-danger" />}
                       <span
-                        className={`status-badge ${doc.feasibilityStatus === 'Submitted'
-                          ? 'ready'
-                          : doc.feasibilityStatus === 'Rejected'
-                            ? 'blocked'
-                            : 'active'
-                          }`}
+                        className={`status-badge ${
+                          doc.feasibilityStatus === 'Submitted'
+                            ? 'ready'
+                            : doc.feasibilityStatus === 'Rejected'
+                              ? 'blocked'
+                              : 'active'
+                        }`}
                       >
                         {doc.feasibilityStatus}
                       </span>

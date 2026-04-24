@@ -1,13 +1,7 @@
 'use client';
 
 import { useOrganization } from '@clerk/nextjs';
-import {
-  getAppRole,
-  PERMISSIONS,
-  type AppRole,
-  type OrgRole,
-  type OrgType,
-} from './permissions';
+import { getAppRole, PERMISSIONS, type AppRole, type OrgRole, type OrgType } from './permissions';
 
 export interface AppRoleContext {
   isLoaded: boolean;

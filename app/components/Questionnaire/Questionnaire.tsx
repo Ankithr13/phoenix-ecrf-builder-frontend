@@ -5,9 +5,9 @@ import { QuestionnaireProps } from './Questionnaire.types';
 import styles from './Questionnaire.module.css';
 
 const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubmit, isPreview = false }) => {
-  const [answers, setAnswers] = useState<Record<string, any>>({});
+  const [answers, setAnswers] = useState<Record<string, unknown>>({});
 
-  const handleChange = (id: string, value: any) => {
+  const handleChange = (id: string, value: unknown) => {
     if (isPreview) return;
     setAnswers((prev) => ({ ...prev, [id]: value }));
   };
@@ -44,7 +44,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
         </div>
       )}
 
-      {allQuestions.map((question, index) => (
+      {allQuestions.map((question) => (
         <div key={question.id} className={styles.questionGroup}>
           {!isPreview && question.sectionTitle && <div className={styles.sectionBadge}>{question.sectionTitle}</div>}
 

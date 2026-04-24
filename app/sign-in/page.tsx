@@ -138,8 +138,7 @@ export default function SignIn() {
         </form>
 
         <p className="auth-footer">
-          Don&apos;t have an account?{' '}
-          <Link href="/sign-up">Create one →</Link>
+          Don&apos;t have an account? <Link href="/sign-up">Create one →</Link>
         </p>
       </div>
     </div>

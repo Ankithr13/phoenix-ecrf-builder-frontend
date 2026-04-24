@@ -1,10 +1,7 @@
 'use client';
 import { useParams, useRouter } from 'next/navigation';
 import DashboardLayout from '../../../components/dashboardlayout';
-import { 
-  ArrowLeft, FileText, Upload, Users, 
-  Search, Download, MoreVertical, Plus, ExternalLink
-} from 'lucide-react';
+import { ArrowLeft, FileText, Upload, Search, Download, MoreVertical } from 'lucide-react';
 
 export default function TrialDetailPage() {
   const params = useParams();
@@ -29,7 +26,9 @@ export default function TrialDetailPage() {
       </button>
 
       {/* Header Section */}
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '40px' }}>
+      <header
+        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '40px' }}
+      >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
             <h2 style={{ fontSize: '32px', fontWeight: '800', margin: 0 }}>{params.id}</h2>
@@ -43,7 +42,6 @@ export default function TrialDetailPage() {
       </header>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: '32px' }}>
-        
         {/* Left: Study Sites Table */}
         <section>
           <div style={tableCard}>
@@ -63,22 +61,28 @@ export default function TrialDetailPage() {
               <tbody>
                 {activeSites.map((site) => (
                   <tr key={site.id} style={tableRow} onClick={() => router.push(`/dashboard/site/${site.id}`)}>
-                    <td style={tdStyle}><strong>{site.name}</strong></td>
+                    <td style={tdStyle}>
+                      <strong>{site.name}</strong>
+                    </td>
                     <td style={tdStyle}>{site.pi}</td>
                     <td style={tdStyle}>
-                       <span style={{ 
-                         color: site.status === 'Active' ? '#10B981' : '#FFBF65', 
-                         fontWeight: '700',
-                         backgroundColor: site.status === 'Active' ? '#10B98110' : '#FFBF6510',
-                         padding: '4px 10px',
-                         borderRadius: '6px',
-                         fontSize: '12px'
-                       }}>
-                         {site.status}
-                       </span>
+                      <span
+                        style={{
+                          color: site.status === 'Active' ? '#10B981' : '#FFBF65',
+                          fontWeight: '700',
+                          backgroundColor: site.status === 'Active' ? '#10B98110' : '#FFBF6510',
+                          padding: '4px 10px',
+                          borderRadius: '6px',
+                          fontSize: '12px',
+                        }}
+                      >
+                        {site.status}
+                      </span>
                     </td>
                     <td style={tdStyle}>{site.patients}</td>
-                    <td style={tdStyle}><MoreVertical size={16} color="#9CA3AF" /></td>
+                    <td style={tdStyle}>
+                      <MoreVertical size={16} color="#9CA3AF" />
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -88,7 +92,6 @@ export default function TrialDetailPage() {
 
         {/* Right: Sidebar */}
         <aside style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          
           {/* Invite Section (Replaced the black box) */}
           <div style={cardStyle}>
             <h4 style={{ margin: '0 0 12px 0', fontSize: '16px', fontWeight: '800' }}>Direct Invite</h4>
@@ -103,15 +106,21 @@ export default function TrialDetailPage() {
 
           {/* Trial Vault */}
           <div style={cardStyle}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+            <div
+              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}
+            >
               <h4 style={{ margin: 0, fontSize: '16px', fontWeight: '800' }}>Trial Vault</h4>
-              <button style={uploadBtn}><Upload size={14} /></button>
+              <button style={uploadBtn}>
+                <Upload size={14} />
+              </button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {trialFiles.map((file, i) => (
                 <div key={i} style={fileItem}>
                   <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                    <div style={fileIconBg}><FileText size={16} color="#FFBF65" /></div>
+                    <div style={fileIconBg}>
+                      <FileText size={16} color="#FFBF65" />
+                    </div>
                     <div>
                       <div style={{ fontSize: '13px', fontWeight: '700', color: '#111827' }}>{file.name}</div>
                       <div style={{ fontSize: '11px', color: '#9CA3AF' }}>{file.size}</div>
@@ -122,7 +131,6 @@ export default function TrialDetailPage() {
               ))}
             </div>
           </div>
-
         </aside>
       </div>
     </DashboardLayout>
@@ -130,17 +138,84 @@ export default function TrialDetailPage() {
 }
 
 // Styles
-const backBtnStyle = { display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', cursor: 'pointer', color: '#6B7280', marginBottom: '24px', fontWeight: '600' };
-const statusBadge = { backgroundColor: '#ECFDF5', color: '#10B981', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '800', textTransform: 'uppercase' as const };
-const addSiteBtn = { display: 'flex', alignItems: 'center', gap: '10px', backgroundColor: '#FFBF65', border: 'none', padding: '12px 24px', borderRadius: '12px', fontWeight: '800', cursor: 'pointer' };
+const backBtnStyle = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '8px',
+  background: 'none',
+  border: 'none',
+  cursor: 'pointer',
+  color: '#6B7280',
+  marginBottom: '24px',
+  fontWeight: '600',
+};
+const statusBadge = {
+  backgroundColor: '#ECFDF5',
+  color: '#10B981',
+  padding: '4px 12px',
+  borderRadius: '20px',
+  fontSize: '12px',
+  fontWeight: '800',
+  textTransform: 'uppercase' as const,
+};
+const addSiteBtn = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '10px',
+  backgroundColor: '#FFBF65',
+  border: 'none',
+  padding: '12px 24px',
+  borderRadius: '12px',
+  fontWeight: '800',
+  cursor: 'pointer',
+};
 const tableCard = { backgroundColor: 'white', borderRadius: '24px', border: '1px solid #E5E7EB', overflow: 'hidden' };
 const tableHeader = { textAlign: 'left' as const, backgroundColor: '#F9FAFB' };
-const thStyle = { padding: '16px 24px', fontSize: '11px', fontWeight: '800', color: '#9CA3AF', textTransform: 'uppercase' as const, letterSpacing: '0.5px' };
+const thStyle = {
+  padding: '16px 24px',
+  fontSize: '11px',
+  fontWeight: '800',
+  color: '#9CA3AF',
+  textTransform: 'uppercase' as const,
+  letterSpacing: '0.5px',
+};
 const tableRow = { borderTop: '1px solid #F3F4F6', cursor: 'pointer', transition: 'background 0.2s' };
 const tdStyle = { padding: '20px 24px', fontSize: '14px', color: '#374151' };
 const cardStyle = { backgroundColor: 'white', padding: '24px', borderRadius: '24px', border: '1px solid #E5E7EB' };
 const fileItem = { display: 'flex', justifyContent: 'space-between', alignItems: 'center' };
-const fileIconBg = { width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#FFF7ED', display: 'flex', alignItems: 'center', justifyContent: 'center' };
-const uploadBtn = { background: 'none', border: '1px solid #E5E7EB', borderRadius: '8px', padding: '6px', cursor: 'pointer', color: '#6B7280' };
-const inputStyle = { flex: 1, backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '10px', padding: '10px 14px', fontSize: '14px', outline: 'none' };
-const inviteBtn = { backgroundColor: '#111827', color: 'white', border: 'none', padding: '0 16px', borderRadius: '10px', fontWeight: '700', cursor: 'pointer', fontSize: '14px' };
+const fileIconBg = {
+  width: '32px',
+  height: '32px',
+  borderRadius: '8px',
+  backgroundColor: '#FFF7ED',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+};
+const uploadBtn = {
+  background: 'none',
+  border: '1px solid #E5E7EB',
+  borderRadius: '8px',
+  padding: '6px',
+  cursor: 'pointer',
+  color: '#6B7280',
+};
+const inputStyle = {
+  flex: 1,
+  backgroundColor: '#F9FAFB',
+  border: '1px solid #E5E7EB',
+  borderRadius: '10px',
+  padding: '10px 14px',
+  fontSize: '14px',
+  outline: 'none',
+};
+const inviteBtn = {
+  backgroundColor: '#111827',
+  color: 'white',
+  border: 'none',
+  padding: '0 16px',
+  borderRadius: '10px',
+  fontWeight: '700',
+  cursor: 'pointer',
+  fontSize: '14px',
+};

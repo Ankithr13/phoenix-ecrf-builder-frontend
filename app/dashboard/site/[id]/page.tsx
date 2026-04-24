@@ -2,9 +2,17 @@
 import { useParams, useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import DashboardLayout from '../../../components/dashboardlayout';
-import { 
-  ArrowLeft, MapPin, User, Mail, FileSignature, 
-  CheckCircle2, Star, Trash2, Send, Info, ClipboardCheck 
+import {
+  ArrowLeft,
+  MapPin,
+  User,
+  FileSignature,
+  CheckCircle2,
+  Star,
+  Trash2,
+  Send,
+  Info,
+  ClipboardCheck,
 } from 'lucide-react';
 
 export default function SiteProfilePage() {
@@ -14,13 +22,32 @@ export default function SiteProfilePage() {
   // 1. State for interactions
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [invitationStep, setInvitationStep] = useState<'view' | 'sent'>('view');
-  
+
   // 2. Mock database
-  const siteDatabase: Record<string, any> = {
-    '1': { name: 'Mayo Clinic', location: 'Rochester, MN', pi: 'Dr. Sarah Jenkins', score: 94, specialty: 'Oncology' },
-    '2': { name: 'MD Anderson', location: 'Houston, TX', pi: 'Dr. James Aris', score: 88, specialty: 'Immunotherapy' },
-    '3': { name: 'Johns Hopkins', location: 'Baltimore, MD', pi: 'Dr. Linda Wu', score: 82, specialty: 'Demographics' },
-  };
+  const siteDatabase: Record<string, { name: string; location: string; pi: string; score: number; specialty: string }> =
+    {
+      '1': {
+        name: 'Mayo Clinic',
+        location: 'Rochester, MN',
+        pi: 'Dr. Sarah Jenkins',
+        score: 94,
+        specialty: 'Oncology',
+      },
+      '2': {
+        name: 'MD Anderson',
+        location: 'Houston, TX',
+        pi: 'Dr. James Aris',
+        score: 88,
+        specialty: 'Immunotherapy',
+      },
+      '3': {
+        name: 'Johns Hopkins',
+        location: 'Baltimore, MD',
+        pi: 'Dr. Linda Wu',
+        score: 82,
+        specialty: 'Demographics',
+      },
+    };
 
   const site = siteDatabase[params.id as string] || siteDatabase['1'];
 
@@ -43,7 +70,7 @@ export default function SiteProfilePage() {
   };
 
   const deleteSite = () => {
-    if (confirm("Remove this site from consideration? This cannot be undone.")) {
+    if (confirm('Remove this site from consideration? This cannot be undone.')) {
       const deleted = JSON.parse(localStorage.getItem('deletedSites') || '[]');
       localStorage.setItem('deletedSites', JSON.stringify([...deleted, Number(params.id)]));
       router.push('/dashboard/match-report');
@@ -51,9 +78,9 @@ export default function SiteProfilePage() {
   };
 
   // used for questionnaire
-  
+
   const [hasQuestionnaire, setHasQuestionnaire] = useState(false);
-  
+
   useEffect(() => {
     const saved = localStorage.getItem(`questionnaire_${params.id}`);
     setHasQuestionnaire(!!saved);
@@ -68,8 +95,8 @@ export default function SiteProfilePage() {
         </button>
         <div style={{ display: 'flex', gap: '12px' }}>
           <button onClick={toggleBookmark} style={{ ...actionBtn, color: isBookmarked ? '#FFBF65' : '#6B7280' }}>
-            <Star size={18} fill={isBookmarked ? "#FFBF65" : "none"} /> 
-            {isBookmarked ? "Bookmarked" : "Bookmark"}
+            <Star size={18} fill={isBookmarked ? '#FFBF65' : 'none'} />
+            {isBookmarked ? 'Bookmarked' : 'Bookmark'}
           </button>
           <button onClick={deleteSite} style={{ ...actionBtn, color: '#EF4444' }}>
             <Trash2 size={18} /> Remove
@@ -89,7 +116,9 @@ export default function SiteProfilePage() {
                 </p>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '36px', fontWeight: '900', color: site.score > 90 ? '#10B981' : '#FFBF65' }}>{site.score}%</div>
+                <div style={{ fontSize: '36px', fontWeight: '900', color: site.score > 90 ? '#10B981' : '#FFBF65' }}>
+                  {site.score}%
+                </div>
                 <div style={{ fontSize: '12px', fontWeight: '800', color: '#9CA3AF' }}>MATCH SCORE</div>
               </div>
             </div>
@@ -136,14 +165,23 @@ export default function SiteProfilePage() {
         <aside style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           {/* Regulatory Box */}
           <div style={{ ...cardStyle, border: '1px solid #E5E7EB', backgroundColor: '#F9FAFB' }}>
-            <h3 style={{ fontSize: '16px', fontWeight: '800', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h3
+              style={{
+                fontSize: '16px',
+                fontWeight: '800',
+                marginBottom: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+              }}
+            >
               <FileSignature size={18} /> Regulatory
             </h3>
             <p style={{ fontSize: '13px', color: '#6B7280', marginBottom: '20px', lineHeight: '1.5' }}>
               CDA required for protocol access.
             </p>
-            <button 
-              onClick={() => router.push(`/dashboard/site/${params.id}/cda`)} 
+            <button
+              onClick={() => router.push(`/dashboard/site/${params.id}/cda`)}
               style={{ ...secondaryBtn, width: '100%' }}
             >
               Access CDA via DocuSign
@@ -152,22 +190,37 @@ export default function SiteProfilePage() {
 
           {/* NEW: Feasibility Questionnaire Box */}
           <div style={{ ...cardStyle, border: '2px solid #FFBF65', backgroundColor: '#FFF7ED' }}>
-            <h3 style={{ fontSize: '16px', fontWeight: '800', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h3
+              style={{
+                fontSize: '16px',
+                fontWeight: '800',
+                marginBottom: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+              }}
+            >
               <ClipboardCheck size={18} /> Feasibility
             </h3>
             <p style={{ fontSize: '13px', color: '#6B7280', marginBottom: '20px', lineHeight: '1.5' }}>
               Complete the site assessment to verify enrollment capabilities and facility equipment.
             </p>
-            <button
-              onClick={() => router.push(`/dashboard/site/${params.id}/questionnaire`)}
-              style={primaryBtn}
-            >
+            <button onClick={() => router.push(`/dashboard/site/${params.id}/questionnaire`)} style={primaryBtn}>
               {hasQuestionnaire ? 'Edit Questionnaire' : 'Start Questionnaire'}
             </button>
           </div>
 
           <div style={{ ...cardStyle, backgroundColor: '#F9FAFB' }}>
-            <h4 style={{ fontSize: '14px', fontWeight: '800', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h4
+              style={{
+                fontSize: '14px',
+                fontWeight: '800',
+                marginBottom: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+              }}
+            >
               <Info size={16} /> Site Note
             </h4>
             <p style={{ fontSize: '13px', color: '#6B7280', margin: 0 }}>
@@ -182,9 +235,69 @@ export default function SiteProfilePage() {
 
 // Styles
 const cardStyle = { backgroundColor: 'white', padding: '24px', borderRadius: '20px', border: '1px solid #E5E7EB' };
-const actionBtn = { display: 'flex', alignItems: 'center', gap: '8px', background: 'white', border: '1px solid #E5E7EB', padding: '8px 16px', borderRadius: '10px', cursor: 'pointer', fontWeight: '700', fontSize: '14px' };
-const backBtnStyle = { display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', cursor: 'pointer', color: '#6B7280', fontWeight: '600' };
-const avatarStyle = { width: '70px', height: '70px', backgroundColor: '#F3F4F6', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' };
-const primaryBtn = { width: '100%', backgroundColor: '#FFBF65', color: 'black', padding: '14px', borderRadius: '10px', fontWeight: '700', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' };
-const secondaryBtn = { backgroundColor: 'white', border: '1px solid #111827', color: '#111827', padding: '12px', borderRadius: '10px', fontWeight: '700', cursor: 'pointer' };
-const textAreaStyle = { width: '100%', height: '140px', padding: '12px', borderRadius: '10px', border: '1px solid #E5E7EB', marginBottom: '12px', fontFamily: 'inherit', fontSize: '14px', lineHeight: '1.5', resize: 'none' as const };
+const actionBtn = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '8px',
+  background: 'white',
+  border: '1px solid #E5E7EB',
+  padding: '8px 16px',
+  borderRadius: '10px',
+  cursor: 'pointer',
+  fontWeight: '700',
+  fontSize: '14px',
+};
+const backBtnStyle = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '8px',
+  background: 'none',
+  border: 'none',
+  cursor: 'pointer',
+  color: '#6B7280',
+  fontWeight: '600',
+};
+const avatarStyle = {
+  width: '70px',
+  height: '70px',
+  backgroundColor: '#F3F4F6',
+  borderRadius: '50%',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+};
+const primaryBtn = {
+  width: '100%',
+  backgroundColor: '#FFBF65',
+  color: 'black',
+  padding: '14px',
+  borderRadius: '10px',
+  fontWeight: '700',
+  border: 'none',
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: '10px',
+};
+const secondaryBtn = {
+  backgroundColor: 'white',
+  border: '1px solid #111827',
+  color: '#111827',
+  padding: '12px',
+  borderRadius: '10px',
+  fontWeight: '700',
+  cursor: 'pointer',
+};
+const textAreaStyle = {
+  width: '100%',
+  height: '140px',
+  padding: '12px',
+  borderRadius: '10px',
+  border: '1px solid #E5E7EB',
+  marginBottom: '12px',
+  fontFamily: 'inherit',
+  fontSize: '14px',
+  lineHeight: '1.5',
+  resize: 'none' as const,
+};

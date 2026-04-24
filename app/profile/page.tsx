@@ -24,9 +24,7 @@ export default function ProfilePage() {
 
   if (!isLoaded || !user) return null;
 
-  const isDirty =
-    firstName.trim() !== (user.firstName ?? '') ||
-    lastName.trim() !== (user.lastName ?? '');
+  const isDirty = firstName.trim() !== (user.firstName ?? '') || lastName.trim() !== (user.lastName ?? '');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,7 +46,7 @@ export default function ProfilePage() {
 
   const initials = user.firstName
     ? `${user.firstName[0]}${user.lastName?.[0] ?? ''}`.toUpperCase()
-    : user.primaryEmailAddress?.emailAddress?.[0]?.toUpperCase() ?? '?';
+    : (user.primaryEmailAddress?.emailAddress?.[0]?.toUpperCase() ?? '?');
 
   return (
     <div className="profile-page">
@@ -62,13 +60,9 @@ export default function ProfilePage() {
           <div className="profile-avatar">{initials}</div>
           <div className="profile-avatar-info">
             <span className="profile-display-name">
-              {user.firstName
-                ? `${user.firstName} ${user.lastName ?? ''}`.trim()
-                : '—'}
+              {user.firstName ? `${user.firstName} ${user.lastName ?? ''}`.trim() : '—'}
             </span>
-            <span className="profile-email">
-              {user.primaryEmailAddress?.emailAddress}
-            </span>
+            <span className="profile-email">{user.primaryEmailAddress?.emailAddress}</span>
           </div>
         </div>
 
@@ -118,11 +112,7 @@ export default function ProfilePage() {
           {error && <p className="profile-error">{error}</p>}
 
           <div className="form-actions">
-            <button
-              type="submit"
-              className="save-btn"
-              disabled={!isDirty || saving}
-            >
+            <button type="submit" className="save-btn" disabled={!isDirty || saving}>
               {saved ? (
                 <>
                   <Check size={15} />

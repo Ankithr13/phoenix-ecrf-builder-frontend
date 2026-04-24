@@ -20,11 +20,7 @@ function orgRoute(type: unknown): string {
 export default function Login() {
   const { isLoaded: authLoaded, isSignedIn } = useAuth();
   const { isLoaded: orgLoaded, organization } = useOrganization();
-  const {
-    isLoaded: listLoaded,
-    userMemberships,
-    setActive,
-  } = useOrganizationList({ userMemberships: true });
+  const { isLoaded: listLoaded, userMemberships, setActive } = useOrganizationList({ userMemberships: true });
   const router = useRouter();
 
   // Redirect unauthenticated users
@@ -64,8 +60,7 @@ export default function Login() {
   }, [listLoaded, authLoaded, isSignedIn, organization, userMemberships, setActive, router]);
 
   const memberships = userMemberships?.data ?? [];
-  const showPicker =
-    listLoaded && orgLoaded && isSignedIn && !organization && memberships.length > 1;
+  const showPicker = listLoaded && orgLoaded && isSignedIn && !organization && memberships.length > 1;
 
   if (!showPicker) return null;
 
@@ -87,11 +82,7 @@ export default function Login() {
               <button
                 key={mem.organization.id}
                 className="org-option"
-                onClick={() =>
-                  setActive({ organization: mem.organization.id }).then(() =>
-                    router.push(orgRoute(type)),
-                  )
-                }
+                onClick={() => setActive({ organization: mem.organization.id }).then(() => router.push(orgRoute(type)))}
               >
                 <div className="org-option-name">{mem.organization.name}</div>
                 <div className="org-option-meta">

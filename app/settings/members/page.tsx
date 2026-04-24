@@ -28,7 +28,6 @@ export default function MembersPage() {
     return null;
   }
 
-  const isLoadingMembers = !membershipList || membershipList.isLoading;
   const members = membershipList?.data ?? [];
   const invitations = invitationList?.data ?? [];
 
@@ -61,7 +60,9 @@ export default function MembersPage() {
     try {
       await mem.destroy();
       await membershipList?.revalidate();
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
   };
 
   const handleRoleChange = async (membershipId: string, newRole: OrgRole) => {
@@ -70,7 +71,9 @@ export default function MembersPage() {
     try {
       await mem.update({ role: newRole });
       await membershipList?.revalidate();
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
   };
 
   const revokeInvite = async (invitationId: string) => {
@@ -79,7 +82,9 @@ export default function MembersPage() {
     try {
       await inv.revoke();
       await invitationList?.revalidate();
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
   };
 
   return (
@@ -110,12 +115,8 @@ export default function MembersPage() {
             onChange={(e) => setInviteRole(e.target.value as OrgRole)}
             disabled={inviting}
           >
-            <option value="org:member">
-              {getRoleLabel(orgType as OrgType, 'org:member')}
-            </option>
-            <option value="org:admin">
-              {getRoleLabel(orgType as OrgType, 'org:admin')}
-            </option>
+            <option value="org:member">{getRoleLabel(orgType as OrgType, 'org:member')}</option>
+            <option value="org:admin">{getRoleLabel(orgType as OrgType, 'org:admin')}</option>
           </select>
           <button type="submit" className="invite-btn" disabled={inviting || !inviteEmail.trim()}>
             <UserPlus size={16} />
@@ -142,7 +143,7 @@ export default function MembersPage() {
                   <span className="member-name">
                     {mem.publicUserData?.firstName
                       ? `${mem.publicUserData.firstName} ${mem.publicUserData.lastName ?? ''}`.trim()
-                      : mem.publicUserData?.identifier ?? '—'}
+                      : (mem.publicUserData?.identifier ?? '—')}
                     {isCurrentUser && <span className="you-badge">you</span>}
                   </span>
                   <span className="member-email">{mem.publicUserData?.identifier}</span>
@@ -155,18 +156,10 @@ export default function MembersPage() {
                         value={mem.role}
                         onChange={(e) => handleRoleChange(mem.id, e.target.value as OrgRole)}
                       >
-                        <option value="org:member">
-                          {getRoleLabel(orgType as OrgType, 'org:member')}
-                        </option>
-                        <option value="org:admin">
-                          {getRoleLabel(orgType as OrgType, 'org:admin')}
-                        </option>
+                        <option value="org:member">{getRoleLabel(orgType as OrgType, 'org:member')}</option>
+                        <option value="org:admin">{getRoleLabel(orgType as OrgType, 'org:admin')}</option>
                       </select>
-                      <button
-                        className="remove-btn"
-                        onClick={() => handleRemove(mem.id)}
-                        title="Remove member"
-                      >
+                      <button className="remove-btn" onClick={() => handleRemove(mem.id)} title="Remove member">
                         <Trash2 size={14} />
                       </button>
                     </>
@@ -193,14 +186,8 @@ export default function MembersPage() {
                   <span className="member-email">Invitation pending</span>
                 </div>
                 <div className="member-actions">
-                  <span className="role-badge">
-                    {getRoleLabel(orgType as OrgType, inv.role as OrgRole)}
-                  </span>
-                  <button
-                    className="remove-btn"
-                    onClick={() => revokeInvite(inv.id)}
-                    title="Revoke invitation"
-                  >
+                  <span className="role-badge">{getRoleLabel(orgType as OrgType, inv.role as OrgRole)}</span>
+                  <button className="remove-btn" onClick={() => revokeInvite(inv.id)} title="Revoke invitation">
                     <RefreshCw size={14} />
                   </button>
                 </div>
