@@ -12,7 +12,9 @@ const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 async function extractTextFromPDF(filePath: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const pdfParser = new PDFParser();
-    pdfParser.on('pdfParser_dataError', (errData: { parserError: Error }) => reject(errData.parserError || errData));
+    pdfParser.on('pdfParser_dataError', (errData: Error | { parserError: Error }) =>
+      reject('parserError' in errData ? errData.parserError : errData)
+    );
     pdfParser.on('pdfParser_dataReady', () => {
       const text = pdfParser.getRawTextContent();
       resolve(text);
