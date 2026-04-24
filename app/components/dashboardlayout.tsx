@@ -2,17 +2,15 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation'; // Added to detect "Active" page
+import { usePathname } from 'next/navigation';
 
-export default function DashboardLayout({ children, role }: { children: React.ReactNode; role: string }) {
+export default function DashboardLayout({ children }: { children: React.ReactNode; role: string }) {
   const pathname = usePathname();
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#F9FAFB' }}>
-      
       {/* Sidebar */}
       <aside style={{ width: '280px', backgroundColor: '#FFECDA', padding: '40px 30px', flexShrink: 0 }}>
-        
         {/* Logo Section */}
         <Link href="/dashboard" style={logoContainerStyle}>
           <Image src="/logo.png" alt="Logo" width={40} height={40} />
@@ -31,9 +29,7 @@ export default function DashboardLayout({ children, role }: { children: React.Re
       </aside>
 
       {/* Main Content Area */}
-      <main style={{ flex: 1, padding: '40px 60px', overflowY: 'auto' }}>
-        {children}
-      </main>
+      <main style={{ flex: 1, padding: '40px 60px', overflowY: 'auto' }}>{children}</main>
     </div>
   );
 }
@@ -50,32 +46,23 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
     borderRadius: '12px',
     display: 'block',
     transition: 'all 0.2s ease',
-    // Logic: If active, dark orange. If hovered, light orange. Otherwise, transparent.
-    backgroundColor: active 
-      ? '#FFD8B4' 
-      : (isHovered ? '#FFF3E6' : 'transparent'),
-    // Move the text slightly right on hover for a "pro" feel
+    backgroundColor: active ? '#FFD8B4' : isHovered ? '#FFF3E6' : 'transparent',
     transform: isHovered ? 'translateX(4px)' : 'translateX(0)',
   };
 
   return (
-    <Link 
-      href={href}
-      style={style}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
+    <Link href={href} style={style} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
       {label}
     </Link>
   );
 }
 
-const logoContainerStyle = { 
-  display: 'flex', 
-  alignItems: 'center', 
-  gap: '12px', 
-  marginBottom: '60px', 
-  textDecoration: 'none', 
-  color: 'inherit', 
-  cursor: 'pointer' 
+const logoContainerStyle = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '12px',
+  marginBottom: '60px',
+  textDecoration: 'none',
+  color: 'inherit',
+  cursor: 'pointer',
 };

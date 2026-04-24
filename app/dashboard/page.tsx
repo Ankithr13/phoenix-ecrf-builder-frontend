@@ -1,179 +1,260 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import DashboardLayout from '../components/dashboardlayout';
-import { ClipboardList, FileText, CheckCircle2, PlusCircle, Search, MapPin, Building2 } from 'lucide-react';
+import { ClipboardList, PlusCircle, Building2, ChevronRight, Briefcase, Activity, Globe } from 'lucide-react';
 
 export default function DashboardPage() {
   const router = useRouter();
 
+  // Updated Branding Colors
+  const phoenixOrange = '#FB923C'; // Golden-orange (less red)
+  const phoenixBlack = '#111827'; // Deep charcoal
+
   const mySites = [
-    { id: 1, name: 'Mayo Clinic', location: 'Rochester, MN', status: 'Active', color: '#10B981', progress: 100 },
-    { id: 2, name: 'MD Anderson Cancer Center', location: 'Houston, TX', status: 'Onboarding', color: '#FFBF65', progress: 65 },
-    { id: 3, name: 'Johns Hopkins Hospital', location: 'Baltimore, MD', status: 'Active', color: '#10B981', progress: 100 },
-    { id: 4, name: 'Cleveland Clinic', location: 'Cleveland, OH', status: 'Pending CDA', color: '#6B7280', progress: 15 },
+    {
+      id: 1,
+      name: 'Mayo Clinic',
+      piName: 'Dr. Sarah Jenkins',
+      piNumber: 'PI-99201',
+      piAddress: '200 First St SW, Rochester, MN',
+      specialty: 'Oncology',
+      experience: '12+ Years',
+      pricePerPatient: 12500,
+      status: 'Active',
+      color: '#10B981',
+      progress: 100,
+    },
+    {
+      id: 2,
+      name: 'MD Anderson',
+      piName: 'Dr. James Aris',
+      piNumber: 'PI-44502',
+      piAddress: '1515 Holcombe Blvd, Houston, TX',
+      specialty: 'Immunotherapy',
+      experience: '8 Years',
+      pricePerPatient: 14200,
+      status: 'Onboarding',
+      color: phoenixOrange,
+      progress: 65,
+    },
   ];
 
   const tasks = [
     { id: 'st1', title: 'Review Feasibility: Dr. Sarah Jenkins', status: 'pending', icon: ClipboardList },
-    { id: 'st2', title: 'Countersign CDA: Mayo Clinic', status: 'pending', icon: FileText },
-    { id: 'st4', title: 'Review Feasibility: Dr. Elena Rostova', status: 'completed', icon: CheckCircle2 },
+    { id: 'st2', title: 'Countersign CDA: Mayo Clinic', status: 'blocked', icon: ClipboardList },
   ];
 
   return (
     <DashboardLayout role="Sponsor">
-      {/* Header Section */}
-      <header style={{ marginBottom: '40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <header
+        style={{ marginBottom: '32px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}
+      >
         <div>
-          <h2 style={{ fontSize: '32px', fontWeight: '800' }}>Welcome, Sponsor</h2>
-          <p style={{ color: '#6B7280', marginTop: '4px' }}>Monitor your active trials and update criteria.</p>
+          <h2 style={{ fontSize: '32px', fontWeight: '750', letterSpacing: '-0.5px', margin: 0 }}>
+            Welcome back, Sponsor
+          </h2>
+          <p style={{ color: '#6B7280', marginTop: '4px', fontSize: '16px' }}>
+            View your active trials or submit new study criteria.
+          </p>
         </div>
-        <button 
+        <button
           onClick={() => router.push('/create_new_study')}
-          style={{ 
-            display: 'flex', alignItems: 'center', gap: '8px', backgroundColor: '#FFBF65', 
-            color: 'black', padding: '12px 24px', borderRadius: '12px', fontWeight: '800', border: 'none', cursor: 'pointer' 
+          style={{
+            ...topActionBtn,
+            backgroundColor: phoenixOrange,
+            color: phoenixBlack, // Explicitly using the black here
           }}
         >
-          <PlusCircle size={20} />
-          New Study Criteria
+          <PlusCircle size={18} color={phoenixBlack} /> New Study Criteria
         </button>
       </header>
 
-      {/* Stats Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', marginBottom: '40px' }}>
-        <MetricCard label="Active Tasks" value="2" />
-        <MetricCard label="Active Trials" value="12" />
-        <MetricCard label="Pending Sites" value="8" />
+      {/* Stats bar */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px', marginBottom: '48px' }}>
+        <MetricCard label="Active Tasks" value="3" icon={<Activity size={24} />} color={phoenixOrange} />
+        <MetricCard label="Trials" value="12" icon={<Globe size={24} />} color="#60A5FA" />
+        <MetricCard label="Active Sites" value="8" icon={<Building2 size={24} />} color="#10B981" />
       </div>
 
-      {/* Clinical Study Matching Banner */}
-      <section style={{ 
-        backgroundColor: '#FFF7ED', padding: '24px', borderRadius: '16px', 
-        border: '1px solid #FFEDD5', marginBottom: '32px', display: 'flex', 
-        alignItems: 'center', justifyContent: 'space-between' 
-      }}>
-        <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-          <div style={{ backgroundColor: '#FFBF65', padding: '12px', borderRadius: '12px' }}>
-            <Search size={24} color="white" />
+      <div style={{ display: 'grid', gridTemplateColumns: '1.8fr 1.2fr', gap: '40px' }}>
+        <section>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+            <h3 style={{ fontSize: '20px', fontWeight: '750' }}>Site Performance</h3>
+            <button style={{ ...textBtn, color: phoenixOrange }}>Analyze All Sites</button>
           </div>
-          <div>
-            <h4 style={{ fontWeight: '800', fontSize: '18px' }}>Clinical Study Matching</h4>
-            <p style={{ fontSize: '14px', color: '#6B7280' }}>Input patient demographics and clinical requirements to identify viable sites.</p>
-          </div>
-        </div>
-        <button 
-          onClick={() => router.push('/create_new_study')}
-          style={{ padding: '10px 20px', backgroundColor: 'white', border: '1px solid #FFBF65', borderRadius: '8px', fontWeight: '700', cursor: 'pointer' }}
-        >
-          Enter Criteria
-        </button>
-      </section>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '32px' }}>
-        
-        {/* PRIMARY: My Sites List */}
-        <section style={{ backgroundColor: 'white', padding: '24px', borderRadius: '16px', border: '1px solid #E5E7EB' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: '800', margin: 0 }}>My Clinical Sites</h3>
-            <span style={{ fontSize: '13px', fontWeight: '700', color: '#FFBF65', cursor: 'pointer' }}>View All Sites</span>
-          </div>
-          
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {mySites.map((site) => (
-              <div 
-                key={site.id} 
-                onClick={() => router.push(`/dashboard/site/${site.id}`)}
-                style={{ 
-                  display: 'flex', alignItems: 'center', padding: '16px', 
-                  backgroundColor: '#FFFFFF', borderRadius: '12px', border: '1px solid #F3F4F6',
-                  transition: 'all 0.2s ease',
-                  cursor: 'pointer'
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.borderColor = '#FFBF65'}
-                onMouseLeave={(e) => e.currentTarget.style.borderColor = '#F3F4F6'}
-              >
-                <div style={{ backgroundColor: '#F9FAFB', padding: '10px', borderRadius: '10px', marginRight: '16px' }}>
-                  <Building2 size={20} color="#6B7280" />
-                </div>
-                
-                <div style={{ flex: 1 }}>
-                  <p style={{ fontWeight: '700', fontSize: '15px', margin: 0 }}>{site.name}</p>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px', marginBottom: '8px' }}>
-                    <MapPin size={12} color="#9CA3AF" />
-                    <span style={{ fontSize: '12px', color: '#9CA3AF' }}>{site.location}</span>
-                  </div>
-                  
-                  {/* Progress Bar Component */}
-                  <div style={{ width: '160px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', marginBottom: '4px', fontWeight: '700', color: '#9CA3AF', textTransform: 'uppercase' }}>
-                      <span>Trial Setup</span>
-                      <span>{site.progress}%</span>
+              <div key={site.id} style={siteBar} onClick={() => router.push(`/dashboard/site/${site.id}`)}>
+                <div style={{ display: 'flex', alignItems: 'center', width: '100%', padding: '24px' }}>
+                  <div style={{ width: '40%' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <div style={{ ...statusDot, backgroundColor: site.color }} />
+                      <span style={{ fontWeight: '750', fontSize: '16px', color: phoenixBlack }}>{site.name}</span>
                     </div>
-                    <div style={{ width: '100%', height: '6px', backgroundColor: '#F3F4F6', borderRadius: '10px', overflow: 'hidden' }}>
-                      <div 
-                        style={{ 
-                          width: `${site.progress}%`, 
-                          height: '100%', 
-                          backgroundColor: site.color, 
-                          transition: 'width 1s ease-in-out' 
-                        }} 
-                      />
+                    <div style={{ marginLeft: '18px', marginTop: '4px' }}>
+                      <div style={{ fontSize: '13px', fontWeight: '600', color: '#374151' }}>{site.piName}</div>
+                      <div style={{ fontSize: '11px', color: '#9CA3AF' }}>{site.piAddress}</div>
                     </div>
                   </div>
-                </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <span style={{ 
-                    fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', 
-                    padding: '4px 10px', borderRadius: '20px', backgroundColor: `${site.color}15`, color: site.color 
-                  }}>
-                    {site.status}
-                  </span>
-                  <button 
-                    onClick={(e) => {
-                      e.stopPropagation(); // Stops the "Manage" click from hitting the background div
-                      router.push(`/dashboard/site/${site.id}`); // Navigates to the same profile page
-                    }}
-                    style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '13px', fontWeight: '600', backgroundColor: 'white', cursor: 'pointer' }}
-                  >
-                    Manage
-                  </button>
+                  <div style={{ width: '30%', borderLeft: '1px solid #F3F4F6', paddingLeft: '24px' }}>
+                    <span style={specialtyBadge}>{site.specialty}</span>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '12px',
+                        marginTop: '6px',
+                        color: '#6B7280',
+                      }}
+                    >
+                      <Briefcase size={14} /> {site.experience} exp.
+                    </div>
+                  </div>
+
+                  <div style={{ width: '25%', textAlign: 'right' }}>
+                    <div style={{ fontSize: '10px', color: '#9CA3AF', fontWeight: '700', textTransform: 'uppercase' }}>
+                      Price-per-patient
+                    </div>
+                    <div style={{ fontSize: '20px', fontWeight: '750', color: phoenixBlack }}>
+                      ${site.pricePerPatient.toLocaleString()}
+                    </div>
+                  </div>
+                  <ChevronRight size={20} color="#D1D5DB" style={{ marginLeft: '12px' }} />
+                </div>
+                <div style={progressContainer}>
+                  <div style={{ ...progressFill, width: `${site.progress}%`, backgroundColor: site.color }} />
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* ASIDE: Task Queue */}
-        <aside style={{ backgroundColor: 'white', padding: '24px', borderRadius: '16px', border: '1px solid #E5E7EB' }}>
-          <h3 style={{ fontSize: '18px', fontWeight: '800', marginBottom: '20px' }}>Task Queue</h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {tasks.map((task) => (
-              <div key={task.id} style={{ 
-                display: 'flex', alignItems: 'center', padding: '16px', 
-                backgroundColor: '#F9FAFB', borderRadius: '12px'
-              }}>
-                <div style={{ marginRight: '12px', color: task.status === 'pending' ? '#FFBF65' : '#10B981' }}>
-                  <task.icon size={18} />
+        <aside>
+          <div style={taskCard}>
+            <h3 style={{ fontSize: '18px', fontWeight: '750', marginBottom: '20px' }}>Urgent Actions</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {tasks.map((task) => (
+                <div
+                  key={task.id}
+                  style={{ ...taskItem, backgroundColor: task.status === 'blocked' ? '#FEF2F2' : '#F9FAFB' }}
+                >
+                  <div style={{ color: task.status === 'blocked' ? '#EF4444' : phoenixOrange }}>
+                    <task.icon size={18} />
+                  </div>
+                  <p
+                    style={{
+                      fontWeight: '600',
+                      fontSize: '13px',
+                      margin: 0,
+                      color: task.status === 'blocked' ? '#991B1B' : phoenixBlack,
+                    }}
+                  >
+                    {task.title}
+                  </p>
                 </div>
-                <div style={{ flex: 1 }}>
-                  <p style={{ fontWeight: '600', fontSize: '13px', margin: 0, lineHeight: '1.4' }}>{task.title}</p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
+            <button onClick={() => router.push('/dashboard/agenda')} style={fullAgendaBtn}>
+              Open Full Agenda
+            </button>
           </div>
-          <button style={{ width: '100%', marginTop: '20px', padding: '12px', borderRadius: '10px', border: '1px solid #E5E7EB', backgroundColor: 'transparent', color: '#6B7280', fontSize: '13px', fontWeight: '700', cursor: 'pointer' }}>
-            View Full Agenda
-          </button>
         </aside>
       </div>
     </DashboardLayout>
   );
 }
 
-const MetricCard = ({ label, value }: { label: string, value: string }) => (
-  <div style={{ padding: '24px', background: 'white', borderRadius: '16px', border: '1px solid #E5E7EB' }}>
-    <p style={{ fontSize: '12px', color: '#6B7280', textTransform: 'uppercase', fontWeight: '700', letterSpacing: '0.5px' }}>{label}</p>
-    <h3 style={{ fontSize: '32px', fontWeight: '900', marginTop: '8px', margin: 0 }}>{value}</h3>
+interface MetricProps {
+  label: string;
+  value: string;
+  icon: React.ReactNode;
+  color: string;
+}
+
+const MetricCard = ({ label, value, icon, color }: MetricProps) => (
+  <div style={metricWrap}>
+    <div style={{ ...metricIconBg, backgroundColor: `${color}12`, color: color }}>{icon}</div>
+    <div>
+      <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: '700', textTransform: 'uppercase' }}>{label}</div>
+      <div style={{ fontSize: '28px', fontWeight: '750', color: '#111827' }}>{value}</div>
+    </div>
   </div>
 );
+
+const topActionBtn = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '8px',
+  padding: '14px 24px',
+  borderRadius: '14px',
+  fontWeight: '800',
+  border: 'none',
+  cursor: 'pointer',
+};
+const metricWrap = {
+  position: 'relative' as const,
+  overflow: 'hidden',
+  padding: '24px',
+  backgroundColor: 'white',
+  borderRadius: '24px',
+  border: '1px solid #E5E7EB',
+  display: 'flex',
+  alignItems: 'center',
+  gap: '20px',
+};
+const metricIconBg = {
+  width: '56px',
+  height: '56px',
+  borderRadius: '16px',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+};
+const siteBar = {
+  position: 'relative' as const,
+  display: 'flex',
+  flexDirection: 'column' as const,
+  backgroundColor: 'white',
+  borderRadius: '20px',
+  border: '1px solid #E5E7EB',
+  cursor: 'pointer',
+  transition: 'all 0.2s ease',
+  overflow: 'hidden',
+};
+const statusDot = { width: '8px', height: '8px', borderRadius: '50%' };
+const specialtyBadge = {
+  fontSize: '10px',
+  fontWeight: '750',
+  backgroundColor: '#F3F4F6',
+  color: '#4B5563',
+  padding: '4px 10px',
+  borderRadius: '6px',
+  textTransform: 'uppercase' as const,
+};
+const textBtn = { background: 'none', border: 'none', fontWeight: '700', cursor: 'pointer', fontSize: '14px' };
+const taskCard = { backgroundColor: 'white', padding: '28px', borderRadius: '28px', border: '1px solid #E5E7EB' };
+const taskItem = { display: 'flex', alignItems: 'center', gap: '14px', padding: '16px', borderRadius: '16px' };
+const fullAgendaBtn = {
+  width: '100%',
+  marginTop: '20px',
+  padding: '14px',
+  borderRadius: '12px',
+  border: '1px solid #E5E7EB',
+  backgroundColor: 'transparent',
+  color: '#111827',
+  fontSize: '14px',
+  fontWeight: '700',
+  cursor: 'pointer',
+};
+const progressContainer = {
+  width: '100%',
+  height: '4px',
+  backgroundColor: '#F3F4F6',
+  position: 'absolute' as const,
+  bottom: 0,
+  left: 0,
+};
+const progressFill = { height: '100%', transition: 'width 1s ease-in-out' };
