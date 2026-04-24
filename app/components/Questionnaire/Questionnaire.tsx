@@ -5,9 +5,9 @@ import { QuestionnaireProps } from './Questionnaire.types';
 import styles from './Questionnaire.module.css';
 
 const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubmit, isPreview = false }) => {
-  const [answers, setAnswers] = useState<Record<string, unknown>>({});
+  const [answers, setAnswers] = useState<Record<string, string | boolean | number | string[]>>({});
 
-  const handleChange = (id: string, value: unknown) => {
+  const handleChange = (id: string, value: string | boolean | number) => {
     if (isPreview) return;
     setAnswers((prev) => ({ ...prev, [id]: value }));
   };
@@ -15,7 +15,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
   const handleArrayToggle = (id: string, item: string) => {
     if (isPreview) return;
     setAnswers((prev) => {
-      const currentArray = prev[id] || [];
+      const currentArray = (prev[id] as string[]) || [];
       const newArray = currentArray.includes(item)
         ? currentArray.filter((i: string) => i !== item)
         : [...currentArray, item];
