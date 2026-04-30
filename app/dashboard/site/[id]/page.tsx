@@ -22,8 +22,12 @@ export default function SiteProfilePage() {
   const params = useParams();
   const router = useRouter();
 
+  // Cleanly handle params.id
+  const siteId = typeof params.id === 'string' ? params.id : '1';
+
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [invitationStep, setInvitationStep] = useState<'view' | 'sent'>('view');
+  const [hasQuestionnaire, setHasQuestionnaire] = useState(false);
 
   const phoenixOrange = '#FB923C';
   const phoenixBlack = '#111827';
@@ -57,20 +61,31 @@ export default function SiteProfilePage() {
     },
   };
 
-  const site = siteDatabase[params.id as string] || siteDatabase['1'];
+  const site = siteDatabase[siteId] || siteDatabase['1'];
 
   useEffect(() => {
     const savedBookmarks = JSON.parse(localStorage.getItem('bookmarkedSites') || '[]');
-    setIsBookmarked(savedBookmarks.includes(Number(params.id)));
-  }, [params.id]);
+    setIsBookmarked(savedBookmarks.includes(Number(siteId)));
+
+    const savedQuestionnaire = localStorage.getItem(`questionnaire_${siteId}`);
+    setHasQuestionnaire(!!savedQuestionnaire);
+  }, [siteId]);
 
   const toggleBookmark = () => {
     const savedBookmarks = JSON.parse(localStorage.getItem('bookmarkedSites') || '[]');
     const newBookmarks = isBookmarked
-      ? savedBookmarks.filter((id: number) => id !== Number(params.id))
-      : [...savedBookmarks, Number(params.id)];
+      ? savedBookmarks.filter((id: number) => id !== Number(siteId))
+      : [...savedBookmarks, Number(siteId)];
     localStorage.setItem('bookmarkedSites', JSON.stringify(newBookmarks));
     setIsBookmarked(!isBookmarked);
+  };
+
+  const deleteSite = () => {
+    if (confirm('Remove this site from consideration? This cannot be undone.')) {
+      const deleted = JSON.parse(localStorage.getItem('deletedSites') || '[]');
+      localStorage.setItem('deletedSites', JSON.stringify([...deleted, Number(siteId)]));
+      router.push('/dashboard/match-report');
+    }
   };
 
   return (
@@ -108,7 +123,7 @@ export default function SiteProfilePage() {
                 color={isBookmarked ? phoenixBlack : phoenixGray}
               />
             </button>
-            <button style={iconActionBtn}>
+            <button onClick={deleteSite} style={iconActionBtn}>
               <Trash2 size={16} color="#EF4444" />
             </button>
           </div>
@@ -181,17 +196,33 @@ export default function SiteProfilePage() {
               </div>
               <p style={cardBody}>Sign confidentiality agreements for this trial.</p>
             </div>
-            <button style={orangeSubmitBtn} onClick={() => router.push(`/dashboard/site/${params.id}/cda`)}>
+            <button style={orangeSubmitBtn} onClick={() => router.push(`/dashboard/site/${siteId}/cda`)}>
               Review & Sign
             </button>
           </div>
 
-          <div style={actionCard}>
-            <div style={cardHeader}>
-              <ClipboardCheck size={16} /> Feasibility Review
+          {/* Feasibility Questionnaire Box */}
+          <div style={{ ...cardStyle, border: '2px solid #FFBF65', backgroundColor: '#FFF7ED' }}>
+            <div>
+              <h3
+                style={{
+                  fontSize: '16px',
+                  fontWeight: '800',
+                  marginBottom: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                }}
+              >
+                <ClipboardCheck size={18} /> Feasibility
+              </h3>
+              <p style={{ fontSize: '13px', color: '#6B7280', marginBottom: '20px', lineHeight: '1.5' }}>
+                Complete the site assessment to verify enrollment capabilities and facility equipment.
+              </p>
             </div>
-            <p style={cardBody}>Analyze equipment and patient demographics to confirm site compatibility.</p>
-            <button style={outlineActionBtn}>Start Assessment</button>
+            <button onClick={() => router.push(`/dashboard/site/${siteId}/questionnaire`)} style={primaryBtn}>
+              {hasQuestionnaire ? 'Edit Questionnaire' : 'Start Questionnaire'}
+            </button>
           </div>
 
           <div style={intelCard}>
@@ -209,6 +240,30 @@ export default function SiteProfilePage() {
 }
 
 /* --- STYLES --- */
+
+const cardStyle: React.CSSProperties = {
+  padding: '24px',
+  borderRadius: '16px',
+  border: '1px solid #E5E7EB',
+  backgroundColor: 'white',
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'space-between',
+  minHeight: '170px',
+  boxSizing: 'border-box',
+};
+
+const primaryBtn: React.CSSProperties = {
+  backgroundColor: '#111827',
+  color: 'white',
+  border: 'none',
+  padding: '12px 20px',
+  borderRadius: '10px',
+  fontWeight: '750',
+  fontSize: '13px',
+  cursor: 'pointer',
+  width: '100%',
+};
 
 const layoutGrid: React.CSSProperties = {
   display: 'grid',
@@ -381,12 +436,6 @@ const sentConfirmation: React.CSSProperties = {
   gap: '12px',
   backgroundColor: '#ECFDF5',
 };
-const actionCard: React.CSSProperties = {
-  padding: '24px',
-  borderRadius: '16px',
-  border: '1px solid #E5E7EB',
-  backgroundColor: 'white',
-};
 
 const featuredActionCard: React.CSSProperties = {
   padding: '24px',
@@ -417,17 +466,3 @@ const cardHeader: React.CSSProperties = {
   marginBottom: '10px',
 };
 const cardBody: React.CSSProperties = { fontSize: '13px', color: '#6B7280', lineHeight: '1.5', margin: '0 0 16px 0' };
-
-const outlineActionBtn: React.CSSProperties = {
-  width: '100%',
-  padding: '12px',
-  backgroundColor: 'white',
-  border: '1.5px solid #111827',
-  borderRadius: '10px',
-  fontWeight: '750',
-  fontSize: '13px',
-  cursor: 'pointer',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-};
