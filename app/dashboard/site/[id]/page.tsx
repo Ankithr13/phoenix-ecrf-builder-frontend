@@ -202,12 +202,12 @@ export default function SiteProfilePage() {
           </div>
 
           {/* Feasibility Questionnaire Box */}
-          <div style={{ ...cardStyle, border: '2px solid #FFBF65', backgroundColor: '#FFF7ED' }}>
+          <div style={{ ...cardStyle, border: '2px solid #FB923C', backgroundColor: '#FFF7ED' }}>
             <div>
               <h3
                 style={{
                   fontSize: '16px',
-                  fontWeight: '800',
+                  fontWeight: '750',
                   marginBottom: '12px',
                   display: 'flex',
                   alignItems: 'center',

@@ -339,7 +339,7 @@ const sectionCard: React.CSSProperties = {
 };
 const sectionTitle: React.CSSProperties = {
   fontSize: '16px',
-  fontWeight: '800',
+  fontWeight: '750',
   marginBottom: '20px',
   paddingBottom: '12px',
   borderBottom: '1px solid #F3F4F6',
@@ -348,7 +348,7 @@ const sectionTitle: React.CSSProperties = {
 const labelStyle: React.CSSProperties = {
   display: 'block',
   fontSize: '12px',
-  fontWeight: '800',
+  fontWeight: '750',
   color: '#4B5563',
   textTransform: 'uppercase',
   marginBottom: '8px',
@@ -414,7 +414,7 @@ const suggestionBtn: React.CSSProperties = {
 };
 const customAddRow: React.CSSProperties = { display: 'flex', gap: '10px' };
 const addBtn: React.CSSProperties = {
-  backgroundColor: '#FFBF65',
+  backgroundColor: '#FB923C',
   border: 'none',
   color: 'black',
   padding: '10px 18px',
@@ -425,11 +425,11 @@ const addBtn: React.CSSProperties = {
   whiteSpace: 'nowrap',
 };
 const primaryBtn: React.CSSProperties = {
-  backgroundColor: '#FFBF65',
+  backgroundColor: '#FB923C',
   color: 'black',
   padding: '14px 28px',
   borderRadius: '12px',
-  fontWeight: '800',
+  fontWeight: '750',
   border: 'none',
   cursor: 'pointer',
   fontSize: '15px',

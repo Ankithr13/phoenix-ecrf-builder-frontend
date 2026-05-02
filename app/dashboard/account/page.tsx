@@ -21,7 +21,7 @@ interface SavedSiteRowProps {
 
 const TrialRow = ({ id, name, phase, sites }: TrialRowProps) => (
   <div style={rowStyle}>
-    <div style={{ width: '100px', fontSize: '11px', fontWeight: '800', color: '#9CA3AF' }}>{id}</div>
+    <div style={{ width: '100px', fontSize: '11px', fontWeight: '750', color: '#9CA3AF' }}>{id}</div>
     <div style={{ flex: 1, fontWeight: '750', fontSize: '14px', color: '#111827' }}>{name}</div>
     <div style={{ width: '80px', fontSize: '12px', color: '#6B7280' }}>{phase}</div>
     <div
