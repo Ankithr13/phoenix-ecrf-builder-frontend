@@ -215,7 +215,7 @@ const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnai
 
                 {/* Add question button */}
                 <button type="button" onClick={() => addQuestion(section.id)} style={addQuestionBtn}>
-                  <Plus size={16} /> Add Question to "{section.title}"
+                  <Plus size={16} /> Add Question to &quot;{section.title}&quot;
                 </button>
               </div>
             )}
