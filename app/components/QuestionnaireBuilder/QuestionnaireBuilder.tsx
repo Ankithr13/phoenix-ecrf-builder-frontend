@@ -10,18 +10,18 @@ interface QuestionnaireBuilderProps {
 }
 
 const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnaire, onUpdate }) => {
-  const [expandedSection, setExpandedSection] = useState<string>(
-    questionnaire.sections[0]?.id ?? ''
-  );
+  const [expandedSection, setExpandedSection] = useState<string>(questionnaire.sections[0]?.id ?? '');
 
   const updateQuestion = (sectionId: string, questionId: string, updates: Partial<QuestionnaireQuestion>) => {
     onUpdate({
       ...questionnaire,
       sections: questionnaire.sections.map((sec) =>
-        sec.id !== sectionId ? sec : {
-          ...sec,
-          questions: sec.questions.map((q) => q.id !== questionId ? q : { ...q, ...updates }),
-        }
+        sec.id !== sectionId
+          ? sec
+          : {
+              ...sec,
+              questions: sec.questions.map((q) => (q.id !== questionId ? q : { ...q, ...updates })),
+            }
       ),
     });
   };
@@ -30,10 +30,12 @@ const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnai
     onUpdate({
       ...questionnaire,
       sections: questionnaire.sections.map((sec) =>
-        sec.id !== sectionId ? sec : {
-          ...sec,
-          questions: sec.questions.filter((q) => q.id !== questionId),
-        }
+        sec.id !== sectionId
+          ? sec
+          : {
+              ...sec,
+              questions: sec.questions.filter((q) => q.id !== questionId),
+            }
       ),
     });
   };
@@ -58,9 +60,7 @@ const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnai
   const updateSectionDescription = (sectionId: string, description: string) => {
     onUpdate({
       ...questionnaire,
-      sections: questionnaire.sections.map((sec) =>
-        sec.id !== sectionId ? sec : { ...sec, description }
-      ),
+      sections: questionnaire.sections.map((sec) => (sec.id !== sectionId ? sec : { ...sec, description })),
     });
   };
 
@@ -71,21 +71,15 @@ const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnai
 
         return (
           <div key={section.id} style={sectionCard}>
-
             {/* Section header */}
-            <button
-              type="button"
-              onClick={() => setExpandedSection(isOpen ? '' : section.id)}
-              style={sectionHeaderBtn}
-            >
+            <button type="button" onClick={() => setExpandedSection(isOpen ? '' : section.id)} style={sectionHeaderBtn}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <span style={sectionBadge}>{section.questions.length}</span>
-                <span style={{ fontWeight: '700', fontSize: '15px', color: '#111827' }}>
-                  {section.title}
-                </span>
+                <span style={{ fontWeight: '700', fontSize: '15px', color: '#111827' }}>{section.title}</span>
                 {section.description && (
                   <span style={{ fontSize: '13px', color: '#9CA3AF' }}>
-                    — {section.description.slice(0, 60)}{section.description.length > 60 ? '…' : ''}
+                    — {section.description.slice(0, 60)}
+                    {section.description.length > 60 ? '…' : ''}
                   </span>
                 )}
               </div>
@@ -95,7 +89,6 @@ const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnai
             {/* Section body */}
             {isOpen && (
               <div style={{ padding: '0 24px 24px' }}>
-
                 {/* Section description */}
                 <div style={{ marginBottom: '20px' }}>
                   <label style={labelStyle}>Section Description</label>
@@ -112,14 +105,15 @@ const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnai
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   {section.questions.map((q, idx) => (
                     <div key={q.id} style={questionCard}>
-
                       {/* Question header row */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
                         <span style={qNumber}>Q{idx + 1}</span>
 
                         <select
                           value={q.type}
-                          onChange={(e) => updateQuestion(section.id, q.id, { type: e.target.value as QuestionnaireQuestion['type'] })}
+                          onChange={(e) =>
+                            updateQuestion(section.id, q.id, { type: e.target.value as QuestionnaireQuestion['type'] })
+                          }
                           style={{ ...inputStyle, width: 'auto', padding: '6px 10px', fontSize: '12px' }}
                         >
                           <option value="text">Text</option>
@@ -134,8 +128,17 @@ const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnai
                           <option value="equipment_checklist">Equipment Checklist</option>
                         </select>
 
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px',
-                          fontSize: '12px', fontWeight: '700', color: '#4B5563', cursor: 'pointer' }}>
+                        <label
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            fontSize: '12px',
+                            fontWeight: '700',
+                            color: '#4B5563',
+                            cursor: 'pointer',
+                          }}
+                        >
                           <input
                             type="checkbox"
                             checked={q.required}
@@ -164,7 +167,9 @@ const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnai
                       />
 
                       {/* Options editor for choice questions */}
-                      {(q.type === 'single_choice' || q.type === 'multiple_choice' || q.type === 'equipment_checklist') && (
+                      {(q.type === 'single_choice' ||
+                        q.type === 'multiple_choice' ||
+                        q.type === 'equipment_checklist') && (
                         <OptionsEditor
                           options={q.options ?? []}
                           onCommit={(options) => updateQuestion(section.id, q.id, { options })}
@@ -180,9 +185,11 @@ const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnai
                               type="number"
                               placeholder="0"
                               value={q.validation?.min ?? ''}
-                              onChange={(e) => updateQuestion(section.id, q.id, {
-                                validation: { ...q.validation, min: Number(e.target.value) },
-                              })}
+                              onChange={(e) =>
+                                updateQuestion(section.id, q.id, {
+                                  validation: { ...q.validation, min: Number(e.target.value) },
+                                })
+                              }
                               style={inputStyle}
                             />
                           </div>
@@ -192,9 +199,11 @@ const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnai
                               type="number"
                               placeholder="No limit"
                               value={q.validation?.max ?? ''}
-                              onChange={(e) => updateQuestion(section.id, q.id, {
-                                validation: { ...q.validation, max: Number(e.target.value) },
-                              })}
+                              onChange={(e) =>
+                                updateQuestion(section.id, q.id, {
+                                  validation: { ...q.validation, max: Number(e.target.value) },
+                                })
+                              }
                               style={inputStyle}
                             />
                           </div>
@@ -205,11 +214,7 @@ const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnai
                 </div>
 
                 {/* Add question button */}
-                <button
-                  type="button"
-                  onClick={() => addQuestion(section.id)}
-                  style={addQuestionBtn}
-                >
+                <button type="button" onClick={() => addQuestion(section.id)} style={addQuestionBtn}>
                   <Plus size={16} /> Add Question to "{section.title}"
                 </button>
               </div>
@@ -224,13 +229,7 @@ const QuestionnaireBuilder: React.FC<QuestionnaireBuilderProps> = ({ questionnai
 // ─── OptionsEditor ────────────────────────────────────────────────────────────
 // Keeps its own local string so React never interrupts typing mid-line.
 // Parses + commits to the parent only when the textarea loses focus.
-function OptionsEditor({
-  options,
-  onCommit,
-}: {
-  options: string[];
-  onCommit: (options: string[]) => void;
-}) {
+function OptionsEditor({ options, onCommit }: { options: string[]; onCommit: (options: string[]) => void }) {
   // Initialise local text from the current options array.
   const [text, setText] = useState(options.join('\n'));
 
@@ -257,8 +256,8 @@ function OptionsEditor({
         rows={5}
         placeholder={'Option A\nOption B\nOption C'}
         style={{ ...inputStyle, lineHeight: '1.6' }}
-        onChange={(e) => setText(e.target.value)}  // local only — no parsing here
-        onBlur={commit}                             // parse + push to parent on blur
+        onChange={(e) => setText(e.target.value)} // local only — no parsing here
+        onBlur={commit} // parse + push to parent on blur
       />
       <p style={{ fontSize: '11px', color: '#9CA3AF', margin: '4px 0 0', fontStyle: 'italic' }}>
         Changes are applied when you click away.
@@ -269,53 +268,96 @@ function OptionsEditor({
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
 const sectionCard: React.CSSProperties = {
-  backgroundColor: 'white', borderRadius: '16px',
-  border: '1px solid #E5E7EB', overflow: 'hidden',
+  backgroundColor: 'white',
+  borderRadius: '16px',
+  border: '1px solid #E5E7EB',
+  overflow: 'hidden',
   boxShadow: '0 1px 3px rgb(0 0 0 / 0.05)',
 };
 const sectionHeaderBtn: React.CSSProperties = {
-  width: '100%', display: 'flex', alignItems: 'center',
-  justifyContent: 'space-between', padding: '18px 24px',
-  background: 'none', border: 'none', cursor: 'pointer',
+  width: '100%',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  padding: '18px 24px',
+  background: 'none',
+  border: 'none',
+  cursor: 'pointer',
   textAlign: 'left',
 };
 const sectionBadge: React.CSSProperties = {
-  backgroundColor: '#FFF7ED', color: '#92400E',
-  border: '1px solid #FFEDD5', borderRadius: '20px',
-  fontSize: '11px', fontWeight: '800', padding: '2px 10px',
-  minWidth: '28px', textAlign: 'center',
+  backgroundColor: '#FFF7ED',
+  color: '#92400E',
+  border: '1px solid #FFEDD5',
+  borderRadius: '20px',
+  fontSize: '11px',
+  fontWeight: '800',
+  padding: '2px 10px',
+  minWidth: '28px',
+  textAlign: 'center',
 };
 const questionCard: React.CSSProperties = {
-  backgroundColor: '#F9FAFB', borderRadius: '12px',
-  border: '1px solid #E5E7EB', padding: '16px',
+  backgroundColor: '#F9FAFB',
+  borderRadius: '12px',
+  border: '1px solid #E5E7EB',
+  padding: '16px',
 };
 const qNumber: React.CSSProperties = {
-  backgroundColor: '#FFBF65', color: 'black', borderRadius: '6px',
-  fontSize: '11px', fontWeight: '800', padding: '3px 8px',
+  backgroundColor: '#FFBF65',
+  color: 'black',
+  borderRadius: '6px',
+  fontSize: '11px',
+  fontWeight: '800',
+  padding: '3px 8px',
   flexShrink: 0,
 };
 const deleteBtn: React.CSSProperties = {
-  marginLeft: 'auto', background: 'none', border: 'none',
-  cursor: 'pointer', color: '#EF4444', padding: '4px',
-  borderRadius: '6px', display: 'flex', alignItems: 'center',
+  marginLeft: 'auto',
+  background: 'none',
+  border: 'none',
+  cursor: 'pointer',
+  color: '#EF4444',
+  padding: '4px',
+  borderRadius: '6px',
+  display: 'flex',
+  alignItems: 'center',
 };
 const addQuestionBtn: React.CSSProperties = {
-  marginTop: '16px', display: 'flex', alignItems: 'center', gap: '8px',
-  backgroundColor: '#F9FAFB', border: '1px dashed #D1D5DB',
-  color: '#374151', padding: '12px 20px', borderRadius: '10px',
-  fontWeight: '700', fontSize: '13px', cursor: 'pointer', width: '100%',
+  marginTop: '16px',
+  display: 'flex',
+  alignItems: 'center',
+  gap: '8px',
+  backgroundColor: '#F9FAFB',
+  border: '1px dashed #D1D5DB',
+  color: '#374151',
+  padding: '12px 20px',
+  borderRadius: '10px',
+  fontWeight: '700',
+  fontSize: '13px',
+  cursor: 'pointer',
+  width: '100%',
   justifyContent: 'center',
 };
 const labelStyle: React.CSSProperties = {
-  display: 'block', fontSize: '11px', fontWeight: '800',
-  color: '#6B7280', textTransform: 'uppercase',
-  marginBottom: '6px', letterSpacing: '0.4px',
+  display: 'block',
+  fontSize: '11px',
+  fontWeight: '800',
+  color: '#6B7280',
+  textTransform: 'uppercase',
+  marginBottom: '6px',
+  letterSpacing: '0.4px',
 };
 const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '10px 12px', borderRadius: '8px',
-  border: '1px solid #E5E7EB', fontSize: '13px', outline: 'none',
-  backgroundColor: 'white', boxSizing: 'border-box' as const,
-  fontFamily: 'inherit', resize: 'vertical' as const,
+  width: '100%',
+  padding: '10px 12px',
+  borderRadius: '8px',
+  border: '1px solid #E5E7EB',
+  fontSize: '13px',
+  outline: 'none',
+  backgroundColor: 'white',
+  boxSizing: 'border-box' as const,
+  fontFamily: 'inherit',
+  resize: 'vertical' as const,
 };
 
 export default QuestionnaireBuilder;

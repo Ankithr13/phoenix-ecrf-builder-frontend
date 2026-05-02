@@ -15,19 +15,14 @@ const DynamicForm: React.FC<DynamicFormProps> = ({ schema, onSave, mode = 'view'
   const normalise = (s: ProtocolSchema): ProtocolSchema => ({
     ...s,
     trial_phase: s.trial_phase ?? s.phase ?? '',
-    required_physician_specialties:
-      s.required_physician_specialties ?? s.required_specialties ?? [],
-    inclusion_criteria_summary:
-      s.inclusion_criteria_summary ??
-      (s.inclusion_criteria ?? []).join('\n'),
-    exclusion_criteria_summary:
-      s.exclusion_criteria_summary ??
-      (s.exclusion_criteria ?? []).join('\n'),
+    required_physician_specialties: s.required_physician_specialties ?? s.required_specialties ?? [],
+    inclusion_criteria_summary: s.inclusion_criteria_summary ?? (s.inclusion_criteria ?? []).join('\n'),
+    exclusion_criteria_summary: s.exclusion_criteria_summary ?? (s.exclusion_criteria ?? []).join('\n'),
   });
 
-  const [formData, setFormData]               = useState<ProtocolSchema>(normalise(schema));
+  const [formData, setFormData] = useState<ProtocolSchema>(normalise(schema));
   const [customSpecialty, setCustomSpecialty] = useState('');
-  const [customCert,      setCustomCert]      = useState('');
+  const [customCert, setCustomCert] = useState('');
 
   const handleInput = (field: keyof ProtocolSchema, value: string | string[]) =>
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -37,19 +32,14 @@ const DynamicForm: React.FC<DynamicFormProps> = ({ schema, onSave, mode = 'view'
     if (!customSpecialty.trim()) return;
     setFormData((prev) => ({
       ...prev,
-      required_physician_specialties: [
-        ...(prev.required_physician_specialties ?? []),
-        customSpecialty.trim(),
-      ],
+      required_physician_specialties: [...(prev.required_physician_specialties ?? []), customSpecialty.trim()],
     }));
     setCustomSpecialty('');
   };
   const removeSpecialty = (s: string) =>
     setFormData((prev) => ({
       ...prev,
-      required_physician_specialties: (prev.required_physician_specialties ?? []).filter(
-        (x) => x !== s
-      ),
+      required_physician_specialties: (prev.required_physician_specialties ?? []).filter((x) => x !== s),
     }));
 
   // Certifications
@@ -73,15 +63,22 @@ const DynamicForm: React.FC<DynamicFormProps> = ({ schema, onSave, mode = 'view'
   };
 
   const commonSpecialties = [
-    'Cardiology','Oncology','Neurology','Pediatrics','Internal Medicine',
-    'Family Medicine','Surgery','Psychiatry','Radiology','Anesthesiology',
+    'Cardiology',
+    'Oncology',
+    'Neurology',
+    'Pediatrics',
+    'Internal Medicine',
+    'Family Medicine',
+    'Surgery',
+    'Psychiatry',
+    'Radiology',
+    'Anesthesiology',
   ];
-  const commonCerts = ['Board Certified','BLS','ACLS','PALS','ATLS','Fellowship Trained','State License'];
-  const phases      = ['Phase I','Phase II','Phase III','Phase IV'];
+  const commonCerts = ['Board Certified', 'BLS', 'ACLS', 'PALS', 'ATLS', 'Fellowship Trained', 'State License'];
+  const phases = ['Phase I', 'Phase II', 'Phase III', 'Phase IV'];
 
   return (
     <form onSubmit={handleSubmit}>
-
       {/* ── Study Information ── */}
       <section style={sectionCard}>
         <h3 style={sectionTitle}>Study Information</h3>
@@ -132,7 +129,11 @@ const DynamicForm: React.FC<DynamicFormProps> = ({ schema, onSave, mode = 'view'
                 style={inputStyle}
               >
                 <option value="">Select phase…</option>
-                {phases.map((p) => <option key={p} value={p}>{p}</option>)}
+                {phases.map((p) => (
+                  <option key={p} value={p}>
+                    {p}
+                  </option>
+                ))}
               </select>
             )}
           </Field>
@@ -171,7 +172,9 @@ const DynamicForm: React.FC<DynamicFormProps> = ({ schema, onSave, mode = 'view'
               <span key={s} style={tag}>
                 {s}
                 {mode === 'edit' && (
-                  <button type="button" onClick={() => removeSpecialty(s)} style={tagRemoveBtn}>✕</button>
+                  <button type="button" onClick={() => removeSpecialty(s)} style={tagRemoveBtn}>
+                    ✕
+                  </button>
                 )}
               </span>
             ))}
@@ -184,11 +187,14 @@ const DynamicForm: React.FC<DynamicFormProps> = ({ schema, onSave, mode = 'view'
                   .filter((s) => !(formData.required_physician_specialties ?? []).includes(s))
                   .map((s) => (
                     <button
-                      key={s} type="button"
-                      onClick={() => setFormData((prev) => ({
-                        ...prev,
-                        required_physician_specialties: [...(prev.required_physician_specialties ?? []), s],
-                      }))}
+                      key={s}
+                      type="button"
+                      onClick={() =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          required_physician_specialties: [...(prev.required_physician_specialties ?? []), s],
+                        }))
+                      }
                       style={suggestionBtn}
                     >
                       + {s}
@@ -202,9 +208,16 @@ const DynamicForm: React.FC<DynamicFormProps> = ({ schema, onSave, mode = 'view'
                   onChange={(e) => setCustomSpecialty(e.target.value)}
                   placeholder="Add custom specialty…"
                   style={{ ...inputStyle, flex: 1 }}
-                  onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addSpecialty(); } }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      addSpecialty();
+                    }
+                  }}
                 />
-                <button type="button" onClick={addSpecialty} style={addBtn}>Add</button>
+                <button type="button" onClick={addSpecialty} style={addBtn}>
+                  Add
+                </button>
               </div>
             </>
           )}
@@ -217,7 +230,9 @@ const DynamicForm: React.FC<DynamicFormProps> = ({ schema, onSave, mode = 'view'
               <span key={c} style={tag}>
                 {c}
                 {mode === 'edit' && (
-                  <button type="button" onClick={() => removeCert(c)} style={tagRemoveBtn}>✕</button>
+                  <button type="button" onClick={() => removeCert(c)} style={tagRemoveBtn}>
+                    ✕
+                  </button>
                 )}
               </span>
             ))}
@@ -230,11 +245,14 @@ const DynamicForm: React.FC<DynamicFormProps> = ({ schema, onSave, mode = 'view'
                   .filter((c) => !(formData.required_certifications ?? []).includes(c))
                   .map((c) => (
                     <button
-                      key={c} type="button"
-                      onClick={() => setFormData((prev) => ({
-                        ...prev,
-                        required_certifications: [...(prev.required_certifications ?? []), c],
-                      }))}
+                      key={c}
+                      type="button"
+                      onClick={() =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          required_certifications: [...(prev.required_certifications ?? []), c],
+                        }))
+                      }
                       style={suggestionBtn}
                     >
                       + {c}
@@ -248,9 +266,16 @@ const DynamicForm: React.FC<DynamicFormProps> = ({ schema, onSave, mode = 'view'
                   onChange={(e) => setCustomCert(e.target.value)}
                   placeholder="Add custom certification…"
                   style={{ ...inputStyle, flex: 1 }}
-                  onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCert(); } }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      addCert();
+                    }
+                  }}
                 />
-                <button type="button" onClick={addCert} style={addBtn}>Add</button>
+                <button type="button" onClick={addCert} style={addBtn}>
+                  Add
+                </button>
               </div>
             </>
           )}
@@ -306,58 +331,108 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
 const sectionCard: React.CSSProperties = {
-  backgroundColor: 'white', padding: '28px 32px',
-  borderRadius: '20px', border: '1px solid #E5E7EB',
+  backgroundColor: 'white',
+  padding: '28px 32px',
+  borderRadius: '20px',
+  border: '1px solid #E5E7EB',
   boxShadow: '0 1px 3px rgb(0 0 0 / 0.06)',
 };
 const sectionTitle: React.CSSProperties = {
-  fontSize: '16px', fontWeight: '800', marginBottom: '20px',
-  paddingBottom: '12px', borderBottom: '1px solid #F3F4F6', margin: '0 0 20px',
+  fontSize: '16px',
+  fontWeight: '800',
+  marginBottom: '20px',
+  paddingBottom: '12px',
+  borderBottom: '1px solid #F3F4F6',
+  margin: '0 0 20px',
 };
 const labelStyle: React.CSSProperties = {
-  display: 'block', fontSize: '12px', fontWeight: '800',
-  color: '#4B5563', textTransform: 'uppercase',
-  marginBottom: '8px', letterSpacing: '0.5px',
+  display: 'block',
+  fontSize: '12px',
+  fontWeight: '800',
+  color: '#4B5563',
+  textTransform: 'uppercase',
+  marginBottom: '8px',
+  letterSpacing: '0.5px',
 };
 const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '12px 14px', borderRadius: '10px',
-  border: '1px solid #E5E7EB', fontSize: '14px', outline: 'none',
-  backgroundColor: '#F9FAFB', boxSizing: 'border-box',
+  width: '100%',
+  padding: '12px 14px',
+  borderRadius: '10px',
+  border: '1px solid #E5E7EB',
+  fontSize: '14px',
+  outline: 'none',
+  backgroundColor: '#F9FAFB',
+  boxSizing: 'border-box',
 };
 const textareaStyle: React.CSSProperties = {
-  ...inputStyle, resize: 'vertical' as const, fontFamily: 'inherit', lineHeight: '1.5',
+  ...inputStyle,
+  resize: 'vertical' as const,
+  fontFamily: 'inherit',
+  lineHeight: '1.5',
 };
 const tagsContainer: React.CSSProperties = {
-  display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '10px',
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: '8px',
+  marginBottom: '10px',
 };
 const tag: React.CSSProperties = {
-  display: 'inline-flex', alignItems: 'center', gap: '6px',
-  backgroundColor: '#FFF7ED', border: '1px solid #FFEDD5',
-  color: '#92400E', padding: '4px 12px', borderRadius: '20px',
-  fontSize: '13px', fontWeight: '600',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '6px',
+  backgroundColor: '#FFF7ED',
+  border: '1px solid #FFEDD5',
+  color: '#92400E',
+  padding: '4px 12px',
+  borderRadius: '20px',
+  fontSize: '13px',
+  fontWeight: '600',
 };
 const tagRemoveBtn: React.CSSProperties = {
-  background: 'none', border: 'none', cursor: 'pointer',
-  color: '#92400E', fontSize: '11px', padding: '0',
+  background: 'none',
+  border: 'none',
+  cursor: 'pointer',
+  color: '#92400E',
+  fontSize: '11px',
+  padding: '0',
 };
 const suggestionRow: React.CSSProperties = {
-  display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '10px',
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: '6px',
+  marginBottom: '10px',
 };
 const suggestionBtn: React.CSSProperties = {
-  backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', color: '#374151',
-  padding: '4px 12px', borderRadius: '20px', fontSize: '12px',
-  fontWeight: '600', cursor: 'pointer',
+  backgroundColor: '#F9FAFB',
+  border: '1px solid #E5E7EB',
+  color: '#374151',
+  padding: '4px 12px',
+  borderRadius: '20px',
+  fontSize: '12px',
+  fontWeight: '600',
+  cursor: 'pointer',
 };
 const customAddRow: React.CSSProperties = { display: 'flex', gap: '10px' };
 const addBtn: React.CSSProperties = {
-  backgroundColor: '#FFBF65', border: 'none', color: 'black',
-  padding: '10px 18px', borderRadius: '10px', fontWeight: '700',
-  cursor: 'pointer', fontSize: '14px', whiteSpace: 'nowrap',
+  backgroundColor: '#FFBF65',
+  border: 'none',
+  color: 'black',
+  padding: '10px 18px',
+  borderRadius: '10px',
+  fontWeight: '700',
+  cursor: 'pointer',
+  fontSize: '14px',
+  whiteSpace: 'nowrap',
 };
 const primaryBtn: React.CSSProperties = {
-  backgroundColor: '#FFBF65', color: 'black', padding: '14px 28px',
-  borderRadius: '12px', fontWeight: '800', border: 'none',
-  cursor: 'pointer', fontSize: '15px',
+  backgroundColor: '#FFBF65',
+  color: 'black',
+  padding: '14px 28px',
+  borderRadius: '12px',
+  fontWeight: '800',
+  border: 'none',
+  cursor: 'pointer',
+  fontSize: '15px',
 };
 
 export default DynamicForm;

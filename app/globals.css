@@ -1,27 +1,29 @@
 @font-face {
   font-family: 'PT Sans';
-  src: url('/fonts/pt-sans.woff2') format('woff2'),
-       url('/fonts/pt-sans.woff') format('woff');
+  src:
+    url('/fonts/pt-sans.woff2') format('woff2'),
+    url('/fonts/pt-sans.woff') format('woff');
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Mukta Vaani';
-  src: url('/fonts/mukta-vaani.woff2') format('woff2'),
-       url('/fonts/mukta-vaani.woff') format('woff');
+  src:
+    url('/fonts/mukta-vaani.woff2') format('woff2'),
+    url('/fonts/mukta-vaani.woff') format('woff');
   font-weight: normal;
   font-style: normal;
 }
 
 :root {
-  --text-color: #1f2937;          /* dark gray text */
-  --primary-accent: #FFBF65;      /* orange for links, buttons, highlights */
-  --secondary-accent: #fb923c;    /* lighter orange for headings, highlights */
-  --card-bg: #ffffff;              /* white cards / panels */
-  --card-border: #fcd34d;          /* soft yellow-orange border for subtle contrast */
+  --text-color: #1f2937; /* dark gray text */
+  --primary-accent: #ffbf65; /* orange for links, buttons, highlights */
+  --secondary-accent: #fb923c; /* lighter orange for headings, highlights */
+  --card-bg: #ffffff; /* white cards / panels */
+  --card-border: #fcd34d; /* soft yellow-orange border for subtle contrast */
   --link-color: var(--primary-accent);
-  --code-bg: #fef3c7;   /* very light cream for code/error boxes */
+  --code-bg: #fef3c7; /* very light cream for code/error boxes */
   --font-pt-sans: 'PT Sans', sans-serif;
   --font-mukta-vaani: 'Mukta Vaani', sans-serif;
 }
@@ -32,8 +34,10 @@
   box-sizing: border-box;
 }
 
-html, body, #__next {
-  height: 100%;       /* full height for grid layouts */
+html,
+body,
+#__next {
+  height: 100%; /* full height for grid layouts */
   margin: 0;
   padding: 0;
   font-family: var(--font-pt-sans), Arial, sans-serif;
@@ -130,11 +134,11 @@ a {
 
 /* LEFT PANEL */
 .left {
-  background: #fde7c8; /* peach */
+  background: #fde7c8;
   padding: 64px;
   display: flex;
   flex-direction: column;
-  justify-content: center; /* vertical center content */
+  justify-content: center;
 }
 
 /* Brand & Text */
@@ -188,9 +192,9 @@ a {
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 20px; /* Space between buttons */
+  gap: 20px;
   width: 100%;
-  max-width: 400px; /* Prevents buttons from getting too wide on huge screens */
+  max-width: 400px;
 }
 
 .actions button {
@@ -209,12 +213,13 @@ a {
   background-color: var(--secondary-accent);
 }
 
-/* RESPONSIVE: stack panels on mobile */
+/* Stack panels on mobile */
 @media (max-width: 768px) {
   .login {
     grid-template-columns: 1fr;
   }
-  .left, .right {
+  .left,
+  .right {
     padding: 32px;
     text-align: center;
   }
@@ -232,37 +237,39 @@ a {
 .credential-form {
   display: flex;
   flex-direction: column;
-  gap: 24px; /* Matches the vertical rhythm of the Figma buttons */
+  gap: 24px;
   width: 100%;
 }
 
 .input-group {
   display: flex;
   flex-direction: column;
-  gap: 8px; /* Space between Label and Input */
+  gap: 8px;
 }
 
 .input-group label {
   font-size: 14px;
   font-weight: 600;
-  color: #374151; /* Dark gray for readability */
+  color: #374151;
 }
 
 .login-input {
-  height: 56px; /* Matches the visual weight of your buttons */
+  height: 56px;
   width: 100%;
   padding: 0 16px;
-  border: 1px solid #d1d5db; /* Subtle light gray border */
+  border: 1px solid #d1d5db;
   border-radius: 4px;
   font-size: 16px;
   background-color: #ffffff;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .login-input:focus {
   outline: none;
   border-color: var(--primary-accent);
-  box-shadow: 0 0 0 3px rgba(255, 191, 101, 0.2); /* Soft orange glow */
+  box-shadow: 0 0 0 3px rgba(255, 191, 101, 0.2);
 }
 
 /* Submit Button styling to match the selection buttons */
@@ -301,13 +308,13 @@ a {
 /* Sidebar and Layout Classes */
 .dashboard-sidebar {
   width: 280px;
-  background-color: #fde7c8; /* Matches your login peach */
+  background-color: #fde7c8;
   height: 100vh;
   display: flex;
   flex-direction: column;
   padding: 40px 30px;
   border-right: 1px solid #f9d8a9;
-  flex-shrink: 0; /* Prevents squashing */
+  flex-shrink: 0;
 }
 
 .brand-section {
