@@ -9,9 +9,10 @@
 .container {
   display: flex;
   flex-direction: column;
-  flex: 1; /* Allows this container to grow and fill its parent (.main-content-container) */
+  flex: 1;
   padding: 2rem;
   box-sizing: border-box;
+  background-color: rgb(255, 255, 255);
 }
 
 .heroSection {
@@ -59,10 +60,9 @@
   margin-bottom: 3rem;
 }
 
-/* Container for the columns of feature cards */
 .featuresContainer {
   display: flex;
-  gap: 2rem; /* Gap between columns */
+  gap: 2rem;
   max-width: 1200px;
   margin: 0 auto;
   padding: 3rem 1rem;
@@ -91,16 +91,15 @@
   text-align: center;
   padding: 2rem 1rem;
   margin-top: auto;
-  border-top: 1px solid var(--card-border); /* Use global generic variable */
+  border-top: 1px solid var(--card-border);
   font-size: 0.9rem;
   opacity: 0.7;
 }
 
 :global(.dark) .footer {
-  border-top-color: var(--card-border); /* Use global generic variable */
+  border-top-color: var(--card-border);
 }
 
-/* Responsive adjustments */
 @media (max-width: 768px) {
   .title {
     font-size: 2.8rem;
@@ -108,18 +107,16 @@
   .subtitle {
     font-size: 1.2rem;
   }
-  /* Adjust .featuresContainer for mobile, not .featuresSection */
+
   .featuresContainer {
     padding: 2rem 0.5rem;
-    flex-direction: column; /* Stack columns on narrower screens */
-    /* The gap between columns becomes a vertical gap on narrower screens */
+    flex-direction: column;
   }
   .heroSection {
     padding: 3rem 0.5rem;
   }
 }
 
-/* Style the main HTML element within this module's scope using a local class */
 .pageMain {
   flex-grow: 1;
 }

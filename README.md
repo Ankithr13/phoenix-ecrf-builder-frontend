@@ -89,7 +89,6 @@ You can run your tests using the following npm scripts:
 To maintain code quality and prevent regressions, this template uses [Husky](https://typicode.github.io/husky/) to manage Git hooks. The following hooks are configured:
 
 - **`pre-commit`**: Before any commit is finalized, this hook runs:
-
   1.  `npx lint-staged`: Lints and formats staged files (`*.{js,jsx,ts,tsx}`) using ESLint and Prettier.
   2.  `npm test`: Runs the entire test suite.
       If either linting/formatting fails or any test fails, the commit will be aborted, allowing you to fix the issues before committing.
