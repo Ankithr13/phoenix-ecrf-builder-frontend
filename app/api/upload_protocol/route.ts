@@ -8,12 +8,23 @@ import fetch from 'node-fetch';
 
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 
+interface OpenRouterResponse {
+  choices: Array<{
+    message: {
+      content: string;
+    };
+  }>;
+}
+
 // Extract text from PDF using pdf2json
 async function extractTextFromPDF(filePath: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const pdfParser = new PDFParser();
-    pdfParser.on('pdfParser_dataError', (err) => reject((err as any).parserError || err));
-    pdfParser.on('pdfParser_dataReady', (pdfData) => {
+    pdfParser.on('pdfParser_dataError', (err: Error | { parserError: Error }) => {
+      const errorMessage = err instanceof Error ? err.message : err.parserError?.message || 'Unknown PDF parsing error';
+      reject(new Error(errorMessage));
+    });
+    pdfParser.on('pdfParser_dataReady', () => {
       const text = pdfParser.getRawTextContent();
       resolve(text);
     });
@@ -467,21 +478,21 @@ Return ONLY the JSON object, no extra text.
     return { error: 'LLM request failed', status: res.status, text: await res.text() };
   }
 
-  const result = await res.json();
+  const result = await res.json() as OpenRouterResponse;
 
   if (
     typeof result === 'object' &&
     result !== null &&
     'choices' in result &&
-    Array.isArray((result as any).choices) &&
-    (result as any).choices[0]?.message?.content
+    Array.isArray(result.choices) &&
+    result.choices[0]?.message?.content
   ) {
-    const content = (result as any).choices[0].message.content;
+    const content = result.choices[0].message.content;
 
     try {
       return JSON.parse(content);
-    } catch (e) {
-      console.error('JSON parse failed:', content);
+    } catch (err) {
+      console.error('JSON parse failed:', content, err);
       return { error: 'Invalid JSON from LLM', raw: content };
     }
   } else {
