@@ -6,12 +6,14 @@ on:
       - dev
       - main
       - version-2
+      - ui-changes
+      - feature/docusign-integration
   pull_request:
     branches:
       - main
       - dev
       - version-2
-
+      - ui-changes
 jobs:
   test-lint-build:
     name: Test, Lint, and Build

@@ -3,16 +3,40 @@
  * ─────────────────────────
  * Tests all /api/docusign/* endpoints.
  * No real DB or DocuSign credentials needed — everything is mocked.
- *
- * Path note:
- *   This test lives at app/api/docusign/docusign.test.ts
- *   app/lib/* is at ../../lib/* from here
- *   Jest resolves mocks by absolute path, so one mock at ../../lib/db
- *   intercepts ALL routes regardless of whether they import from
- *   ../../../lib or ../../../../lib
  */
 
 import { NextRequest } from 'next/server';
+
+// ── Mock next/server (jsdom doesn't have global Request) ─────────────────────
+jest.mock('next/server', () => {
+  return {
+    NextRequest: class {
+      url: string;
+      method: string;
+      _body: string | undefined;
+
+      constructor(url: string, options?: { method?: string; body?: string; headers?: Record<string, string> }) {
+        this.url = url;
+        this.method = options?.method || 'GET';
+        this._body = options?.body;
+      }
+
+      async json() {
+        return this._body ? JSON.parse(this._body) : {};
+      }
+
+      async formData() {
+        return new Map();
+      }
+    },
+    NextResponse: {
+      json: (body: unknown, init?: { status?: number }) => ({
+        status: init?.status || 200,
+        json: async () => body,
+      }),
+    },
+  };
+});
 
 // ── Mock better-sqlite3 ───────────────────────────────────────────────────────
 const mockGet = jest.fn();
