@@ -2,85 +2,55 @@
 import { useParams, useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import DashboardLayout from '../../../components/dashboardlayout';
-import {
-  ArrowLeft,
-  MapPin,
-  User,
-  FileSignature,
-  CheckCircle2,
-  Bookmark,
-  Trash2,
-  Send,
-  ClipboardCheck,
-  ShieldCheck,
-  Globe,
-  Building2,
-  ExternalLink,
+import { 
+  ArrowLeft, MapPin, User, FileSignature, 
+  CheckCircle2, Star, Trash2, Send, Info, ClipboardCheck 
 } from 'lucide-react';
+
+interface SiteInfo {
+  name: string;
+  location: string;
+  pi: string;
+  score: number;
+  specialty: string;
+}
 
 export default function SiteProfilePage() {
   const params = useParams();
   const router = useRouter();
 
+  // 1. State for interactions
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [invitationStep, setInvitationStep] = useState<'view' | 'sent'>('view');
+  
+  // CDA status from DB
+  const [cdaStatus, setCdaStatus] = useState<string>('pending');
 
-  const phoenixOrange = '#FB923C';
-  const phoenixBlack = '#111827';
-  const phoenixGray = '#6B7280';
+  // 2. Mock database (fallback)
+  const siteDatabase: Record<string, SiteInfo> = {
+    '1': { name: 'Mayo Clinic', location: 'Rochester, MN', pi: 'Dr. Sarah Jenkins', score: 94, specialty: 'Oncology' },
+    '2': { name: 'MD Anderson', location: 'Houston, TX', pi: 'Dr. James Aris', score: 88, specialty: 'Immunotherapy' },
+    '3': { name: 'Johns Hopkins', location: 'Baltimore, MD', pi: 'Dr. Linda Wu', score: 82, specialty: 'Demographics' },
+  };
 
-  interface Site {
-    name: string;
-    location: string;
-    pi: string;
-    score: number;
-    specialty: string;
-    experience: string;
-  }
+  const site = siteDatabase[params.id as string] || siteDatabase['1'];
 
-  const [site, setSite] = useState<Site>({
-    name: 'Loading…',
-    location: '',
-    pi: '',
-    score: 0,
-    specialty: '',
-    experience: '',
-  });
-
+  // Fetch real CDA/module status from DB
   useEffect(() => {
-    // Resolve the matched site from sessionStorage (set by match_report after LLM call)
-    const stored = sessionStorage.getItem('matchedSites');
-    if (stored) {
+    async function fetchSiteStatus() {
       try {
-        const sites = JSON.parse(stored) as Array<{
-          id: number;
-          name: string;
-          city: string;
-          state: string;
-          type: string;
-          prior_trials_estimate: number;
-          pi_name: string;
-          pi_specialty: string;
-        }>;
-        const found = sites.find((s) => s.id === Number(params.id));
-        if (found) {
-          // Rough "score" for the visual header — derive from prior-trial count
-          const score = Math.max(72, Math.min(98, 82 + Math.round((found.prior_trials_estimate - 10) / 2)));
-          setSite({
-            name: found.name,
-            location: `${found.city}, ${found.state}`,
-            pi: found.pi_name,
-            score,
-            specialty: found.pi_specialty,
-            experience: `~${found.prior_trials_estimate} prior trials`,
-          });
+        const res = await fetch(`/api/docusign/site/${params.id}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.site) {
+          setCdaStatus(data.site.cda_status || 'pending');
         }
-      } catch {
-        /* ignore */
-      }
+      } catch { /* fall back to defaults */ }
     }
+    fetchSiteStatus();
   }, [params.id]);
 
+  // 3. Sync Bookmarks & Persistence
   useEffect(() => {
     const savedBookmarks = JSON.parse(localStorage.getItem('bookmarkedSites') || '[]');
     setIsBookmarked(savedBookmarks.includes(Number(params.id)));
@@ -88,368 +58,178 @@ export default function SiteProfilePage() {
 
   const toggleBookmark = () => {
     const savedBookmarks = JSON.parse(localStorage.getItem('bookmarkedSites') || '[]');
-    const newBookmarks = isBookmarked
-      ? savedBookmarks.filter((id: number) => id !== Number(params.id))
-      : [...savedBookmarks, Number(params.id)];
+    let newBookmarks;
+    if (isBookmarked) {
+      newBookmarks = savedBookmarks.filter((id: number) => id !== Number(params.id));
+    } else {
+      newBookmarks = [...savedBookmarks, Number(params.id)];
+    }
     localStorage.setItem('bookmarkedSites', JSON.stringify(newBookmarks));
     setIsBookmarked(!isBookmarked);
   };
 
+  const deleteSite = () => {
+    if (confirm("Remove this site from consideration? This cannot be undone.")) {
+      const deleted = JSON.parse(localStorage.getItem('deletedSites') || '[]');
+      localStorage.setItem('deletedSites', JSON.stringify([...deleted, Number(params.id)]));
+      router.push('/dashboard/match-report');
+    }
+  };
+
+  // used for questionnaire
+  
+  const [hasQuestionnaire, setHasQuestionnaire] = useState(false);
+  
+  useEffect(() => {
+    const saved = localStorage.getItem(`questionnaire_${params.id}`);
+    setHasQuestionnaire(!!saved);
+  }, [params.id]);
+
   return (
     <DashboardLayout role="Sponsor">
-      {/* HEADER SECTION */}
-      <header style={headerSection}>
-        <div style={{ flex: 1 }}>
-          <button onClick={() => router.back()} style={backBtnStyle}>
-            <ArrowLeft size={14} /> Back to Search
+      {/* Top Navigation */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
+        <button onClick={() => router.back()} style={backBtnStyle}>
+          <ArrowLeft size={18} /> Back to Report
+        </button>
+        <div style={{ display: 'flex', gap: '12px' }}>
+          <button onClick={toggleBookmark} style={{ ...actionBtn, color: isBookmarked ? '#FFBF65' : '#6B7280' }}>
+            <Star size={18} fill={isBookmarked ? "#FFBF65" : "none"} /> 
+            {isBookmarked ? "Bookmarked" : "Bookmark"}
           </button>
-          <h1 style={siteTitle}>{site.name}</h1>
-          <div style={metaGrid}>
-            <div style={metaItem}>
-              <MapPin size={14} color={phoenixOrange} /> {site.location}
-            </div>
-            <div style={metaItem}>
-              <Globe size={14} color={phoenixOrange} /> mayo.edu/research
-            </div>
-            <div style={metaItem}>
-              <Building2 size={14} color={phoenixOrange} /> Tier 1 Center
-            </div>
-          </div>
+          <button onClick={deleteSite} style={{ ...actionBtn, color: '#EF4444' }}>
+            <Trash2 size={18} /> Remove
+          </button>
         </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-          <div style={matchCard}>
-            <div style={scoreLabel}>Compatibility Score</div>
-            <div style={{ ...scoreValue, color: '#10B981' }}>{site.score}%</div>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <button onClick={toggleBookmark} style={iconActionBtn}>
-              <Bookmark
-                size={16}
-                fill={isBookmarked ? phoenixBlack : 'none'}
-                color={isBookmarked ? phoenixBlack : phoenixGray}
-              />
-            </button>
-            <button style={iconActionBtn}>
-              <Trash2 size={16} color="#EF4444" />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION LABELS */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 310px', gap: '64px', marginBottom: '24px' }}>
-        <h3 style={sectionTitleFixed}>Principal Investigator</h3>
-        <h3 style={sectionTitleFixed}>Next Steps</h3>
       </div>
 
-      {/* MAIN CONTENT GRID */}
-      <div style={layoutGrid}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
-          {/* PI PROFILE CARD */}
-          <div style={piProfileCard}>
-            <div style={avatarCircle}>
-              <User size={24} color={phoenixGray} />
+      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '32px' }}>
+        <div>
+          {/* Main Site Info */}
+          <section style={cardStyle}>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div>
+                <h2 style={{ fontSize: '32px', fontWeight: '800', margin: 0 }}>{site.name}</h2>
+                <p style={{ color: '#6B7280', display: 'flex', alignItems: 'center', gap: '5px', marginTop: '8px' }}>
+                  <MapPin size={16} /> {site.location}
+                </p>
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <div style={{ fontSize: '36px', fontWeight: '900', color: site.score > 90 ? '#10B981' : '#FFBF65' }}>{site.score}%</div>
+                <div style={{ fontSize: '12px', fontWeight: '800', color: '#9CA3AF' }}>MATCH SCORE</div>
+              </div>
             </div>
-            <div style={{ flex: 1 }}>
-              <h4 style={piName}>{site.pi}</h4>
-              <p style={piSubtext}>
-                Lead investigator for <strong>{site.specialty}</strong> research with {site.experience} of experience.
-              </p>
-            </div>
-            <button style={textLinkBtn}>
-              Review CV <ExternalLink size={12} />
-            </button>
-          </div>
+          </section>
 
-          {/* CORRESPONDENCE SECTION */}
-          <section>
-            <h3 style={{ ...sectionTitleFixed, marginBottom: '20px' }}>Site Correspondence</h3>
-            <div style={terminalBox}>
-              {invitationStep === 'view' ? (
-                <>
-                  <div style={terminalHeader}>Draft Invitation to {site.pi}</div>
-                  <textarea
-                    style={emailInput}
-                    defaultValue={`Dear ${site.pi},\n\nWe have selected ${site.name} as a priority site for Protocol PX-2026.`}
-                  />
-                  <div style={terminalFooter}>
-                    <p style={footerNote}>
-                      Attached: <strong>PX-2026_Brief.pdf</strong>
-                    </p>
-                    <button onClick={() => setInvitationStep('sent')} style={orangeSubmitBtn}>
-                      Send to Site Administration <Send size={14} />
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <div style={sentConfirmation}>
-                  <CheckCircle2 size={24} color="#10B981" />
-                  <span style={{ fontWeight: '700', fontSize: '15px', color: '#065F46' }}>
-                    The invitation was successfully delivered.
-                  </span>
-                </div>
-              )}
+          {/* PI Section */}
+          <section style={{ ...cardStyle, marginTop: '24px' }}>
+            <h3 style={{ fontSize: '18px', fontWeight: '800', marginBottom: '20px' }}>Principal Investigator</h3>
+            <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+              <div style={avatarStyle}>
+                <User size={40} color="#D1D5DB" />
+              </div>
+              <div>
+                <h4 style={{ fontSize: '20px', fontWeight: '700', margin: 0 }}>{site.pi}</h4>
+                <p style={{ color: '#FFBF65', fontWeight: '600', margin: '4px 0 0 0' }}>Lead Clinical Researcher</p>
+              </div>
             </div>
+          </section>
+
+          {/* Outreach Section */}
+          <section style={{ ...cardStyle, marginTop: '24px' }}>
+            <h3 style={{ fontSize: '18px', fontWeight: '800', marginBottom: '16px' }}>Site Contact Letter</h3>
+            {invitationStep === 'view' ? (
+              <>
+                <textarea
+                  style={textAreaStyle}
+                  defaultValue={`Dear ${site.pi},\n\nWe are impressed by ${site.name}'s facility capabilities. We would like to formally invite you to participate in Protocol PX-2026...`}
+                />
+                <button onClick={() => setInvitationStep('sent')} style={primaryBtn}>
+                  <Send size={18} /> Send Invitation & Documents
+                </button>
+              </>
+            ) : (
+              <div style={{ textAlign: 'center', padding: '20px' }}>
+                <CheckCircle2 size={48} color="#10B981" style={{ marginBottom: '12px' }} />
+                <h4 style={{ fontSize: '20px', fontWeight: '700' }}>Invitation Delivered</h4>
+                <p style={{ color: '#6B7280' }}>Email sent to {site.pi}. CDA and Questionnaire generated.</p>
+              </div>
+            )}
           </section>
         </div>
 
-        {/* SIDEBAR ACTIONS */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          <div style={featuredActionCard}>
-            <div>
-              <div style={cardHeader}>
-                <FileSignature size={16} color={phoenixOrange} /> CDA Agreement
+        {/* Sidebar */}
+        <aside style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          {/* Regulatory Box */}
+          <div style={{ 
+            ...cardStyle, 
+            border: cdaStatus === 'completed' ? '2px solid #10B981' : '1px solid #E5E7EB', 
+            backgroundColor: cdaStatus === 'completed' ? '#F0FDF4' : '#F9FAFB' 
+          }}>
+            <h3 style={{ fontSize: '16px', fontWeight: '800', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <FileSignature size={18} /> Regulatory
+            </h3>
+            <p style={{ fontSize: '13px', color: '#6B7280', marginBottom: '12px', lineHeight: '1.5' }}>
+              {cdaStatus === 'completed' 
+                ? 'CDA fully executed. Protocol access granted.'
+                : cdaStatus === 'sent'
+                ? 'CDA sent for signature — awaiting PI response.'
+                : 'CDA required for protocol access.'}
+            </p>
+            {cdaStatus !== 'pending' && (
+              <div style={{
+                display: 'inline-flex', alignItems: 'center', gap: '6px',
+                padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '700',
+                marginBottom: '12px',
+                backgroundColor: cdaStatus === 'completed' ? '#D1FAE5' : cdaStatus === 'sent' ? '#DBEAFE' : '#F3F4F6',
+                color: cdaStatus === 'completed' ? '#065F46' : cdaStatus === 'sent' ? '#1E40AF' : '#6B7280',
+              }}>
+                {cdaStatus === 'completed' ? '✅ Signed' : cdaStatus === 'sent' ? '📨 Sent' : '⏳ Pending'}
               </div>
-              <p style={cardBody}>Sign confidentiality agreements for this trial.</p>
-            </div>
-            <button style={orangeSubmitBtn} onClick={() => router.push(`/dashboard/site/${params.id}/cda`)}>
-              Review & Sign
+            )}
+            <button 
+              onClick={() => router.push(`/dashboard/site/${params.id}/cda`)} 
+              style={{ ...secondaryBtn, width: '100%' }}
+            >
+              {cdaStatus === 'completed' ? 'View Signed CDA' : cdaStatus === 'sent' ? 'Check CDA Status' : 'Access CDA via DocuSign'}
             </button>
           </div>
 
-          <div style={actionCard}>
-            <div style={cardHeader}>
-              <ClipboardCheck size={16} /> Feasibility Review
-            </div>
-            <p style={cardBody}>Analyze equipment and patient demographics to confirm site compatibility.</p>
-            <button style={outlineActionBtn}>Start Assessment</button>
+          {/* NEW: Feasibility Questionnaire Box */}
+          <div style={{ ...cardStyle, border: '2px solid #FFBF65', backgroundColor: '#FFF7ED' }}>
+            <h3 style={{ fontSize: '16px', fontWeight: '800', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <ClipboardCheck size={18} /> Feasibility
+            </h3>
+            <p style={{ fontSize: '13px', color: '#6B7280', marginBottom: '20px', lineHeight: '1.5' }}>
+              Complete the site assessment to verify enrollment capabilities and facility equipment.
+            </p>
+            <button
+              onClick={() => router.push(`/dashboard/site/${params.id}/questionnaire`)}
+              style={primaryBtn}
+            >
+              {hasQuestionnaire ? 'Edit Questionnaire' : 'Start Questionnaire'}
+            </button>
           </div>
 
-          <div style={intelCard}>
-            <div style={cardHeader}>
-              <ShieldCheck size={16} /> Facility Safeguards
-            </div>
-            <p style={cardBody}>
-              Verified 2026: Equipped with emergency backup power and real-time freezer monitoring.
+          <div style={{ ...cardStyle, backgroundColor: '#F9FAFB' }}>
+            <h4 style={{ fontSize: '14px', fontWeight: '800', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Info size={16} /> Site Note
+            </h4>
+            <p style={{ fontSize: '13px', color: '#6B7280', margin: 0 }}>
+              Site 1 maintains 24/7 monitoring on all cold-chain storage.
             </p>
           </div>
-        </div>
+        </aside>
       </div>
     </DashboardLayout>
   );
 }
 
-/* --- STYLES --- */
-
-const layoutGrid: React.CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: '1fr 310px',
-  gap: '64px',
-  alignItems: 'start',
-};
-const sectionTitleFixed: React.CSSProperties = {
-  fontSize: '11px',
-  fontWeight: '750',
-  color: '#9CA3AF',
-  textTransform: 'uppercase',
-  letterSpacing: '1px',
-  margin: 0,
-  lineHeight: '1',
-};
-const headerSection: React.CSSProperties = {
-  display: 'flex',
-  justifyContent: 'space-between',
-  alignItems: 'flex-end',
-  paddingBottom: '40px',
-  borderBottom: '1px solid #F3F4F6',
-  marginBottom: '40px',
-};
-const backBtnStyle: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: '6px',
-  background: 'none',
-  border: 'none',
-  cursor: 'pointer',
-  color: '#9CA3AF',
-  fontWeight: '700',
-  fontSize: '11px',
-  marginBottom: '16px',
-  padding: 0,
-};
-const siteTitle: React.CSSProperties = {
-  fontSize: '32px',
-  fontWeight: '750',
-  color: '#111827',
-  margin: '0 0 12px 0',
-  letterSpacing: '-0.5px',
-};
-const metaGrid: React.CSSProperties = { display: 'flex', gap: '24px' };
-const metaItem: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: '6px',
-  fontSize: '13px',
-  fontWeight: '600',
-  color: '#6B7280',
-};
-const matchCard: React.CSSProperties = {
-  textAlign: 'right',
-  backgroundColor: '#F9FAFB',
-  padding: '16px 24px',
-  borderRadius: '14px',
-  border: '1px solid #E5E7EB',
-};
-const scoreLabel: React.CSSProperties = {
-  fontSize: '10px',
-  fontWeight: '750',
-  color: '#9CA3AF',
-  textTransform: 'uppercase',
-  letterSpacing: '0.5px',
-};
-const scoreValue: React.CSSProperties = { fontSize: '26px', fontWeight: '750', marginTop: '2px' };
-const iconActionBtn: React.CSSProperties = {
-  padding: '12px',
-  backgroundColor: 'white',
-  border: '1px solid #E5E7EB',
-  borderRadius: '10px',
-  cursor: 'pointer',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-};
-const piProfileCard: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: '24px',
-  padding: '24px',
-  border: '1px solid #E5E7EB',
-  borderRadius: '16px',
-  backgroundColor: 'white',
-  minHeight: '130px',
-  boxSizing: 'border-box',
-};
-const avatarCircle: React.CSSProperties = {
-  width: '48px',
-  height: '48px',
-  borderRadius: '50%',
-  backgroundColor: '#F3F4F6',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-};
-const piName: React.CSSProperties = { fontSize: '18px', fontWeight: '750', margin: 0, color: '#111827' };
-const piSubtext: React.CSSProperties = { fontSize: '14px', color: '#6B7280', margin: '6px 0 0 0', lineHeight: '1.5' };
-const textLinkBtn: React.CSSProperties = {
-  background: 'none',
-  border: 'none',
-  color: '#FB923C',
-  fontWeight: '750',
-  fontSize: '12px',
-  cursor: 'pointer',
-  display: 'flex',
-  alignItems: 'center',
-  gap: '4px',
-  whiteSpace: 'nowrap',
-};
-const terminalBox: React.CSSProperties = {
-  border: '1px solid #E5E7EB',
-  borderRadius: '16px',
-  overflow: 'hidden',
-  backgroundColor: 'white',
-};
-const terminalHeader: React.CSSProperties = {
-  padding: '12px 20px',
-  backgroundColor: '#F9FAFB',
-  borderBottom: '1px solid #E5E7EB',
-  fontSize: '12px',
-  fontWeight: '700',
-  color: '#6B7280',
-};
-const emailInput: React.CSSProperties = {
-  width: '100%',
-  minHeight: '180px',
-  padding: '24px',
-  border: 'none',
-  fontSize: '15px',
-  lineHeight: '1.6',
-  color: '#374151',
-  outline: 'none',
-  resize: 'none',
-  fontFamily: 'inherit',
-};
-const terminalFooter: React.CSSProperties = {
-  padding: '16px 24px',
-  borderTop: '1px solid #E5E7EB',
-  display: 'flex',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-};
-const footerNote: React.CSSProperties = { fontSize: '12px', color: '#9CA3AF', margin: 0 };
-
-const orangeSubmitBtn: React.CSSProperties = {
-  backgroundColor: '#FB923C',
-  color: '#111827',
-  border: 'none',
-  padding: '12px 20px',
-  borderRadius: '10px',
-  fontWeight: '750',
-  fontSize: '13px',
-  cursor: 'pointer',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: '8px',
-  width: '100%',
-};
-
-const sentConfirmation: React.CSSProperties = {
-  padding: '56px',
-  textAlign: 'center',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: '12px',
-  backgroundColor: '#ECFDF5',
-};
-const actionCard: React.CSSProperties = {
-  padding: '24px',
-  borderRadius: '16px',
-  border: '1px solid #E5E7EB',
-  backgroundColor: 'white',
-};
-
-const featuredActionCard: React.CSSProperties = {
-  padding: '24px',
-  borderRadius: '16px',
-  border: '1.5px solid #FB923C',
-  backgroundColor: '#FFF7ED',
-  minHeight: '170px',
-  boxSizing: 'border-box',
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'space-between',
-  alignItems: 'stretch',
-};
-
-const intelCard: React.CSSProperties = {
-  padding: '24px',
-  borderRadius: '16px',
-  backgroundColor: '#F3F4F6',
-  border: '1px solid #E5E7EB',
-};
-const cardHeader: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: '8px',
-  fontSize: '14px',
-  fontWeight: '750',
-  color: '#111827',
-  marginBottom: '10px',
-};
-const cardBody: React.CSSProperties = { fontSize: '13px', color: '#6B7280', lineHeight: '1.5', margin: '0 0 16px 0' };
-
-const outlineActionBtn: React.CSSProperties = {
-  width: '100%',
-  padding: '12px',
-  backgroundColor: 'white',
-  border: '1.5px solid #111827',
-  borderRadius: '10px',
-  fontWeight: '750',
-  fontSize: '13px',
-  cursor: 'pointer',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-};
+// Styles
+const cardStyle = { backgroundColor: 'white', padding: '24px', borderRadius: '20px', border: '1px solid #E5E7EB' };
+const actionBtn = { display: 'flex', alignItems: 'center', gap: '8px', background: 'white', border: '1px solid #E5E7EB', padding: '8px 16px', borderRadius: '10px', cursor: 'pointer', fontWeight: '700', fontSize: '14px' };
+const backBtnStyle = { display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', cursor: 'pointer', color: '#6B7280', fontWeight: '600' };
+const avatarStyle = { width: '70px', height: '70px', backgroundColor: '#F3F4F6', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' };
+const primaryBtn = { width: '100%', backgroundColor: '#FFBF65', color: 'black', padding: '14px', borderRadius: '10px', fontWeight: '700', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' };
+const secondaryBtn = { backgroundColor: 'white', border: '1px solid #111827', color: '#111827', padding: '12px', borderRadius: '10px', fontWeight: '700', cursor: 'pointer' };
+const textAreaStyle = { width: '100%', height: '140px', padding: '12px', borderRadius: '10px', border: '1px solid #E5E7EB', marginBottom: '12px', fontFamily: 'inherit', fontSize: '14px', lineHeight: '1.5', resize: 'none' as const };

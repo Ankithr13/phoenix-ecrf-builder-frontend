@@ -17,19 +17,13 @@
 }
 
 :root {
-  --text-color: #1f2937;
-  /* dark gray text */
-  --primary-accent: #ffbf65;
-  /* orange for links, buttons, highlights */
-  --secondary-accent: #fb923c;
-  /* lighter orange for headings, highlights */
-  --card-bg: #ffffff;
-  /* white cards / panels */
-  --card-border: #fcd34d;
-  /* soft yellow-orange border for subtle contrast */
+  --text-color: #1f2937; /* dark gray text */
+  --primary-accent: #ffbf65; /* orange for links, buttons, highlights */
+  --secondary-accent: #fb923c; /* lighter orange for headings, highlights */
+  --card-bg: #ffffff; /* white cards / panels */
+  --card-border: #fcd34d; /* soft yellow-orange border for subtle contrast */
   --link-color: var(--primary-accent);
-  --code-bg: #fef3c7;
-  /* very light cream for code/error boxes */
+  --code-bg: #fef3c7; /* very light cream for code/error boxes */
   --font-pt-sans: 'PT Sans', sans-serif;
   --font-mukta-vaani: 'Mukta Vaani', sans-serif;
 }
@@ -43,8 +37,7 @@
 html,
 body,
 #__next {
-  height: 100%;
-  /* full height for grid layouts */
+  height: 100%; /* full height for grid layouts */
   margin: 0;
   padding: 0;
   font-family: var(--font-pt-sans), Arial, sans-serif;
@@ -225,7 +218,6 @@ a {
   .login {
     grid-template-columns: 1fr;
   }
-
   .left,
   .right {
     padding: 32px;
