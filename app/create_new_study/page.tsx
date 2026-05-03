@@ -93,7 +93,12 @@ export default function CriteriaPage() {
               }}
             >
               {isUploading ? 'Uploading to Convex...' : 'Choose File'}
-              <input type="file" style={{ display: 'none' }} onChange={() => setIsUploading(true)} />
+              <input
+                type="file"
+                data-testid="protocol-file-input"
+                style={{ display: 'none' }}
+                onChange={() => setIsUploading(true)}
+              />
             </label>
           </section>
 

@@ -6,10 +6,7 @@ const mockPush = jest.fn();
 const mockBack = jest.fn();
 jest.mock('next/navigation', () => ({
   useParams: () => ({ id: '1' }),
-  useRouter: () => ({
-    push: mockPush,
-    back: mockBack,
-  }),
+  useRouter: () => ({ push: mockPush, back: mockBack }),
 }));
 
 jest.mock('../../../components/dashboardlayout', () => ({
@@ -21,6 +18,7 @@ describe('SiteProfilePage', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     localStorage.clear();
+    window.confirm = jest.fn(() => true);
   });
 
   it('renders correctly based on the URL parameter site ID', () => {
@@ -32,9 +30,8 @@ describe('SiteProfilePage', () => {
 
   it('toggles bookmarking and updates localStorage', () => {
     render(<SiteProfilePage />);
-
     const buttons = screen.getAllByRole('button');
-    const bookmarkBtn = buttons.find((b) => b.querySelector('svg')?.parentElement?.innerHTML.includes('bookmark'));
+    const bookmarkBtn = buttons.find((b) => b.querySelector('svg')?.parentElement?.innerHTML.includes('star'));
     if (bookmarkBtn) {
       fireEvent.click(bookmarkBtn);
       const saved = JSON.parse(localStorage.getItem('bookmarkedSites') || '[]');
@@ -44,26 +41,23 @@ describe('SiteProfilePage', () => {
 
   it('updates the UI when the invitation is sent', () => {
     render(<SiteProfilePage />);
-
-    expect(screen.getByText(/Draft Invitation to/i)).toBeInTheDocument();
-    const sendBtn = screen.getByText(/Send to Site Administration/i);
+    expect(screen.getByText(/Site Contact Letter/i)).toBeInTheDocument();
+    const sendBtn = screen.getByText(/Send Invitation & Documents/i);
     fireEvent.click(sendBtn);
-    expect(screen.getByText(/delivered/i)).toBeInTheDocument();
+    expect(screen.getByText(/Invitation Delivered/i)).toBeInTheDocument();
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
   });
 
   it('navigates to the CDA signing page when requested', () => {
     render(<SiteProfilePage />);
-    const cdaBtn = screen.getByText(/Review & Sign/i);
-
+    const cdaBtn = screen.getByText(/Access CDA via DocuSign/i);
     fireEvent.click(cdaBtn);
     expect(mockPush).toHaveBeenCalledWith('/dashboard/site/1/cda');
   });
 
   it('handles the back button click', () => {
     render(<SiteProfilePage />);
-    const backBtn = screen.getByText(/Back to Search/i);
-
+    const backBtn = screen.getByText(/Back to Report/i);
     fireEvent.click(backBtn);
     expect(mockBack).toHaveBeenCalled();
   });
