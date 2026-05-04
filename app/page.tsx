@@ -127,7 +127,7 @@ export default function LoginPage() {
                 <span style={{ color: '#6B7280', fontSize: '14px' }}>Don&apos;t have an account? </span>
                 <a
                   href="/sign-up"
-                  style={{ color: '#FFBF65', fontWeight: '700', fontSize: '14px', textDecoration: 'none' }}
+                  style={{ color: '#FB923C', fontWeight: '700', fontSize: '14px', textDecoration: 'none' }}
                 >
                   Create one →
                 </a>
@@ -221,7 +221,7 @@ export default function LoginPage() {
                 <span style={{ color: '#6B7280', fontSize: '14px' }}>Don&apos;t have an account? </span>
                 <a
                   href="/sign-up"
-                  style={{ color: '#FFBF65', fontWeight: '700', fontSize: '14px', textDecoration: 'none' }}
+                  style={{ color: '#FB923C', fontWeight: '700', fontSize: '14px', textDecoration: 'none' }}
                 >
                   Create one →
                 </a>
@@ -285,7 +285,7 @@ const PortalButton = ({
       boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)',
     }}
     onMouseEnter={(e) => {
-      e.currentTarget.style.borderColor = '#FFBF65';
+      e.currentTarget.style.borderColor = '#FB923C';
       e.currentTarget.style.transform = 'translateY(-2px)';
       e.currentTarget.style.boxShadow = '0 12px 20px -5px rgba(0, 0, 0, 0.1)';
     }}
@@ -295,7 +295,7 @@ const PortalButton = ({
       e.currentTarget.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.05)';
     }}
   >
-    <div style={{ color: '#FFBF65', backgroundColor: '#FFF7ED', padding: '16px', borderRadius: '14px' }}>{icon}</div>
+    <div style={{ color: '#FB923C', backgroundColor: '#FFF7ED', padding: '12px', borderRadius: '12px' }}>{icon}</div>
     <div style={{ flex: 1 }}>
       <h4 style={{ margin: 0, fontSize: '19px', fontWeight: '800', color: '#111827' }}>{title}</h4>
       <p style={{ margin: '4px 0 0 0', fontSize: '14px', color: '#6B7280', fontWeight: '500' }}>{desc}</p>
@@ -327,7 +327,7 @@ const inputStyle: React.CSSProperties = {
 const submitButtonStyle: React.CSSProperties = {
   width: '100%',
   padding: '20px',
-  backgroundColor: '#FFBF65',
+  backgroundColor: '#FB923C',
   border: 'none',
   borderRadius: '12px',
   fontSize: '16px',
