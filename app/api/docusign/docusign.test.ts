@@ -127,11 +127,13 @@ describe('POST /api/docusign/send', () => {
 
   it('returns 200 with envelopeId on success', async () => {
     const { POST } = await import('./send/route');
-    const res = await POST(makeRequest({
-      siteId: 1,
-      documentId: 1,
-      signers: [{ name: 'Dr. Jenkins', email: 'jenkins@mayo.edu', routingOrder: 1 }],
-    }));
+    const res = await POST(
+      makeRequest({
+        siteId: 1,
+        documentId: 1,
+        signers: [{ name: 'Dr. Jenkins', email: 'jenkins@mayo.edu', routingOrder: 1 }],
+      })
+    );
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.success).toBe(true);
@@ -186,8 +188,12 @@ describe('GET /api/docusign/site/[siteId]', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     dbMock.getSite.mockReturnValue({
-      id: 1, name: 'Mayo Clinic', pi_name: 'Dr. Jenkins',
-      pi_email: 'j@mayo.edu', cda_status: 'pending', module2_status: 'pending',
+      id: 1,
+      name: 'Mayo Clinic',
+      pi_name: 'Dr. Jenkins',
+      pi_email: 'j@mayo.edu',
+      cda_status: 'pending',
+      module2_status: 'pending',
     });
     dbMock.getSiteDocuments.mockReturnValue([]);
   });
@@ -233,8 +239,12 @@ describe('POST /api/docusign/webhook', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     dbMock.getDocumentByEnvelopeId.mockReturnValue({
-      id: 1, study_id: 1, site_id: 1,
-      file_name: 'cda.pdf', doc_type: 'CDA', envelope_id: 'env-abc-123',
+      id: 1,
+      study_id: 1,
+      site_id: 1,
+      file_name: 'cda.pdf',
+      doc_type: 'CDA',
+      envelope_id: 'env-abc-123',
     });
     dbMock.getSiteDocuments.mockReturnValue([{ status: 'completed' }]);
     docusignMock.downloadSigned.mockResolvedValue(Buffer.from('fake-signed-pdf'));

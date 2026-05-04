@@ -14,7 +14,9 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@clerk/nextjs": "^6.39.0",
     "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
     "lucide-react": "^0.577.0",
     "mammoth": "^1.12.0",
     "next": "^15.5.4",
@@ -26,7 +28,8 @@
     "docusign-esign": "^8.7.0",
     "dotenv": "^17.4.0",
     "multer": "^2.1.1",
-    "pdfjs-dist": "^4.0.0"
+    "pdfjs-dist": "^4.0.0",
+    "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
     "@eslint/compat": "^1.4.0",

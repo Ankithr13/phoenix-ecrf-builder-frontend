@@ -218,8 +218,8 @@ export default function SiteProfilePage() {
                 {cdaStatus === 'completed'
                   ? 'CDA fully executed. Protocol access granted.'
                   : cdaStatus === 'sent'
-                  ? 'CDA sent for signature — awaiting PI response.'
-                  : 'Sign confidentiality agreements for this trial.'}
+                    ? 'CDA sent for signature — awaiting PI response.'
+                    : 'Sign confidentiality agreements for this trial.'}
               </p>
               {cdaStatus !== 'pending' && (
                 <div

@@ -8,10 +8,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getEnvelopeStatus } from '../../../../lib/docusign';
 
-export async function GET(
-  _req: NextRequest,
-  { params }: { params: Promise<{ envelopeId: string }> },
-) {
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ envelopeId: string }> }) {
   try {
     const { envelopeId } = await params;
 
@@ -23,9 +20,6 @@ export async function GET(
     return NextResponse.json(status);
   } catch (err: unknown) {
     console.error('Status check error:', err);
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Failed to check status' },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: err instanceof Error ? err.message : 'Failed to check status' }, { status: 500 });
   }
 }

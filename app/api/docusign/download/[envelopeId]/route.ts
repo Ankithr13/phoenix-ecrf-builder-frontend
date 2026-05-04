@@ -8,10 +8,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { downloadSigned } from '../../../../lib/docusign';
 
-export async function GET(
-  _req: NextRequest,
-  { params }: { params: Promise<{ envelopeId: string }> },
-) {
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ envelopeId: string }> }) {
   try {
     const { envelopeId } = await params;
 
@@ -32,9 +29,6 @@ export async function GET(
     });
   } catch (err: unknown) {
     console.error('Download error:', err);
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Failed to download' },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: err instanceof Error ? err.message : 'Failed to download' }, { status: 500 });
   }
 }

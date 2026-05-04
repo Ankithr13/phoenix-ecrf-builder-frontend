@@ -5,9 +5,9 @@ import { QuestionnaireProps } from './Questionnaire.types';
 import styles from './Questionnaire.module.css';
 
 const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubmit, isPreview = false }) => {
-  const [answers, setAnswers] = useState<Record<string, any>>({});
+  const [answers, setAnswers] = useState<Record<string, string | number | boolean | string[] | undefined>>({});
 
-  const handleChange = (id: string, value: any) => {
+  const handleChange = (id: string, value: string | number | boolean | string[] | undefined) => {
     if (isPreview) return;
     setAnswers((prev) => ({ ...prev, [id]: value }));
   };
@@ -15,7 +15,9 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
   const handleArrayToggle = (id: string, item: string) => {
     if (isPreview) return;
     setAnswers((prev) => {
-      const currentArray = prev[id] || [];
+      const currentValue = prev[id];
+      // Ensure we're working with an array
+      const currentArray = Array.isArray(currentValue) ? currentValue : [];
       const newArray = currentArray.includes(item)
         ? currentArray.filter((i: string) => i !== item)
         : [...currentArray, item];
@@ -28,6 +30,26 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
     if (!isPreview) {
       onSubmit(answers);
     }
+  };
+
+  // Helper function to safely get string value for form inputs
+  const getInputValue = (id: string): string => {
+    const value = answers[id];
+    if (typeof value === 'string') return value;
+    if (typeof value === 'number') return value.toString();
+    return '';
+  };
+
+  // Helper function to safely get boolean value
+  const getBooleanValue = (id: string): boolean => {
+    const value = answers[id];
+    return value === true;
+  };
+
+  // Helper function to safely get array for checkbox checks
+  const getArrayValue = (id: string): string[] => {
+    const value = answers[id];
+    return Array.isArray(value) ? value : [];
   };
 
   // Flatten all questions from all sections
@@ -44,7 +66,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
         </div>
       )}
 
-      {allQuestions.map((question, index) => (
+      {allQuestions.map((question) => (
         <div key={question.id} className={styles.questionGroup}>
           {!isPreview && question.sectionTitle && <div className={styles.sectionBadge}>{question.sectionTitle}</div>}
 
@@ -58,7 +80,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
           {question.type === 'text' && (
             <input
               type="text"
-              value={answers[question.id] || ''}
+              value={getInputValue(question.id)}
               onChange={(e) => handleChange(question.id, e.target.value)}
               required={question.required}
               disabled={isPreview}
@@ -69,7 +91,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
 
           {question.type === 'textarea' && (
             <textarea
-              value={answers[question.id] || ''}
+              value={getInputValue(question.id)}
               onChange={(e) => handleChange(question.id, e.target.value)}
               required={question.required}
               disabled={isPreview}
@@ -82,7 +104,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
           {question.type === 'number' && (
             <input
               type="number"
-              value={answers[question.id] || ''}
+              value={getInputValue(question.id)}
               onChange={(e) => handleChange(question.id, e.target.value)}
               required={question.required}
               disabled={isPreview}
@@ -95,7 +117,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
           {question.type === 'percentage' && (
             <input
               type="number"
-              value={answers[question.id] || ''}
+              value={getInputValue(question.id)}
               onChange={(e) => handleChange(question.id, e.target.value)}
               required={question.required}
               disabled={isPreview}
@@ -109,7 +131,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
           {question.type === 'email' && (
             <input
               type="email"
-              value={answers[question.id] || ''}
+              value={getInputValue(question.id)}
               onChange={(e) => handleChange(question.id, e.target.value)}
               required={question.required}
               disabled={isPreview}
@@ -121,7 +143,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
           {question.type === 'phone' && (
             <input
               type="tel"
-              value={answers[question.id] || ''}
+              value={getInputValue(question.id)}
               onChange={(e) => handleChange(question.id, e.target.value)}
               required={question.required}
               disabled={isPreview}
@@ -138,7 +160,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
                     type="radio"
                     name={question.id}
                     value={option}
-                    checked={answers[question.id] === option}
+                    checked={getInputValue(question.id) === option}
                     onChange={(e) => handleChange(question.id, e.target.value)}
                     required={question.required}
                     disabled={isPreview}
@@ -157,7 +179,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
                   <input
                     type="checkbox"
                     value={option}
-                    checked={(answers[question.id] || []).includes(option)}
+                    checked={getArrayValue(question.id).includes(option)}
                     onChange={() => handleArrayToggle(question.id, option)}
                     disabled={isPreview}
                     className={styles.checkbox}
@@ -175,7 +197,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
                   type="radio"
                   name={question.id}
                   value="true"
-                  checked={answers[question.id] === true}
+                  checked={getBooleanValue(question.id)}
                   onChange={() => handleChange(question.id, true)}
                   disabled={isPreview}
                   className={styles.radio}
@@ -187,7 +209,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
                   type="radio"
                   name={question.id}
                   value="false"
-                  checked={answers[question.id] === false}
+                  checked={getBooleanValue(question.id) === false}
                   onChange={() => handleChange(question.id, false)}
                   disabled={isPreview}
                   className={styles.radio}

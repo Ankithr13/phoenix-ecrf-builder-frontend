@@ -33,7 +33,7 @@ function getPrivateKey(): Buffer {
     return fs.readFileSync(keyPath);
   }
   throw new Error(
-    'No DocuSign private key found. Set DOCUSIGN_PRIVATE_KEY env var or place private.key in project root.',
+    'No DocuSign private key found. Set DOCUSIGN_PRIVATE_KEY env var or place private.key in project root.'
   );
 }
 
@@ -51,7 +51,7 @@ export async function getAccessToken(): Promise<string> {
     process.env.DOCUSIGN_USER_ID!,
     ['signature', 'impersonation'],
     privateKey,
-    3600, // 1-hour token
+    3600 // 1-hour token
   );
 
   return response.body.access_token;
@@ -79,12 +79,7 @@ export interface SendEnvelopeParams {
   subject?: string;
 }
 
-export async function sendEnvelope({
-  filePath,
-  fileName,
-  signers,
-  subject,
-}: SendEnvelopeParams) {
+export async function sendEnvelope({ filePath, fileName, signers, subject }: SendEnvelopeParams) {
   const token = await getAccessToken();
   const client = buildClient(token);
 
@@ -120,7 +115,7 @@ export async function sendEnvelope({
             }),
           ],
         },
-      }),
+      })
     ),
   };
 

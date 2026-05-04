@@ -15,12 +15,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { sendEnvelope } from '../../../lib/docusign';
-import {
-  getDb,
-  getSite,
-  updateDocumentEnvelope,
-  updateSiteCdaStatus,
-} from '../../../lib/db';
+import { getDb, getSite, updateDocumentEnvelope, updateSiteCdaStatus } from '../../../lib/db';
 import type { DocumentRow } from '../../../lib/db';
 
 export async function POST(req: NextRequest) {
@@ -29,16 +24,11 @@ export async function POST(req: NextRequest) {
     const { siteId, documentId, signers } = body;
 
     if (!siteId || !documentId || !signers?.length) {
-      return NextResponse.json(
-        { error: 'siteId, documentId, and signers[] are required' },
-        { status: 400 },
-      );
+      return NextResponse.json({ error: 'siteId, documentId, and signers[] are required' }, { status: 400 });
     }
 
     const db = getDb();
-    const doc = db.prepare('SELECT * FROM documents WHERE id = ?').get(documentId) as
-      | DocumentRow
-      | undefined;
+    const doc = db.prepare('SELECT * FROM documents WHERE id = ?').get(documentId) as DocumentRow | undefined;
 
     if (!doc) {
       return NextResponse.json({ error: 'Document not found' }, { status: 404 });
@@ -70,7 +60,7 @@ export async function POST(req: NextRequest) {
     console.error('DocuSign send error:', err);
     return NextResponse.json(
       { error: err instanceof Error ? err.message : 'Failed to send envelope' },
-      { status: 500 },
+      { status: 500 }
     );
   }
 }

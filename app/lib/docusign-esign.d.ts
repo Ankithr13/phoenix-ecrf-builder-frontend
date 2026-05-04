@@ -10,7 +10,7 @@ declare module 'docusign-esign' {
       userId: string,
       scopes: string[],
       privateKey: Buffer,
-      expiresIn: number,
+      expiresIn: number
     ): Promise<{ body: { access_token: string } }>;
   }
 
@@ -25,21 +25,17 @@ declare module 'docusign-esign' {
     constructor(client: ApiClient);
     createEnvelope(
       accountId: string,
-      options: { envelopeDefinition: EnvelopeDefinition },
+      options: { envelopeDefinition: EnvelopeDefinition }
     ): Promise<{ envelopeId: string }>;
     getEnvelope(
       accountId: string,
-      envelopeId: string,
+      envelopeId: string
     ): Promise<{
       envelopeId: string;
       status: string;
       statusChangedDateTime: string;
     }>;
-    getDocument(
-      accountId: string,
-      envelopeId: string,
-      documentId: string,
-    ): Promise<any>;
+    getDocument(accountId: string, envelopeId: string, documentId: string): Promise<any>;
   }
 
   export const Document: {

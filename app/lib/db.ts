@@ -131,9 +131,7 @@ export function getSiteDocuments(siteId: number): DocumentRow[] {
 }
 
 export function getDocumentByEnvelopeId(envelopeId: string): DocumentRow | undefined {
-  return getDb()
-    .prepare('SELECT * FROM documents WHERE envelope_id = ?')
-    .get(envelopeId) as DocumentRow | undefined;
+  return getDb().prepare('SELECT * FROM documents WHERE envelope_id = ?').get(envelopeId) as DocumentRow | undefined;
 }
 
 export function insertDocument(params: {
@@ -144,9 +142,7 @@ export function insertDocument(params: {
   docType: string;
 }): number {
   const result = getDb()
-    .prepare(
-      'INSERT INTO documents (study_id, site_id, file_name, file_path, doc_type) VALUES (?, ?, ?, ?, ?)',
-    )
+    .prepare('INSERT INTO documents (study_id, site_id, file_name, file_path, doc_type) VALUES (?, ?, ?, ?, ?)')
     .run(params.studyId, params.siteId, params.fileName, params.filePath, params.docType);
   return Number(result.lastInsertRowid);
 }
@@ -164,9 +160,7 @@ export function markDocumentCompleted(docId: number, tmfPath: string) {
 }
 
 export function updateSiteCdaStatus(siteId: number, status: string) {
-  getDb()
-    .prepare('UPDATE sites SET cda_status = ? WHERE id = ?')
-    .run(status, siteId);
+  getDb().prepare('UPDATE sites SET cda_status = ? WHERE id = ?').run(status, siteId);
 }
 
 export function updateSiteModule2Status(siteId: number, status: string) {

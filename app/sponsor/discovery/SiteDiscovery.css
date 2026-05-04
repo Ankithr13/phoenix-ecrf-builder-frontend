@@ -1,0 +1,189 @@
+/* SiteDiscovery.css */
+
+.context-banner {
+    background-color: var(--status-ready-bg);
+    color: var(--status-ready);
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--status-ready);
+}
+
+.mt-16 {
+    margin-top: 16px;
+}
+
+.discovery-search-bar {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-lg);
+    padding: 16px 24px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-subtle);
+    transition: all 0.2s ease;
+}
+
+.discovery-search-bar:focus-within {
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--text-primary);
+}
+
+.search-icon {
+    color: var(--text-tertiary);
+    margin-right: 16px;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.results-count {
+    margin-bottom: 24px;
+}
+
+.doctor-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+    gap: 24px;
+}
+
+.doctor-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+.doctor-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.doctor-name {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.doctor-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.doctor-meta .mono {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.patient-volume {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.volume-number {
+    font-family: var(--font-mono);
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.volume-label {
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+}
+
+.pricing-section {
+    flex: 1;
+    margin-bottom: 32px;
+}
+
+.subsection-title {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+}
+
+.pricing-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pricing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: var(--bg-subtle);
+    border-radius: var(--radius-md);
+}
+
+.procedure-name {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.procedure-cost {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.doctor-card-footer {
+    margin-top: auto;
+}
+
+.btn-full.action {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-full.action:hover {
+    background-color: var(--text-primary);
+    color: var(--text-inverse);
+}
+
+.btn-full.disabled {
+    background-color: var(--bg-subtle);
+    color: var(--text-tertiary);
+    border: 1px solid var(--border-light);
+    cursor: not-allowed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
