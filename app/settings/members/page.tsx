@@ -9,9 +9,14 @@ import { getRoleLabel, type OrgType, type OrgRole } from '@/lib/permissions';
 import './Members.css';
 
 export default function MembersPage() {
-  const { organization, membership, membershipList, invitationList } = useOrganization({
-    membershipList: { pageSize: 50, initialPage: 1 },
-    invitationList: { pageSize: 50, initialPage: 1, status: 'pending' },
+  const {
+    organization,
+    membership,
+    memberships: membershipList,
+    invitations: invitationList,
+  } = useOrganization({
+    memberships: { pageSize: 50, initialPage: 1 },
+    invitations: { pageSize: 50, initialPage: 1, status: 'pending' },
   });
   const { role, orgType, permissions } = useAppRole();
   const router = useRouter();
