@@ -1,11 +1,19 @@
 'use client';
 
 import { Suspense, useEffect, useState } from 'react';
-import { useAuth, useSignUp } from '@clerk/nextjs';
+import { useAuth, useSignUp, useOrganizationList } from '@clerk/nextjs';
 import { useRouter, useSearchParams } from 'next/navigation';
+import Image from 'next/image';
 import Link from 'next/link';
-import { Activity } from 'lucide-react';
+import { FlaskConical, Building2 } from 'lucide-react';
 import './SignUp.css';
+
+type OrgType = 'sponsor' | 'site';
+
+const ORG_ROUTES: Record<OrgType, string> = {
+  sponsor: '/dashboard',
+  site: '/site/tasks',
+};
 
 function GoogleIcon() {
   return (
@@ -31,27 +39,29 @@ function GoogleIcon() {
 }
 
 function SignUpContent() {
-  const { isLoaded, signUp, setActive } = useSignUp();
+  const { isLoaded, signUp, setActive: setActiveSession } = useSignUp();
+  const { createOrganization, setActive: setActiveOrg, isLoaded: orgListLoaded } = useOrganizationList();
   const { isSignedIn } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const ticket = searchParams.get('__clerk_ticket');
 
-  const [step, setStep] = useState<'form' | 'invite' | 'verify'>(ticket ? 'invite' : 'form');
+  const [step, setStep] = useState<'form' | 'invite' | 'verify' | 'setup'>(ticket ? 'invite' : 'form');
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [code, setCode] = useState('');
+  const [orgName, setOrgName] = useState('');
+  const [orgType, setOrgType] = useState<OrgType | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (isSignedIn) router.replace('/login');
-  }, [isSignedIn, router]);
+    if (isSignedIn && step === 'form') router.replace('/login');
+  }, [isSignedIn, step, router]);
 
-  // google OAuth
   const handleOAuth = async () => {
     if (!isLoaded || loading) return;
     setLoading(true);
@@ -69,7 +79,6 @@ function SignUpContent() {
     }
   };
 
-  // regular sign-up
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isLoaded) return;
@@ -87,38 +96,23 @@ function SignUpContent() {
     }
   };
 
-  // accepting invitation
   const handleInviteSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isLoaded || !ticket || loading) return;
     setError('');
     setLoading(true);
     try {
-      // collect and ticket
-      const result = await signUp.create({
-        strategy: 'ticket',
-        ticket,
-        firstName,
-        lastName,
-        password,
-      });
+      const result = await signUp.create({ strategy: 'ticket', ticket, firstName, lastName, password });
 
       if (result.status === 'complete') {
-        await setActive({
-          session: result.createdSessionId,
-          beforeEmit: () => router.push('/login'),
-        });
+        await setActiveSession({ session: result.createdSessionId, beforeEmit: () => router.push('/login') });
         return;
       }
 
-      // if missing requirement
       if (result.status === 'missing_requirements') {
         const updated = await signUp.update({ firstName, lastName, password });
         if (updated.status === 'complete') {
-          await setActive({
-            session: updated.createdSessionId,
-            beforeEmit: () => router.push('/login'),
-          });
+          await setActiveSession({ session: updated.createdSessionId, beforeEmit: () => router.push('/login') });
         }
       }
     } catch (err: unknown) {
@@ -129,7 +123,6 @@ function SignUpContent() {
     }
   };
 
-  // email verification
   const handleVerify = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isLoaded) return;
@@ -138,10 +131,8 @@ function SignUpContent() {
     try {
       const result = await signUp.attemptEmailAddressVerification({ code });
       if (result.status === 'complete') {
-        await setActive({
-          session: result.createdSessionId,
-          beforeEmit: () => router.push('/login'),
-        });
+        await setActiveSession({ session: result.createdSessionId });
+        setStep('setup');
       }
     } catch (err: unknown) {
       const clerkErr = err as { errors?: { message: string }[] };
@@ -151,18 +142,46 @@ function SignUpContent() {
     }
   };
 
+  const handleSetup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!orgListLoaded || !orgType || !orgName.trim() || loading) return;
+    setLoading(true);
+    setError('');
+    try {
+      const org = await createOrganization({ name: orgName.trim() });
+      await setActiveOrg({ organization: org.id });
+      const res = await fetch('/api/org/setup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: orgType }),
+      });
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error ?? 'Failed to configure organization.');
+      }
+      window.location.href = ORG_ROUTES[orgType];
+    } catch (err: unknown) {
+      const clerkErr = err as { errors?: { message: string }[] };
+      setError(
+        clerkErr.errors?.[0]?.message ?? (err instanceof Error ? err.message : 'Failed to create organization.')
+      );
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="auth-container">
       <div className="auth-card animate-fade-in">
         <div className="auth-header">
-          <div className="logo-icon-wrapper">
-            <Activity size={28} color="var(--status-active)" strokeWidth={1.5} />
+          <div className="logo-wrapper">
+            <Image src="/logo.png" alt="Phoenix" width={52} height={52} />
           </div>
           <h1>Phoenix Platform</h1>
           <p className="auth-subtitle">
             {step === 'form' && 'Create your account to get started.'}
             {step === 'invite' && "You've been invited — set up your account."}
             {step === 'verify' && 'Check your email for a verification code.'}
+            {step === 'setup' && 'One last step — set up your organization.'}
           </p>
         </div>
 
@@ -334,9 +353,65 @@ function SignUpContent() {
           </form>
         )}
 
+        {/* org setup */}
+        {step === 'setup' && (
+          <form className="auth-form" onSubmit={handleSetup}>
+            <div className="form-field">
+              <label htmlFor="orgName">Organization name</label>
+              <input
+                id="orgName"
+                className="form-input"
+                type="text"
+                placeholder="e.g. Novartis Clinical Ops"
+                value={orgName}
+                onChange={(e) => setOrgName(e.target.value)}
+                required
+                disabled={loading}
+                autoFocus
+              />
+            </div>
+
+            <div className="type-field">
+              <span className="type-label">Account type</span>
+              <div className="type-options">
+                <button
+                  type="button"
+                  className={`type-option${orgType === 'sponsor' ? ' selected' : ''}`}
+                  onClick={() => setOrgType('sponsor')}
+                  disabled={loading}
+                >
+                  <FlaskConical size={22} strokeWidth={1.5} />
+                  <strong>Sponsor</strong>
+                  <small>Research sponsor managing clinical sites</small>
+                </button>
+                <button
+                  type="button"
+                  className={`type-option${orgType === 'site' ? ' selected' : ''}`}
+                  onClick={() => setOrgType('site')}
+                  disabled={loading}
+                >
+                  <Building2 size={22} strokeWidth={1.5} />
+                  <strong>Clinical Site</strong>
+                  <small>Hospital or clinic participating in studies</small>
+                </button>
+              </div>
+            </div>
+
+            {error && <p className="auth-error">{error}</p>}
+
+            <button
+              className="submit-btn"
+              type="submit"
+              disabled={loading || !orgListLoaded || !orgName.trim() || !orgType}
+            >
+              {loading ? 'Setting up…' : !orgListLoaded ? 'Loading…' : 'Continue to Dashboard'}
+            </button>
+          </form>
+        )}
+
         {step !== 'invite' && (
           <p className="auth-footer">
-            Already have an account? <Link href="/sign-in">Sign in →</Link>
+            Already have an account? <Link href="/">Sign in →</Link>
           </p>
         )}
       </div>

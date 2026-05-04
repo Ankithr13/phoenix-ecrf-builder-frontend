@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useOrganization } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
-import { UserPlus, Trash2, Settings, Shield, Clock } from 'lucide-react';
+import { UserPlus, Trash2, Shield, Clock } from 'lucide-react';
 import { useAppRole } from '@/lib/useAppRole';
 import { getRoleLabel, type OrgType, type OrgRole } from '@/lib/permissions';
 import DashboardLayout from '../components/dashboardlayout';
@@ -269,7 +269,7 @@ export default function AdminPage() {
                         disabled={isMe}
                         title={isMe ? 'Cannot remove yourself' : 'Remove member'}
                       >
-                        <Settings size={14} />
+                        <Trash2 size={14} />
                       </button>
                     </div>
                   );

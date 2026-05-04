@@ -10,7 +10,7 @@ type OrgType = 'sponsor' | 'site';
 
 const ORG_ROUTES: Record<OrgType, string> = {
   sponsor: '/dashboard',
-  site: '/dashboard',
+  site: '/site/tasks',
 };
 
 function orgRoute(type: unknown): string {

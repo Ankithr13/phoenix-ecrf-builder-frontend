@@ -46,9 +46,11 @@ export default function MatchReportPage() {
 
   const handleDelete = (id: number) => {
     if (confirm('Delete this site from consideration? It will not appear in future reports.')) {
-      const newDeleted = [...deletedIds, id];
-      setDeletedIds(newDeleted);
-      localStorage.setItem('deletedSites', JSON.stringify(newDeleted));
+      if (confirm('Are you sure? This cannot be undone.')) {
+        const newDeleted = [...deletedIds, id];
+        setDeletedIds(newDeleted);
+        localStorage.setItem('deletedSites', JSON.stringify(newDeleted));
+      }
     }
   };
 

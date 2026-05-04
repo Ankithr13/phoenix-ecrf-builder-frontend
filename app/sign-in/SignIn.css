@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg-primary);
+  background-color: #FFECDA;
   padding: 24px;
 }
 
@@ -13,7 +13,7 @@
   width: 100%;
   max-width: 480px;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-light);
+  border: 1px solid #FFD8B4;
   border-radius: var(--radius-lg);
   padding: 48px 40px;
   box-shadow: var(--shadow-card);

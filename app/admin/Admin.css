@@ -15,7 +15,7 @@
 }
 
 .admin-breadcrumb {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -28,7 +28,7 @@
 }
 
 .org-type-chip {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -68,15 +68,15 @@
 }
 
 .stat-value {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 2rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-primary);
   line-height: 1;
 }
 
 .stat-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -220,7 +220,7 @@
   grid-template-columns: 1fr auto auto;
   gap: 12px;
   padding: 6px 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -261,7 +261,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 600;
   flex-shrink: 0;
@@ -289,7 +289,7 @@
 }
 
 .you-tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6rem;
   color: var(--text-tertiary);
   background-color: var(--bg-subtle);
@@ -307,8 +307,8 @@
 }
 
 .pending-label {
-  color: var(--status-invited);
-  font-family: var(--font-mono);
+  color: var(--status-active);
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -327,7 +327,7 @@
 }
 
 .role-pill {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   color: var(--text-secondary);
   padding: 3px 8px;
@@ -371,7 +371,7 @@
 
 .placeholder-badge {
   display: inline-block;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -386,7 +386,7 @@
   padding: 20px 12px;
   font-size: 0.825rem;
   color: var(--text-tertiary);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 .activity-empty {
@@ -428,7 +428,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.65rem;
   font-weight: 600;
   flex-shrink: 0;
@@ -454,7 +454,7 @@
 }
 
 .activity-time {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   color: var(--text-tertiary);
 }

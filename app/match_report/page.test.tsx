@@ -39,9 +39,11 @@ describe('MatchReportPage', () => {
       .getAllByRole('button')
       .filter((btn) => btn.querySelector('svg')?.parentElement?.innerHTML.includes('trash'));
     fireEvent.click(deleteButtons[0]);
-    expect(window.confirm).toHaveBeenCalledWith(
+    expect(window.confirm).toHaveBeenNthCalledWith(
+      1,
       'Delete this site from consideration? It will not appear in future reports.'
     );
+    expect(window.confirm).toHaveBeenNthCalledWith(2, 'Are you sure? This cannot be undone.');
     expect(screen.queryByText('Mayo Clinic')).not.toBeInTheDocument();
     const saved = JSON.parse(localStorage.getItem('deletedSites') || '[]');
     expect(saved).toContain(1);
