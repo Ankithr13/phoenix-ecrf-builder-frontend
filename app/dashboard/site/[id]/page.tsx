@@ -22,12 +22,14 @@ export default function SiteProfilePage() {
   const params = useParams();
   const router = useRouter();
 
-  // Cleanly handle params.id
   const siteId = typeof params.id === 'string' ? params.id : '1';
 
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [invitationStep, setInvitationStep] = useState<'view' | 'sent'>('view');
   const [hasQuestionnaire, setHasQuestionnaire] = useState(false);
+
+  // CDA status from DB (DocuSign integration)
+  const [cdaStatus, setCdaStatus] = useState<string>('pending');
 
   const phoenixOrange = '#FB923C';
   const phoenixBlack = '#111827';
@@ -62,6 +64,23 @@ export default function SiteProfilePage() {
   };
 
   const site = siteDatabase[siteId] || siteDatabase['1'];
+
+  // Fetch real CDA/module status from DB (DocuSign integration)
+  useEffect(() => {
+    async function fetchSiteStatus() {
+      try {
+        const res = await fetch(`/api/docusign/site/${siteId}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.site) {
+          setCdaStatus(data.site.cda_status || 'pending');
+        }
+      } catch {
+        /* fall back to defaults */
+      }
+    }
+    fetchSiteStatus();
+  }, [siteId]);
 
   useEffect(() => {
     const savedBookmarks = JSON.parse(localStorage.getItem('bookmarkedSites') || '[]');
@@ -189,15 +208,40 @@ export default function SiteProfilePage() {
 
         {/* SIDEBAR ACTIONS */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          {/* CDA Card with DocuSign status */}
           <div style={featuredActionCard}>
             <div>
               <div style={cardHeader}>
                 <FileSignature size={16} color={phoenixOrange} /> CDA Agreement
               </div>
-              <p style={cardBody}>Sign confidentiality agreements for this trial.</p>
+              <p style={cardBody}>
+                {cdaStatus === 'completed'
+                  ? 'CDA fully executed. Protocol access granted.'
+                  : cdaStatus === 'sent'
+                  ? 'CDA sent for signature — awaiting PI response.'
+                  : 'Sign confidentiality agreements for this trial.'}
+              </p>
+              {cdaStatus !== 'pending' && (
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '4px 12px',
+                    borderRadius: '20px',
+                    fontSize: '12px',
+                    fontWeight: '700',
+                    marginBottom: '12px',
+                    backgroundColor: cdaStatus === 'completed' ? '#D1FAE5' : '#DBEAFE',
+                    color: cdaStatus === 'completed' ? '#065F46' : '#1E40AF',
+                  }}
+                >
+                  {cdaStatus === 'completed' ? '✅ Signed' : '📨 Sent'}
+                </div>
+              )}
             </div>
             <button style={orangeSubmitBtn} onClick={() => router.push(`/dashboard/site/${siteId}/cda`)}>
-              Review & Sign
+              {cdaStatus === 'completed' ? 'View Signed CDA' : cdaStatus === 'sent' ? 'Check Status' : 'Review & Sign'}
             </button>
           </div>
 

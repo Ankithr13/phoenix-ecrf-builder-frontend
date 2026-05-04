@@ -21,7 +21,12 @@
     "node-fetch": "^3.3.2",
     "pdf2json": "^4.0.2",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "better-sqlite3": "^12.8.0",
+    "docusign-esign": "^8.7.0",
+    "dotenv": "^17.4.0",
+    "multer": "^2.1.1",
+    "pdfjs-dist": "^4.0.0"
   },
   "devDependencies": {
     "@eslint/compat": "^1.4.0",
@@ -50,7 +55,10 @@
     "prettier": "^3.6.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.46.0"
+    "typescript-eslint": "^8.46.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/docusign-esign": "^5.19.9",
+    "@types/multer": "^2.1.0"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [

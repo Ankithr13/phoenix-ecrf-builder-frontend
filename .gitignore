@@ -40,3 +40,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+private.key
+demo.db
+tmf/
+uploads/
+
+# Local SQLite DB
+phoenix.db
+phoenix.db-shm
+phoenix.db-wal
+demo.db
