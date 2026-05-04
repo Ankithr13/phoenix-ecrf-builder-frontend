@@ -16,7 +16,7 @@ export default function MembersPage() {
     invitations: invitationList,
   } = useOrganization({
     memberships: { pageSize: 50, initialPage: 1 },
-    invitations: { pageSize: 50, initialPage: 1, status: 'pending' },
+    invitations: { pageSize: 50, initialPage: 1, status: ['pending'] },
   });
   const { role, orgType, permissions } = useAppRole();
   const router = useRouter();
@@ -46,7 +46,6 @@ export default function MembersPage() {
       await organization.inviteMember({
         emailAddress: inviteEmail.trim(),
         role: inviteRole,
-        redirectUrl: `${window.location.origin}/sign-up`,
       });
       setInviteSuccess(`Invitation sent to ${inviteEmail.trim()}.`);
       setInviteEmail('');

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useAuth, useSignUp } from '@clerk/nextjs';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -30,7 +30,7 @@ function GoogleIcon() {
   );
 }
 
-export default function SignUp() {
+function SignUpContent() {
   const { isLoaded, signUp, setActive } = useSignUp();
   const { isSignedIn } = useAuth();
   const router = useRouter();
@@ -341,5 +341,13 @@ export default function SignUp() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function SignUp() {
+  return (
+    <Suspense>
+      <SignUpContent />
+    </Suspense>
   );
 }

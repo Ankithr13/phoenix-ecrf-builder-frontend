@@ -1,17 +1,16 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
-import { useUser, useClerk } from '@clerk/nextjs';
+import { useUser } from '@clerk/nextjs';
 import { useAppRole } from '@/lib/useAppRole';
 import { ROLE_LABELS } from '@/lib/permissions';
-import { LogOut, Activity, BriefcaseMedical, LayoutDashboard, Search, Users } from 'lucide-react';
+import { Activity, BriefcaseMedical, LayoutDashboard, Search, Users } from 'lucide-react';
 import './AppLayout.css';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { user } = useUser();
-  const { signOut } = useClerk();
   const { role, orgName, permissions } = useAppRole();
 
   const noLayoutRoutes = ['/login', '/', '/sign-in', '/sign-up', '/sso-callback', '/onboarding'];
@@ -28,8 +27,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const avatarInitials = user?.firstName ? `${user.firstName[0]}${user.lastName?.[0] ?? ''}`.toUpperCase() : '??';
   const roleLabel = role ? ROLE_LABELS[role] : isSponsor ? 'Sponsor' : 'Site';
   const canManage = role ? permissions.canManageMembers(role) : false;
-
-  const handleSignOut = () => signOut(() => router.push('/sign-in'));
 
   return (
     <div className="app-container">
@@ -112,10 +109,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <span className="user-name">{displayName}</span>
               <span className="user-role">{roleLabel}</span>
             </div>
-          </button>
-          <button className="nav-item sign-out-btn" onClick={handleSignOut}>
-            <LogOut size={16} />
-            <span>Sign out</span>
           </button>
         </div>
       </aside>

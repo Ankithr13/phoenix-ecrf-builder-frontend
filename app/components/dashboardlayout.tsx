@@ -3,14 +3,11 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useOrganization, useClerk } from '@clerk/nextjs';
-import { useRouter } from 'next/navigation';
+import { useOrganization } from '@clerk/nextjs';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode; role?: string }) {
   const pathname = usePathname();
   const { membership } = useOrganization();
-  const { signOut } = useClerk();
-  const router = useRouter();
   const isAdmin = membership?.role === 'org:admin';
 
   return (
@@ -42,25 +39,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <NavLink href="/dashboard/trials" label="My Trials" active={pathname === '/dashboard/trials'} />
           {isAdmin && <NavLink href="/admin" label="Admin Panel" active={pathname.startsWith('/admin')} />}
         </nav>
-
-        <div style={{ marginTop: 'auto', paddingTop: '40px' }}>
-          <button
-            onClick={() => signOut(() => router.push('/'))}
-            style={{
-              width: '100%',
-              padding: '12px 16px',
-              borderRadius: '12px',
-              border: '1px solid #E5E7EB',
-              background: 'white',
-              cursor: 'pointer',
-              fontWeight: '700',
-              color: '#6B7280',
-              fontSize: '14px',
-            }}
-          >
-            Sign Out
-          </button>
-        </div>
       </aside>
 
       {/* Main Content Area */}
