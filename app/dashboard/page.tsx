@@ -190,7 +190,7 @@ const topActionBtn = {
   gap: '8px',
   padding: '14px 24px',
   borderRadius: '14px',
-  fontWeight: '800',
+  fontWeight: '750',
   border: 'none',
   cursor: 'pointer',
 };

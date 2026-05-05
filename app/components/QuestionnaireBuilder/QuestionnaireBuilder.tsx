@@ -291,7 +291,7 @@ const sectionBadge: React.CSSProperties = {
   border: '1px solid #FFEDD5',
   borderRadius: '20px',
   fontSize: '11px',
-  fontWeight: '800',
+  fontWeight: '750',
   padding: '2px 10px',
   minWidth: '28px',
   textAlign: 'center',
@@ -303,11 +303,11 @@ const questionCard: React.CSSProperties = {
   padding: '16px',
 };
 const qNumber: React.CSSProperties = {
-  backgroundColor: '#FFBF65',
+  backgroundColor: '#FB923C',
   color: 'black',
   borderRadius: '6px',
   fontSize: '11px',
-  fontWeight: '800',
+  fontWeight: '750',
   padding: '3px 8px',
   flexShrink: 0,
 };
@@ -341,7 +341,7 @@ const addQuestionBtn: React.CSSProperties = {
 const labelStyle: React.CSSProperties = {
   display: 'block',
   fontSize: '11px',
-  fontWeight: '800',
+  fontWeight: '750',
   color: '#6B7280',
   textTransform: 'uppercase',
   marginBottom: '6px',

@@ -118,7 +118,7 @@ export default function QuestionnairePage() {
 
       {/* ── Page header ── */}
       <header style={{ marginBottom: '32px' }}>
-        <h2 style={{ fontSize: '28px', fontWeight: '800', margin: 0 }}>Site Feasibility Questionnaire</h2>
+        <h2 style={{ fontSize: '28px', fontWeight: '750', margin: 0 }}>Site Feasibility Questionnaire</h2>
         <p style={{ color: '#6B7280', marginTop: '6px' }}>
           Upload a protocol to auto-generate a questionnaire, then review and customise it.
         </p>
@@ -202,7 +202,7 @@ function StepIndicator({ current, onNavigate }: { current: Step; onNavigate: (s:
                 gap: '8px',
                 padding: '10px 18px',
                 borderRadius: '10px',
-                border: isActive ? '2px solid #FFBF65' : '2px solid transparent',
+                border: isActive ? '2px solid #FB923C' : '2px solid transparent',
                 backgroundColor: isActive ? '#FFF7ED' : isCompleted ? '#F9FAFB' : '#F3F4F6',
                 color: isActive ? '#92400E' : isCompleted ? '#374151' : '#9CA3AF',
                 fontWeight: isActive ? '800' : '600',
@@ -216,13 +216,13 @@ function StepIndicator({ current, onNavigate }: { current: Step; onNavigate: (s:
                   width: '22px',
                   height: '22px',
                   borderRadius: '50%',
-                  backgroundColor: isActive ? '#FFBF65' : isCompleted ? '#10B981' : '#E5E7EB',
+                  backgroundColor: isActive ? '#FB923C' : isCompleted ? '#10B981' : '#E5E7EB',
                   color: isActive || isCompleted ? 'white' : '#9CA3AF',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontSize: '11px',
-                  fontWeight: '800',
+                  fontWeight: '750',
                   flexShrink: 0,
                 }}
               >
@@ -260,7 +260,7 @@ function UploadStep({
           backgroundColor: '#FFFFFF',
           padding: '40px 32px',
           borderRadius: '20px',
-          border: '2px dashed #FFBF65',
+          border: '2px dashed #FB923C',
           textAlign: 'center',
           marginBottom: '20px',
         }}
@@ -277,7 +277,7 @@ function UploadStep({
             margin: '0 auto 20px',
           }}
         >
-          <Upload size={30} color="#FFBF65" />
+          <Upload size={30} color="#FB923C" />
         </div>
 
         <h3 style={{ fontSize: '20px', fontWeight: '700', marginBottom: '8px' }}>Upload Study Protocol</h3>
@@ -290,7 +290,7 @@ function UploadStep({
           style={{
             display: 'inline-block',
             padding: '12px 28px',
-            backgroundColor: file ? '#F9FAFB' : '#FFBF65',
+            backgroundColor: file ? '#F9FAFB' : '#FB923C',
             border: file ? '1px solid #E5E7EB' : 'none',
             color: file ? '#374151' : 'black',
             borderRadius: '10px',
@@ -342,11 +342,11 @@ function UploadStep({
         disabled={!file || isUploading}
         style={{
           width: '100%',
-          backgroundColor: !file || isUploading ? '#E5E7EB' : '#FFBF65',
+          backgroundColor: !file || isUploading ? '#E5E7EB' : '#FB923C',
           color: !file || isUploading ? '#9CA3AF' : 'black',
           padding: '16px',
           borderRadius: '12px',
-          fontWeight: '800',
+          fontWeight: '750',
           border: 'none',
           cursor: !file || isUploading ? 'not-allowed' : 'pointer',
           display: 'flex',
@@ -444,7 +444,7 @@ function BuildStep({
         }}
       >
         <div>
-          <h3 style={{ fontSize: '20px', fontWeight: '800', margin: 0 }}>Edit Questions</h3>
+          <h3 style={{ fontSize: '20px', fontWeight: '750', margin: 0 }}>Edit Questions</h3>
           <p style={{ fontSize: '13px', color: '#6B7280', marginTop: '4px' }}>
             Add, remove, or reorder questions across sections.
           </p>
@@ -529,7 +529,7 @@ const backBtnStyle: React.CSSProperties = {
 };
 
 const primaryBtnStyle: React.CSSProperties = {
-  backgroundColor: '#FFBF65',
+  backgroundColor: '#FB923C',
   color: 'black',
   padding: '12px 22px',
   borderRadius: '10px',

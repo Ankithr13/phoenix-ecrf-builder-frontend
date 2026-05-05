@@ -8,6 +8,14 @@ import fetch from 'node-fetch';
 
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 
+interface OpenRouterResponse {
+  choices: Array<{
+    message: {
+      content: string;
+    };
+  }>;
+}
+
 // Extract text from PDF using pdf2json
 async function extractTextFromPDF(filePath: string): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -469,7 +477,7 @@ Return ONLY the JSON object, no extra text.
     return { error: 'LLM request failed', status: res.status, text: await res.text() };
   }
 
-  const result = await res.json();
+  const result = (await res.json()) as OpenRouterResponse;
 
   if (
     typeof result === 'object' &&
