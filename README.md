@@ -1,10 +1,33 @@
-This is a template for Spark! DS 519 projects. It has pre-configured eslint.config.mjs - ([`ESLint`](https://eslint.org/)) and .prettierrc - ([`Prettier`](https://prettier.io/)) to reflect industry standard development guidelines.
+# Phoenix Engage Clinical
 
-## Setting Up Your Developer Experience
+## Project Goals
 
-To get the most out of ESLint and Prettier, It is recommended to make the changes to you IDE:
+Phoenix Engage Clinical is an automated clinical trial site matching service that parses study requirements and sponsor necessities to provide accurate matches between sponsor trials and host sites. This project aims to expedite all facets of this process to eliminate wasted time and unnecessary costs for sponsors looking to conduct their trials.
 
-#### Add this code to your _.vscode/settings.json_
+---
+
+## Structure
+
+This semester, we focused our efforts on the sponsor side of the software. Through our current progress, sponsors can log in and verify their status as a sponsor through authentication before being met with the clinical dashboard. The dashboard features a summarized view of all sponsor trials with options to create new studies, view existing trial details, and track site matching progress.
+
+The sponsor workflow we implemented includes:
+
+- User authentication via Clerk (sponsor role verification)
+- Create a new study with protocol criteria
+- AI-powered protocol upload that generates structured feasibility questionnaires
+- Site matching using three integrated APIs (NPI Registry, CMS Pricing, ClinicalTrials.gov)
+- View ranked site recommendations with experience scores and cost estimates
+- Site profile pages with CDA document upload and DocuSign integration
+
+---
+
+## How to Run
+
+All finished code from this semester is stored in the `dev` branch of the repository. To run the current project, follow these steps:
+
+1. Clone the repository onto your machine.
+
+2. Download the ESLint and Prettier extensions. Copy this code into `.vscode/settings.json`:
 
 ```json
 {
@@ -18,115 +41,299 @@ To get the most out of ESLint and Prettier, It is recommended to make the change
 }
 ```
 
-#### Download these VSCode extensions:
+3. Once in the root of the repository, run `npm install`.
 
-- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-- [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+4. Add the following to your `.env.local` file:
+   - `DOCUSIGN_INTEGRATION_KEY`
+   - `DOCUSIGN_USER_ID`
+   - `DOCUSIGN_ACCOUNT_ID`
+   - `DOCUSIGN_PRIVATE_KEY`
 
-## Getting Started
+5. Configure `.env.local` with Clerk variables as described in the [Authentication](#feature-authentication--role-based-access-sign-in-sign-up-admin) section below.
 
-This template uses Next.js. If you havent used Next before or need more information, take a look here:
+6. Add `OPENROUTER_API_KEY` to the `.env.local` file.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+7. Run `npm run dev` to access the development environment. Once the server starts, you will be given a `localhost:3000` link. Paste that link into your browser to view the application and begin making edits.
 
-To run the development server:
+---
 
-```bash
-npm run dev
+## Known Bugs and Errors
+
+### Supabase Integration
+
+No database integration exists. All data is stored in `localStorage` (client-side) or held in memory only. This means:
+
+- Generated questionnaires are stored in `localStorage`
+- Site matching results are not persisted across sessions
+- Uploaded documents are not tracked in a database
+- No audit trail of sponsor actions
+
+We only have user authentication/user information stored via Clerk. Hence, the future team must set up Supabase/Convex to store:
+
+| Entity | Table Name | Key Fields |
+|--------|------------|------------|
+| Protocols | `protocols` | `id`, `study_title`, `sponsor`, `phase`, `indication`, `inclusion_criteria`, `exclusion_criteria`, `uploaded_file_url`, `created_at` |
+| Questionnaires | `questionnaires` | `id`, `protocol_id`, `sections` (JSONB), `questions` (JSONB), `llm_response_raw` (JSONB) |
+| Site Matches | `site_matches` | `id`, `protocol_id`, `site_npi`, `site_name`, `total_trials`, `indication_match_rate`, `completion_rate`, `cost_per_patient`, `match_score` |
+| Documents | `documents` | `id`, `protocol_id`, `site_id`, `file_name`, `file_url`, `doc_type` (protocol/CDA/contract/budget), `envelope_id`, `status` (pending/sent/completed), `signed_file_url` |
+| Sponsor Decisions | `sponsor_selections` | `id`, `protocol_id`, `selected_site_npi`, `selection_date`, `status` (bookmarked/rejected/accepted), `notes` |
+
+### Protocol Upload and AI Questionnaire Generation
+
+The LLM prompt successfully extracts only information present in the protocol (reducing hallucinations compared to open-ended generation). However, the prompt is long (~8KB) and the LLM call takes 30 seconds per upload. In rare cases, the model still hallucinates fields not present in the protocol. The model also only takes in about 20 pages of the protocol, so there is still room to make the LLM calls more efficient.
+
+**Potential improvements:**
+
+- Reduce prompt length by moving the 8-section question template to a separate JSON schema file
+- Use `response_format: { type: 'json_schema' }` with a strict schema definition (currently using `json_object`)
+- Implement caching: if the same protocol (hash) is uploaded twice, return cached result without calling LLM
+- Consider fine-tuning a smaller model for faster inference
+
+### CMS Geographic Cost Adjustment
+
+We use a state-level mapping (e.g., `CA → 1.18`) instead of an exact zip-to-locality mapping. This means all sites in California get the same cost adjustment, even though Northern and Southern California have different locality codes. Future implementation may need a proper zip-to-locality database.
+
+Currently, we calculate a single average cost per patient using only the office visit procedure (CPT 99213) as a proxy. Without per-procedure pricing, we might recommend a site that's cheap for office visits but expensive for the actual treatments needed.
+
+```
+National Base Cost (office visit) = 2.11 RVU × $33.4009 = $70.47
+Local Cost = $70.47 × avg_gpci (e.g., 0.977 for SF) = $68.85
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the result. Do not use Microsoft Edge 🤮
+This is **NOT** per-procedure pricing. We assume every patient visit costs the same regardless of what procedures are performed (chemotherapy infusion, IV therapy, lab work, etc.). This is a simplification that works for high-level site comparison but lacks precision.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To get accurate costs, we need to calculate for each procedure code in the protocol:
 
-## Testing Your Application
+```
+Final Cost per Procedure = (Procedure RVU × Conversion Factor) × avg_gpci
+```
 
-This template comes pre-configured with a robust testing setup to help you ensure code quality and maintainability. We use [Jest](https://jestjs.io/) as the testing framework and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for testing React components.
+**A possible solution:**
 
-<details>
-  <summary><strong>Key Testing Features & Configuration</strong></summary>
+1. Download the full PFS dataset (31,116 rows) from CMS: https://pfs.data.cms.gov/dataset/7c7df311-5315-4f38-b9ed-fd62f8bebe11. This contains RVUs for every CPT/HCPCS code.
+2. Store locally as `public/data/pfs_rvu.csv`
+3. Create a lookup function in `/api/cms-pricing`
+4. Update `/api/site-match` to sum costs for all required procedures
 
-#### Integrated Tools
+### ClinicalTrials.gov Site Name Matching
 
-- **Jest:** A delightful JavaScript Testing Framework with a focus on simplicity. It works out of the box for most Next.js projects.
-- **React Testing Library (RTL):** Provides light-weight utility functions on top of `react-dom` and `react-dom/test-utils`, in a way that encourages better testing practices. Its primary guiding principle is: _"The more your tests resemble the way your software is used, the more confidence they can give you."_
-- **`@testing-library/jest-dom`:** Custom Jest matchers to extend Jest with useful assertions for DOM states (e.g., `toBeInTheDocument()`, `toHaveClass()`).
+The fuzzy matching (`siteName.toLowerCase().includes(facility.toLowerCase())`) misses many trials because facility names in ClinicalTrials.gov often use abbreviations or different formats. Implementing string similarity scoring could be useful for this issue.
 
-#### Configuration Files
+Examples of this bug:
+- MD Anderson is stored as *The University of Texas MD Anderson Cancer Center* — contains the same keywords but has a length mismatch
+- Dana Farber is stored as *Dana-Farber Cancer Institute* — our search term is missing a hyphen
 
-- **`jest.config.ts`:** The main configuration file for Jest. It defines how Jest discovers and runs your tests, what environment to use (e.g., `jsdom` for browser-like environment), and any transformations needed (e.g., using `ts-node` for TypeScript).
-- **`jest.setup.ts`:** This file is run before each test suite. It's used for global test setup, such as importing `@testing-library/jest-dom` to make its matchers available in all tests, or for setting up global mocks (like the `window.matchMedia` mock included in this template).
+---
 
-#### Test File Location
+## Features
 
-- Tests are co-located with the components or modules they are testing. For example, tests for `MyComponent.tsx` would typically be in a file named `MyComponent.test.tsx` within the same directory. This makes it easy to find and manage tests alongside the code they cover. Our `jest.config.ts` is set up to discover these `*.test.tsx` (and `*.test.ts`) files.
+### User Interface: Design System
 
-</details>
+The design system for Phoenix Engage prioritizes simplicity and organization. No pre-existing styling packages were used, but the design of future pages should mirror some of the current pages in content organization and color styles. The website's primary colors are orange, white, and black, and features are condensed into labeled boxes for simplicity and ease of use. Some notable features include:
 
-<details>
-  <summary><strong>Running Tests</strong></summary>
+- **Agenda:** Organized in boxes that resemble a Kanban board and Notion's primary layout.
+- **Main dashboard:** Places each critical feature into boxes and condenses information so that the user sees the most important information as soon as they open the website (e.g., price-per-patient, critical tasks, and active sites).
 
-You can run your tests using the following npm scripts:
+The use cases for each color in the design are as follows:
 
-- **`npm test`**: Runs all tests once. This is also the command used by the automated pre-commit and pre-push hooks.
-  ```bash
-  npm test
-  ```
-- **`npm run test:watch`**: Runs tests in watch mode. Jest will re-run tests related to changed files, which is very useful during development.
-  ```bash
-  npm run test:watch
-  ```
-- **`npm run test:coverage`**: Runs all tests and generates a code coverage report. This helps you see what percentage of your codebase is covered by tests. The report will be generated in a `coverage/` directory.
-  ```bash
-  npm run test:coverage
-  ```
-  </details>
+| Color | Use |
+|-------|-----|
+| `#FFD8B4` | Backgrounds (e.g., dashboard side menu) |
+| `#FB923C` | Action buttons |
+| `#111827` | Text |
+| `#6B7280` | Sub-text |
 
-<details>
-  <summary><strong>Automated Testing with Husky</strong></summary>
+The next team should generally follow this design system; however, if there are any issues with accessibility or inconsistencies, they should be free to make changes as they see fit, as long as they do not deviate too much from the original design. Additionally, a logo has been provided in the project's Google Drive folder that may be used in future PEC branding and presentations.
 
-To maintain code quality and prevent regressions, this template uses [Husky](https://typicode.github.io/husky/) to manage Git hooks. The following hooks are configured:
+---
 
-- **`pre-commit`**: Before any commit is finalized, this hook runs:
-  1.  `npx lint-staged`: Lints and formats staged files (`*.{js,jsx,ts,tsx}`) using ESLint and Prettier.
-  2.  `npm test`: Runs the entire test suite.
-      If either linting/formatting fails or any test fails, the commit will be aborted, allowing you to fix the issues before committing.
+### Feature: Protocol Upload and AI Questionnaire Generation
+`/api/upload_protocol`
 
-- **`pre-push`**: Before any push to a remote repository, this hook runs:
-  1.  `npm test`: Runs the entire test suite.
-      If any test fails, the push will be aborted.
+Using an LLM allows for dynamic questionnaire generation from any protocol. There is no longer a need to manually write and hardcode questions.
 
-This ensures that your codebase remains well-formatted, lint-free, and that all tests are passing before changes are shared or integrated.
+**What it does:**
 
-</details>
+- Accepts PDF or DOCX files
+- Extracts text using `pdf2json` (for PDFs) and `mammoth` (for DOCX)
+- Sends extracted text to OpenRouter (GPT-4o-mini) to generate a JSON-structured feasibility questionnaire
+- Returns a JSON object containing `protocolSummary` (study title, sponsor, phase, criteria) and `sections` (8 sections with questions covering PI details, patient population, equipment, regulatory, etc.)
 
-<details>
-  <summary><strong>Testing Philosophy</strong></summary>
+**Required environment variables in `.env.local`:**
 
-- **Focus on User Behavior:** Write tests that verify the functionality of your components from a user's perspective. React Testing Library encourages this by providing utilities to query and interact with the DOM in a way similar to how a user would.
-- **Unit & Integration Tests:** Aim for a healthy mix of unit tests (testing individual functions or components in isolation) and integration tests (testing how multiple components work together).
-- **Confidence, Not Coverage Alone:** While code coverage is a useful metric, the primary goal of testing is to give you confidence that your application works as expected. Prioritize tests that cover critical user flows and complex logic.
-- **Readable and Maintainable Tests:** Write clear, concise, and well-structured tests. Like your application code, test code should also be maintainable.
-</details>
+- `OPENROUTER_API_KEY` — API key for OpenRouter (GPT-4o-mini) to generate feasibility questionnaires from study protocols. Example: `sk-or-v1-xxxxx`
 
-## Managing Environment Variables
+---
 
-Properly managing environment variables is crucial for security and for configuring your application differently across various environments (development, testing, production). Next.js has built-in support for environment variables.
+### Feature: NPI Registry Search
+`/api/npi-search`
 
-- **Key File: `.env.local`**: Use this for your local development. It **must** be added to `.gitignore` to protect sensitive information like API keys.
-- **Client-Side Variables**: To expose a variable to the browser, prefix it with `NEXT_PUBLIC_` (e.g., `NEXT_PUBLIC_ANALYTICS_ID`). These are accessible via `process.env.NEXT_PUBLIC_YOUR_VARIABLE`. **Never store secrets in `NEXT_PUBLIC_` variables.**
-- **Server-Side Variables**: Variables without the `NEXT_PUBLIC_` prefix (e.g., `DATABASE_URL`) are only available server-side via `process.env.YOUR_VARIABLE`.
-- **Best Practice: `.env.example`**: Create an `.env.example` file in your project root. This file should list all environment variables your application needs, with placeholder values. It **should be committed to version control** as a template for other developers.
+The NPI API's `taxonomy_description` parameter is a simple text match, not a semantic search, so a facility with "Radiation Oncology" as taxonomy will **NOT** appear when searching "Oncology". This means we need to use oncology-related terms to capture all relevant sites. This could still use some experimentation (we mainly tested oncology trials).
 
-For more comprehensive details, refer to the [official Next.js documentation on environment variables](https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables).
+**What it does:**
 
-## Adding Additional Tech
+- Searches the CMS NPI Registry for organizations (NPI-2) matching a specialty (e.g., Oncology)
+- Uses multiple search terms because the API only matches exact taxonomy descriptions — searching only "Oncology" misses centers labeled "Radiation Oncology" or "Hematology & Oncology"
+- Filters out non-clinical facilities (transportation, home health, pharmacies, nursing homes)
+- Returns site name, address, phone, specialty, and NPI
 
-Most projects will require the use of other technologies. Below are a few guides and recommedations for integrating commonly used software into your Next.js project.
+**Filtering logic:**
 
-- [Next.js Setup w/ Prisma](https://www.dhiwise.com/post/the-ultimate-guide-to-next-js-prisma-setup)
-- [Emotion & Next.js](https://www.dhiwise.com/post/implementing-nextjs-emotions-in-your-project) - Emotion is the default CSS-in JS library for all new Spark! projects. Use Emotion instead of styled-components, as styled-components is not as easily compatible with Server Side Rendering, or Typed CSS variables. Emotion is also more readily compatible with a wide array of component libraries.
-- [Clerk Setup w/ Next.js](https://clerk.com/docs/quickstarts/nextjs) - Clerk will be the default user authentication software for all new Spark! projects. Please reach out to Omar for creating and retrieving API keys for your project. Do NOT use firebase/auth even if your project uses Firestore.
-- ### Component Libraries
-  All new projects will be required to use a [design system](https://www.figma.com/blog/design-systems-101-what-is-a-design-system/) You will receive designs from your DS488 design team which will utilize a design kit. Use the corresponding component library to implement those designs on the front end of your project.
+- Keep only NPI-2 (organizations, not individual providers)
+- Keep only active status (`"A"`)
+- Remove keywords like `TRANSPORTATION`, `HOME HEALTH`, `PHARMACY`
+- Keep keywords like `CANCER`, `HOSPITAL`, `CLINIC`, `RESEARCH`
+
+---
+
+### Feature: CMS Geographic Cost Adjustment
+`/api/cms-pricing`
+
+The CMS Open Data API returns 403/404 errors when accessed programmatically (requires authentication or specific headers). The direct CSV download URL works reliably and the CSV is small (~7KB) and can be cached locally, making lookups faster and more reliable than API calls.
+
+**What it does:**
+
+- Reads a local CSV file (`public/data/gpci.csv`) containing Medicare locality data
+- Returns the average GPCI factor for a given locality code (e.g., `0111205` = San Francisco)
+- Calculates: `Local Cost = National Base Cost × Avg GPCI`
+
+**CSV Structure:**
+
+| Column | Description | Example |
+|--------|-------------|---------|
+| `year` | Calendar year | `2026` |
+| `gpci_work` | Geographic adjustment for physician work | `1.095` |
+| `gpci_pe` | Geographic adjustment for practice expense | `1.410` |
+| `gpci_mp` | Geographic adjustment for malpractice | `0.425` |
+| `locality` | 7-digit Medicare locality code | `0111205` |
+| `loc_description` | Human-readable region name | `SAN FRANCISCO-OAKLAND-BERKELEY` |
+| `mac` | Medicare Administrative Carrier code | `01112` |
+| `mac_description` | Carrier name | `NORTHERN CALIFORNIA` |
+
+**Key terms defined:**
+
+- **GPCI (Geographic Practice Cost Index):** A multiplier that adjusts Medicare payments based on local costs (labor, rent, supplies). Example: San Francisco avg GPCI = 0.977 → costs are ~2.3% lower than national average.
+- **Locality:** A specific geographic area (counties grouped together) that shares the same Medicare payment rates. Example: `0111205` = San Francisco + Oakland + Berkeley area.
+- **RVU (Relative Value Unit):** Measures physician work, practice expense, and malpractice risk for a procedure. Example: Office visit (99213) = 2.11 RVUs.
+- **Conversion Factor:** Dollar value per RVU set annually by CMS. Example: 2026 = $33.4009.
+- **Facility vs Non-Facility:** Facility = hospital setting (lower physician payment because the hospital covers overhead). Non-facility = private practice (higher payment). Example: Non-facility $95.15 vs. Facility $57.45 for a standard office visit.
+
+---
+
+### Feature: Clinical Trials Experience
+`/api/clinical-trials`
+
+**What it does:**
+
+- Queries ClinicalTrials.gov API for studies matching an indication (e.g., `"cancer"`)
+- Extracts facility names, locations, and trial statuses from the `contactsLocationsModule`
+- For a given site name, returns:
+  - `total_trials`: Number of trials at that site
+  - `indication_match_rate`: % of trials that are cancer-related (higher = more relevant experience)
+  - `completion_rate`: % of trials completed vs. active/recruiting
+  - `recruiting_trials`: Current active trials (signal of operational capacity)
+
+---
+
+### Feature: Authentication & Role-Based Access
+`/sign-in`, `/sign-up`, `/admin`
+
+**What it does:**
+
+- Authenticates users through Clerk with email/password or Google OAuth
+- Enforces role separation at login — users select Sponsor or Site during sign-up, which determines their dashboard view
+- Admin role is verified via Clerk organization membership (`org:admin`). Admin users see an additional "Admin Panel" link in the sidebar that is hidden from all other roles
+- The admin panel (`/admin`) provides a management interface only accessible to org admins
+
+**Implementation notes:**
+
+- `ClerkProvider` wraps the entire app in `app/layout.tsx` — removing this will break all authentication
+- Role is stored in Clerk user metadata and checked client-side via `useOrganization()` in `app/components/dashboardlayout.tsx`
+- Middleware (`middleware.ts`) protects all `/dashboard` and `/admin` routes — unauthenticated users are redirected to `/sign-in`
+- Google OAuth requires the Google social connection to be enabled in the Clerk dashboard
+
+> **Known limitation:** Role assignment on sign-up is currently stored as user metadata but not yet enforced server-side on API routes. A malicious user could technically call sponsor-only API endpoints without being a sponsor. Future teams should add server-side role checks to sensitive API routes using Clerk's `auth()` helper.
+
+**Environment Variables:**
+
+All secrets must be added to a `.env.local` file in the project root (never commit this file).
+
+| Variable | Where to find / What to do |
+|----------|---------------------------|
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk Dashboard → API Keys |
+| `CLERK_SECRET_KEY` | Clerk Dashboard → API Keys |
+| `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | Set to `/sign-in` |
+| `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | Set to `/sign-up` |
+| `NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL` | Set to `/dashboard` |
+| `NEXT_PUBLIC_BASE_URL` | Set to `http://localhost:3000` (dev) or your deployed URL |
+
+---
+
+### Feature: CDA Upload and DocuSign eSignature Integration
+`/api/docusign/*`
+
+**What it does:**
+
+- Allows sponsors to upload CDA PDFs for matched clinical sites
+- Stores uploaded CDA files locally in the `uploads/` folder
+- Creates a document record in the local SQLite database
+- Pre-fills PI signer name and email from the site record when available
+- Allows sponsors to add an optional delegate signer
+- Sends the CDA to DocuSign for electronic signature
+- Stores the returned DocuSign envelope ID in the database
+- Updates the site CDA status to `sent`
+- Polls DocuSign for envelope status while waiting for signatures
+- Allows sponsors to download the completed signed PDF
+- Uses the webhook route to save completed signed documents to the local `tmf/` folder
+- Marks the CDA as `completed` after DocuSign reports that the envelope is complete
+
+**Implementation notes:**
+
+- The DocuSign logic is implemented in `app/lib/docusign.ts` using the `docusign-esign` package
+- The integration uses JWT authentication with DocuSign's demo environment
+- Uploaded CDA files are sent as DocuSign envelopes with one or more signers
+- The primary signer is usually the site PI, and an optional delegate signer can be added with a second routing order
+- Signature tabs are currently placed on page 1 using fixed x/y coordinates
+- The CDA frontend workflow lives in `app/dashboard/site/[id]/cda/page.tsx`
+
+**API routes:**
+
+- `/api/docusign/upload`
+- `/api/docusign/send`
+- `/api/docusign/status/[envelopeId]`
+- `/api/docusign/download/[envelopeId]`
+- `/api/docusign/webhook`
+
+**Required environment variables in `.env.local`:**
+
+| Variable | Description |
+|----------|-------------|
+| `DOCUSIGN_INTEGRATION_KEY` | DocuSign app/integration key from the DocuSign developer dashboard |
+| `DOCUSIGN_USER_ID` | DocuSign user GUID used for JWT impersonation |
+| `DOCUSIGN_ACCOUNT_ID` | DocuSign account ID where envelopes are created |
+| `DOCUSIGN_PRIVATE_KEY` | RSA private key for JWT authentication. Store as a PEM string with escaped newlines |
+
+Example:
+
+```env
+DOCUSIGN_INTEGRATION_KEY=your_integration_key
+DOCUSIGN_USER_ID=your_user_id
+DOCUSIGN_ACCOUNT_ID=your_account_id
+DOCUSIGN_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----"
+```
+
+> **Alternative private key setup:** If `DOCUSIGN_PRIVATE_KEY` is not set, the code looks for a `private.key` file in the project root.
+
+**Current limitations:**
+
+The current integration uses DocuSign's demo environment, not production. Local file storage is used for both uploaded and completed documents, so production should move these files to durable cloud storage.
+
+---
+
+## Fall 2026: Next Steps
+
+The next team's work should continue from Modules 4–6 of the Phoenix workflow in the Google Drive folder. The team should focus on developing the interface and functionalities for sites who register with Phoenix Engage. One of the key features that should also be developed in this stage of the project is the budget negotiation feature. Details are included in the Phoenix workflow document of how that should be structured.
+
+To start efficiently, the next team should follow the setup instructions, view the website in its current state, and use the Phoenix workflow diagram to plan out the next features. Model the site-side interface off of the sponsor interface, adjusting its structure to include key features for sites.
+
+Because this project will be picked up by another team next semester, the website has not been deployed. Deployment will be handled by the incoming team once the clinical trial site functionalities have been implemented.

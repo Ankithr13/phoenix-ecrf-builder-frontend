@@ -52,7 +52,6 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ fullQuestionnaire, onSubm
     return Array.isArray(value) ? value : [];
   };
 
-
   // Flatten all questions from all sections
   const allQuestions = fullQuestionnaire.sections.flatMap((section) =>
     section.questions.map((q) => ({ ...q, sectionTitle: section.title }))

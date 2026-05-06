@@ -3,14 +3,26 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useOrganization } from '@clerk/nextjs';
 
-export default function DashboardLayout({ children }: { children: React.ReactNode; role: string }) {
+export default function DashboardLayout({ children }: { children: React.ReactNode; role?: string }) {
   const pathname = usePathname();
+  const { membership } = useOrganization();
+  const isAdmin = membership?.role === 'org:admin';
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#F9FAFB' }}>
       {/* Sidebar */}
-      <aside style={{ width: '280px', backgroundColor: '#FFECDA', padding: '40px 30px', flexShrink: 0 }}>
+      <aside
+        style={{
+          width: '280px',
+          backgroundColor: '#FFECDA',
+          padding: '40px 30px',
+          flexShrink: 0,
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
         {/* Logo Section */}
         <Link href="/dashboard" style={logoContainerStyle}>
           <Image src="/logo.png" alt="Logo" width={40} height={40} />
@@ -25,6 +37,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <NavLink href="/dashboard" label="Home" active={pathname === '/dashboard'} />
           <NavLink href="/dashboard/account" label="Account" active={pathname === '/dashboard/account'} />
           <NavLink href="/dashboard/trials" label="My Trials" active={pathname === '/dashboard/trials'} />
+          {isAdmin && <NavLink href="/admin" label="Admin Panel" active={pathname.startsWith('/admin')} />}
         </nav>
       </aside>
 
@@ -46,7 +59,9 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
     borderRadius: '12px',
     display: 'block',
     transition: 'all 0.2s ease',
+    // Logic: If active, dark orange. If hovered, light orange. Otherwise, transparent.
     backgroundColor: active ? '#FFD8B4' : isHovered ? '#FFF3E6' : 'transparent',
+    // Move the text slightly right on hover for a "pro" feel
     transform: isHovered ? 'translateX(4px)' : 'translateX(0)',
   };
 
