@@ -19,6 +19,16 @@ The sponsor workflow we implemented includes:
 - View ranked site recommendations with experience scores and cost estimates
 - Site profile pages with CDA document upload and DocuSign integration
 
+The technical architecture of the project follows:
+
+- The app runs on React, Typescript, and Next.js
+- Clerk: Used for user authentication and sponsor role verification
+- OpenRouter (GPT 4o-mini): Powers the document parsing, summary generation, questionnaire generation, and site matching feature
+ - Site matching also runs on three integrated APIs (NPI Registry, CMS Pricing, and ClinicalTrials.gov) to fetch information and make matches
+- DocuSign API: Integrated into the app to allow for in-app CDA signing
+- Supabase, PostgreSQL: Intended tools for information storage and querying throughout the entire site
+ - We did not get to this part because of the complexity of implementing the other parts of the architecture
+
 ---
 
 ## How to Run
@@ -58,6 +68,10 @@ All finished code from this semester is stored in the `dev` branch of the reposi
 ---
 
 ## Known Bugs and Errors
+
+### Site Matching 
+
+In the midst of merging all of our code, we did not realize that the site matching feature had been removed from the latest version. This feature should be able to fit into the latest build without conflict. However, to verify that the fix works, we need to be able to get past the authentication, which is tricky to run at the moment because of Clerk's env variables being accessible only to the person who holds the current API key. Instructions on how to generate a new key are laid out in the features. The code for site matching is accessible under a previous commit, titled "site matching features with API routes." It is just too risky for us to fix it at this moment, when we cannot see if the change is breaking or not.
 
 ### Supabase Integration
 
