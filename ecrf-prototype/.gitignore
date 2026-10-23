@@ -1,0 +1,44 @@
+# Paths here are relative to ecrf-prototype/. Nothing in this file affects
+# the rest of the repository.
+
+# ---- secrets -------------------------------------------------------
+.env
+*.key
+
+# ---- client material, deliberately NOT published --------------------
+# The client's CRF library and the meeting decks are internal documents.
+# The pipeline needs backend/data/cdash_library.yaml, which follows public
+# CDISC standards and is committed. The source document is not.
+*.docx
+*.pptx
+~$*
+
+# ---- python ---------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+results.xml
+
+# ---- app data (regenerated on first run) ----------------------------
+backend/ecrf.db
+backend/data/uploads/
+backend/data/protocols/*.pdf
+
+# ---- node / build ---------------------------------------------------
+node_modules/
+dist/
+*.tsbuildinfo
+
+# ---- os -------------------------------------------------------------
+.DS_Store
+
+# ---- local only, never published ------------------------------------
+Screenshot*.png
+deck_images/
+docs/architecture.png
+*resume*.pdf
+*_resume.*
+test_protocols/test_protocol4.pdf
