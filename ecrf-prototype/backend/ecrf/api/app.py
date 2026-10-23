@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from ecrf import __version__
-from ecrf.api import protocols
+from ecrf.api import dashboard, data, protocols
 from ecrf.config import config
 from ecrf.storage import db
 
@@ -17,6 +17,8 @@ app.add_middleware(
 )
 
 app.include_router(protocols.router)
+app.include_router(data.router)
+app.include_router(dashboard.router)
 
 
 @app.on_event("startup")
