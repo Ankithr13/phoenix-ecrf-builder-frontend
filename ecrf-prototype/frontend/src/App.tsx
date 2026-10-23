@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
+import DataEntry from "./pages/DataEntry";
 import Protocols from "./pages/Protocols";
 import Review from "./pages/Review";
 
@@ -9,6 +10,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Protocols />} />
         <Route path="/review/:id" element={<Review />} />
+        <Route path="/data/:id" element={<DataEntry />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>
