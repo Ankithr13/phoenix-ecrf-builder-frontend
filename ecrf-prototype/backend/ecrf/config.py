@@ -41,7 +41,18 @@ class Config:
     quote_match_threshold: int
 
     database_url: str
+    db_pool_size: int
+    db_max_overflow: int
     data_dir: Path
+
+
+def normalise_database_url(url: str) -> str:
+    """Railway and Heroku hand out postgres:// or postgresql:// URLs.
+    SQLAlchemy needs the driver named, and this project uses psycopg 3."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
 
 
 def load() -> Config:
@@ -54,7 +65,10 @@ def load() -> Config:
         context_mode=os.getenv("ECRF_CONTEXT", "auto"),
         context_token_limit=int(os.getenv("ECRF_CONTEXT_TOKEN_LIMIT", "60000")),
         quote_match_threshold=int(os.getenv("QUOTE_MATCH_THRESHOLD", "90")),
-        database_url=os.getenv("DATABASE_URL", f"sqlite:///{ROOT / 'ecrf.db'}"),
+        database_url=normalise_database_url(
+            os.getenv("DATABASE_URL", f"sqlite:///{ROOT / 'ecrf.db'}")),
+        db_pool_size=int(os.getenv("DB_POOL_SIZE", "5")),
+        db_max_overflow=int(os.getenv("DB_MAX_OVERFLOW", "5")),
         data_dir=Path(os.getenv("ECRF_DATA_DIR", ROOT / "data")),
     )
 

@@ -26,7 +26,7 @@ class Protocol(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String(200))
     filename: Mapped[str] = mapped_column(String(300))
-    text_hash: Mapped[str] = mapped_column(String(64))
+    text_hash: Mapped[str] = mapped_column(String(64), index=True)
     normalised: Mapped[str] = mapped_column(Text)
     sections: Mapped[list] = mapped_column(JSON)       # [{number,title,start,end,page}]
     pages: Mapped[int] = mapped_column(Integer)
@@ -70,7 +70,7 @@ class Observation(Base):
                                        "field_name", "repeat_num"),)
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    protocol_id: Mapped[int] = mapped_column(ForeignKey("protocol.id"))
+    protocol_id: Mapped[int] = mapped_column(ForeignKey("protocol.id"), index=True)
     subject_id: Mapped[str] = mapped_column(String(50))
     visit: Mapped[str] = mapped_column(String(100))
     field_name: Mapped[str] = mapped_column(String(200))
