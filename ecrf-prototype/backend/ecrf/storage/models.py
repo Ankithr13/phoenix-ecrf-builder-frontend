@@ -80,3 +80,28 @@ class Observation(Base):
     synthetic: Mapped[bool] = mapped_column(Boolean, default=True)
     entered_by: Mapped[str] = mapped_column(String(100))
     entered_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+
+
+class ExtractionJob(Base):
+    """One request to run the extraction pipeline on a protocol.
+
+    The web API only inserts a row ("queued"). A worker claims it with
+    SELECT ... FOR UPDATE SKIP LOCKED, so any number of workers can run side
+    by side without two of them taking the same job. A job whose worker died
+    mid-run is put back in the queue after JOB_STALE_MINUTES.
+    """
+
+    __tablename__ = "extraction_job"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    protocol_id: Mapped[int] = mapped_column(ForeignKey("protocol.id"), index=True)
+    status: Mapped[str] = mapped_column(String(20), index=True, default="queued")
+    backend: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    requested_by: Mapped[str] = mapped_column(String(100))
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    worker_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    result_version: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+    started_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)

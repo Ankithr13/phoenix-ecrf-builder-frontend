@@ -1,7 +1,7 @@
 #!/bin/sh
 # Container entry point.
 #   ROLE=api     (default) apply migrations, then serve the API
-#   ROLE=worker  run background extraction jobs (added in a later PR)
+#   ROLE=worker  run queued extraction jobs (python -m ecrf.worker)
 set -e
 
 ROLE="${ROLE:-api}"
@@ -15,6 +15,11 @@ if [ "$ROLE" = "api" ]; then
     --workers "${WEB_CONCURRENCY:-2}" \
     --proxy-headers \
     --forwarded-allow-ips "*"
+fi
+
+if [ "$ROLE" = "worker" ]; then
+  # Wait for migrations: the API service applies them on deploy.
+  exec python -m ecrf.worker
 fi
 
 echo "Unknown ROLE: $ROLE" >&2

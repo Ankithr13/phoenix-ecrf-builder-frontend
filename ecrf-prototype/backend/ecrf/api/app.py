@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from ecrf import __version__
-from ecrf.api import dashboard, data, protocols
+from ecrf.api import dashboard, data, jobs, protocols
 from ecrf.config import config
 from ecrf.storage import db
 
@@ -43,6 +43,7 @@ app.add_middleware(
 app.include_router(protocols.router)
 app.include_router(data.router)
 app.include_router(dashboard.router)
+app.include_router(jobs.router)
 
 
 @app.get("/api/health")
@@ -54,6 +55,7 @@ def health():
             "model": config.llm_model if config.backend != "mock" else "recorded",
             "context_mode": config.context_mode,
             "quote_match_threshold": config.quote_match_threshold,
+            "extract_mode": config.extract_mode,
             "database": "postgres" if not db.IS_SQLITE else "sqlite",
             "database_ok": db_ok}
     return JSONResponse(body, status_code=200 if db_ok else 503)

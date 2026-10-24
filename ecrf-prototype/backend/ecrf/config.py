@@ -40,6 +40,15 @@ class Config:
     # against the answer key. Single most consequential number here.
     quote_match_threshold: int
 
+    # "inline" runs extraction inside the web request (simple, used locally
+    # and in tests). "queue" stores a job and returns at once; a separate
+    # worker process (python -m ecrf.worker) does the work. Use "queue" in
+    # production: a 76 page protocol takes about ten minutes.
+    extract_mode: str
+    worker_poll_seconds: float
+    job_stale_minutes: int
+    job_max_attempts: int
+
     database_url: str
     db_pool_size: int
     db_max_overflow: int
@@ -65,6 +74,10 @@ def load() -> Config:
         context_mode=os.getenv("ECRF_CONTEXT", "auto"),
         context_token_limit=int(os.getenv("ECRF_CONTEXT_TOKEN_LIMIT", "60000")),
         quote_match_threshold=int(os.getenv("QUOTE_MATCH_THRESHOLD", "90")),
+        extract_mode=os.getenv("EXTRACT_MODE", "inline"),
+        worker_poll_seconds=float(os.getenv("WORKER_POLL_SECONDS", "3")),
+        job_stale_minutes=int(os.getenv("JOB_STALE_MINUTES", "30")),
+        job_max_attempts=int(os.getenv("JOB_MAX_ATTEMPTS", "3")),
         database_url=normalise_database_url(
             os.getenv("DATABASE_URL", f"sqlite:///{ROOT / 'ecrf.db'}")),
         db_pool_size=int(os.getenv("DB_POOL_SIZE", "5")),

@@ -7,15 +7,16 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import APIRouter, Depends, File, Header, HTTPException, UploadFile
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ecrf import cdash, ingest, pipeline
+from ecrf import cdash, extraction, ingest, jobs
 from ecrf.config import config
 from ecrf.schema import DraftECRF, Status
 from ecrf.storage import db
-from ecrf.storage.models import ECRFVersion, Protocol
+from ecrf.storage.models import ECRFVersion, ExtractionJob, Protocol
 
 router = APIRouter(prefix="/api/protocols", tags=["protocols"])
 
@@ -30,22 +31,8 @@ def _user(x_user: str | None) -> str:
 
 
 def _doc_from_protocol(p: Protocol) -> ingest.Document:
-    """Rebuild a Document from stored text + sections, no re-parse.
-
-    Each section's body is sliced back out of the stored normalised text
-    using the offsets recorded at upload. Leaving it empty (as an earlier
-    version did) silently breaks ECRF_CONTEXT=sections: section selection
-    scores sections by their body, so with empty bodies it either picks a
-    section on its title alone and sends the model a heading with no
-    content, or finds nothing and falls back to the whole document. Both
-    look like success from outside.
-    """
-    doc = ingest.Document(text=p.normalised, pages=p.pages, hash=p.text_hash,
-                          tokens_estimate=p.tokens_estimate)
-    doc.sections = [ingest.Section(s["number"], s["title"], s["page"],
-                                   p.normalised[s["start"]:s["end"]],
-                                   s["start"], s["end"]) for s in p.sections]
-    return doc
+    """Kept for callers that still import it; see extraction.py."""
+    return extraction.document_from_protocol(p)
 
 
 # ----------------------------------------------------------------- list
@@ -53,6 +40,7 @@ def _doc_from_protocol(p: Protocol) -> ingest.Document:
 @router.get("")
 def list_protocols(s: Session = Depends(db.get_session)):
     rows = s.scalars(select(Protocol).order_by(Protocol.uploaded_at.desc())).all()
+    latest_jobs = jobs.latest_for(s, [p.id for p in rows])
     out = []
     for p in rows:
         v = db.latest_version(s, p.id)
@@ -62,6 +50,7 @@ def list_protocols(s: Session = Depends(db.get_session)):
             "uploaded_at": p.uploaded_at.isoformat(),
             "latest_version": v.version if v else None,
             "summary": (v.content.get("summary") if v else None),
+            "job": (jobs.to_dict(latest_jobs[p.id]) if p.id in latest_jobs else None),
         })
     return out
 
@@ -128,18 +117,29 @@ def load_sample(x_user: str | None = Header(None), s: Session = Depends(db.get_s
 @router.post("/{protocol_id}/extract")
 def extract(protocol_id: int, backend: str | None = None,
             x_user: str | None = Header(None), s: Session = Depends(db.get_session)):
+    """Queue mode (production): store a job and return 202 at once; the
+    worker runs it. Poll GET /api/jobs/{job_id}.
+    Inline mode (local dev, tests): run now and return the result."""
     p = s.get(Protocol, protocol_id)
     if not p:
         raise HTTPException(404, "protocol not found")
-    doc = _doc_from_protocol(p)
+    if config.extract_mode == "queue":
+        j = jobs.enqueue(s, p.id, _user(x_user), backend)
+        s.commit()
+        return JSONResponse(status_code=202, content={"job": jobs.to_dict(j)})
     try:
-        # The stored document is used directly; the PDF is not read again.
-        draft = pipeline.run("", protocol_id, backend=backend, doc=doc, log=lambda *_: None)
+        v, draft = extraction.run_extraction(s, p, _user(x_user), backend=backend)
     except Exception as e:  # surface provider errors plainly
         raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
-    v = db.save_version(s, p, draft.model_dump(), _user(x_user), note="initial extraction")
     s.commit()
     return {"version": v.version, "summary": draft.summary}
+
+
+@router.get("/{protocol_id}/jobs")
+def protocol_jobs(protocol_id: int, limit: int = 10, s: Session = Depends(db.get_session)):
+    rows = s.scalars(select(ExtractionJob).where(ExtractionJob.protocol_id == protocol_id)
+                     .order_by(ExtractionJob.id.desc()).limit(min(limit, 50))).all()
+    return [jobs.to_dict(j) for j in rows]
 
 
 # --------------------------------------------------------------- draft
