@@ -56,6 +56,33 @@ export interface Summary {
   flagged: number;
   threshold: number;
   seconds: number;
+  // Added with cost tracking; older versions do not have them.
+  cache?: "hit" | "miss" | "refresh";
+  estimated_cost_usd?: number;
+  usage?: Usage;
+}
+
+export interface Usage {
+  calls: number;
+  prompt_tokens: number;
+  cached_prompt_tokens: number;
+  completion_tokens: number;
+}
+
+export type JobStatus = "queued" | "running" | "done" | "failed";
+
+export interface Job {
+  id: number;
+  protocol_id: number;
+  status: JobStatus;
+  attempts: number;
+  error: string | null;
+  result_version: number | null;
+  refresh: boolean;
+  requested_by: string;
+  created_at: string | null;
+  started_at: string | null;
+  finished_at: string | null;
 }
 
 export interface DraftECRF {
@@ -87,6 +114,7 @@ export interface ProtocolListItem {
   uploaded_at: string;
   latest_version: number | null;
   summary: Summary | null;
+  job: Job | null;
 }
 
 export interface DraftResponse {
@@ -155,4 +183,7 @@ export interface Health {
   model: string;
   context_mode: string;
   quote_match_threshold: number;
+  extract_mode?: "inline" | "queue";
+  database?: string;
+  database_ok?: boolean;
 }
