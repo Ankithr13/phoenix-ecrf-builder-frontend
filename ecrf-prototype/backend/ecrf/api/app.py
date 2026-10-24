@@ -1,18 +1,42 @@
 """FastAPI application. Run with:  uvicorn ecrf.api.app:app --reload"""
 
+import logging
+import os
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from ecrf import __version__
 from ecrf.api import dashboard, data, protocols
 from ecrf.config import config
 from ecrf.storage import db
 
-app = FastAPI(title="eCRF Pipeline", version=__version__)
+logging.basicConfig(
+    level=os.getenv("LOG_LEVEL", "INFO"),
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Local SQLite gets its tables created here. Postgres schema changes are
+    # applied by `alembic upgrade head` in start.sh, before the app starts.
+    db.init_db()
+    yield
+
+
+app = FastAPI(title="eCRF Pipeline", version=__version__, lifespan=lifespan)
+
+# Comma separated list, e.g. "https://ecrf-web.up.railway.app". Local dev
+# origins are always allowed so nothing changes on a laptop.
+_origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
+_origins += [o.strip().rstrip("/") for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=_origins,
     allow_methods=["*"], allow_headers=["*"],
 )
 
@@ -21,14 +45,15 @@ app.include_router(data.router)
 app.include_router(dashboard.router)
 
 
-@app.on_event("startup")
-def _startup() -> None:
-    db.init_db()
-
-
 @app.get("/api/health")
 def health():
-    return {"ok": True, "version": __version__, "backend": config.backend,
+    """Used by Railway's health check. Returns 503 if the database is
+    unreachable, so a broken deploy is never put into service."""
+    db_ok = db.ping()
+    body = {"ok": db_ok, "version": __version__, "backend": config.backend,
             "model": config.llm_model if config.backend != "mock" else "recorded",
             "context_mode": config.context_mode,
-            "quote_match_threshold": config.quote_match_threshold}
+            "quote_match_threshold": config.quote_match_threshold,
+            "database": "postgres" if not db.IS_SQLITE else "sqlite",
+            "database_ok": db_ok}
+    return JSONResponse(body, status_code=200 if db_ok else 503)

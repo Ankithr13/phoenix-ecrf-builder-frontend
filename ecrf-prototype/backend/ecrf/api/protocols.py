@@ -1,6 +1,8 @@
 """Protocol upload, extraction, draft review, approval."""
 
+import os
 import shutil
+import tempfile
 from pathlib import Path
 from typing import Literal
 
@@ -17,8 +19,7 @@ from ecrf.storage.models import ECRFVersion, Protocol
 
 router = APIRouter(prefix="/api/protocols", tags=["protocols"])
 
-UPLOAD_DIR = config.data_dir / "uploads"
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+SAMPLE_PDF = config.data_dir / "sample" / "PHX-401-201_protocol.pdf"
 
 
 def _user(x_user: str | None) -> str:
@@ -70,20 +71,25 @@ def list_protocols(s: Session = Depends(db.get_session)):
 @router.post("/upload")
 async def upload(file: UploadFile = File(...), x_user: str | None = Header(None),
                  s: Session = Depends(db.get_session)):
-    if not file.filename.lower().endswith(".pdf"):
+    if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(400, "Only PDF protocols are supported in the prototype")
-    dest = UPLOAD_DIR / file.filename
-    with dest.open("wb") as f:
-        shutil.copyfileobj(file.file, f)
+    # Everything the pipeline needs (text, sections, hash) is stored in the
+    # database at upload, so the PDF itself is only needed for a moment. A
+    # temp file keeps this working on hosts whose disk is wiped on redeploy,
+    # and when several API instances run side by side.
+    fd, tmp = tempfile.mkstemp(suffix=".pdf")
     try:
-        doc = ingest.load(str(dest))
+        with os.fdopen(fd, "wb") as f:
+            shutil.copyfileobj(file.file, f)
+        doc = ingest.load(tmp)
     except ingest.ScannedPDFError as e:
-        dest.unlink(missing_ok=True)
         raise HTTPException(422, str(e)) from e
+    finally:
+        Path(tmp).unlink(missing_ok=True)
 
-    name = Path(file.filename).stem.replace("_", " ")
+    name = Path(file.filename).name.removesuffix(".pdf").removesuffix(".PDF").replace("_", " ")
     p = Protocol(
-        name=name, filename=file.filename, text_hash=doc.hash, normalised=doc.text,
+        name=name, filename=Path(file.filename).name, text_hash=doc.hash, normalised=doc.text,
         sections=[{"number": x.number, "title": x.title, "page": x.page_start,
                    "start": x.start, "end": x.end} for x in doc.sections],
         pages=doc.pages, tokens_estimate=doc.tokens_estimate, uploaded_by=_user(x_user),
@@ -98,7 +104,7 @@ async def upload(file: UploadFile = File(...), x_user: str | None = Header(None)
 @router.post("/sample")
 def load_sample(x_user: str | None = Header(None), s: Session = Depends(db.get_session)):
     """Load the bundled synthetic protocol without a file picker."""
-    src = config.data_dir / "sample" / "PHX-401-201_protocol.pdf"
+    src = SAMPLE_PDF
     if not src.exists():
         raise HTTPException(500, "sample protocol missing; run data/sample/make_sample_protocol.py")
     existing = s.scalars(select(Protocol).where(Protocol.filename == src.name)).first()
@@ -126,11 +132,9 @@ def extract(protocol_id: int, backend: str | None = None,
     if not p:
         raise HTTPException(404, "protocol not found")
     doc = _doc_from_protocol(p)
-    pdf_path = UPLOAD_DIR / p.filename
-    if not pdf_path.exists():
-        pdf_path = config.data_dir / "sample" / p.filename
     try:
-        draft = pipeline.run(str(pdf_path), protocol_id, backend=backend, doc=doc, log=lambda *_: None)
+        # The stored document is used directly; the PDF is not read again.
+        draft = pipeline.run("", protocol_id, backend=backend, doc=doc, log=lambda *_: None)
     except Exception as e:  # surface provider errors plainly
         raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
     v = db.save_version(s, p, draft.model_dump(), _user(x_user), note="initial extraction")
