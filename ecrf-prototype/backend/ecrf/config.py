@@ -45,6 +45,13 @@ class Config:
     # worker process (python -m ecrf.worker) does the work. Use "queue" in
     # production: a 76 page protocol takes about ten minutes.
     extract_mode: str
+
+    # US dollars per million tokens, for the cost estimate shown per run.
+    # Defaults are gpt-5.1 list prices; set them for whatever model you use.
+    price_input_per_m: float
+    price_cached_input_per_m: float
+    price_output_per_m: float
+    extraction_cache: bool
     worker_poll_seconds: float
     job_stale_minutes: int
     job_max_attempts: int
@@ -75,6 +82,10 @@ def load() -> Config:
         context_token_limit=int(os.getenv("ECRF_CONTEXT_TOKEN_LIMIT", "60000")),
         quote_match_threshold=int(os.getenv("QUOTE_MATCH_THRESHOLD", "90")),
         extract_mode=os.getenv("EXTRACT_MODE", "inline"),
+        price_input_per_m=float(os.getenv("LLM_PRICE_INPUT_PER_M", "1.25")),
+        price_cached_input_per_m=float(os.getenv("LLM_PRICE_CACHED_INPUT_PER_M", "0.125")),
+        price_output_per_m=float(os.getenv("LLM_PRICE_OUTPUT_PER_M", "10")),
+        extraction_cache=os.getenv("EXTRACTION_CACHE", "on").lower() not in ("0", "off", "false", "no"),
         worker_poll_seconds=float(os.getenv("WORKER_POLL_SECONDS", "3")),
         job_stale_minutes=int(os.getenv("JOB_STALE_MINUTES", "30")),
         job_max_attempts=int(os.getenv("JOB_MAX_ATTEMPTS", "3")),

@@ -33,6 +33,19 @@ class OpenAICompatExtractor:
         self.client = OpenAI(base_url=base_url, api_key=api_key or "none")
         self.model = model
         self.temperature = temperature
+        # Summed over every call in a run; read by pipeline.run for cost.
+        self.usage = {"calls": 0, "prompt_tokens": 0, "cached_prompt_tokens": 0,
+                      "completion_tokens": 0}
+
+    def _record(self, resp) -> None:
+        self.usage["calls"] += 1
+        u = getattr(resp, "usage", None)
+        if not u:
+            return
+        self.usage["prompt_tokens"] += getattr(u, "prompt_tokens", 0) or 0
+        self.usage["completion_tokens"] += getattr(u, "completion_tokens", 0) or 0
+        details = getattr(u, "prompt_tokens_details", None)
+        self.usage["cached_prompt_tokens"] += getattr(details, "cached_tokens", 0) or 0
 
     # ---------------------------------------------------------- internals
     def _chat(self, messages: list[dict]) -> str:
@@ -44,6 +57,7 @@ class OpenAICompatExtractor:
         except Exception:
             # Some compat servers reject response_format. Try without.
             resp = self.client.chat.completions.create(**kwargs)
+        self._record(resp)
         return resp.choices[0].message.content or ""
 
     def _json(self, messages: list[dict], model_cls):

@@ -13,6 +13,7 @@ Never put anything that changes per call above the protocol. A timestamp
 or request id in the system instruction kills every cache hit silently.
 """
 
+import hashlib
 import json
 
 from ecrf.schema import model_field_schema, model_visits_schema
@@ -70,3 +71,11 @@ def fields_messages(protocol_text: str, visit: str, visits: list[str]) -> list[d
             f"Respond with JSON matching this schema:\n{schema}"
         )},
     ]
+
+
+# Part of the extraction cache key: a cached result is only reused if it
+# was produced by exactly this prompt and output schema.
+PROMPT_VERSION = hashlib.sha256(
+    (SYSTEM + json.dumps(model_field_schema(), sort_keys=True)
+     + json.dumps(model_visits_schema(), sort_keys=True)).encode()
+).hexdigest()[:12]

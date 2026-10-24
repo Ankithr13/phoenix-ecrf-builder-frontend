@@ -36,6 +36,7 @@ def to_dict(j: ExtractionJob) -> dict:
     return {
         "id": j.id, "protocol_id": j.protocol_id, "status": j.status,
         "attempts": j.attempts, "error": j.error, "result_version": j.result_version,
+        "refresh": bool(j.refresh),
         "requested_by": j.requested_by,
         "created_at": j.created_at.isoformat() if j.created_at else None,
         "started_at": j.started_at.isoformat() if j.started_at else None,
@@ -51,14 +52,15 @@ def active_job(s: Session, protocol_id: int) -> ExtractionJob | None:
     ).first()
 
 
-def enqueue(s: Session, protocol_id: int, user: str, backend: str | None = None) -> ExtractionJob:
+def enqueue(s: Session, protocol_id: int, user: str, backend: str | None = None,
+            refresh: bool = False) -> ExtractionJob:
     """Add a job, or return the one already queued or running for this
     protocol. Clicking Extract twice must not pay for two runs."""
     existing = active_job(s, protocol_id)
     if existing:
         return existing
     j = ExtractionJob(protocol_id=protocol_id, status="queued", backend=backend,
-                      requested_by=user, attempts=0, created_at=_now())
+                      refresh=refresh, requested_by=user, attempts=0, created_at=_now())
     s.add(j)
     s.flush()
     return j
@@ -113,7 +115,7 @@ def process(job_id: int) -> str:
             return "failed"
         try:
             v, draft = extraction.run_extraction(
-                s, p, j.requested_by, backend=j.backend,
+                s, p, j.requested_by, backend=j.backend, refresh=bool(j.refresh),
                 log=lambda msg: log.info("job %s: %s", job_id, msg))
             j.status, j.result_version, j.finished_at = "done", v.version, _now()
             log.info("job %s done: protocol %s -> v%s %s", job_id, p.id, v.version,

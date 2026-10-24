@@ -115,20 +115,22 @@ def load_sample(x_user: str | None = Header(None), s: Session = Depends(db.get_s
 # ------------------------------------------------------------- extract
 
 @router.post("/{protocol_id}/extract")
-def extract(protocol_id: int, backend: str | None = None,
+def extract(protocol_id: int, backend: str | None = None, refresh: bool = False,
             x_user: str | None = Header(None), s: Session = Depends(db.get_session)):
     """Queue mode (production): store a job and return 202 at once; the
     worker runs it. Poll GET /api/jobs/{job_id}.
-    Inline mode (local dev, tests): run now and return the result."""
+    Inline mode (local dev, tests): run now and return the result.
+    A protocol already extracted with the same model and settings reuses
+    that result for free; pass ?refresh=true to pay for a fresh run."""
     p = s.get(Protocol, protocol_id)
     if not p:
         raise HTTPException(404, "protocol not found")
     if config.extract_mode == "queue":
-        j = jobs.enqueue(s, p.id, _user(x_user), backend)
+        j = jobs.enqueue(s, p.id, _user(x_user), backend, refresh=refresh)
         s.commit()
         return JSONResponse(status_code=202, content={"job": jobs.to_dict(j)})
     try:
-        v, draft = extraction.run_extraction(s, p, _user(x_user), backend=backend)
+        v, draft = extraction.run_extraction(s, p, _user(x_user), backend=backend, refresh=refresh)
     except Exception as e:  # surface provider errors plainly
         raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
     s.commit()

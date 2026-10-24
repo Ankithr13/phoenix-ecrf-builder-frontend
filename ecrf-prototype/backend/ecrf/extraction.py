@@ -4,12 +4,21 @@ Shared by the web API (inline mode) and the background worker (queue
 mode), so both paths produce exactly the same version row.
 """
 
+import hashlib
+import json
+from datetime import UTC, datetime
+from functools import lru_cache
+
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ecrf import ingest, pipeline
+from ecrf.config import config
+from ecrf.extract.prompts import PROMPT_VERSION
 from ecrf.schema import DraftECRF
 from ecrf.storage import db
-from ecrf.storage.models import ECRFVersion, Protocol
+from ecrf.storage.models import ECRFVersion, ExtractionCache, Protocol
 
 
 def document_from_protocol(p: Protocol) -> ingest.Document:
@@ -31,10 +40,69 @@ def document_from_protocol(p: Protocol) -> ingest.Document:
     return doc
 
 
+@lru_cache(maxsize=1)
+def _library_hash() -> str:
+    return hashlib.sha256((config.data_dir / "cdash_library.yaml").read_bytes()).hexdigest()[:12]
+
+
+def backend_and_model(backend: str | None) -> tuple[str, str]:
+    b = backend or config.backend
+    return b, ("recorded/PHX-401-201" if b == "mock" else config.llm_model)
+
+
+def cache_key(protocol_hash: str, backend: str | None) -> str:
+    """Everything that can change the extracted forms is part of the key, so
+    a cached result is only reused when a fresh run would give the same."""
+    b, m = backend_and_model(backend)
+    parts = [protocol_hash, b, m, PROMPT_VERSION, _library_hash(),
+             config.quote_match_threshold, config.context_mode,
+             config.context_token_limit, config.llm_temperature]
+    return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
+
+
 def run_extraction(s: Session, p: Protocol, user: str, backend: str | None = None,
-                   log=lambda *_: None) -> tuple[ECRFVersion, DraftECRF]:
+                   refresh: bool = False, log=lambda *_: None) -> tuple[ECRFVersion, DraftECRF]:
     """Run stages 1 to 3 on a stored protocol and append version N+1.
-    The caller commits."""
-    draft = pipeline.run("", p.id, backend=backend, doc=document_from_protocol(p), log=log)
-    v = db.save_version(s, p, draft.model_dump(), user, note="initial extraction")
+
+    If this exact protocol text was already extracted with the same model,
+    prompt and settings, the earlier result is reused at no cost, unless
+    refresh=True. The caller commits."""
+    key = cache_key(p.text_hash, backend)
+    hit = None
+    if config.extraction_cache and not refresh:
+        hit = s.scalars(select(ExtractionCache).where(ExtractionCache.cache_key == key)).first()
+
+    if hit:
+        draft = DraftECRF.model_validate(hit.content)
+        draft.protocol_id = p.id
+        draft.summary = {**draft.summary, "cache": "hit",
+                         "cached_from": hit.created_at.isoformat() if hit.created_at else None,
+                         "seconds": 0, "estimated_cost_usd": 0.0,
+                         "usage": {"calls": 0, "prompt_tokens": 0,
+                                   "cached_prompt_tokens": 0, "completion_tokens": 0}}
+        log(f"cache hit {key[:12]}: reused result, no model calls")
+        note = "initial extraction (reused earlier result, $0)"
+    else:
+        draft = pipeline.run("", p.id, backend=backend, doc=document_from_protocol(p), log=log)
+        draft.summary = {**draft.summary, "cache": "refresh" if refresh else "miss"}
+        note = "initial extraction"
+        # An empty result (e.g. mock backend on a non-sample protocol) is not
+        # worth reusing.
+        if config.extraction_cache and draft.forms:
+            b, m = backend_and_model(backend)
+            content = draft.model_dump()
+            try:
+                with s.begin_nested():  # savepoint: a concurrent insert must not undo our work
+                    old = s.scalars(select(ExtractionCache)
+                                    .where(ExtractionCache.cache_key == key)).first()
+                    if old:
+                        old.content, old.created_at = content, datetime.now(UTC).replace(tzinfo=None)
+                    else:
+                        s.add(ExtractionCache(cache_key=key, protocol_hash=p.text_hash,
+                                              backend=b, model=m, content=content,
+                                              created_at=datetime.now(UTC).replace(tzinfo=None)))
+            except IntegrityError:
+                pass  # another run stored the same key a moment ago; keep theirs
+
+    v = db.save_version(s, p, draft.model_dump(), user, note=note)
     return v, draft

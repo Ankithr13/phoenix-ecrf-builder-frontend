@@ -29,6 +29,18 @@ def _context_for(doc: Document, visit: str) -> str:
     return doc.text
 
 
+def estimate_cost(usage: dict) -> float:
+    """Dollars, from token counts and the prices in config. Cached prompt
+    tokens are billed at the lower cached rate."""
+    prompt = usage.get("prompt_tokens", 0)
+    cached = min(usage.get("cached_prompt_tokens", 0), prompt)
+    out = usage.get("completion_tokens", 0)
+    cost = ((prompt - cached) * config.price_input_per_m
+            + cached * config.price_cached_input_per_m
+            + out * config.price_output_per_m) / 1_000_000
+    return round(cost, 4)
+
+
 def run(pdf_path: str, protocol_id: int, backend: str | None = None,
         doc: Document | None = None, log=print) -> DraftECRF:
     t0 = time.time()
@@ -59,6 +71,7 @@ def run(pdf_path: str, protocol_id: int, backend: str | None = None,
         forms.append(VisitForm(visit=v, form=form.form, fields=kept))
         log(f"[pipeline] {v}: kept {len(kept)}, rejected {len(rej)}")
 
+    usage = dict(getattr(ex, "usage", {}) or {})
     total = sum(len(f.fields) for f in forms) + len(rejections)
     draft = DraftECRF(
         protocol_id=protocol_id,
@@ -75,6 +88,8 @@ def run(pdf_path: str, protocol_id: int, backend: str | None = None,
             **counts,
             "threshold": config.quote_match_threshold,
             "seconds": round(time.time() - t0, 2),
+            "usage": usage,
+            "estimated_cost_usd": estimate_cost(usage),
         },
     )
     return draft
