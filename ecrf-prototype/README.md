@@ -30,7 +30,7 @@ Open <http://localhost:5173>, click **Load sample protocol**, then
 **Extract**.
 
 ```bash
-./run.sh test            # backend tests, expect 12 passed
+./run.sh test            # backend tests, expect 26 passed, 1 skipped
 ./run.sh backend         # backend only
 ```
 
@@ -82,6 +82,16 @@ ecrf-prototype/
 test_protocols/      two real protocols from ClinicalTrials.gov
 BUILD.md             the full original specification
 ```
+
+## Deployment
+
+The hosted version runs on Railway as three services from this folder:
+the web frontend, the API, and a worker that runs extractions in the
+background, all sharing one Postgres database. Locally nothing changes:
+SQLite and in-process extraction are still the defaults.
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how it fits together and why
+- [docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md): setting up the services
 
 ## Continuous integration
 
