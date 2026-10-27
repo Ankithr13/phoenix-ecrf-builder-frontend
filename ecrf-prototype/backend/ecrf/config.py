@@ -71,20 +71,32 @@ def normalise_database_url(url: str) -> str:
     return url
 
 
+def default_backend(api_key: str) -> str:
+    """With a key, use the real model; without one, the offline mock. So on
+    Railway (or a laptop) adding LLM_API_KEY is the only step needed.
+    ECRF_BACKEND, when set, always wins."""
+    return "openai_compat" if api_key else "mock"
+
+
 def load() -> Config:
+    # The key is only ever read from the environment (.env locally, service
+    # variables on Railway). It must never appear in code or a commit.
+    api_key = os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY", "")
     return Config(
-        backend=os.getenv("ECRF_BACKEND", "mock"),
+        backend=os.getenv("ECRF_BACKEND") or default_backend(api_key),
         llm_base_url=os.getenv("LLM_BASE_URL", "https://api.openai.com/v1"),
-        llm_api_key=os.getenv("LLM_API_KEY", ""),
-        llm_model=os.getenv("LLM_MODEL", "gpt-4o-mini"),
+        llm_api_key=api_key,
+        llm_model=os.getenv("LLM_MODEL", "gpt-4.1-mini"),
         llm_temperature=float(os.getenv("LLM_TEMPERATURE", "0")),
         context_mode=os.getenv("ECRF_CONTEXT", "auto"),
         context_token_limit=int(os.getenv("ECRF_CONTEXT_TOKEN_LIMIT", "60000")),
         quote_match_threshold=int(os.getenv("QUOTE_MATCH_THRESHOLD", "90")),
         extract_mode=os.getenv("EXTRACT_MODE", "inline"),
-        price_input_per_m=float(os.getenv("LLM_PRICE_INPUT_PER_M", "1.25")),
-        price_cached_input_per_m=float(os.getenv("LLM_PRICE_CACHED_INPUT_PER_M", "0.125")),
-        price_output_per_m=float(os.getenv("LLM_PRICE_OUTPUT_PER_M", "10")),
+        # Defaults are gpt-4.1-mini list prices (USD per million tokens).
+        # Set these when using another model.
+        price_input_per_m=float(os.getenv("LLM_PRICE_INPUT_PER_M", "0.40")),
+        price_cached_input_per_m=float(os.getenv("LLM_PRICE_CACHED_INPUT_PER_M", "0.10")),
+        price_output_per_m=float(os.getenv("LLM_PRICE_OUTPUT_PER_M", "1.60")),
         extraction_cache=os.getenv("EXTRACTION_CACHE", "on").lower() not in ("0", "off", "false", "no"),
         worker_poll_seconds=float(os.getenv("WORKER_POLL_SECONDS", "3")),
         job_stale_minutes=int(os.getenv("JOB_STALE_MINUTES", "30")),

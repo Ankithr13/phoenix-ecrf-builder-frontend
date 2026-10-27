@@ -29,17 +29,14 @@ repository root, which is a different project. Reuse it as the API.
    DATABASE_URL=${{Postgres.DATABASE_URL}}
    EXTRACT_MODE=queue
    ALLOWED_ORIGINS=https://${{ecrf-web.RAILWAY_PUBLIC_DOMAIN}}
-   ECRF_BACKEND=openai_compat
-   LLM_BASE_URL=<provider URL>
-   LLM_API_KEY=<key>
-   LLM_MODEL=<model id>
-   LLM_PRICE_INPUT_PER_M=<provider price>
-   LLM_PRICE_CACHED_INPUT_PER_M=<provider price>
-   LLM_PRICE_OUTPUT_PER_M=<provider price>
+   LLM_API_KEY=${{shared.LLM_API_KEY}}
    ```
 
-   For a first deploy without a key, use `ECRF_BACKEND=mock`. It only
-   extracts the bundled sample protocol.
+   Put the OpenAI key once in the project's **Shared Variables** as
+   `LLM_API_KEY`. With a key the app uses OpenAI (`gpt-4.1-mini` unless
+   `LLM_MODEL` is set); without one it uses the offline mock, which only
+   extracts the bundled sample protocol. For another model or provider,
+   also set `LLM_MODEL`, `LLM_BASE_URL` and the `LLM_PRICE_*` values.
 5. **Networking**: Generate Domain.
 6. Deploy. The log should show `Running upgrade -> 0001`, `0002`, `0003`
    on the first start, then uvicorn. Check
@@ -62,8 +59,8 @@ repository root, which is a different project. Reuse it as the API.
    takes no web traffic.
 6. Deploy. The log should show `worker ... started`.
 
-To keep the LLM settings in one place, put them in the project's
-**Shared Variables** and reference them from both services.
+The worker is the service that calls the model, so it must have
+`LLM_API_KEY=${{shared.LLM_API_KEY}}` too.
 
 ## 3. Web service
 
@@ -93,6 +90,9 @@ If the page shows a network error: the browser console usually says CORS.
 
 If Extract stays on Queued: the worker is not running, or has a different
 `DATABASE_URL` from the API.
+
+If Extract fails with 401: the key is wrong or was revoked. Update
+`LLM_API_KEY` in Shared Variables and redeploy `ecrf-worker`.
 
 ## Day to day
 
