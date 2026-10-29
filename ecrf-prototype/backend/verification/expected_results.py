@@ -7,6 +7,8 @@ Works on SQLite and Postgres. SQLAlchemy is used only as a database
 driver here (plain SQL text, no models), so it shares no logic with the app.
 
 Run directly:  python verification/expected_results.py [protocol_id]
+               (reads DATABASE_URL from the environment or the same .env
+               files the app uses, so both check the same database)
 Imported by:   ecrf/api/dashboard.py, which compares these against the app.
 """
 
@@ -15,6 +17,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
 _ENGINES: dict = {}
@@ -26,7 +29,9 @@ def _rows(database_url: str, sql: str, protocol_id: int) -> list:
             database_url = "postgresql+psycopg://" + database_url[len(prefix):]
     eng = _ENGINES.get(database_url)
     if eng is None:
-        eng = _ENGINES[database_url] = create_engine(database_url)
+        # pool_pre_ping: after a Postgres restart, test each pooled
+        # connection before use instead of failing the dashboard with a 500.
+        eng = _ENGINES[database_url] = create_engine(database_url, pool_pre_ping=True)
     with eng.connect() as con:
         return [tuple(r) for r in con.execute(text(sql), {"pid": protocol_id})]
 
@@ -83,7 +88,12 @@ def percent_missing(database_url: str, protocol_id: int) -> float:
 
 if __name__ == "__main__":
     pid = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-    default = f"sqlite:///{Path(__file__).resolve().parent.parent / 'ecrf.db'}"
+    backend = Path(__file__).resolve().parent.parent
+    # Same .env files, in the same order, as ecrf/config.py, read here
+    # directly so this script still imports nothing from ecrf.
+    load_dotenv(backend / ".env")
+    load_dotenv(backend.parent / ".env")
+    default = f"sqlite:///{backend / 'ecrf.db'}"
     url = os.getenv("DATABASE_URL", default)
     print("mean_change_systolic", round(mean_change_systolic(url, pid), 3))
     print("subjects_per_visit  ", subjects_per_visit(url, pid))

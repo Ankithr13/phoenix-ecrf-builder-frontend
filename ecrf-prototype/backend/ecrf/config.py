@@ -40,6 +40,23 @@ class Config:
     # against the answer key. Single most consequential number here.
     quote_match_threshold: int
 
+    # "inline" runs extraction inside the web request (simple, used locally
+    # and in tests). "queue" stores a job and returns at once; a separate
+    # worker process (python -m ecrf.worker) does the work. Use "queue" in
+    # production: a 76 page protocol takes about ten minutes.
+    extract_mode: str
+
+    # US dollars per million tokens, for the cost estimate shown per run.
+    # Defaults are gpt-5.1 list prices; set them for whatever model you use.
+    price_input_per_m: float
+    price_cached_input_per_m: float
+    price_output_per_m: float
+    extraction_cache: bool
+    worker_poll_seconds: float
+    job_stale_minutes: int
+    job_heartbeat_seconds: float
+    job_max_attempts: int
+
     database_url: str
     db_pool_size: int
     db_max_overflow: int
@@ -55,16 +72,39 @@ def normalise_database_url(url: str) -> str:
     return url
 
 
+def default_backend(api_key: str) -> str:
+    """With a key, use the real model; without one, the offline mock. So on
+    Railway (or a laptop) adding LLM_API_KEY is the only step needed.
+    ECRF_BACKEND, when set, always wins."""
+    return "openai_compat" if api_key else "mock"
+
+
 def load() -> Config:
+    # The key is only ever read from the environment (.env locally, service
+    # variables on Railway). It must never appear in code or a commit.
+    api_key = os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY", "")
     return Config(
-        backend=os.getenv("ECRF_BACKEND", "mock"),
+        backend=os.getenv("ECRF_BACKEND") or default_backend(api_key),
         llm_base_url=os.getenv("LLM_BASE_URL", "https://api.openai.com/v1"),
-        llm_api_key=os.getenv("LLM_API_KEY", ""),
-        llm_model=os.getenv("LLM_MODEL", "gpt-4o-mini"),
+        llm_api_key=api_key,
+        llm_model=os.getenv("LLM_MODEL", "gpt-6-luna"),
         llm_temperature=float(os.getenv("LLM_TEMPERATURE", "0")),
         context_mode=os.getenv("ECRF_CONTEXT", "auto"),
         context_token_limit=int(os.getenv("ECRF_CONTEXT_TOKEN_LIMIT", "60000")),
         quote_match_threshold=int(os.getenv("QUOTE_MATCH_THRESHOLD", "90")),
+        extract_mode=os.getenv("EXTRACT_MODE", "inline"),
+        # Defaults are gpt-6-luna list prices (USD per million tokens).
+        # Set these when using another model.
+        price_input_per_m=float(os.getenv("LLM_PRICE_INPUT_PER_M", "0.10")),
+        price_cached_input_per_m=float(os.getenv("LLM_PRICE_CACHED_INPUT_PER_M", "0.01")),
+        price_output_per_m=float(os.getenv("LLM_PRICE_OUTPUT_PER_M", "0.50")),
+        extraction_cache=os.getenv("EXTRACTION_CACHE", "on").lower() not in ("0", "off", "false", "no"),
+        worker_poll_seconds=float(os.getenv("WORKER_POLL_SECONDS", "3")),
+        # A running job is stale when its worker has not sent a heartbeat for
+        # this long, however long the extraction itself takes.
+        job_stale_minutes=int(os.getenv("JOB_STALE_MINUTES", "5")),
+        job_heartbeat_seconds=float(os.getenv("JOB_HEARTBEAT_SECONDS", "30")),
+        job_max_attempts=int(os.getenv("JOB_MAX_ATTEMPTS", "3")),
         database_url=normalise_database_url(
             os.getenv("DATABASE_URL", f"sqlite:///{ROOT / 'ecrf.db'}")),
         db_pool_size=int(os.getenv("DB_POOL_SIZE", "5")),

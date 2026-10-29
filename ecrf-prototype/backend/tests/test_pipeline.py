@@ -13,7 +13,8 @@ def test_full_flow():
     c = TestClient(app)
     with c:
         pid = c.post("/api/protocols/sample").json()["id"]
-        summary = c.post(f"/api/protocols/{pid}/extract").json()["summary"]
+        extracted = c.post(f"/api/protocols/{pid}/extract").json()
+        summary = extracted["summary"]
         assert summary["rejected"] == 1 and summary["approximate"] == 1 and summary["flagged"] == 1
 
         draft = c.get(f"/api/protocols/{pid}/draft").json()["draft"]
@@ -25,7 +26,7 @@ def test_full_flow():
         r = c.post(f"/api/protocols/{pid}/review", json={
             "changes": [{"visit": "Week 4", "name": "Systolic Blood Pressure",
                          "status": "approved", "max": 220}]})
-        assert r.json()["version"] == 2
+        assert r.json()["version"] == extracted["version"] + 1
 
         r = c.post("/api/data/validate", json={
             "protocol_id": pid, "subject_id": "S1", "visit": "Week 4",

@@ -30,7 +30,7 @@ Open <http://localhost:5173>, click **Load sample protocol**, then
 **Extract**.
 
 ```bash
-./run.sh test            # backend tests, expect 12 passed
+./run.sh test            # backend tests, expect 30 passed, 1 skipped
 ./run.sh backend         # backend only
 ```
 
@@ -40,15 +40,14 @@ write fails with "attempt to write a readonly database".
 
 ## Using a real model
 
-`ECRF_BACKEND=mock` replays a recorded extraction of the bundled sample
-protocol and works offline. It returns nothing for any other document, so a
-real model is needed for real protocols. In `.env`:
+Without a key the app uses `mock`, which replays a recorded extraction of
+the bundled sample protocol and works offline. It returns nothing for any
+other document, so a real model is needed for real protocols. Add the
+OpenAI key to `.env` and the app switches to it automatically
+(default model `gpt-6-luna`):
 
 ```bash
-ECRF_BACKEND=openai_compat
-LLM_BASE_URL=https://api.openai.com/v1
 LLM_API_KEY=sk-...
-LLM_MODEL=gpt-5.1
 ```
 
 Any provider speaking the OpenAI chat format works. `.env.example` has
@@ -82,6 +81,16 @@ ecrf-prototype/
 test_protocols/      two real protocols from ClinicalTrials.gov
 BUILD.md             the full original specification
 ```
+
+## Deployment
+
+The hosted version runs on Railway as three services from this folder:
+the web frontend, the API, and a worker that runs extractions in the
+background, all sharing one Postgres database. Locally nothing changes:
+SQLite and in-process extraction are still the defaults.
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how it fits together and why
+- [docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md): setting up the services
 
 ## Continuous integration
 

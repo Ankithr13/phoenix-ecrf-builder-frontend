@@ -1,15 +1,32 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
-import { api } from "../api/client";
-import type { ProtocolListItem } from "../api/types";
+import { api, isAbort } from "../api/client";
+import type { JobStatus, ProtocolListItem, Summary } from "../api/types";
+
+const STATUS_LABEL: Record<JobStatus, string> = {
+  queued: "Queued…", running: "Extracting…", done: "Done", failed: "Failed",
+};
+
+function costLabel(s: Summary | null): string | null {
+  if (!s || s.estimated_cost_usd === undefined) return null;
+  if (s.cache === "hit") return "reused, $0";
+  return `$${s.estimated_cost_usd.toFixed(2)}`;
+}
 
 export default function Protocols() {
   const [items, setItems] = useState<ProtocolListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);       // "sample" | "upload"
-  const [extracting, setExtracting] = useState<number | null>(null);
+  const [extracting, setExtracting] = useState<{ id: number; status: JobStatus } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  // Aborted when the user leaves the page: stops polling, not the job.
+  const leaving = useRef<AbortController | null>(null);
+  useEffect(() => {
+    const c = new AbortController();
+    leaving.current = c;
+    return () => c.abort();
+  }, []);
 
   const refresh = useCallback(async () => {
     try {
@@ -23,6 +40,23 @@ export default function Protocols() {
   }, []);
 
   useEffect(() => { refresh(); }, [refresh]);
+
+  // A job started earlier (another tab, or before a reload) is still
+  // running on the worker: keep the list fresh until it finishes.
+  const pending = items.some((p) => p.job && (p.job.status === "queued" || p.job.status === "running"));
+  // The next refresh is scheduled only after the current one has finished,
+  // so a slow API never gets overlapping requests.
+  useEffect(() => {
+    if (!pending || extracting) return;
+    let stopped = false;
+    let t: ReturnType<typeof setTimeout>;
+    const tick = async () => {
+      await refresh();
+      if (!stopped) t = setTimeout(tick, 3000);
+    };
+    t = setTimeout(tick, 3000);
+    return () => { stopped = true; clearTimeout(t); };
+  }, [pending, extracting, refresh]);
 
   const loadSample = async () => {
     setBusy("sample"); setError(null);
@@ -41,10 +75,14 @@ export default function Protocols() {
   };
 
   const extract = async (id: number) => {
-    setExtracting(id); setError(null);
-    try { await api.extract(id); await refresh(); }
-    catch (e) { setError((e as Error).message); }
-    finally { setExtracting(null); }
+    const signal = leaving.current?.signal;
+    setExtracting({ id, status: "queued" }); setError(null);
+    try {
+      await api.extract(id, { onStatus: (status) => setExtracting({ id, status }), signal });
+      await refresh();
+    }
+    catch (e) { if (!isAbort(e)) setError((e as Error).message); }
+    finally { if (!signal?.aborted) setExtracting(null); }
   };
 
   return (
@@ -82,9 +120,19 @@ export default function Protocols() {
                 </div>
               </div>
               {p.latest_version === null ? (
-                <button type="button" className="btn btn-primary" onClick={() => extract(p.id)} disabled={extracting !== null}>
-                  {extracting === p.id ? "Extracting…" : "Extract"}
-                </button>
+                <div className="row row-wrap">
+                  {p.job?.status === "failed" && extracting?.id !== p.id && (
+                    <span className="pill chip-rust" title={p.job.error ?? ""}>Last run failed</span>
+                  )}
+                  <button type="button" className="btn btn-primary" onClick={() => extract(p.id)}
+                    disabled={extracting !== null || p.job?.status === "queued" || p.job?.status === "running"}>
+                    {extracting?.id === p.id
+                      ? STATUS_LABEL[extracting.status]
+                      : p.job && (p.job.status === "queued" || p.job.status === "running")
+                        ? STATUS_LABEL[p.job.status]
+                        : "Extract"}
+                  </button>
+                </div>
               ) : (
                 <div className="row row-wrap">
                   {p.summary && (
@@ -92,6 +140,9 @@ export default function Protocols() {
                       <span className="pill chip-teal">{p.summary.fields_kept} kept</span>
                       <span className="pill chip-rust">{p.summary.rejected} rejected</span>
                       <span className="pill chip-amber">{p.summary.flagged} flagged</span>
+                      {costLabel(p.summary) && (
+                        <span className="pill" title="Estimated model cost of the extraction">{costLabel(p.summary)}</span>
+                      )}
                     </>
                   )}
                   <span className="pill">v{p.latest_version}</span>

@@ -1,24 +1,26 @@
 """Protocol upload, extraction, draft review, approval."""
 
+import os
 import shutil
+import tempfile
 from pathlib import Path
 from typing import Literal
 
 from fastapi import APIRouter, Depends, File, Header, HTTPException, UploadFile
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ecrf import cdash, ingest, pipeline
+from ecrf import cdash, extraction, ingest, jobs
 from ecrf.config import config
 from ecrf.schema import DraftECRF, Status
 from ecrf.storage import db
-from ecrf.storage.models import ECRFVersion, Protocol
+from ecrf.storage.models import ECRFVersion, ExtractionJob, Protocol
 
 router = APIRouter(prefix="/api/protocols", tags=["protocols"])
 
-UPLOAD_DIR = config.data_dir / "uploads"
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+SAMPLE_PDF = config.data_dir / "sample" / "PHX-401-201_protocol.pdf"
 
 
 def _user(x_user: str | None) -> str:
@@ -29,22 +31,8 @@ def _user(x_user: str | None) -> str:
 
 
 def _doc_from_protocol(p: Protocol) -> ingest.Document:
-    """Rebuild a Document from stored text + sections, no re-parse.
-
-    Each section's body is sliced back out of the stored normalised text
-    using the offsets recorded at upload. Leaving it empty (as an earlier
-    version did) silently breaks ECRF_CONTEXT=sections: section selection
-    scores sections by their body, so with empty bodies it either picks a
-    section on its title alone and sends the model a heading with no
-    content, or finds nothing and falls back to the whole document. Both
-    look like success from outside.
-    """
-    doc = ingest.Document(text=p.normalised, pages=p.pages, hash=p.text_hash,
-                          tokens_estimate=p.tokens_estimate)
-    doc.sections = [ingest.Section(s["number"], s["title"], s["page"],
-                                   p.normalised[s["start"]:s["end"]],
-                                   s["start"], s["end"]) for s in p.sections]
-    return doc
+    """Kept for callers that still import it; see extraction.py."""
+    return extraction.document_from_protocol(p)
 
 
 # ----------------------------------------------------------------- list
@@ -52,6 +40,7 @@ def _doc_from_protocol(p: Protocol) -> ingest.Document:
 @router.get("")
 def list_protocols(s: Session = Depends(db.get_session)):
     rows = s.scalars(select(Protocol).order_by(Protocol.uploaded_at.desc())).all()
+    latest_jobs = jobs.latest_for(s, [p.id for p in rows])
     out = []
     for p in rows:
         v = db.latest_version(s, p.id)
@@ -61,6 +50,7 @@ def list_protocols(s: Session = Depends(db.get_session)):
             "uploaded_at": p.uploaded_at.isoformat(),
             "latest_version": v.version if v else None,
             "summary": (v.content.get("summary") if v else None),
+            "job": (jobs.to_dict(latest_jobs[p.id]) if p.id in latest_jobs else None),
         })
     return out
 
@@ -70,20 +60,25 @@ def list_protocols(s: Session = Depends(db.get_session)):
 @router.post("/upload")
 async def upload(file: UploadFile = File(...), x_user: str | None = Header(None),
                  s: Session = Depends(db.get_session)):
-    if not file.filename.lower().endswith(".pdf"):
+    if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(400, "Only PDF protocols are supported in the prototype")
-    dest = UPLOAD_DIR / file.filename
-    with dest.open("wb") as f:
-        shutil.copyfileobj(file.file, f)
+    # Everything the pipeline needs (text, sections, hash) is stored in the
+    # database at upload, so the PDF itself is only needed for a moment. A
+    # temp file keeps this working on hosts whose disk is wiped on redeploy,
+    # and when several API instances run side by side.
+    fd, tmp = tempfile.mkstemp(suffix=".pdf")
     try:
-        doc = ingest.load(str(dest))
+        with os.fdopen(fd, "wb") as f:
+            shutil.copyfileobj(file.file, f)
+        doc = ingest.load(tmp)
     except ingest.ScannedPDFError as e:
-        dest.unlink(missing_ok=True)
         raise HTTPException(422, str(e)) from e
+    finally:
+        Path(tmp).unlink(missing_ok=True)
 
-    name = Path(file.filename).stem.replace("_", " ")
+    name = Path(file.filename).name.removesuffix(".pdf").removesuffix(".PDF").replace("_", " ")
     p = Protocol(
-        name=name, filename=file.filename, text_hash=doc.hash, normalised=doc.text,
+        name=name, filename=Path(file.filename).name, text_hash=doc.hash, normalised=doc.text,
         sections=[{"number": x.number, "title": x.title, "page": x.page_start,
                    "start": x.start, "end": x.end} for x in doc.sections],
         pages=doc.pages, tokens_estimate=doc.tokens_estimate, uploaded_by=_user(x_user),
@@ -98,7 +93,7 @@ async def upload(file: UploadFile = File(...), x_user: str | None = Header(None)
 @router.post("/sample")
 def load_sample(x_user: str | None = Header(None), s: Session = Depends(db.get_session)):
     """Load the bundled synthetic protocol without a file picker."""
-    src = config.data_dir / "sample" / "PHX-401-201_protocol.pdf"
+    src = SAMPLE_PDF
     if not src.exists():
         raise HTTPException(500, "sample protocol missing; run data/sample/make_sample_protocol.py")
     existing = s.scalars(select(Protocol).where(Protocol.filename == src.name)).first()
@@ -120,22 +115,33 @@ def load_sample(x_user: str | None = Header(None), s: Session = Depends(db.get_s
 # ------------------------------------------------------------- extract
 
 @router.post("/{protocol_id}/extract")
-def extract(protocol_id: int, backend: str | None = None,
+def extract(protocol_id: int, backend: str | None = None, refresh: bool = False,
             x_user: str | None = Header(None), s: Session = Depends(db.get_session)):
+    """Queue mode (production): store a job and return 202 at once; the
+    worker runs it. Poll GET /api/jobs/{job_id}.
+    Inline mode (local dev, tests): run now and return the result.
+    A protocol already extracted with the same model and settings reuses
+    that result for free; pass ?refresh=true to pay for a fresh run."""
     p = s.get(Protocol, protocol_id)
     if not p:
         raise HTTPException(404, "protocol not found")
-    doc = _doc_from_protocol(p)
-    pdf_path = UPLOAD_DIR / p.filename
-    if not pdf_path.exists():
-        pdf_path = config.data_dir / "sample" / p.filename
+    if config.extract_mode == "queue":
+        j = jobs.enqueue(s, p.id, _user(x_user), backend, refresh=refresh)
+        s.commit()
+        return JSONResponse(status_code=202, content={"job": jobs.to_dict(j)})
     try:
-        draft = pipeline.run(str(pdf_path), protocol_id, backend=backend, doc=doc, log=lambda *_: None)
+        v, draft = extraction.run_extraction(s, p, _user(x_user), backend=backend, refresh=refresh)
     except Exception as e:  # surface provider errors plainly
         raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
-    v = db.save_version(s, p, draft.model_dump(), _user(x_user), note="initial extraction")
     s.commit()
     return {"version": v.version, "summary": draft.summary}
+
+
+@router.get("/{protocol_id}/jobs")
+def protocol_jobs(protocol_id: int, limit: int = 10, s: Session = Depends(db.get_session)):
+    rows = s.scalars(select(ExtractionJob).where(ExtractionJob.protocol_id == protocol_id)
+                     .order_by(ExtractionJob.id.desc()).limit(min(limit, 50))).all()
+    return [jobs.to_dict(j) for j in rows]
 
 
 # --------------------------------------------------------------- draft

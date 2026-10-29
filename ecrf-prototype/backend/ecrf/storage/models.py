@@ -10,6 +10,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    false,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -80,3 +81,48 @@ class Observation(Base):
     synthetic: Mapped[bool] = mapped_column(Boolean, default=True)
     entered_by: Mapped[str] = mapped_column(String(100))
     entered_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+
+
+class ExtractionJob(Base):
+    """One request to run the extraction pipeline on a protocol.
+
+    The web API only inserts a row ("queued"). A worker claims it with
+    SELECT ... FOR UPDATE SKIP LOCKED, so any number of workers can run side
+    by side without two of them taking the same job. While a job runs, its
+    worker updates heartbeat_at every JOB_HEARTBEAT_SECONDS. A job with no
+    heartbeat for JOB_STALE_MINUTES (its worker died) is put back in the
+    queue. A long extraction whose worker is alive is never taken over.
+    """
+
+    __tablename__ = "extraction_job"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    protocol_id: Mapped[int] = mapped_column(ForeignKey("protocol.id"), index=True)
+    status: Mapped[str] = mapped_column(String(20), index=True, default="queued")
+    backend: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    refresh: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    requested_by: Mapped[str] = mapped_column(String(100))
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    worker_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    heartbeat_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    result_version: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+    started_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class ExtractionCache(Base):
+    """A finished extraction, reused when the same protocol text is run
+    again with the same backend, model, prompt and settings, so a re-run
+    costs nothing. The key covers everything that changes the output."""
+
+    __tablename__ = "extraction_cache"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    cache_key: Mapped[str] = mapped_column(String(64), unique=True)
+    protocol_hash: Mapped[str] = mapped_column(String(64), index=True)
+    backend: Mapped[str] = mapped_column(String(50))
+    model: Mapped[str] = mapped_column(String(200))
+    content: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
