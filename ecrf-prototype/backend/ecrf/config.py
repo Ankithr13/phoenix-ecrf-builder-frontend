@@ -54,6 +54,7 @@ class Config:
     extraction_cache: bool
     worker_poll_seconds: float
     job_stale_minutes: int
+    job_heartbeat_seconds: float
     job_max_attempts: int
 
     database_url: str
@@ -86,20 +87,23 @@ def load() -> Config:
         backend=os.getenv("ECRF_BACKEND") or default_backend(api_key),
         llm_base_url=os.getenv("LLM_BASE_URL", "https://api.openai.com/v1"),
         llm_api_key=api_key,
-        llm_model=os.getenv("LLM_MODEL", "gpt-4.1-mini"),
+        llm_model=os.getenv("LLM_MODEL", "gpt-6-luna"),
         llm_temperature=float(os.getenv("LLM_TEMPERATURE", "0")),
         context_mode=os.getenv("ECRF_CONTEXT", "auto"),
         context_token_limit=int(os.getenv("ECRF_CONTEXT_TOKEN_LIMIT", "60000")),
         quote_match_threshold=int(os.getenv("QUOTE_MATCH_THRESHOLD", "90")),
         extract_mode=os.getenv("EXTRACT_MODE", "inline"),
-        # Defaults are gpt-4.1-mini list prices (USD per million tokens).
+        # Defaults are gpt-6-luna list prices (USD per million tokens).
         # Set these when using another model.
-        price_input_per_m=float(os.getenv("LLM_PRICE_INPUT_PER_M", "0.40")),
-        price_cached_input_per_m=float(os.getenv("LLM_PRICE_CACHED_INPUT_PER_M", "0.10")),
-        price_output_per_m=float(os.getenv("LLM_PRICE_OUTPUT_PER_M", "1.60")),
+        price_input_per_m=float(os.getenv("LLM_PRICE_INPUT_PER_M", "0.10")),
+        price_cached_input_per_m=float(os.getenv("LLM_PRICE_CACHED_INPUT_PER_M", "0.01")),
+        price_output_per_m=float(os.getenv("LLM_PRICE_OUTPUT_PER_M", "0.50")),
         extraction_cache=os.getenv("EXTRACTION_CACHE", "on").lower() not in ("0", "off", "false", "no"),
         worker_poll_seconds=float(os.getenv("WORKER_POLL_SECONDS", "3")),
-        job_stale_minutes=int(os.getenv("JOB_STALE_MINUTES", "30")),
+        # A running job is stale when its worker has not sent a heartbeat for
+        # this long, however long the extraction itself takes.
+        job_stale_minutes=int(os.getenv("JOB_STALE_MINUTES", "5")),
+        job_heartbeat_seconds=float(os.getenv("JOB_HEARTBEAT_SECONDS", "30")),
         job_max_attempts=int(os.getenv("JOB_MAX_ATTEMPTS", "3")),
         database_url=normalise_database_url(
             os.getenv("DATABASE_URL", f"sqlite:///{ROOT / 'ecrf.db'}")),

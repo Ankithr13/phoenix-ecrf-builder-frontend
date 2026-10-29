@@ -33,7 +33,7 @@ repository root, which is a different project. Reuse it as the API.
    ```
 
    Put the OpenAI key once in the project's **Shared Variables** as
-   `LLM_API_KEY`. With a key the app uses OpenAI (`gpt-4.1-mini` unless
+   `LLM_API_KEY`. With a key the app uses OpenAI (`gpt-6-luna` unless
    `LLM_MODEL` is set); without one it uses the offline mock, which only
    extracts the bundled sample protocol. For another model or provider,
    also set `LLM_MODEL`, `LLM_BASE_URL` and the `LLM_PRICE_*` values.

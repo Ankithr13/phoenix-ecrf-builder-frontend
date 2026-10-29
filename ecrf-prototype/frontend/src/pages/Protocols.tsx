@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
-import { api } from "../api/client";
+import { api, isAbort } from "../api/client";
 import type { JobStatus, ProtocolListItem, Summary } from "../api/types";
 
 const STATUS_LABEL: Record<JobStatus, string> = {
@@ -20,6 +20,13 @@ export default function Protocols() {
   const [extracting, setExtracting] = useState<{ id: number; status: JobStatus } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  // Aborted when the user leaves the page: stops polling, not the job.
+  const leaving = useRef<AbortController | null>(null);
+  useEffect(() => {
+    const c = new AbortController();
+    leaving.current = c;
+    return () => c.abort();
+  }, []);
 
   const refresh = useCallback(async () => {
     try {
@@ -37,10 +44,18 @@ export default function Protocols() {
   // A job started earlier (another tab, or before a reload) is still
   // running on the worker: keep the list fresh until it finishes.
   const pending = items.some((p) => p.job && (p.job.status === "queued" || p.job.status === "running"));
+  // The next refresh is scheduled only after the current one has finished,
+  // so a slow API never gets overlapping requests.
   useEffect(() => {
     if (!pending || extracting) return;
-    const t = setInterval(refresh, 3000);
-    return () => clearInterval(t);
+    let stopped = false;
+    let t: ReturnType<typeof setTimeout>;
+    const tick = async () => {
+      await refresh();
+      if (!stopped) t = setTimeout(tick, 3000);
+    };
+    t = setTimeout(tick, 3000);
+    return () => { stopped = true; clearTimeout(t); };
   }, [pending, extracting, refresh]);
 
   const loadSample = async () => {
@@ -60,13 +75,14 @@ export default function Protocols() {
   };
 
   const extract = async (id: number) => {
+    const signal = leaving.current?.signal;
     setExtracting({ id, status: "queued" }); setError(null);
     try {
-      await api.extract(id, { onStatus: (status) => setExtracting({ id, status }) });
+      await api.extract(id, { onStatus: (status) => setExtracting({ id, status }), signal });
       await refresh();
     }
-    catch (e) { setError((e as Error).message); }
-    finally { setExtracting(null); }
+    catch (e) { if (!isAbort(e)) setError((e as Error).message); }
+    finally { if (!signal?.aborted) setExtracting(null); }
   };
 
   return (

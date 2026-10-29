@@ -83,6 +83,7 @@ export interface Job {
   created_at: string | null;
   started_at: string | null;
   finished_at: string | null;
+  heartbeat_at: string | null;
 }
 
 export interface DraftECRF {

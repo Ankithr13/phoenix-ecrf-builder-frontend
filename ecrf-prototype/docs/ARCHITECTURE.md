@@ -56,10 +56,13 @@ this project's volume (a few protocols a day) that is ample. If it ever
 is not, `ecrf/jobs.py` is the only file that would change.
 
 **Jobs survive crashes and redeploys.** A worker stops cleanly on
-`SIGTERM`, finishing the job it holds. If a worker dies mid-job, the job
-is put back in the queue after `JOB_STALE_MINUTES` and retried, up to
-`JOB_MAX_ATTEMPTS`, then marked failed with the reason. Clicking Extract
-twice returns the job already in progress instead of paying twice.
+`SIGTERM`, finishing the job it holds. While a job runs, its worker sends
+a heartbeat every `JOB_HEARTBEAT_SECONDS`. If the heartbeats stop for
+`JOB_STALE_MINUTES` (the worker died), the job is put back in the queue and
+retried, up to `JOB_MAX_ATTEMPTS`, then marked failed with the reason. A
+long extraction on a live worker is never taken over, and an attempt that
+lost its job saves nothing. Two Extract clicks at the same moment lock the
+protocol row in turn, so they create one job, not two.
 
 **Repeat runs are free.** Each result is saved under a key made from the
 protocol text hash, backend, model, prompt version, CDASH library and the

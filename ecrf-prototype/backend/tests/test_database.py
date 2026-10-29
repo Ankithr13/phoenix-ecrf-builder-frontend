@@ -3,7 +3,7 @@
 from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
 
-from ecrf.config import normalise_database_url
+from ecrf.config import config, normalise_database_url
 from ecrf.storage import db
 from ecrf.storage.models import Base
 
@@ -25,3 +25,11 @@ def test_database_schema_matches_the_models():
 
 def test_database_is_reachable():
     assert db.ping()
+
+
+def test_verification_engine_checks_connections_before_use():
+    # After a Postgres restart the dashboard's independent check must not
+    # reuse a dead pooled connection.
+    from verification import expected_results as er
+    er.subjects_per_visit(config.database_url, 1)
+    assert er._ENGINES[config.database_url].pool._pre_ping

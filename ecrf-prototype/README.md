@@ -44,7 +44,7 @@ Without a key the app uses `mock`, which replays a recorded extraction of
 the bundled sample protocol and works offline. It returns nothing for any
 other document, so a real model is needed for real protocols. Add the
 OpenAI key to `.env` and the app switches to it automatically
-(default model `gpt-4.1-mini`):
+(default model `gpt-6-luna`):
 
 ```bash
 LLM_API_KEY=sk-...

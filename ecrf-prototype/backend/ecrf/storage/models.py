@@ -88,8 +88,10 @@ class ExtractionJob(Base):
 
     The web API only inserts a row ("queued"). A worker claims it with
     SELECT ... FOR UPDATE SKIP LOCKED, so any number of workers can run side
-    by side without two of them taking the same job. A job whose worker died
-    mid-run is put back in the queue after JOB_STALE_MINUTES.
+    by side without two of them taking the same job. While a job runs, its
+    worker updates heartbeat_at every JOB_HEARTBEAT_SECONDS. A job with no
+    heartbeat for JOB_STALE_MINUTES (its worker died) is put back in the
+    queue. A long extraction whose worker is alive is never taken over.
     """
 
     __tablename__ = "extraction_job"
@@ -102,6 +104,7 @@ class ExtractionJob(Base):
     requested_by: Mapped[str] = mapped_column(String(100))
     attempts: Mapped[int] = mapped_column(Integer, default=0)
     worker_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    heartbeat_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
     result_version: Mapped[int | None] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
