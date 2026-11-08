@@ -7,7 +7,7 @@ from ecrf.storage.models import ECRFVersion, Protocol
 
 
 def test_save_version_appends():
-    db.init_db()
+    # The schema comes from the migrations, applied once by conftest.py.
     with db.session() as s:
         p = Protocol(name="storage test", filename="storage-test.pdf", text_hash="h" * 64,
                      normalised="text", sections=[], pages=1, tokens_estimate=1,

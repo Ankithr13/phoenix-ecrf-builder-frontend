@@ -61,6 +61,7 @@ class Config:
     db_pool_size: int
     db_max_overflow: int
     data_dir: Path
+    upload_dir: Path
 
 
 def normalise_database_url(url: str) -> str:
@@ -110,6 +111,9 @@ def load() -> Config:
         db_pool_size=int(os.getenv("DB_POOL_SIZE", "5")),
         db_max_overflow=int(os.getenv("DB_MAX_OVERFLOW", "5")),
         data_dir=Path(os.getenv("ECRF_DATA_DIR", ROOT / "data")),
+        # Separate from data_dir so tests can upload into a temporary folder
+        # without losing the bundled sample and library that live in data/.
+        upload_dir=Path(os.getenv("ECRF_UPLOAD_DIR", ROOT / "data" / "uploads")),
     )
 
 

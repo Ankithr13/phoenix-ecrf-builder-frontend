@@ -4,7 +4,7 @@ from sqlalchemy import create_engine, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from ecrf.config import config
-from ecrf.storage.models import Base, ECRFVersion, Protocol
+from ecrf.storage.models import ECRFVersion, Protocol
 
 IS_SQLITE = config.database_url.startswith("sqlite")
 
@@ -25,13 +25,6 @@ SessionLocal = sessionmaker(bind=_engine, expire_on_commit=False)
 
 def engine():
     return _engine
-
-
-def init_db() -> None:
-    """Create tables directly. Used for local SQLite only; Postgres schema
-    changes go through Alembic migrations (see migrations/)."""
-    if IS_SQLITE:
-        Base.metadata.create_all(_engine)
 
 
 def ping() -> bool:

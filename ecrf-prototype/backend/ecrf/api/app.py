@@ -11,20 +11,27 @@ from fastapi.responses import JSONResponse
 from ecrf import __version__
 from ecrf.api import dashboard, data, jobs, protocols
 from ecrf.config import config
-from ecrf.storage import db
+from ecrf.storage import db, migrate
+
+log = logging.getLogger("ecrf")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # The schema is owned by Alembic now. Starting on a database that is
+    # behind would surface as bare 500s on the first query, so refuse here
+    # with the command that fixes it.
+    migrate.assert_up_to_date(db._engine)
+    log.info("ecrf %s backend=%s model=%s db=%s", __version__, config.backend,
+             config.llm_model if config.backend != "mock" else "recorded",
+             config.database_url.split("://", 1)[0])
+    yield
+
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
 )
-
-
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
-    # Local SQLite gets its tables created here. Postgres schema changes are
-    # applied by `alembic upgrade head` in start.sh, before the app starts.
-    db.init_db()
-    yield
 
 
 app = FastAPI(title="eCRF Pipeline", version=__version__, lifespan=lifespan)

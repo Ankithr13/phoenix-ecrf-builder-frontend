@@ -76,6 +76,14 @@ async def upload(file: UploadFile = File(...), x_user: str | None = Header(None)
     finally:
         Path(tmp).unlink(missing_ok=True)
 
+    # The same document uploaded twice must not become two protocols that
+    # drift apart under review. Match on the hash of the normalised text, so
+    # a renamed file still counts as the same protocol.
+    existing = s.scalars(select(Protocol).where(Protocol.text_hash == doc.hash)).first()
+    if existing:
+        return {"id": existing.id, "name": existing.name, "pages": existing.pages,
+                "tokens_estimate": existing.tokens_estimate, "already_loaded": True}
+
     name = Path(file.filename).name.removesuffix(".pdf").removesuffix(".PDF").replace("_", " ")
     p = Protocol(
         name=name, filename=Path(file.filename).name, text_hash=doc.hash, normalised=doc.text,
@@ -114,17 +122,39 @@ def load_sample(x_user: str | None = Header(None), s: Session = Depends(db.get_s
 
 # ------------------------------------------------------------- extract
 
+def _reviewed(v: ECRFVersion) -> bool:
+    """Has a human touched this version? A review always writes a version
+    whose note is not the extraction note, and approval is only ever set by
+    a person."""
+    if not (v.note or "").startswith("initial extraction"):
+        return True
+    return any(f.get("status") == "approved"
+               for form in v.content.get("forms", []) for f in form.get("fields", []))
+
+
 @router.post("/{protocol_id}/extract")
-def extract(protocol_id: int, backend: str | None = None, refresh: bool = False,
+def extract(protocol_id: int, backend: str | None = None, refresh: bool = False, force: bool = False,
             x_user: str | None = Header(None), s: Session = Depends(db.get_session)):
     """Queue mode (production): store a job and return 202 at once; the
     worker runs it. Poll GET /api/jobs/{job_id}.
     Inline mode (local dev, tests): run now and return the result.
     A protocol already extracted with the same model and settings reuses
-    that result for free; pass ?refresh=true to pay for a fresh run."""
+    that result for free; pass ?refresh=true to pay for a fresh run.
+    Once a version has been reviewed, extracting again returns 409 unless
+    ?force=true is passed."""
     p = s.get(Protocol, protocol_id)
     if not p:
         raise HTTPException(404, "protocol not found")
+    latest = db.latest_version(s, protocol_id)
+    if latest and not force and _reviewed(latest):
+        # Extraction writes a fresh draft with every status reset, so running
+        # it on a reviewed protocol throws the review away. That happened
+        # once for real before this check existed.
+        raise HTTPException(
+            409, f"Version {latest.version} of this protocol has been reviewed. Extracting "
+                 f"again would start a new draft and none of the approvals or edits would "
+                 f"carry over. Add ?force=true to do it anyway; the reviewed version is "
+                 f"kept and a new version is created.")
     if config.extract_mode == "queue":
         j = jobs.enqueue(s, p.id, _user(x_user), backend, refresh=refresh)
         s.commit()

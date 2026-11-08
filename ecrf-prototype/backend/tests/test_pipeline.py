@@ -1,8 +1,5 @@
-"""End to end against the mock backend. No network, no key, no GPU."""
-
-import os
-
-os.environ["ECRF_BACKEND"] = "mock"
+"""End to end against the mock backend. No network, no key, no GPU.
+conftest.py sets the backend and a temporary database before this imports."""
 
 from fastapi.testclient import TestClient
 
