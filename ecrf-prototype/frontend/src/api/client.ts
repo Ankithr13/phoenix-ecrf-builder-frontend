@@ -6,8 +6,8 @@
 
 import type {
   DashboardResponse, DataRow, DraftResponse, FieldChange, Health, HistoryRow, Job, JobStatus, Me,
-  Plan, ProtocolListItem, QueryRow, Reading, SiteRow, StudyListItem, SubjectCreate, SubjectRow,
-  Summary, VersionRow,
+  NewQuery, Plan, ProtocolListItem, QueryRow, Reading, SiteRow, StudyListItem, SubjectCreate,
+  SubjectRow, Summary, VersionRow,
 } from "./types";
 
 const BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
@@ -147,6 +147,7 @@ export const api = {
 
   queries: (status?: string) => req<QueryRow[]>(`/api/queries${status ? `?status=${status}` : ""}`),
   raiseQuery: (observationId: number, text: string) => req<QueryRow>(`/api/data/${observationId}/queries`, post({ text })),
+  newQuery: (body: NewQuery) => req<QueryRow>("/api/queries", post(body)),
   answerQuery: (queryId: number, text: string, new_value?: string) =>
     req<QueryRow>(`/api/queries/${queryId}/answer`, post({ text, new_value: new_value === undefined || new_value === "" ? null : new_value })),
   closeQuery: (queryId: number) => req<QueryRow>(`/api/queries/${queryId}/close`, { method: "POST" }),
