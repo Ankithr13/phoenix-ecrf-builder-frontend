@@ -10,7 +10,7 @@ SAMPLE = os.path.join(os.path.dirname(__file__), "..", "data", "sample", "PHX-40
 
 
 def test_pipeline_drops_fabricated_field_and_attaches_codes():
-    draft = pipeline.run(SAMPLE, protocol_id=1, backend="mock", log=lambda *_: None)
+    draft = pipeline.run(SAMPLE, protocol_id=1, backend="mock")
     s = draft.summary
     assert s["rejected"] == 1 and s["approximate"] == 1 and s["flagged"] == 1
     assert draft.rejections[0].name == "Heart Rate"

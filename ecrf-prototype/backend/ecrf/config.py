@@ -46,11 +46,20 @@ class Config:
     # production: a 76 page protocol takes about ten minutes.
     extract_mode: str
 
+    # Cost controls. Output is capped so a runaway answer cannot bill ten
+    # dollars; reasoning tokens bill as output, so effort is sent only when
+    # set.
+    max_output_tokens: int
+    reasoning_effort: str
+    provider_cache: bool
     # US dollars per million tokens, for the cost estimate shown per run.
-    # Defaults are gpt-5.1 list prices; set them for whatever model you use.
+    # Defaults are gpt-6-luna list prices; set them for whatever model you use.
     price_input_per_m: float
     price_cached_input_per_m: float
     price_output_per_m: float
+    # per_visit: one call per visit. per_form: one call per assessment form
+    # and the forms are expanded onto visits in code (fewer, shorter calls).
+    extract_strategy: str
     extraction_cache: bool
     worker_poll_seconds: float
     job_stale_minutes: int
@@ -100,11 +109,15 @@ def load() -> Config:
         context_token_limit=int(os.getenv("ECRF_CONTEXT_TOKEN_LIMIT", "60000")),
         quote_match_threshold=int(os.getenv("QUOTE_MATCH_THRESHOLD", "90")),
         extract_mode=os.getenv("EXTRACT_MODE", "inline"),
+        max_output_tokens=int(os.getenv("LLM_MAX_OUTPUT_TOKENS", "16000")),
+        reasoning_effort=os.getenv("LLM_REASONING_EFFORT", "none"),
+        provider_cache=os.getenv("LLM_PROVIDER_CACHE", "true").lower() == "true",
         # Defaults are gpt-6-luna list prices (USD per million tokens).
         # Set these when using another model.
         price_input_per_m=float(os.getenv("LLM_PRICE_INPUT_PER_M", "0.10")),
         price_cached_input_per_m=float(os.getenv("LLM_PRICE_CACHED_INPUT_PER_M", "0.01")),
         price_output_per_m=float(os.getenv("LLM_PRICE_OUTPUT_PER_M", "0.50")),
+        extract_strategy=os.getenv("EXTRACT_STRATEGY", "per_visit"),
         extraction_cache=os.getenv("EXTRACTION_CACHE", "on").lower() not in ("0", "off", "false", "no"),
         worker_poll_seconds=float(os.getenv("WORKER_POLL_SECONDS", "3")),
         # A running job is stale when its worker has not sent a heartbeat for

@@ -1,35 +1,20 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
-import { api, isAbort } from "../api/client";
-import type { JobStatus, ProtocolListItem, Summary } from "../api/types";
+import { api } from "../api/client";
+import type { JobStatus, ProtocolListItem } from "../api/types";
 import { useAuth } from "../auth/useAuth";
 
 const STATUS_LABEL: Record<JobStatus, string> = {
   queued: "Queued…", running: "Extracting…", done: "Done", failed: "Failed",
 };
 
-function costLabel(s: Summary | null): string | null {
-  if (!s || s.estimated_cost_usd === undefined) return null;
-  if (s.cache === "hit") return "reused, $0";
-  return `$${s.estimated_cost_usd.toFixed(2)}`;
-}
-
 export default function Protocols() {
   const { can } = useAuth();
   const [items, setItems] = useState<ProtocolListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);       // "sample" | "upload"
-  const [extracting, setExtracting] = useState<{ id: number; status: JobStatus } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  // Aborted when the user leaves the page: stops polling, not the job.
-  const leaving = useRef<AbortController | null>(null);
-  useEffect(() => {
-    const c = new AbortController();
-    leaving.current = c;
-    return () => c.abort();
-  }, []);
-
   const refresh = useCallback(async () => {
     try {
       setItems(await api.listProtocols());
@@ -49,7 +34,7 @@ export default function Protocols() {
   // The next refresh is scheduled only after the current one has finished,
   // so a slow API never gets overlapping requests.
   useEffect(() => {
-    if (!pending || extracting) return;
+    if (!pending) return;
     let stopped = false;
     let t: ReturnType<typeof setTimeout>;
     const tick = async () => {
@@ -58,7 +43,7 @@ export default function Protocols() {
     };
     t = setTimeout(tick, 3000);
     return () => { stopped = true; clearTimeout(t); };
-  }, [pending, extracting, refresh]);
+  }, [pending, refresh]);
 
   const loadSample = async () => {
     setBusy("sample"); setError(null);
@@ -74,17 +59,6 @@ export default function Protocols() {
     try { await api.upload(f); await refresh(); }
     catch (err) { setError((err as Error).message); }
     finally { setBusy(null); if (fileRef.current) fileRef.current.value = ""; }
-  };
-
-  const extract = async (id: number) => {
-    const signal = leaving.current?.signal;
-    setExtracting({ id, status: "queued" }); setError(null);
-    try {
-      await api.extract(id, { onStatus: (status) => setExtracting({ id, status }), signal });
-      await refresh();
-    }
-    catch (e) { if (!isAbort(e)) setError((e as Error).message); }
-    finally { if (!signal?.aborted) setExtracting(null); }
   };
 
   return (
@@ -130,28 +104,31 @@ export default function Protocols() {
               </div>
               {p.latest_version === null ? (
                 can("protocol.extract") && <div className="row row-wrap">
-                  {p.job?.status === "failed" && extracting?.id !== p.id && (
+                  {p.job?.status === "failed" && (
                     <span className="pill chip-rust" title={p.job.error ?? ""}>Last run failed</span>
                   )}
-                  <button type="button" className="btn btn-primary" onClick={() => extract(p.id)}
-                    disabled={extracting !== null || p.job?.status === "queued" || p.job?.status === "running"}>
-                    {extracting?.id === p.id
-                      ? STATUS_LABEL[extracting.status]
-                      : p.job && (p.job.status === "queued" || p.job.status === "running")
-                        ? STATUS_LABEL[p.job.status]
-                        : "Extract"}
-                  </button>
+                  {p.job && (p.job.status === "queued" || p.job.status === "running") ? (
+                    <span className="pill">{STATUS_LABEL[p.job.status]}</span>
+                  ) : (
+                    <Link className="btn btn-primary" to={`/sponsor/p/${p.id}/visits`}>
+                      {p.plan && p.plan.visits.length ? "Continue extraction" : "Extract"}
+                    </Link>
+                  )}
                 </div>
               ) : (
                 <div className="row row-wrap">
+                  {p.summary && p.summary.est_cost_usd !== undefined && (
+                    <span className="mono xs muted">
+                      {p.summary.llm_calls_made} call{p.summary.llm_calls_made === 1 ? "" : "s"}
+                      {p.summary.llm_calls_from_cache ? ` + ${p.summary.llm_calls_from_cache} from cache` : ""} · ${p.summary.est_cost_usd.toFixed(4)}
+                      {p.summary.cache === "hit" ? " · reused earlier result" : ""}
+                    </span>
+                  )}
                   {p.summary && (
                     <>
                       <span className="pill chip-teal">{p.summary.fields_kept} kept</span>
                       <span className="pill chip-rust">{p.summary.rejected} rejected</span>
                       <span className="pill chip-amber">{p.summary.flagged} flagged</span>
-                      {costLabel(p.summary) && (
-                        <span className="pill" title="Estimated model cost of the extraction">{costLabel(p.summary)}</span>
-                      )}
                     </>
                   )}
                   <span className="pill">v{p.latest_version}</span>

@@ -6,7 +6,7 @@
 
 import type {
   DashboardResponse, DataRow, DraftResponse, FieldChange, Health, HistoryRow, Job, JobStatus, Me,
-  ProtocolListItem, Reading, SiteRow, StudyListItem, SubjectRow, Summary, VersionRow,
+  Plan, ProtocolListItem, Reading, SiteRow, StudyListItem, SubjectRow, Summary, VersionRow,
 } from "./types";
 
 const BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
@@ -105,6 +105,12 @@ export const api = {
     if (j.status === "failed") throw new Error(j.error || "extraction failed");
     return j;
   },
+  extractVisits: (id: number, force = false) =>
+    req<Plan>(`/api/protocols/${id}/extract/visits${force ? "?force=true" : ""}`, { method: "POST" }),
+  visits: (id: number) => req<Plan>(`/api/protocols/${id}/visits`),
+  saveVisits: (id: number, visits: string[]) => req<Plan>(`/api/protocols/${id}/visits`, { method: "PUT", body: JSON.stringify({ visits }) }),
+  extractFields: (id: number, force = false) =>
+    req<{ version: number }>(`/api/protocols/${id}/extract/fields${force ? "?force=true" : ""}`, { method: "POST" }),
   draft: (id: number) => req<DraftResponse>(`/api/protocols/${id}/draft`),
   versions: (id: number) => req<VersionRow[]>(`/api/protocols/${id}/versions`),
   section: (id: number, n: string) => req<{ number: string; title: string; page: number; text: string }>(`/api/protocols/${id}/section/${encodeURIComponent(n)}`),

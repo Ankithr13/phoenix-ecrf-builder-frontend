@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
-import { api, isAbort } from "../api/client";
-import type { DraftResponse, FieldChange, FieldDef, JobStatus, VersionRow } from "../api/types";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { api } from "../api/client";
+import type { DraftResponse, FieldChange, FieldDef, VersionRow } from "../api/types";
 import FieldCard from "../components/FieldCard";
 import Stat from "../components/Stat";
 import { useAuth } from "../auth/useAuth";
@@ -19,7 +19,6 @@ export default function Review() {
   const [changes, setChanges] = useState<Record<string, FieldChange>>({});
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
-  const [extracting, setExtracting] = useState<JobStatus | null>(null);
   const [section, setSection] = useState<{ loading: boolean; data: SectionView | null; error: string | null } | null>(null);
   const [versions, setVersions] = useState<VersionRow[] | null>(null);
   const [locking, setLocking] = useState(false);
@@ -37,25 +36,9 @@ export default function Review() {
 
   useEffect(() => { load(); }, [load]);
 
-  // Aborted when the user leaves the page: stops polling, not the job.
-  const leaving = useRef<AbortController | null>(null);
-  useEffect(() => {
-    const c = new AbortController();
-    leaving.current = c;
-    return () => c.abort();
-  }, []);
-
   const loadVersions = async () => {
     try { setVersions(await api.versions(id)); }
     catch (e) { setError((e as Error).message); }
-  };
-
-  const extract = async () => {
-    const signal = leaving.current?.signal;
-    setExtracting("queued"); setError(null);
-    try { await api.extract(id, { onStatus: setExtracting, signal }); await load(); }
-    catch (e) { if (!isAbort(e)) setError((e as Error).message); }
-    finally { if (!signal?.aborted) setExtracting(null); }
   };
 
   const onChange = (visit: string, name: string, change: Partial<FieldChange>) => {
@@ -120,14 +103,7 @@ export default function Review() {
         <div className="card">
           <p className="strong">Not extracted yet</p>
           <p className="muted small mt-2">Run the extraction pipeline to produce a draft eCRF for review.</p>
-          <button type="button" className="btn btn-primary mt-4" onClick={extract} disabled={extracting !== null}>
-            {extracting === "queued" ? "Queued…" : extracting ? "Extracting…" : "Extract"}
-          </button>
-          {extracting && (
-            <p className="muted small mt-3">
-              Long protocols can take several minutes. You can leave this page; the run continues on the server.
-            </p>
-          )}
+          {can("protocol.extract") && <Link className="btn btn-primary mt-4" to={`/sponsor/p/${id}/visits`}>Find visits and extract</Link>}
         </div>
         {error && <p className="error mt-3">{error}</p>}
       </div>
@@ -151,9 +127,9 @@ export default function Review() {
         <div className="row row-wrap row-between">
           <div className="mono small muted">
             v{resp.version} · {draft.backend} · {draft.model} · hash {resp.protocol.hash} · threshold {s.threshold}
-            {s.estimated_cost_usd !== undefined && (s.cache === "hit"
-              ? " · reused earlier result, $0"
-              : ` · ${s.usage?.calls ?? 0} model calls, est. $${s.estimated_cost_usd.toFixed(2)}`)}
+            {s.est_cost_usd !== undefined && (
+              <> · {s.llm_calls_made} call{s.llm_calls_made === 1 ? "" : "s"}{s.llm_calls_from_cache ? ` + ${s.llm_calls_from_cache} cached` : ""} · ${s.est_cost_usd.toFixed(4)}{s.strategy ? ` · ${s.strategy}` : ""}{s.cache === "hit" ? " · reused earlier result" : ""}</>
+            )}
           </div>
           {!locked && can("form.lock") && (
             <div className="row">

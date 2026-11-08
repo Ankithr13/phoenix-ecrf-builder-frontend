@@ -82,7 +82,7 @@ The worker is the service that calls the model, so it must have
 Open the web domain. **Load sample protocol**, then **Extract**. The
 button shows Queued, then Extracting, and the row then shows the field
 counts and the estimated cost. Extract the same protocol again from a new
-upload: it says "reused, $0".
+upload: it says "reused earlier result" and costs $0.
 
 If the page shows a network error: the browser console usually says CORS.
 `ALLOWED_ORIGINS` on the API must be exactly the web address, with

@@ -56,17 +56,38 @@ export interface Summary {
   flagged: number;
   threshold: number;
   seconds: number;
-  // Added with cost tracking; older versions do not have them.
+  // Present on new extractions. cache says whether the whole run was
+  // reused from an earlier identical one (then nothing was paid).
   cache?: "hit" | "miss" | "refresh";
-  estimated_cost_usd?: number;
-  usage?: Usage;
+  cached_from?: string | null;
+  strategy?: string;
+  forms?: number;
+  llm_calls_made?: number;
+  llm_calls_from_cache?: number;
+  input_tokens?: number;
+  cached_input_tokens?: number;
+  output_tokens?: number;
+  reasoning_tokens?: number;
+  est_cost_usd?: number;
 }
 
-export interface Usage {
-  calls: number;
-  prompt_tokens: number;
-  cached_prompt_tokens: number;
-  completion_tokens: number;
+export interface PlanUsage {
+  llm_calls_made: number;
+  llm_calls_from_cache: number;
+  input_tokens: number;
+  cached_input_tokens: number;
+  output_tokens: number;
+  reasoning_tokens: number;
+  est_cost_usd: number;
+}
+
+export interface Plan {
+  visits: string[];
+  forms: { name: string; visits: string[] }[];
+  confirmed: boolean;
+  usage: PlanUsage | null;
+  strategy: string;
+  estimated_calls: number;
 }
 
 export type JobStatus = "queued" | "running" | "done" | "failed";
@@ -117,6 +138,7 @@ export interface ProtocolListItem {
   state: "draft" | "locked" | null;
   summary: Summary | null;
   job: Job | null;
+  plan: Plan | null;
 }
 
 export interface DraftResponse {
@@ -131,6 +153,7 @@ export interface DraftResponse {
   locked_by?: string | null;
   locked_at?: string | null;
   lock_blockers?: { draft: number; flagged: number };
+  plan?: Plan | null;
 }
 
 export interface VersionRow {

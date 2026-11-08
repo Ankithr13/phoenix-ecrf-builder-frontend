@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from ecrf import ingest, pipeline
 from ecrf.config import config
+from ecrf.extract.base import Usage
 from ecrf.extract.prompts import PROMPT_VERSION
 from ecrf.schema import DraftECRF
 from ecrf.storage import db
@@ -56,7 +57,8 @@ def cache_key(protocol_hash: str, backend: str | None) -> str:
     b, m = backend_and_model(backend)
     parts = [protocol_hash, b, m, PROMPT_VERSION, _library_hash(),
              config.quote_match_threshold, config.context_mode,
-             config.context_token_limit, config.llm_temperature]
+             config.context_token_limit, config.llm_temperature,
+             config.extract_strategy, config.reasoning_effort, config.max_output_tokens]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
 
 
@@ -77,13 +79,12 @@ def run_extraction(s: Session, p: Protocol, user: str, backend: str | None = Non
         draft.protocol_id = p.id
         draft.summary = {**draft.summary, "cache": "hit",
                          "cached_from": hit.created_at.isoformat() if hit.created_at else None,
-                         "seconds": 0, "estimated_cost_usd": 0.0,
-                         "usage": {"calls": 0, "prompt_tokens": 0,
-                                   "cached_prompt_tokens": 0, "completion_tokens": 0}}
+                         "seconds": 0, **Usage().summary()}
         log(f"cache hit {key[:12]}: reused result, no model calls")
         note = "initial extraction (reused earlier result, $0)"
     else:
-        draft = pipeline.run("", p.id, backend=backend, doc=document_from_protocol(p), log=log)
+        # refresh also skips the per-call cache, so the model is really asked again.
+        draft = pipeline.run("", p.id, backend=backend, doc=document_from_protocol(p), force=refresh)
         draft.summary = {**draft.summary, "cache": "refresh" if refresh else "miss"}
         note = "initial extraction"
 
