@@ -7,8 +7,9 @@
 import type {
   AccessEvent, AdminOrg, AdminUser, CdashEntry, ChainRow, CheckWarning, DashboardResponse, DataRow,
   DraftResponse, EditCheck, FieldChange, FieldComment, FormHistoryRow, Health, HistoryRow, Job,
-  JobStatus, LabRange, Me, NewQuery, Plan, ProtocolListItem, QueryRow, Reading, Role, SiteRow,
-  StudyListItem, SubjectCreate, SubjectRow, Summary, VersionRow,
+  JobStatus, LabRange, Me, NewQuery, NotificationRow, Plan, ProtocolListItem, QueryRow, Reading,
+  Role, SignoffRow, SiteRow, StudyListItem, StudyLockState, SubjectCreate, SubjectRow, Summary,
+  VersionRow,
 } from "./types";
 
 const BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
@@ -194,5 +195,24 @@ export const api = {
   newQuery: (body: NewQuery) => req<QueryRow>("/api/queries", post(body)),
   answerQuery: (queryId: number, text: string, new_value?: string) =>
     req<QueryRow>(`/api/queries/${queryId}/answer`, post({ text, new_value: new_value === undefined || new_value === "" ? null : new_value })),
-  closeQuery: (queryId: number) => req<QueryRow>(`/api/queries/${queryId}/close`, { method: "POST" }),
+  closeQuery: (queryId: number, reason?: string) => req<QueryRow>(`/api/queries/${queryId}/close`, post({ reason: reason ?? null })),
+  cancelQuery: (queryId: number, reason: string) => req<QueryRow>(`/api/queries/${queryId}/cancel`, post({ reason })),
+
+  monitorReview: (id: number, subject_id: string, visit: string) =>
+    req<{ reviewed: number }>(`/api/protocols/${id}/monitor-review`, post({ subject_id, visit })),
+  signoffs: (id: number, subject_id?: string) =>
+    req<{ meaning: string; rows: SignoffRow[] }>(`/api/protocols/${id}/signoffs${subject_id ? `?subject_id=${encodeURIComponent(subject_id)}` : ""}`),
+  sign: (id: number, subject_id: string, visit: string, password: string) =>
+    req<SignoffRow>(`/api/protocols/${id}/signoff`, post({ subject_id, visit, password })),
+  studyLockState: (id: number) => req<StudyLockState>(`/api/protocols/${id}/study-lock`),
+  studyLock: (id: number) => req<{ locked: boolean }>(`/api/protocols/${id}/study-lock`, { method: "POST" }),
+
+  notifications: (filters: { protocol_id?: string; kind?: string } = {}) => {
+    const q = new URLSearchParams(Object.entries(filters).filter(([, v]) => !!v) as [string, string][]);
+    return req<NotificationRow[]>(`/api/notifications${q.toString() ? `?${q}` : ""}`);
+  },
+  unreadNotifications: () => req<{ unread: number }>("/api/notifications/unread-count"),
+  readNotification: (id: number) => req<{ read: number }>(`/api/notifications/${id}/read`, { method: "POST" }),
+  readAllNotifications: (protocolId?: number) =>
+    req<{ read: number }>(`/api/notifications/read-all${protocolId ? `?protocol_id=${protocolId}` : ""}`, { method: "POST" }),
 };
