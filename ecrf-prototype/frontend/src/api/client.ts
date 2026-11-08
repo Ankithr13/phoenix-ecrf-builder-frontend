@@ -5,10 +5,10 @@
    set at build time, e.g. https://ecrf-api.up.railway.app */
 
 import type {
-  AccessEvent, AdminOrg, AdminUser, CdashEntry, ChainRow, DashboardResponse, DataRow,
-  DraftResponse, FieldChange, FieldComment, FormHistoryRow, Health, HistoryRow, Job, JobStatus, Me,
-  NewQuery, Plan, ProtocolListItem, QueryRow, Reading, Role, SiteRow, StudyListItem, SubjectCreate,
-  SubjectRow, Summary, VersionRow,
+  AccessEvent, AdminOrg, AdminUser, CdashEntry, ChainRow, CheckWarning, DashboardResponse, DataRow,
+  DraftResponse, EditCheck, FieldChange, FieldComment, FormHistoryRow, Health, HistoryRow, Job,
+  JobStatus, LabRange, Me, NewQuery, Plan, ProtocolListItem, QueryRow, Reading, Role, SiteRow,
+  StudyListItem, SubjectCreate, SubjectRow, Summary, VersionRow,
 } from "./types";
 
 const BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
@@ -145,6 +145,15 @@ export const api = {
   resolveComment: (id: number, commentId: number) => req<FieldComment>(`/api/protocols/${id}/comments/${commentId}/resolve`, { method: "POST" }),
   formHistory: (id: number, fieldId: string) => req<FormHistoryRow[]>(`/api/protocols/${id}/form-history?field_id=${encodeURIComponent(fieldId)}`),
   cdashLibrary: () => req<CdashEntry[]>("/api/protocols/library/cdash"),
+  labRanges: () => req<LabRange[]>("/api/protocols/library/lab-ranges"),
+
+  checks: (id: number) => req<EditCheck[]>(`/api/protocols/${id}/checks`),
+  addCheck: (id: number, body: { type: string; field_ids: string[]; logic: Record<string, unknown>; message: string; severity: string; form: string | null }) =>
+    req<EditCheck>(`/api/protocols/${id}/checks`, post(body)),
+  editCheck: (id: number, checkId: number, body: { enabled?: boolean; message?: string; reason?: string }) =>
+    req<EditCheck>(`/api/protocols/${id}/checks/${checkId}`, { method: "PATCH", body: JSON.stringify(body) }),
+  testCheck: (id: number, body: { type: string; field_ids: string[]; logic: Record<string, unknown>; sample: Record<string, string> }) =>
+    req<{ passes: boolean | null }>(`/api/protocols/${id}/checks/test`, post(body)),
 
   lock: (id: number) => req<{ version: number; state: string; locked_by: string }>(`/api/protocols/${id}/lock`, { method: "POST" }),
 
@@ -154,7 +163,10 @@ export const api = {
     req<{ assigned: boolean }>(`/api/protocols/${id}/sites/${site_org_id}${force ? "?force=true" : ""}`, { method: "DELETE" }),
 
   studies: () => req<StudyListItem[]>("/api/studies"),
-  subjects: (id: number) => req<SubjectRow[]>(`/api/studies/${id}/subjects`),
+  subjects: (id: number, filters: { visit?: string; status?: string; open_queries?: string; needs_signoff?: string } = {}) => {
+    const q = new URLSearchParams(Object.entries(filters).filter(([, v]) => !!v) as [string, string][]);
+    return req<SubjectRow[]>(`/api/studies/${id}/subjects${q.toString() ? `?${q}` : ""}`);
+  },
   createSubject: (id: number, body: SubjectCreate = {}) =>
     req<SubjectRow>(`/api/studies/${id}/subjects`, { method: "POST", body: JSON.stringify(body) }),
 
@@ -168,9 +180,11 @@ export const api = {
   history: (id: number, observationId: number) => req<HistoryRow[]>(`/api/protocols/${id}/data/${observationId}/history`),
 
   validate: (protocol_id: number, subject_id: string, visit: string, readings: Reading[]) =>
-    req<{ ok: boolean; errors: Record<string, string> }>("/api/data/validate", post({ protocol_id, subject_id, visit, readings })),
-  enter: (protocol_id: number, subject_id: string, visit: string, readings: Reading[]) =>
-    req<{ saved: number }>("/api/data/enter", post({ protocol_id, subject_id, visit, readings })),
+    req<{ ok: boolean; errors: Record<string, string>; warnings: CheckWarning[] }>("/api/data/validate", post({ protocol_id, subject_id, visit, readings })),
+  enter: (protocol_id: number, subject_id: string, visit: string, readings: Reading[], reason?: string) =>
+    req<{ saved: number }>("/api/data/enter", post({ protocol_id, subject_id, visit, readings, reason })),
+  submit: (protocol_id: number, subject_id: string, visit: string) =>
+    req<{ submitted: number; queries: { id: number; code: string; text: string }[] }>("/api/data/submit", post({ protocol_id, subject_id, visit })),
   seed: (id: number) => req<{ seeded: number; already: boolean }>(`/api/data/seed/${id}`, { method: "POST" }),
 
   dashboard: (id: number) => req<DashboardResponse>(`/api/dashboard/${id}`),
