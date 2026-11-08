@@ -86,6 +86,14 @@ def run_extraction(s: Session, p: Protocol, user: str, backend: str | None = Non
         draft = pipeline.run("", p.id, backend=backend, doc=document_from_protocol(p), log=log)
         draft.summary = {**draft.summary, "cache": "refresh" if refresh else "miss"}
         note = "initial extraction"
+
+    # The version is written before the cache row. On SQLite, a transaction
+    # that opens with the savepoint's read below cannot take the write lock
+    # while the worker's heartbeat holds it, and fails with "database is
+    # locked". Starting with this insert takes the lock first.
+    v = db.save_version(s, p, draft.model_dump(), user, note=note)
+
+    if not hit:
         # An empty result (e.g. mock backend on a non-sample protocol) is not
         # worth reusing.
         if config.extraction_cache and draft.forms:
@@ -104,5 +112,4 @@ def run_extraction(s: Session, p: Protocol, user: str, backend: str | None = Non
             except IntegrityError:
                 pass  # another run stored the same key a moment ago; keep theirs
 
-    v = db.save_version(s, p, draft.model_dump(), user, note=note)
     return v, draft
