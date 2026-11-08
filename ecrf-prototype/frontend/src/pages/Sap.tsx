@@ -4,11 +4,14 @@ import { ApiError, api } from "../api/client";
 import type { SapItem, SapItemIn, SapResponse } from "../api/types";
 import { useAuth } from "../auth/useAuth";
 
-const EMPTY: SapItemIn = { label: "", kind: "endpoint", field_id: "", baseline_visit_id: null, analysis_visit_id: null, unit: null, responder_rule: null, method: null };
+// The client's matrix, SAP guide section 3, in its order.
+const SAP_COLUMNS = ["SAP Item", "Endpoint / Concept", "eCRF Form", "eCRF Field(s)", "Visit / Window", "Unit", "Analysis Derivation", "SAP Method"];
+
+const EMPTY: SapItemIn = { label: "", endpoint_concept: "", kind: "endpoint", field_id: "", baseline_visit_id: null, analysis_visit_id: null, unit: null, responder_rule: null, method: null };
 const WHAT_RUNS: Record<string, string> = {
   endpoint: "Descriptive statistics, change from baseline with a 95% CI and paired t-test, responder rate if a rule is set, missing values.",
-  baseline: "Descriptive statistics at the baseline visit, missing values.",
-  disposition: "Descriptive statistics at the analysis visit, missing values.",
+  baseline: "At the baseline visit: descriptive statistics for a numeric field, or a frequency table for a choice, yes/no or status field. Missing values too.",
+  disposition: "At the analysis visit: descriptive statistics for a numeric field, or a frequency table for a choice, yes/no or status field. Missing values too.",
   safety: "Treatment-emergent adverse events and missing values. Pick the AE start date as the field. The start of treatment is the baseline visit's date if set, otherwise each subject's first visit date.",
 };
 
@@ -43,10 +46,18 @@ export default function Sap() {
     return Array.from(seen.values());
   }, [d]);
 
+  // The forms holding this field at the row's visits, as the server works them out.
+  const formsFor = (row: SapItemIn) => {
+    const name = d?.fields.find((f) => f.field_id === row.field_id)?.name;
+    const at = (d?.fields ?? []).filter((f) => f.name === name
+      && (row.kind === "safety" || f.visit === row.baseline_visit_id || f.visit === row.analysis_visit_id));
+    return Array.from(new Set(at.map((f) => f.form))).join("; ");
+  };
+
   const set = (patch: Partial<SapItemIn>) => setForm((f) => (f ? { ...f, ...patch } : f));
   const edit = (i: SapItem) => {
     setEditing(i.id);
-    setForm({ label: i.label, kind: i.kind, field_id: fields.find((f) => f.name === i.field)?.field_id ?? i.field_id,
+    setForm({ label: i.label, endpoint_concept: i.endpoint_concept, kind: i.kind, field_id: fields.find((f) => f.name === i.field)?.field_id ?? i.field_id,
               baseline_visit_id: i.baseline_visit_id, analysis_visit_id: i.analysis_visit_id, unit: i.unit,
               responder_rule: i.responder_rule, method: i.method });
     setThreshold(i.responder_rule ? String(i.responder_rule.value) : "");
@@ -83,25 +94,33 @@ export default function Sap() {
       <div className="card">
         <div className="table-scroll">
           <table className="table">
-            <thead><tr><th>Label</th><th>Kind</th><th>Field</th><th>Baseline visit</th><th>Analysis visit</th><th>Unit</th><th>Responder rule</th><th>Method</th><th /></tr></thead>
+            <thead><tr>{SAP_COLUMNS.map((c) => <th key={c}>{c}</th>)}</tr></thead>
             <tbody>
               {d.items.map((i) => (
                 <tr key={i.id}>
-                  <td className="strong">{i.label}</td><td>{i.kind}</td>
-                  <td>{i.field ?? <span className="error">not on the form</span>}</td>
-                  <td>{i.baseline_visit_id ?? "—"}</td><td>{i.analysis_visit_id ?? "—"}</td><td>{i.unit ?? "—"}</td>
-                  <td className="mono small">{ruleText(i.responder_rule)}</td><td className="small">{i.method ?? "—"}</td>
-                  <td className="num">
+                  <td>
+                    <div className="strong">{i.label}</div>
+                    <div className="xs muted">{i.kind}</div>
                     {editable && (
-                      <>
+                      <div className="xs">
                         <button type="button" className="btn-link small" onClick={() => edit(i)}>Edit</button>{" "}
                         <button type="button" className="btn-link small" onClick={() => remove(i)}>Remove</button>
-                      </>
+                      </div>
                     )}
                   </td>
+                  <td>{i.endpoint_concept}</td>
+                  <td>{i.form ?? "—"}</td>
+                  <td>{i.field ?? <span className="error">not on the form</span>}</td>
+                  <td>{[i.baseline_visit_id, i.analysis_visit_id].filter(Boolean).join(" → ") || "All visits with this field"}</td>
+                  <td>{i.unit ?? "—"}</td>
+                  <td className="small">
+                    {i.responder_rule && <div className="mono">Responder: {ruleText(i.responder_rule)}</div>}
+                    {i.derivation.map((line) => <div key={line}>{line}</div>)}
+                  </td>
+                  <td className="small">{i.method ?? "—"}</td>
                 </tr>
               ))}
-              {d.items.length === 0 && <tr><td colSpan={9} className="muted small">Nothing in the plan yet.</td></tr>}
+              {d.items.length === 0 && <tr><td colSpan={SAP_COLUMNS.length} className="muted small">Nothing in the plan yet.</td></tr>}
             </tbody>
           </table>
         </div>
@@ -114,8 +133,11 @@ export default function Sap() {
         <div className="card mt-4">
           <div className="section-title">{editing ? "Edit row" : "New row"}</div>
           <div className="grid-2">
-            <label className="field-label">Label
-              <input className="input" value={form.label} onChange={(e) => set({ label: e.target.value })} />
+            <label className="field-label">SAP item
+              <input className="input" placeholder="Primary endpoint" value={form.label} onChange={(e) => set({ label: e.target.value })} />
+            </label>
+            <label className="field-label">Endpoint / concept
+              <input className="input" placeholder="Change in systolic blood pressure" value={form.endpoint_concept} onChange={(e) => set({ endpoint_concept: e.target.value })} />
             </label>
             <label className="field-label">Kind
               <select className="input" value={form.kind} onChange={(e) => set({ kind: e.target.value, responder_rule: e.target.value === "endpoint" ? form.responder_rule : null })}>
@@ -128,6 +150,9 @@ export default function Sap() {
                 {fields.map((f) => <option key={f.field_id} value={f.field_id}>{f.name}</option>)}
               </select>
             </label>
+            <div className="field-label">eCRF form
+              <div className="input input-readonly">{formsFor(form) || "From the field and visits"}</div>
+            </div>
             <label className="field-label">Unit
               <input className="input" value={form.unit ?? ""} onChange={(e) => set({ unit: e.target.value || null })} />
             </label>
@@ -174,7 +199,7 @@ export default function Sap() {
           <p className="muted small mt-3">What this kind computes: {WHAT_RUNS[form.kind]}</p>
           <div className="row mt-3">
             <button type="button" className="btn btn-primary btn-sm" onClick={save}
-                    disabled={!form.label.trim() || !form.field_id || (!!form.responder_rule && !Number.isFinite(parseFloat(threshold)))}>Save</button>
+                    disabled={!form.label.trim() || !form.endpoint_concept.trim() || !form.field_id || (!!form.responder_rule && !Number.isFinite(parseFloat(threshold)))}>Save</button>
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => { setForm(null); setEditing(null); }}>Cancel</button>
           </div>
         </div>

@@ -84,11 +84,11 @@ b1ea7a4 Stage 2: login, organisations, roles, and two portals
 
 | Item | Status | Evidence | What's missing |
 |---|---|---|---|
-| `organisation`, `user`, `session` tables | Built | `ecrf/storage/models.py`, `migrations/versions/0002_identity.py` | |
+| `organisation`, `user`, `session` tables | Built | `ecrf/storage/models.py`, `migrations/versions/0005_identity.py` | |
 | scrypt password hashing | Built | `ecrf/auth/passwords.py` | |
 | httpOnly session cookie | Built | `ecrf/auth/sessions.py` `start`. Only the token's sha256 is stored | |
 | 429 after 5 failed logins | Built | `sessions.too_many_failures`, `api/auth.py` `login`. `test_five_failures_in_a_row_lock_the_email_out`. Counter is in memory, per process | |
-| Roles builder, approver, site_staff | Partial | `ecrf/auth/permissions.py` has `sponsor` and `site_staff`. `migrations/versions/0006_one_sponsor_role.py` | `builder` and `approver` do not exist. They were merged into `sponsor` on purpose on 29 October |
+| Roles builder, approver, site_staff | Partial | `ecrf/auth/permissions.py` has `sponsor` and `site_staff`. `migrations/versions/0009_one_sponsor_role.py` | `builder` and `approver` do not exist. They were merged into `sponsor` on purpose on 29 October |
 | Permissions table and `require(perm)` used on routes | Built | `ecrf/auth/permissions.py`. Route walk: 35 of 37 router routes use it, and the other two are login and logout. `test_matrix` | |
 | Org scoping returns 404 outside scope | Built | `ecrf/auth/scope.py` `protocol_or_404`. `test_another_sponsor_cannot_see_phoenix_protocols`. Ran: Mercy got 404 on a study assigned to Boston General. One exception: `POST /api/dashboard/{id}/unsupported` skips scope | |
 | Demo accounts seeded | Built | `ecrf/auth/demo.py`, `scripts/seed_demo.py`, `run.sh:34` | |

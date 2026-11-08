@@ -15,7 +15,7 @@ from ecrf.auth import scope
 from ecrf.auth.permissions import CurrentUser, require
 from ecrf.schema import DraftECRF
 from ecrf.stats.calculations import _OPS as RULE_OPS
-from ecrf.stats.registry import KINDS
+from ecrf.stats.registry import KINDS, derivation
 from ecrf.storage import db
 from ecrf.storage.models import FormFieldHistory, Protocol, SapItem
 
@@ -24,10 +24,20 @@ router = APIRouter(prefix="/api/protocols", tags=["statistical analysis plan"])
 NUMERIC = ("integer", "decimal")
 
 
-def _row(i: SapItem, names: dict[str, str]) -> dict:
-    return {"id": i.id, "label": i.label, "kind": i.kind, "field_id": i.field_id, "field": names.get(i.field_id),
+def _row(i: SapItem, draft: DraftECRF) -> dict:
+    """One row of the matrix. The form and field come from the form itself. A
+    field can sit on a different form at each visit, so this names the forms at
+    the row's own visits, or all of them for a safety row, which has none."""
+    placed = [(form, f) for form in draft.forms for f in form.fields]
+    field = next((f for _, f in placed if f.field_id == i.field_id), None)
+    forms = [form.form for form, f in placed if field and f.name == field.name
+             and (i.kind == "safety" or form.visit in (i.baseline_visit_id, i.analysis_visit_id))]
+    return {"id": i.id, "label": i.label, "endpoint_concept": i.endpoint_concept, "kind": i.kind,
+            "field_id": i.field_id, "field": field.name if field else None,
+            "form": "; ".join(dict.fromkeys(forms)) or None,
             "baseline_visit_id": i.baseline_visit_id, "analysis_visit_id": i.analysis_visit_id, "unit": i.unit,
-            "responder_rule": i.responder_rule, "method": i.method}
+            "responder_rule": i.responder_rule, "method": i.method,
+            "derivation": derivation(i.kind, i.responder_rule, field.type if field else None)}
 
 
 def _form(s: Session, protocol_id: int) -> tuple[DraftECRF, int]:
@@ -37,12 +47,9 @@ def _form(s: Session, protocol_id: int) -> tuple[DraftECRF, int]:
     return DraftECRF.model_validate(v.content), v.version
 
 
-def _names(draft: DraftECRF) -> dict[str, str]:
-    return {f.field_id: f.name for form in draft.forms for f in form.fields}
-
-
 class SapIn(BaseModel):
     label: str
+    endpoint_concept: str
     kind: str
     field_id: str
     baseline_visit_id: str | None = None
@@ -55,6 +62,8 @@ class SapIn(BaseModel):
 def _validate(body: SapIn, draft: DraftECRF) -> None:
     if not body.label.strip():
         raise HTTPException(422, "A row needs a label")
+    if not body.endpoint_concept.strip():
+        raise HTTPException(422, "A row needs an endpoint or concept")
     if body.kind not in KINDS:
         raise HTTPException(422, f"Kind must be one of: {', '.join(KINDS)}")
     placed = [(form.visit, f) for form in draft.forms for f in form.fields]
@@ -74,6 +83,8 @@ def _validate(body: SapIn, draft: DraftECRF) -> None:
             raise HTTPException(422, "The baseline and analysis visits must differ")
     if body.kind == "safety" and field.type != "date":
         raise HTTPException(422, "A safety item points at the adverse event's start date field")
+    if body.kind in ("baseline", "disposition") and field.type == "date":
+        raise HTTPException(422, "Pick a numeric or categorical field; a date has no summary here")
     if body.kind == "baseline" and not body.baseline_visit_id:
         raise HTTPException(422, "A baseline item needs a baseline visit")
     if body.kind == "disposition" and not body.analysis_visit_id:
@@ -106,11 +117,10 @@ def list_items(protocol_id: int, cu: CurrentUser = Depends(require("dashboard.vi
                s: Session = Depends(db.get_session)):
     scope.protocol_or_404(s, cu, protocol_id)
     draft, _ = _form(s, protocol_id)
-    names = _names(draft)
     rows = s.scalars(select(SapItem).where(SapItem.protocol_id == protocol_id).order_by(SapItem.id))
-    return {"items": [_row(i, names) for i in rows], "kinds": list(KINDS),
+    return {"items": [_row(i, draft) for i in rows], "kinds": list(KINDS),
             "operators": list(RULE_OPS), "visits": list(dict.fromkeys(f.visit for f in draft.forms)),
-            "fields": [{"field_id": f.field_id, "name": f.name, "visit": form.visit, "type": f.type, "unit": f.unit}
+            "fields": [{"field_id": f.field_id, "name": f.name, "visit": form.visit, "form": form.form, "type": f.type, "unit": f.unit}
                        for form in draft.forms for f in form.fields]}
 
 
@@ -121,13 +131,13 @@ def add_item(protocol_id: int, body: SapIn, cu: CurrentUser = Depends(require("s
     scope.check_study_open(p)
     draft, version = _form(s, protocol_id)
     _validate(body, draft)
-    i = SapItem(protocol_id=protocol_id, **{**body.model_dump(), "label": body.label.strip()})
+    i = SapItem(protocol_id=protocol_id, **{**body.model_dump(), "label": body.label.strip(),
+                                            "endpoint_concept": body.endpoint_concept.strip()})
     s.add(i)
     s.flush()
-    names = _names(draft)
-    _log(s, cu, p, version, i, None, _row(i, names))
+    _log(s, cu, p, version, i, None, _row(i, draft))
     s.commit()
-    return _row(i, names)
+    return _row(i, draft)
 
 
 @router.put("/{protocol_id}/sap/{item_id}")
@@ -138,13 +148,13 @@ def edit_item(protocol_id: int, item_id: int, body: SapIn, cu: CurrentUser = Dep
     i = _item(s, protocol_id, item_id)
     draft, version = _form(s, protocol_id)
     _validate(body, draft)
-    names = _names(draft)
-    before = _row(i, names)
-    for key, value in {**body.model_dump(), "label": body.label.strip()}.items():
+    before = _row(i, draft)
+    for key, value in {**body.model_dump(), "label": body.label.strip(),
+                       "endpoint_concept": body.endpoint_concept.strip()}.items():
         setattr(i, key, value)
-    _log(s, cu, p, version, i, before, _row(i, names))
+    _log(s, cu, p, version, i, before, _row(i, draft))
     s.commit()
-    return _row(i, names)
+    return _row(i, draft)
 
 
 @router.delete("/{protocol_id}/sap/{item_id}")
@@ -154,7 +164,7 @@ def delete_item(protocol_id: int, item_id: int, cu: CurrentUser = Depends(requir
     scope.check_study_open(p)
     i = _item(s, protocol_id, item_id)
     draft, version = _form(s, protocol_id)
-    _log(s, cu, p, version, i, _row(i, _names(draft)), None)
+    _log(s, cu, p, version, i, _row(i, draft), None)
     s.delete(i)
     s.commit()
     return {"deleted": item_id}

@@ -10,9 +10,9 @@ import DonutChart from "../components/charts/DonutChart";
 import LineChart from "../components/charts/LineChart";
 
 type Tab = "queries" | "pages" | "results";
-const TABS: { key: Tab; label: string }[] = [
+const TABS: { key: Tab; label: string; needs?: string }[] = [
   { key: "queries", label: "Queries 360" },
-  { key: "pages", label: "Page status" },
+  { key: "pages", label: "Page status", needs: "dashboard.subject_level" },
   { key: "results", label: "Results" },
 ];
 
@@ -40,9 +40,10 @@ export default function Dashboard() {
           {can("report.pdf") && <button type="button" className="btn btn-secondary btn-sm" onClick={blank}>Blank eCRF PDF</button>}
         </div>
         {me?.org.type === "site" && <div className="muted small">Your site's numbers only.</div>}
+        {!can("dashboard.subject_level") && <div className="muted small">Queries about the form only. Page status is for the people who work with subjects' data.</div>}
       </div>
       <div className="tabs" role="tablist">
-        {TABS.map((t) => (
+        {TABS.filter((t) => !t.needs || can(t.needs)).map((t) => (
           <button type="button" role="tab" aria-selected={tab === t.key} key={t.key}
                   className={`tab${tab === t.key ? " active" : ""}`} onClick={() => setTab(t.key)}>{t.label}</button>
         ))}
@@ -226,6 +227,28 @@ function pick(v: StatResult["app"], path: string[]): StatValue | undefined {
   return at as StatValue | undefined;
 }
 
+/* One row per category, registry and verifier side by side. */
+function FrequencyTable({ st }: { st: StatResult }) {
+  type Side = { n: number; missing: number; categories: Record<string, { count: number; percent: number }> } | null;
+  const app = st.app as unknown as Side;
+  const ind = st.independent as unknown as Side;
+  const names = Array.from(new Set([...Object.keys(app?.categories ?? {}), ...Object.keys(ind?.categories ?? {})])).sort();
+  const cell = (side: Side, name: string) => {
+    const c = side?.categories[name];
+    return c ? `${c.count} (${c.percent.toFixed(1)}%)` : "not available";
+  };
+  return (
+    <table className="table">
+      <thead><tr><th>Category</th><th className="num">Registry</th><th className="num">Verifier</th></tr></thead>
+      <tbody>
+        {names.map((name) => <tr key={name}><td>{name}</td><td className="num">{cell(app, name)}</td><td className="num">{cell(ind, name)}</td></tr>)}
+        <tr><td>n</td><td className="num">{app?.n ?? "not available"}</td><td className="num">{ind?.n ?? "not available"}</td></tr>
+        <tr><td>Missing, not in the percents</td><td className="num">{app?.missing ?? "not available"}</td><td className="num">{ind?.missing ?? "not available"}</td></tr>
+      </tbody>
+    </table>
+  );
+}
+
 function ResultsTab({ id }: { id: number }) {
   const { me, can } = useAuth();
   const [d, setD] = useState<DashboardResponse | null>(null);
@@ -290,9 +313,9 @@ function ResultsTab({ id }: { id: number }) {
                   <span className="section-title">{st.label}</span>
                   <Badge kind={st.status} />
                 </div>
-                {rows.length === 0
-                  ? <p className="small">Not available: not enough approved data yet.</p>
-                  : (
+                {rows.length === 0 && <p className="small">Not available: not enough approved data yet.</p>}
+                {rows.length > 0 && st.name === "frequency" && <FrequencyTable st={st} />}
+                {rows.length > 0 && st.name !== "frequency" && (
                     <table className="table">
                       <thead><tr><th>Statistic</th><th className="num">Registry</th><th className="num">Verifier</th></tr></thead>
                       <tbody>
@@ -305,7 +328,7 @@ function ResultsTab({ id }: { id: number }) {
                         ))}
                       </tbody>
                     </table>
-                  )}
+                )}
               </div>
             );
           })}

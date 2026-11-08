@@ -2,8 +2,8 @@
 
 This file imports nothing from the application package. Different code path on
 purpose. It reads the tables with raw SQL, works out what a SAP row means from
-the stored form JSON itself, and computes with the statistics module and
-scipy.stats. Only rows the sponsor has approved count, the same rule the app
+the stored form JSON itself, and computes with the statistics module,
+scipy.stats and collections. Only rows the sponsor has approved count, the same rule the app
 applies.
 
 Works on SQLite and Postgres. SQLAlchemy is used only as a database
@@ -20,7 +20,7 @@ import math
 import os
 import statistics
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
@@ -182,6 +182,19 @@ def _teae(rows, field, date_field, baseline):
     return {"subjects": count, "denominator": len(started), "percent": 100.0 * count / len(started)}
 
 
+def _frequency(rows, field, visit, subjects):
+    first = {}
+    for subject, seen, name, repeat, _num, text in rows:
+        if name == field and seen == visit and text is not None and (subject not in first or repeat < first[subject][0]):
+            first[subject] = (repeat, text)
+    if not first:
+        return None
+    tally = Counter(text for _, text in first.values())
+    n = sum(tally.values())
+    return {"n": n, "missing": max(subjects - n, 0),
+            "categories": {k: {"count": c, "percent": c * 100.0 / n} for k, c in tally.items()}}
+
+
 def _missing(rows, field, slots, subjects):
     expected = subjects * sum(slots.values())
     if not expected:
@@ -210,12 +223,12 @@ def item_results(database_url: str, protocol_id: int, item_id: int, site_ids=Non
     finally:
         con.close()
 
-    field, date_field = None, None
+    field, date_field, field_type = None, None, None
     per_visit = {}
     all_fields = [(f["visit"], x) for f in form["forms"] for x in f["fields"]]
     for _, x in all_fields:
         if x.get("field_id") == field_id:
-            field = x["name"]
+            field, field_type = x["name"], x["type"]
         if x.get("cdash") == "SVSTDTC" and date_field is None:
             date_field = x["name"]
     if field is None:
@@ -227,8 +240,11 @@ def item_results(database_url: str, protocol_id: int, item_id: int, site_ids=Non
 
     means = _subject_visit_means(rows, field)
     out = {"percent_missing": _missing(rows, field, slots, subjects)}
-    if kind in ("endpoint", "baseline", "disposition"):
+    numeric = field_type in ("integer", "decimal")
+    if kind in ("endpoint", "baseline", "disposition") and numeric:
         out["descriptive"] = _descriptive(means, baseline, analysis)
+    if kind in ("baseline", "disposition") and field_type in ("choice", "boolean", "text"):
+        out["frequency"] = _frequency(rows, field, baseline if kind == "baseline" else analysis, subjects)
     if kind == "endpoint":
         out["change_from_baseline"] = _change(means, baseline, analysis)
         if rule:

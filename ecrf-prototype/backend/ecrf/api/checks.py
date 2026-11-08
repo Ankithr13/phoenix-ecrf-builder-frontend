@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from ecrf.auth import scope
 from ecrf.auth.permissions import CurrentUser, require
-from ecrf.checks import engine, run
+from ecrf.checks import builtin, engine, run
 from ecrf.schema import DraftECRF
 from ecrf.storage import db
 from ecrf.storage.models import EditCheck, FormFieldHistory, Protocol
@@ -94,7 +94,7 @@ def add_check(protocol_id: int, body: CheckIn, cu: CurrentUser = Depends(require
                                                         EditCheck.origin == "custom")) or 0
     c = EditCheck(protocol_id=protocol_id, code=f"CUSTOM-{n + 1}", form=body.form, field_ids=body.field_ids,
                   type=body.type, logic=body.logic, message=body.message.strip(), severity=body.severity,
-                  owner=cu.user.email, origin="custom", form_version=version)
+                  owner=builtin.DEFAULT_OWNER, origin="custom", form_version=version)
     s.add(c)
     s.flush()
     if locked:
