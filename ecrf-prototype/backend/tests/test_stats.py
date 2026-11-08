@@ -38,9 +38,12 @@ def test_app_and_independent_results_agree(tmp_path):
                        uploaded_by="test", org_id=sponsor.id))
         s.flush()
         seed.seed(s, 1, sites, None)
+        # Seeded rows arrive submitted and statistics read approved rows only,
+        # so approve them, as the data manager would on Data review.
+        rows = s.query(Observation).filter_by(protocol_id=1).all()
+        for o in rows:
+            o.status = "approved"
         s.commit()
-        # Statistics read approved rows only; the seed leaves some unapproved.
-        rows = s.query(Observation).filter_by(protocol_id=1, status="approved").all()
         df = registry.load_frame(s, 1)
     assert registry.run("mean_change_systolic", df) == pytest.approx(
         independent.mean_change_systolic(url, 1), abs=0.01)

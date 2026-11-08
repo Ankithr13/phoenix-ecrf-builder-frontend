@@ -79,7 +79,9 @@ def run_extraction(s: Session, p: Protocol, user: str, backend: str | None = Non
         draft.protocol_id = p.id
         draft.summary = {**draft.summary, "cache": "hit",
                          "cached_from": hit.created_at.isoformat() if hit.created_at else None,
-                         "seconds": 0, **Usage().summary()}
+                         # No call was made, so this run cost nothing even
+                         # where prices are not configured.
+                         "seconds": 0, **Usage().summary(), "est_cost_usd": 0.0}
         log(f"cache hit {key[:12]}: reused result, no model calls")
         note = "initial extraction (reused earlier result, $0)"
     else:

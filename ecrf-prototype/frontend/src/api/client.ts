@@ -5,7 +5,7 @@
    set at build time, e.g. https://ecrf-api.up.railway.app */
 
 import type {
-  DashboardResponse, DataRow, DraftResponse, FieldChange, Health, HistoryRow, Job, JobStatus, Me,
+  DashboardResponse, DataRow, DraftResponse, FieldChange, Health, Job, JobStatus, Me,
   NewQuery, Plan, ProtocolListItem, QueryRow, Reading, SiteRow, StudyListItem, SubjectCreate,
   SubjectRow, Summary, VersionRow,
 } from "./types";
@@ -73,7 +73,8 @@ export const api = {
     const fd = new FormData(); fd.append("file", file);
     return req<{ id: number; name: string; pages: number; already_loaded?: boolean }>("/api/protocols/upload", { method: "POST", body: fd });
   },
-  /* Starts an extraction and resolves when it has finished. On a server in
+  /* One-shot extraction, for a server in queue mode (the UI itself uses
+     the two-step routes below). Resolves when it has finished. On a server in
      queue mode the POST returns a job at once and this polls it; onStatus
      reports "queued" then "running". Rejects with the job's error if it
      fails. refresh=true skips the saved result and pays for a new run;
@@ -111,7 +112,7 @@ export const api = {
   visits: (id: number) => req<Plan>(`/api/protocols/${id}/visits`),
   saveVisits: (id: number, visits: string[]) => req<Plan>(`/api/protocols/${id}/visits`, { method: "PUT", body: JSON.stringify({ visits }) }),
   extractFields: (id: number, force = false) =>
-    req<{ version: number }>(`/api/protocols/${id}/extract/fields${force ? "?force=true" : ""}`, { method: "POST" }),
+    req<{ version: number; replaced_draft: boolean }>(`/api/protocols/${id}/extract/fields${force ? "?force=true" : ""}`, { method: "POST" }),
   draft: (id: number) => req<DraftResponse>(`/api/protocols/${id}/draft`),
   versions: (id: number) => req<VersionRow[]>(`/api/protocols/${id}/versions`),
   section: (id: number, n: string) => req<{ number: string; title: string; page: number; text: string }>(`/api/protocols/${id}/section/${encodeURIComponent(n)}`),
@@ -122,7 +123,8 @@ export const api = {
 
   sites: (id: number) => req<SiteRow[]>(`/api/protocols/${id}/sites`),
   assignSite: (id: number, site_org_id: number) => req<{ assigned: boolean }>(`/api/protocols/${id}/sites`, post({ site_org_id })),
-  unassignSite: (id: number, site_org_id: number) => req<{ assigned: boolean }>(`/api/protocols/${id}/sites/${site_org_id}`, { method: "DELETE" }),
+  unassignSite: (id: number, site_org_id: number, force = false) =>
+    req<{ assigned: boolean }>(`/api/protocols/${id}/sites/${site_org_id}${force ? "?force=true" : ""}`, { method: "DELETE" }),
 
   studies: () => req<StudyListItem[]>("/api/studies"),
   subjects: (id: number) => req<SubjectRow[]>(`/api/studies/${id}/subjects`),
@@ -135,7 +137,6 @@ export const api = {
   },
   approveData: (id: number, observation_ids: number[]) =>
     req<{ approved: number }>(`/api/protocols/${id}/data/approve`, post({ observation_ids })),
-  history: (id: number, observationId: number) => req<HistoryRow[]>(`/api/protocols/${id}/data/${observationId}/history`),
 
   validate: (protocol_id: number, subject_id: string, visit: string, readings: Reading[]) =>
     req<{ ok: boolean; errors: Record<string, string> }>("/api/data/validate", post({ protocol_id, subject_id, visit, readings })),

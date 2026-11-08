@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import tempfile
+import uuid
 from pathlib import Path
 from typing import Literal
 
@@ -29,6 +30,8 @@ from ecrf.storage.models import ECRFVersion, ExtractionJob, Protocol, utcnow
 router = APIRouter(prefix="/api/protocols", tags=["protocols"])
 
 SAMPLE_PDF = config.data_dir / "sample" / "PHX-401-201_protocol.pdf"
+UPLOAD_DIR = config.upload_dir
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def _doc_from_protocol(p: Protocol) -> ingest.Document:
@@ -65,34 +68,39 @@ def list_protocols(cu: CurrentUser = Depends(require("protocol.view")),
 async def upload(file: UploadFile = File(...),
                  cu: CurrentUser = Depends(require("protocol.upload")),
                  s: Session = Depends(db.get_session)):
-    if not file.filename or not file.filename.lower().endswith(".pdf"):
+    # The name only ever labels the protocol. The file is stored under a
+    # generated name, so nothing a client sends can choose a path.
+    original = os.path.basename((file.filename or "").replace("\\", "/"))
+    if not original.lower().endswith(".pdf") or original.lower() == ".pdf":
         raise HTTPException(400, "Only PDF protocols are supported in the prototype")
-    # Everything the pipeline needs (text, sections, hash) is stored in the
-    # database at upload, so the PDF itself is only needed for a moment. A
-    # temp file keeps this working on hosts whose disk is wiped on redeploy,
-    # and when several API instances run side by side.
-    fd, tmp = tempfile.mkstemp(suffix=".pdf")
-    try:
-        with os.fdopen(fd, "wb") as f:
+
+    # Every check runs on a temporary copy. A file reaches the upload folder
+    # only once it is known to be a new, readable protocol, so a failed or
+    # duplicate upload can never touch a stored PDF.
+    with tempfile.TemporaryDirectory() as tmp:
+        probe = Path(tmp) / "upload.pdf"
+        with probe.open("wb") as f:
             shutil.copyfileobj(file.file, f)
-        doc = ingest.load(tmp)
-    except ingest.ScannedPDFError as e:
-        raise HTTPException(422, str(e)) from e
-    finally:
-        Path(tmp).unlink(missing_ok=True)
+        try:
+            doc = ingest.load(str(probe))
+        except ingest.ScannedPDFError as e:
+            raise HTTPException(422, str(e)) from e
 
-    # The same document uploaded twice must not become two protocols that
-    # drift apart under review. Match on the hash of the normalised text, so
-    # a renamed file still counts as the same protocol.
-    existing = s.scalars(select(Protocol).where(
-        Protocol.text_hash == doc.hash, Protocol.org_id == cu.org.id)).first()
-    if existing:
-        return {"id": existing.id, "name": existing.name, "pages": existing.pages,
-                "tokens_estimate": existing.tokens_estimate, "already_loaded": True}
+        # The same document uploaded twice must not become two protocols that
+        # drift apart under review. Match on the hash of the normalised text,
+        # so a renamed file still counts as the same protocol.
+        existing = s.scalars(select(Protocol).where(
+            Protocol.text_hash == doc.hash, Protocol.org_id == cu.org.id)).first()
+        if existing:
+            return {"id": existing.id, "name": existing.name, "pages": existing.pages,
+                    "tokens_estimate": existing.tokens_estimate, "already_loaded": True}
 
-    name = Path(file.filename).name.removesuffix(".pdf").removesuffix(".PDF").replace("_", " ")
+        stored = f"{uuid.uuid4().hex}.pdf"
+        shutil.move(str(probe), UPLOAD_DIR / stored)
+
     p = Protocol(
-        name=name, filename=Path(file.filename).name, text_hash=doc.hash, normalised=doc.text,
+        name=Path(original).stem.replace("_", " "), filename=original, stored_filename=stored,
+        text_hash=doc.hash, normalised=doc.text,
         sections=[{"number": x.number, "title": x.title, "page": x.page_start,
                    "start": x.start, "end": x.end} for x in doc.sections],
         pages=doc.pages, tokens_estimate=doc.tokens_estimate,
@@ -200,6 +208,13 @@ def _guard_extract(s: Session, protocol_id: int, force: bool) -> None:
                  f"kept and a new version is created.")
 
 
+def _replaces_draft(s: Session, protocol_id: int) -> bool:
+    """True when this extraction supersedes a draft nobody has reviewed. It
+    is allowed without force, and the response says so."""
+    latest = db.latest_version(s, protocol_id)
+    return latest is not None and not _reviewed(latest)
+
+
 def _plan_response(p: Protocol) -> dict:
     plan = p.extraction_plan or {}
     return {"visits": plan.get("visits", []), "forms": plan.get("forms", []),
@@ -224,17 +239,18 @@ def extract(protocol_id: int, backend: str | None = None, refresh: bool = False,
     ?force=true is passed, which also skips both caches."""
     p = scope.protocol_or_404(s, cu, protocol_id)
     _guard_extract(s, protocol_id, force)
+    replaced = _replaces_draft(s, protocol_id)
     if config.extract_mode == "queue":
         j = jobs.enqueue(s, p.id, cu.user.email, backend, refresh=refresh or force)
         s.commit()
-        return JSONResponse(status_code=202, content={"job": jobs.to_dict(j)})
+        return JSONResponse(status_code=202, content={"job": jobs.to_dict(j), "replaced_draft": replaced})
     try:
         v, draft = extraction.run_extraction(s, p, cu.user.email, backend=backend,
                                              refresh=refresh or force)
     except Exception as e:  # surface provider errors plainly
         raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
     s.commit()
-    return {"version": v.version, "summary": draft.summary}
+    return {"version": v.version, "summary": draft.summary, "replaced_draft": replaced}
 
 
 @router.get("/{protocol_id}/jobs")
@@ -314,6 +330,7 @@ def extract_fields(protocol_id: int, backend: str | None = None, force: bool = F
     calls = visits + 1 still reads correctly."""
     p = scope.protocol_or_404(s, cu, protocol_id)
     _guard_extract(s, protocol_id, force)
+    replaced = _replaces_draft(s, protocol_id)
     if not p.extraction_plan or not p.extraction_plan.get("visits"):
         raise HTTPException(409, "Extract the visits first")
     plan = ExtractionPlan(visits=p.extraction_plan["visits"], forms=p.extraction_plan.get("forms", []))
@@ -327,7 +344,7 @@ def extract_fields(protocol_id: int, backend: str | None = None, force: bool = F
         raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
     v = db.save_version(s, p, draft.model_dump(), cu.user.email, note="initial extraction")
     s.commit()
-    return {"version": v.version, "summary": draft.summary}
+    return {"version": v.version, "summary": draft.summary, "replaced_draft": replaced}
 
 
 # --------------------------------------------------------------- draft
