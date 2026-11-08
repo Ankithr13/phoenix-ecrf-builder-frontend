@@ -48,7 +48,8 @@ class Config:
 
     # Cost controls. Output is capped so a runaway answer cannot bill ten
     # dollars; reasoning tokens bill as output, so effort is sent only when
-    # set.
+    # set. Prices are per million tokens and WILL go stale; they are the
+    # gpt-6-luna list prices as of October 2026.
     max_output_tokens: int
     reasoning_effort: str
     provider_cache: bool
