@@ -3,6 +3,7 @@
 from dataclasses import replace
 
 import pytest
+from conftest import BUILDER, login
 from fastapi.testclient import TestClient
 from sqlalchemy import delete, func, select
 
@@ -14,8 +15,9 @@ from ecrf.storage.models import ECRFVersion, ExtractionCache, Protocol
 
 
 @pytest.fixture
-def client():
+def client(demo_accounts):
     with TestClient(app) as c:
+        login(c, BUILDER)  # loading and extracting a protocol is the builder's job
         yield c
 
 
@@ -61,7 +63,8 @@ def test_same_text_uploaded_again_hits_the_cache(client, sample_id):
         src = s.get(Protocol, sample_id)
         copy = Protocol(name="re-upload", filename="copy.pdf", text_hash=src.text_hash,
                         normalised=src.normalised, sections=src.sections, pages=src.pages,
-                        tokens_estimate=src.tokens_estimate, uploaded_by="test")
+                        tokens_estimate=src.tokens_estimate, uploaded_by="test",
+                        org_id=src.org_id)
         s.add(copy)
         s.flush()
         other = copy.id

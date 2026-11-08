@@ -94,6 +94,20 @@ If Extract stays on Queued: the worker is not running, or has a different
 If Extract fails with 401: the key is wrong or was revoked. Update
 `LLM_API_KEY` in Shared Variables and redeploy `ecrf-worker`.
 
+## Signing in
+
+The app now has accounts, and the session is a cookie. Two things are not
+set up for Railway yet:
+
+- **No accounts exist on a new database.** Locally `run.sh` creates the
+  demo accounts. On Railway, run `python scripts/seed_demo.py --if-empty`
+  once from the `ecrf-api` service shell.
+- **The cookie may not reach the API.** The web and API services have
+  separate domains, which browsers can treat as different sites, and the
+  cookie is `SameSite=Lax`. If sign-in does not stick, serve the API from
+  the web service's own domain (an `/api` proxy in
+  `frontend/deploy/nginx.conf.template`) rather than loosening the cookie.
+
 ## Day to day
 
 - Merging into `dev` redeploys only the services whose folder changed

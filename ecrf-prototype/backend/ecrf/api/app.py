@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from ecrf import __version__
-from ecrf.api import dashboard, data, jobs, protocols
+from ecrf.api import auth, dashboard, data, jobs, protocols, studies
 from ecrf.config import config
 from ecrf.storage import db, migrate
 
@@ -41,13 +41,18 @@ app = FastAPI(title="eCRF Pipeline", version=__version__, lifespan=lifespan)
 _origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
 _origins += [o.strip().rstrip("/") for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
 
+# Credentials are allowed because the session is a cookie. Only the origins
+# listed above may send it; a wildcard origin is never used.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_origins,
+    allow_credentials=True,
     allow_methods=["*"], allow_headers=["*"],
 )
 
+app.include_router(auth.router)
 app.include_router(protocols.router)
+app.include_router(studies.router)
 app.include_router(data.router)
 app.include_router(dashboard.router)
 app.include_router(jobs.router)
