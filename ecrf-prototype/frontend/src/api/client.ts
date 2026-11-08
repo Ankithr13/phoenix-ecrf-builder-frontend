@@ -6,8 +6,8 @@
 
 import type {
   DashboardResponse, DataRow, DraftResponse, FieldChange, Health, HistoryRow, Job, JobStatus, Me,
-  Plan, ProtocolListItem, QueryRow, Reading, SiteRow, StudyListItem, SubjectRow, Summary,
-  VersionRow,
+  Plan, ProtocolListItem, QueryRow, Reading, SiteRow, StudyListItem, SubjectCreate, SubjectRow,
+  Summary, VersionRow,
 } from "./types";
 
 const BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
@@ -126,7 +126,8 @@ export const api = {
 
   studies: () => req<StudyListItem[]>("/api/studies"),
   subjects: (id: number) => req<SubjectRow[]>(`/api/studies/${id}/subjects`),
-  createSubject: (id: number) => req<SubjectRow>(`/api/studies/${id}/subjects`, { method: "POST" }),
+  createSubject: (id: number, body: SubjectCreate = {}) =>
+    req<SubjectRow>(`/api/studies/${id}/subjects`, { method: "POST", body: JSON.stringify(body) }),
 
   dataRows: (id: number, filters: { site?: string; visit?: string; status?: string } = {}) => {
     const q = new URLSearchParams(Object.entries(filters).filter(([, v]) => !!v) as [string, string][]);
