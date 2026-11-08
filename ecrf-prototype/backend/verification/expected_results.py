@@ -1,7 +1,8 @@
 """Independently computed expected results.
 
 DO NOT import anything from ecrf/. Different code path on purpose. Reads
-the observation table with raw SQL and computes by hand.
+the observation table with raw SQL and computes by hand. Only rows the
+sponsor has approved count, the same rule the app applies.
 
 Works on SQLite and Postgres. SQLAlchemy is used only as a database
 driver here (plain SQL text, no models), so it shares no logic with the app.
@@ -40,8 +41,8 @@ def mean_change_systolic(database_url: str, protocol_id: int) -> float:
     rows = _rows(
         database_url,
         "SELECT subject_id, visit, value_num FROM observation "
-        "WHERE protocol_id = :pid AND field_name = 'Systolic Blood Pressure' "
-        "AND value_num IS NOT NULL",
+        "WHERE protocol_id = :pid AND status = 'approved' "
+        "AND field_name = 'Systolic Blood Pressure' AND value_num IS NOT NULL",
         protocol_id,
     )
 
@@ -64,7 +65,7 @@ def subjects_per_visit(database_url: str, protocol_id: int) -> dict[str, int]:
     rows = _rows(
         database_url,
         "SELECT visit, COUNT(DISTINCT subject_id) FROM observation "
-        "WHERE protocol_id = :pid GROUP BY visit",
+        "WHERE protocol_id = :pid AND status = 'approved' GROUP BY visit",
         protocol_id,
     )
     return {v: int(n) for v, n in rows}
@@ -74,7 +75,8 @@ def percent_missing(database_url: str, protocol_id: int) -> float:
     rows = _rows(
         database_url,
         "SELECT DISTINCT subject_id, visit, field_name FROM observation "
-        "WHERE protocol_id = :pid AND (value_num IS NOT NULL OR value_text IS NOT NULL)",
+        "WHERE protocol_id = :pid AND status = 'approved' "
+        "AND (value_num IS NOT NULL OR value_text IS NOT NULL)",
         protocol_id,
     )
     subjects = {r[0] for r in rows}

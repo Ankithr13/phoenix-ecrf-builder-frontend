@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from ecrf import __version__
-from ecrf.api import auth, dashboard, data, jobs, protocols, studies
+from ecrf.api import auth, dashboard, data, jobs, protocols, sites, studies
 from ecrf.config import config
 from ecrf.storage import db, migrate
 
@@ -53,6 +53,8 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(protocols.router)
 app.include_router(studies.router)
+app.include_router(sites.router)
+app.include_router(data.review_router)
 app.include_router(data.router)
 app.include_router(dashboard.router)
 app.include_router(jobs.router)
