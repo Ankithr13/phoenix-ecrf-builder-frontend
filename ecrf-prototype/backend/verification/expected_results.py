@@ -1,8 +1,10 @@
 """Independently computed expected results.
 
-This file imports nothing from the application package. Different code path on purpose. Reads
-the observation table with raw SQL and computes by hand. Only rows the
-sponsor has approved count, the same rule the app applies.
+This file imports nothing from the application package. Different code path on
+purpose. It reads the tables with raw SQL, works out what a SAP row means from
+the stored form JSON itself, and computes with the statistics module and
+scipy.stats. Only rows the sponsor has approved count, the same rule the app
+applies.
 
 Works on SQLite and Postgres. SQLAlchemy is used only as a database
 driver here (plain SQL text, no models), so it shares no logic with the app.
@@ -13,18 +15,24 @@ Run directly:  python verification/expected_results.py [protocol_id]
 Imported by:   ecrf/api/dashboard.py, which compares these against the app.
 """
 
+import json
+import math
 import os
+import statistics
 import sys
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 from dotenv import load_dotenv
-from sqlalchemy import create_engine, text
+from scipy import stats as scipy_stats
+from sqlalchemy import create_engine
+from sqlalchemy import text as sql_text
 
 _ENGINES: dict = {}
 
 
-def _rows(database_url: str, sql: str, protocol_id: int) -> list:
+def _connect(database_url: str):
     for prefix in ("postgres://", "postgresql://"):
         if database_url.startswith(prefix):
             database_url = "postgresql+psycopg://" + database_url[len(prefix):]
@@ -33,59 +41,201 @@ def _rows(database_url: str, sql: str, protocol_id: int) -> list:
         # pool_pre_ping: after a Postgres restart, test each pooled
         # connection before use instead of failing the dashboard with a 500.
         eng = _ENGINES[database_url] = create_engine(database_url, pool_pre_ping=True)
-    with eng.connect() as con:
-        return [tuple(r) for r in con.execute(text(sql), {"pid": protocol_id})]
+    return eng.connect()
 
 
-def mean_change_systolic(database_url: str, protocol_id: int) -> float:
-    rows = _rows(
-        database_url,
-        "SELECT subject_id, visit, value_num FROM observation "
-        "WHERE protocol_id = :pid AND status = 'approved' "
-        "AND field_name = 'Systolic Blood Pressure' AND value_num IS NOT NULL",
-        protocol_id,
-    )
-
-    # subject -> visit -> list of readings
-    acc: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
-    for subj, visit, val in rows:
-        acc[subj][visit].append(val)
-
-    diffs = []
-    for visits in acc.values():
-        if "Day 1" in visits and "Week 12" in visits:
-            b = sum(visits["Day 1"]) / len(visits["Day 1"])
-            e = sum(visits["Week 12"]) / len(visits["Week 12"])
-            diffs.append(e - b)
-    # Subjects with no Week 12 are simply not in diffs. That is the rule.
-    return sum(diffs) / len(diffs) if diffs else float("nan")
+def _placeholders(values, args: dict) -> str:
+    """Named placeholders for an IN list, added to args."""
+    names = []
+    for i, v in enumerate(values):
+        args[f"s{i}"] = v
+        names.append(f":s{i}")
+    return ",".join(names)
 
 
-def subjects_per_visit(database_url: str, protocol_id: int) -> dict[str, int]:
-    rows = _rows(
-        database_url,
-        "SELECT visit, COUNT(DISTINCT subject_id) FROM observation "
-        "WHERE protocol_id = :pid AND status = 'approved' GROUP BY visit",
-        protocol_id,
-    )
-    return {v: int(n) for v, n in rows}
+def _json(value):
+    """JSON columns arrive as text from SQLite and decoded from Postgres."""
+    if value is None or isinstance(value, (dict, list)):
+        return value
+    return json.loads(value)
 
 
-def percent_missing(database_url: str, protocol_id: int) -> float:
-    rows = _rows(
-        database_url,
-        "SELECT DISTINCT subject_id, visit, field_name FROM observation "
-        "WHERE protocol_id = :pid AND status = 'approved' "
-        "AND (value_num IS NOT NULL OR value_text IS NOT NULL)",
-        protocol_id,
-    )
-    subjects = {r[0] for r in rows}
-    fields_by_visit: dict[str, set] = defaultdict(set)
-    for _, v, f in rows:
-        fields_by_visit[v].add(f)
-    expected = sum(len(fs) for fs in fields_by_visit.values()) * len(subjects)
-    present = len(rows)
-    return round(100.0 * (expected - present) / expected, 1) if expected else 0.0
+def _approved(con, protocol_id, site_ids):
+    sql = ("SELECT o.subject_id, o.visit, o.field_name, o.repeat_num, o.value_num, o.value_text "
+           "FROM observation o ")
+    args = {"pid": protocol_id}
+    where = "WHERE o.protocol_id = :pid AND o.status = 'approved'"
+    if site_ids is not None:
+        sql += "JOIN subject su ON su.id = o.subject_ref "
+        where += f" AND su.site_org_id IN ({_placeholders(site_ids, args)})"
+    return [tuple(r) for r in con.execute(sql_text(sql + where), args).fetchall()]
+
+
+def _subject_count(con, protocol_id, site_ids) -> int:
+    sql = "SELECT COUNT(*) FROM subject WHERE protocol_id = :pid"
+    args = {"pid": protocol_id}
+    if site_ids is not None:
+        sql += f" AND site_org_id IN ({_placeholders(site_ids, args)})"
+    return con.execute(sql_text(sql), args).fetchone()[0]
+
+
+def _locked_form(con, protocol_id):
+    row = con.execute(sql_text("SELECT content FROM ecrf_version WHERE protocol_id = :pid AND state = 'locked' "
+                           "ORDER BY version DESC LIMIT 1"), {"pid": protocol_id}).fetchone()
+    return _json(row[0]) if row else None
+
+
+def _subject_visit_means(rows, field):
+    """subject -> visit -> mean of that visit's readings."""
+    acc = defaultdict(lambda: defaultdict(list))
+    for subject, visit, name, _repeat, num, _text in rows:
+        if name == field and num is not None:
+            acc[subject][visit].append(num)
+    return {subj: {v: sum(xs) / len(xs) for v, xs in visits.items()} for subj, visits in acc.items()}
+
+
+def _block(values):
+    if not values:
+        return None
+    return {"n": len(values), "mean": statistics.mean(values),
+            "sd": statistics.stdev(values) if len(values) > 1 else None,
+            "median": statistics.median(values), "min": min(values), "max": max(values)}
+
+
+def _descriptive(means, baseline, analysis):
+    b = _block([v[baseline] for v in means.values() if baseline in v]) if baseline else None
+    a = _block([v[analysis] for v in means.values() if analysis in v]) if analysis else None
+    return {"baseline": b, "analysis": a} if (b or a) else None
+
+
+def _paired(means, baseline, analysis):
+    return [(v[baseline], v[analysis]) for v in means.values() if baseline in v and analysis in v]
+
+
+def _change(means, baseline, analysis):
+    pairs = _paired(means, baseline, analysis)
+    n = len(pairs)
+    if n < 2:
+        return None
+    diffs = [e - b for b, e in pairs]
+    mean = statistics.mean(diffs)
+    sd = statistics.stdev(diffs)
+    if sd == 0:
+        return {"n": n, "mean": mean, "sd": 0.0, "ci_low": mean, "ci_high": mean, "t": None, "p": None}
+    se = sd / math.sqrt(n)
+    margin = float(scipy_stats.t.ppf(0.975, n - 1)) * se
+    t = mean / se
+    return {"n": n, "mean": mean, "sd": sd, "ci_low": mean - margin, "ci_high": mean + margin,
+            "t": t, "p": 2 * float(scipy_stats.t.sf(abs(t), n - 1))}
+
+
+def _meets(x, op, threshold):
+    if op == "<":
+        return x < threshold
+    if op == "<=":
+        return x <= threshold
+    if op == ">":
+        return x > threshold
+    if op == ">=":
+        return x >= threshold
+    raise ValueError(op)
+
+
+def _responders(means, baseline, analysis, rule):
+    pairs = _paired(means, baseline, analysis)
+    if not pairs:
+        return None
+    k = 0
+    for b, e in pairs:
+        if _meets(e - b if rule["on"] == "change" else e, rule["op"], rule["value"]):
+            k += 1
+    ci = scipy_stats.binomtest(k, len(pairs)).proportion_ci(0.95, method="wilson")
+    return {"responders": k, "n": len(pairs), "rate": k / len(pairs), "ci_low": ci.low, "ci_high": ci.high}
+
+
+def _parse(text):
+    try:
+        return date.fromisoformat(str(text))
+    except ValueError:
+        return None
+
+
+def _teae(rows, field, date_field, baseline):
+    first, at_baseline, events = {}, {}, defaultdict(list)
+    for subject, visit, name, _repeat, _num, text in rows:
+        day = _parse(text)
+        if day is None:
+            continue
+        if name == date_field:
+            first[subject] = min(first.get(subject, day), day)
+            if visit == baseline:
+                at_baseline[subject] = min(at_baseline.get(subject, day), day)
+        if name == field:
+            events[subject].append(day)
+    if not first:
+        return None
+    started = {**first, **at_baseline}
+    count = 0
+    for subject, begin in started.items():
+        if any(day >= begin for day in events.get(subject, [])):
+            count += 1
+    return {"subjects": count, "denominator": len(started), "percent": 100.0 * count / len(started)}
+
+
+def _missing(rows, field, slots, subjects):
+    expected = subjects * sum(slots.values())
+    if not expected:
+        return None
+    present = set()
+    for subject, visit, name, repeat, num, text in rows:
+        if name == field and visit in slots and repeat <= slots[visit] and (num is not None or text is not None):
+            present.add((subject, visit, repeat))
+    return {"percent": 100.0 * (expected - len(present)) / expected, "expected": expected, "present": len(present)}
+
+
+def item_results(database_url: str, protocol_id: int, item_id: int, site_ids=None) -> dict:
+    """Every calculation that applies to one SAP row, or {} if it cannot run."""
+    con = _connect(database_url)
+    try:
+        found = con.execute(sql_text("SELECT kind, field_id, baseline_visit_id, analysis_visit_id, responder_rule "
+                                 "FROM sap_item WHERE id = :item AND protocol_id = :pid"),
+                            {"item": item_id, "pid": protocol_id}).fetchone()
+        form = _locked_form(con, protocol_id)
+        if found is None or form is None:
+            return {}
+        kind, field_id, baseline, analysis, rule_json = found
+        rule = _json(rule_json) if rule_json else None
+        rows = _approved(con, protocol_id, site_ids)
+        subjects = _subject_count(con, protocol_id, site_ids)
+    finally:
+        con.close()
+
+    field, date_field = None, None
+    per_visit = {}
+    all_fields = [(f["visit"], x) for f in form["forms"] for x in f["fields"]]
+    for _, x in all_fields:
+        if x.get("field_id") == field_id:
+            field = x["name"]
+        if x.get("cdash") == "SVSTDTC" and date_field is None:
+            date_field = x["name"]
+    if field is None:
+        return {}
+    for visit, x in all_fields:
+        if x["name"] == field and x.get("collected", True):
+            per_visit[visit] = x.get("repeats", 1)
+    slots = per_visit if kind == "safety" else {v: n for v, n in per_visit.items() if v in (baseline, analysis)}
+
+    means = _subject_visit_means(rows, field)
+    out = {"percent_missing": _missing(rows, field, slots, subjects)}
+    if kind in ("endpoint", "baseline", "disposition"):
+        out["descriptive"] = _descriptive(means, baseline, analysis)
+    if kind == "endpoint":
+        out["change_from_baseline"] = _change(means, baseline, analysis)
+        if rule:
+            out["responder_rate"] = _responders(means, baseline, analysis, rule)
+    if kind == "safety":
+        out["teae_count"] = _teae(rows, field, date_field, baseline)
+    return out
 
 
 if __name__ == "__main__":
@@ -95,8 +245,9 @@ if __name__ == "__main__":
     # directly so this script still imports nothing from ecrf.
     load_dotenv(backend / ".env")
     load_dotenv(backend.parent / ".env")
-    default = f"sqlite:///{backend / 'ecrf.db'}"
-    url = os.getenv("DATABASE_URL", default)
-    print("mean_change_systolic", round(mean_change_systolic(url, pid), 3))
-    print("subjects_per_visit  ", subjects_per_visit(url, pid))
-    print("percent_missing     ", percent_missing(url, pid))
+    url = os.getenv("DATABASE_URL", f"sqlite:///{backend / 'ecrf.db'}")
+    with _connect(url) as connection:
+        items = connection.execute(sql_text("SELECT id, label FROM sap_item WHERE protocol_id = :pid"),
+                                   {"pid": pid}).fetchall()
+    for item, label in items:
+        print(label, json.dumps(item_results(url, pid, item), indent=2))

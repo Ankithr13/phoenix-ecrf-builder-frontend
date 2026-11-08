@@ -19,6 +19,8 @@ from ecrf.api import (
     jobs,
     protocols,
     queries,
+    reports,
+    sap,
     sites,
     studies,
 )
@@ -66,7 +68,7 @@ app.add_middleware(
 # Named once here so the route walk in the permission tests sees all of them.
 ROUTERS = (auth.router, admin.router, protocols.router, checks.router, studies.router,
            sites.router, data.review_router, queries.router, data.router, chain.router,
-           dashboard.router, jobs.router)
+           dashboard.router, sap.router, reports.router, jobs.router)
 for router in ROUTERS:
     app.include_router(router)
 
