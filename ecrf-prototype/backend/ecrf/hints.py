@@ -295,8 +295,11 @@ def fill(field: FieldDef, doc: Document) -> FieldDef:
     entry = _library_entry(field)
     expected = field.unit or (entry.get("unit") if entry else None)
     found = search(doc, field, expected)
-    if found.min is not None and found.max is not None and found.min >= found.max:
-        # Two statements that cannot both be bounds of the same field.
+    # Check the range as it would stand afterwards, not only the bounds
+    # found: an existing minimum of 260 must not gain a maximum of 250.
+    lo = field.min if field.min is not None else found.min
+    hi = field.max if field.max is not None else found.max
+    if lo is not None and hi is not None and lo >= hi:
         return field
     filled: list[str] = []
     if field.unit is None and found.unit:

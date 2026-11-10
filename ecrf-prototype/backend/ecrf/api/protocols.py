@@ -452,6 +452,9 @@ class FieldChange(BaseModel):
 
 # Reviewer-editable attributes, applied in this order.
 _EDITABLE = ("type", "unit", "min", "max", "required", "repeats", "choices")
+# The ones a reviewer may clear by sending null. An attribute left out of
+# the change is not touched; one sent as null is removed.
+_CLEARABLE = ("unit", "min", "max", "choices")
 
 
 class ReviewRequest(BaseModel):
@@ -486,14 +489,17 @@ def review(protocol_id: int, body: ReviewRequest,
             raise HTTPException(422, f"{ch.name}: repeats must be at least 1")
         edited = []
         for attr in _EDITABLE:
+            if attr not in ch.model_fields_set:
+                continue
             val = getattr(ch, attr)
-            if val is not None:
-                if attr == "unit" and not val.strip():
-                    val = None
-                if attr == "choices":
-                    val = [c.strip() for c in val if c.strip()] or None
-                setattr(fld, attr, val)
-                edited.append(attr)
+            if val is None and attr not in _CLEARABLE:
+                continue
+            if attr == "unit" and val is not None and not val.strip():
+                val = None
+            if attr == "choices" and val is not None:
+                val = [c.strip() for c in val if c.strip()] or None
+            setattr(fld, attr, val)
+            edited.append(attr)
         if fld.min is not None and fld.max is not None and fld.min > fld.max:
             raise HTTPException(422, f"{ch.name}: min {fld.min} is above max {fld.max}")
         if fld.type == "choice" and not fld.choices:

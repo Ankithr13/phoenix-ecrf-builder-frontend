@@ -11,7 +11,7 @@ export const INPUTS: Table = {
   height: { codes: ["HEIGHT"], pattern: /\b(body )?height\b/ },
   sbp: { codes: ["SYSBP"], pattern: /\bsystolic\b/ },
   dbp: { codes: ["DIABP"], pattern: /\bdiastolic\b/ },
-  hr: { codes: ["PULSE", "EGHR"], pattern: /\b(heart rate|pulse)\b/ },
+  hr: { codes: ["PULSE", "EGHR"], pattern: /\b(heart rate|pulse)\b(?! pressure)/ },  // not "pulse pressure"
   qt: { codes: ["QT"], pattern: /\bqt\b(?!c)|\bqt interval\b|\buncorrected qt\b/ },
   rr: { codes: ["RR"], pattern: /\brr interval\b/ },
   creat: { codes: ["CREAT"], pattern: /\b(serum )?creatinine\b/ },
@@ -28,6 +28,22 @@ export const LABEL: Record<string, string> = {
   bmi: "BMI", bsa: "Body surface area", map: "Mean arterial pressure", pulse_pressure: "Pulse pressure",
   qtcf: "QTcF", egfr: "eGFR (CKD-EPI 2021)",
 };
+
+// Multipliers from the computed unit to a unit a form may state instead.
+const FACTORS: Record<string, Record<string, number>> = {
+  qtcf: { ms: 1, msec: 1, s: 0.001, sec: 0.001, second: 0.001, seconds: 0.001 },
+  map: { mmhg: 1, kpa: 0.133322 },
+  pulse_pressure: { mmhg: 1, kpa: 0.133322 },
+};
+
+/** The derived value in the field's own unit, or null for a unit this
+    cannot convert to (the field is then left for the person to fill). */
+export function inFieldUnit(key: string, value: number, unit: string | null): number | null {
+  const table = FACTORS[key];
+  if (!unit || !table) return value;
+  const f = table[unit.toLowerCase().replace(/ /g, "")];
+  return f === undefined ? null : Math.round(value * f * 1e6) / 1e6;
+}
 
 export interface Derived { key: string; value: number; unit: string; from: string }
 

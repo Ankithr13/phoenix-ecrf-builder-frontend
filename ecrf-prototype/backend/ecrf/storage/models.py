@@ -255,6 +255,21 @@ class Query(Base):
     closed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
 
+class QueryAnswer(Base):
+    """One answer to a query. A query can be answered more than once before
+    it is closed, and each answer is kept; the answer columns on the query
+    hold the latest. new_value is the corrected value a site sent with it."""
+
+    __tablename__ = "query_answer"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    query_id: Mapped[int] = mapped_column(ForeignKey("query.id"), index=True)
+    text: Mapped[str] = mapped_column(String(1000))
+    new_value: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    answered_by: Mapped[str] = mapped_column(String(100))
+    answered_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
 class ExtractionJob(Base):
     """One request to run the extraction pipeline on a protocol.
 
