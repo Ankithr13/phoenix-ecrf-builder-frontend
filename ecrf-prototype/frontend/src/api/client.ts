@@ -108,7 +108,8 @@ export const api = {
   extractVisits: (id: number, force = false) =>
     req<Plan>(`/api/protocols/${id}/extract/visits${force ? "?force=true" : ""}`, { method: "POST" }),
   visits: (id: number) => req<Plan>(`/api/protocols/${id}/visits`),
-  saveVisits: (id: number, visits: string[]) => req<Plan>(`/api/protocols/${id}/visits`, { method: "PUT", body: JSON.stringify({ visits }) }),
+  saveVisits: (id: number, visits: string[], renamed: Record<string, string> = {}) =>
+    req<Plan>(`/api/protocols/${id}/visits`, { method: "PUT", body: JSON.stringify({ visits, renamed }) }),
   extractFields: (id: number, force = false) =>
     req<{ version: number }>(`/api/protocols/${id}/extract/fields${force ? "?force=true" : ""}`, { method: "POST" }),
   draft: (id: number) => req<DraftResponse>(`/api/protocols/${id}/draft`),
@@ -131,14 +132,16 @@ export const api = {
     const q = new URLSearchParams(Object.entries(filters).filter(([, v]) => !!v) as [string, string][]);
     return req<DataRow[]>(`/api/protocols/${id}/data${q.toString() ? `?${q}` : ""}`);
   },
-  approveData: (id: number, observation_ids: number[]) =>
-    req<{ approved: number }>(`/api/protocols/${id}/data/approve`, post({ observation_ids })),
+  // seen maps each id to the updated_at the reviewer was shown, so a value
+  // changed since the page loaded is refused rather than approved unseen.
+  approveData: (id: number, observation_ids: number[], seen: Record<number, string | null> = {}) =>
+    req<{ approved: number }>(`/api/protocols/${id}/data/approve`, post({ observation_ids, seen })),
   history: (id: number, observationId: number) => req<HistoryRow[]>(`/api/protocols/${id}/data/${observationId}/history`),
 
   validate: (protocol_id: number, subject_id: string, visit: string, readings: Reading[]) =>
     req<{ ok: boolean; errors: Record<string, string> }>("/api/data/validate", post({ protocol_id, subject_id, visit, readings })),
   enter: (protocol_id: number, subject_id: string, visit: string, readings: Reading[]) =>
-    req<{ saved: number }>("/api/data/enter", post({ protocol_id, subject_id, visit, readings })),
+    req<{ saved: number; approved_unchanged: string[] }>("/api/data/enter", post({ protocol_id, subject_id, visit, readings })),
   seed: (id: number) => req<{ seeded: number; already: boolean }>(`/api/data/seed/${id}`, { method: "POST" }),
 
   dashboard: (id: number) => req<DashboardResponse>(`/api/dashboard/${id}`),

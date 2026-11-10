@@ -120,7 +120,9 @@ export default function DataEntry() {
         return;
       }
       const r = await api.enter(id, subject, visit, readings());
-      setMessage({ kind: "ok", text: `${r.saved} readings saved for ${subject} at ${visit}.` });
+      const kept = r.approved_unchanged.length;
+      setMessage({ kind: "ok", text: `${r.saved} readings saved for ${subject} at ${visit}.`
+        + (kept ? ` ${kept} already approved by the sponsor ${kept === 1 ? "was" : "were"} left as ${kept === 1 ? "it was" : "they were"}.` : "") });
     } catch (e) {
       const errs = parseServerErrors((e as Error).message);
       if (errs) { setServerErrors(errs); setMessage({ kind: "error", text: "The server rejected some readings." }); }

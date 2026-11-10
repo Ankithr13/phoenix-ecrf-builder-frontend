@@ -49,7 +49,9 @@ export default function DataReview() {
   const approve = async () => {
     setBusy(true); setError(null); setMessage(null);
     try {
-      const r = await api.approveData(id, Array.from(selected));
+      const ids = Array.from(selected);
+      const seen = Object.fromEntries((rows ?? []).filter((x) => selected.has(x.id)).map((x) => [x.id, x.updated_at]));
+      const r = await api.approveData(id, ids, seen);
       setMessage(`${r.approved} value${r.approved === 1 ? "" : "s"} approved`);
       setSelected(new Set());
       await load();
