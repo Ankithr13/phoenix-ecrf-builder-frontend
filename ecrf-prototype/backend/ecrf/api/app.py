@@ -9,9 +9,24 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from ecrf import __version__
-from ecrf.api import dashboard, data, jobs, protocols
+from ecrf.api import auth, dashboard, data, jobs, protocols, sites, studies
 from ecrf.config import config
-from ecrf.storage import db
+from ecrf.storage import db, migrate
+
+log = logging.getLogger("ecrf")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # The schema is owned by Alembic now. Starting on a database that is
+    # behind would surface as bare 500s on the first query, so refuse here
+    # with the command that fixes it.
+    migrate.assert_up_to_date(db._engine)
+    log.info("ecrf %s backend=%s model=%s db=%s", __version__, config.backend,
+             config.llm_model if config.backend != "mock" else "recorded",
+             config.database_url.split("://", 1)[0])
+    yield
+
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
@@ -19,28 +34,32 @@ logging.basicConfig(
 )
 
 
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
-    # Local SQLite gets its tables created here. Postgres schema changes are
-    # applied by `alembic upgrade head` in start.sh, before the app starts.
-    db.init_db()
-    yield
-
-
 app = FastAPI(title="eCRF Pipeline", version=__version__, lifespan=lifespan)
+
+
+@app.exception_handler(db.FormLocked)
+def _form_locked(_request, _exc):
+    return JSONResponse(status_code=409, content={"detail": protocols.LOCKED})
 
 # Comma separated list, e.g. "https://ecrf-web.up.railway.app". Local dev
 # origins are always allowed so nothing changes on a laptop.
 _origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
 _origins += [o.strip().rstrip("/") for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
 
+# Credentials are allowed because the session is a cookie. Only the origins
+# listed above may send it; a wildcard origin is never used.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_origins,
+    allow_credentials=True,
     allow_methods=["*"], allow_headers=["*"],
 )
 
+app.include_router(auth.router)
 app.include_router(protocols.router)
+app.include_router(studies.router)
+app.include_router(sites.router)
+app.include_router(data.review_router)
 app.include_router(data.router)
 app.include_router(dashboard.router)
 app.include_router(jobs.router)

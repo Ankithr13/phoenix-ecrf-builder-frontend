@@ -82,7 +82,7 @@ The worker is the service that calls the model, so it must have
 Open the web domain. **Load sample protocol**, then **Extract**. The
 button shows Queued, then Extracting, and the row then shows the field
 counts and the estimated cost. Extract the same protocol again from a new
-upload: it says "reused, $0".
+upload: it says "reused earlier result" and costs $0.
 
 If the page shows a network error: the browser console usually says CORS.
 `ALLOWED_ORIGINS` on the API must be exactly the web address, with
@@ -93,6 +93,20 @@ If Extract stays on Queued: the worker is not running, or has a different
 
 If Extract fails with 401: the key is wrong or was revoked. Update
 `LLM_API_KEY` in Shared Variables and redeploy `ecrf-worker`.
+
+## Signing in
+
+The app now has accounts, and the session is a cookie. Two things are not
+set up for Railway yet:
+
+- **No accounts exist on a new database.** Locally `run.sh` creates the
+  demo accounts. On Railway, run `python scripts/seed_demo.py --if-empty`
+  once from the `ecrf-api` service shell.
+- **The cookie may not reach the API.** The web and API services have
+  separate domains, which browsers can treat as different sites, and the
+  cookie is `SameSite=Lax`. If sign-in does not stick, serve the API from
+  the web service's own domain (an `/api` proxy in
+  `frontend/deploy/nginx.conf.template`) rather than loosening the cookie.
 
 ## Day to day
 

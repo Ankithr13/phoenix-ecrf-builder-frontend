@@ -15,9 +15,62 @@ from sqlalchemy import (
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
+def utcnow() -> datetime:
+    """Naive UTC. SQLite drops the timezone on the way in, so comparing a
+    stored value against an aware datetime raises; everything is naive UTC
+    on both sides instead."""
+    return datetime.now(UTC).replace(tzinfo=None)
+
+
 class Base(DeclarativeBase):
     pass
 
+
+# ------------------------------------------------------------ identity
+
+class Organisation(Base):
+    """A sponsor builds and approves forms; a site enters data for its own
+    patients. The type decides which roles its users may hold and which
+    portal they land in."""
+
+    __tablename__ = "organisation"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(200))
+    type: Mapped[str] = mapped_column(String(20))            # sponsor | site
+    code: Mapped[str] = mapped_column(String(10), unique=True)  # BGH, used in subject codes
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class User(Base):
+    __tablename__ = "user"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    email: Mapped[str] = mapped_column(String(200), unique=True)   # stored lowercased
+    name: Mapped[str] = mapped_column(String(200))
+    password_hash: Mapped[str] = mapped_column(String(300))
+    org_id: Mapped[int] = mapped_column(ForeignKey("organisation.id"))
+    role: Mapped[str] = mapped_column(String(30))
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class UserSession(Base):
+    """Server-side session. Only the sha256 of the cookie token is stored,
+    so a copy of the database cannot be replayed as a login."""
+
+    __tablename__ = "session"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"))
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    expires_at: Mapped[datetime] = mapped_column(DateTime)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+# ------------------------------------------------------------ protocols
 
 class Protocol(Base):
     """A protocol document, with the normalised text we extract from."""
@@ -25,6 +78,7 @@ class Protocol(Base):
     __tablename__ = "protocol"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organisation.id"))
     name: Mapped[str] = mapped_column(String(200))
     filename: Mapped[str] = mapped_column(String(300))
     text_hash: Mapped[str] = mapped_column(String(64), index=True)
@@ -33,7 +87,27 @@ class Protocol(Base):
     pages: Mapped[int] = mapped_column(Integer)
     tokens_estimate: Mapped[int] = mapped_column(Integer)
     uploaded_by: Mapped[str] = mapped_column(String(100))
-    uploaded_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+    uploaded_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    # Pass one's answer, {visits, forms, usage}, kept so a person can
+    # correct the visit list before the per-visit calls are paid for.
+    extraction_plan: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+
+
+class LLMCall(Base):
+    """One row per distinct request ever sent to a model. The key is the
+    sha256 of everything that could change the answer, so an identical
+    request is answered from here and costs nothing."""
+
+    __tablename__ = "llm_call"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    key: Mapped[str] = mapped_column(String(64), unique=True)
+    model: Mapped[str] = mapped_column(String(200))
+    request_json: Mapped[dict] = mapped_column(JSON)
+    response_text: Mapped[str] = mapped_column(Text)
+    usage_json: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    hits: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
 
 class ECRFVersion(Base):
@@ -55,8 +129,42 @@ class ECRFVersion(Base):
     version: Mapped[int] = mapped_column(Integer)
     content: Mapped[dict] = mapped_column(JSON)         # DraftECRF as dict
     created_by: Mapped[str] = mapped_column(String(100))
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     note: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    # "draft" until an approver locks it. Content never changes after that;
+    # review and extraction both refuse, so the locked row stays the latest.
+    state: Mapped[str] = mapped_column(String(20), default="draft", server_default="draft")
+    locked_by: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    locked_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class ProtocolSite(Base):
+    """A site organisation assigned to a (locked) protocol."""
+
+    __tablename__ = "protocol_site"
+    __table_args__ = (UniqueConstraint("protocol_id", "site_org_id", name="uq_protocol_site"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    protocol_id: Mapped[int] = mapped_column(ForeignKey("protocol.id"))
+    site_org_id: Mapped[int] = mapped_column(ForeignKey("organisation.id"))
+    assigned_by: Mapped[str] = mapped_column(String(100))
+    assigned_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class Subject(Base):
+    """A patient at one site on one protocol. The code is made by the
+    server (BGH-001), never typed, so a site cannot address a patient it
+    does not own."""
+
+    __tablename__ = "subject"
+    __table_args__ = (UniqueConstraint("protocol_id", "code", name="uq_subject_code"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    protocol_id: Mapped[int] = mapped_column(ForeignKey("protocol.id"))
+    site_org_id: Mapped[int] = mapped_column(ForeignKey("organisation.id"))
+    code: Mapped[str] = mapped_column(String(50))
+    created_by: Mapped[str] = mapped_column(String(100))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
 
 class Observation(Base):
@@ -80,7 +188,30 @@ class Observation(Base):
     value_text: Mapped[str | None] = mapped_column(String(500), nullable=True)
     synthetic: Mapped[bool] = mapped_column(Boolean, default=True)
     entered_by: Mapped[str] = mapped_column(String(100))
-    entered_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+    entered_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    # subject_id stays as text so the statistics and the independent script
+    # keep working; subject_ref is the row it came from.
+    subject_ref: Mapped[int | None] = mapped_column(ForeignKey("subject.id"), nullable=True)
+    ecrf_version_id: Mapped[int | None] = mapped_column(ForeignKey("ecrf_version.id"), nullable=True)
+    # entered -> approved by the sponsor; queried while a query is open.
+    status: Mapped[str] = mapped_column(String(20), default="entered", server_default="entered")
+    approved_by: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class ObservationHistory(Base):
+    """One row per change to a value, written before the value changes."""
+
+    __tablename__ = "observation_history"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    observation_id: Mapped[int] = mapped_column(ForeignKey("observation.id"))
+    old_value: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    new_value: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    changed_by: Mapped[str] = mapped_column(String(100))
+    changed_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    reason: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
 
 class ExtractionJob(Base):

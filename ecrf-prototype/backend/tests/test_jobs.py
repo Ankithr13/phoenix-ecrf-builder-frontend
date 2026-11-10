@@ -4,6 +4,7 @@ from dataclasses import replace
 from datetime import timedelta
 
 import pytest
+from conftest import BUILDER, login
 from fastapi.testclient import TestClient
 from sqlalchemy import delete, select
 
@@ -16,8 +17,9 @@ from ecrf.storage.models import ECRFVersion, ExtractionJob
 
 
 @pytest.fixture
-def client():
+def client(demo_accounts):
     with TestClient(app) as c:
+        login(c, BUILDER)  # loading and extracting a protocol is the builder's job
         yield c
 
 

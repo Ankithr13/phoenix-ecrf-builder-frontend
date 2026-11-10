@@ -1,4 +1,7 @@
-"""Protocol upload, extraction, draft review, approval."""
+"""Protocol upload, extraction, draft review, approval.
+
+Every route needs a signed-in user. What they may do comes from the one
+permission table; what they may see comes from the scope helpers."""
 
 import os
 import shutil
@@ -6,28 +9,25 @@ import tempfile
 from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter, Depends, File, Header, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ecrf import cdash, extraction, ingest, jobs
+from ecrf import cdash, extraction, ingest, jobs, pipeline
+from ecrf.auth import scope
+from ecrf.auth.permissions import CurrentUser, require
 from ecrf.config import config
-from ecrf.schema import DraftECRF, Status
+from ecrf.extract import get_extractor
+from ecrf.extract.base import Usage
+from ecrf.schema import DraftECRF, ExtractionPlan, Status
 from ecrf.storage import db
-from ecrf.storage.models import ECRFVersion, ExtractionJob, Protocol
+from ecrf.storage.models import ECRFVersion, ExtractionJob, Protocol, utcnow
 
 router = APIRouter(prefix="/api/protocols", tags=["protocols"])
 
 SAMPLE_PDF = config.data_dir / "sample" / "PHX-401-201_protocol.pdf"
-
-
-def _user(x_user: str | None) -> str:
-    """Stand-in for Phoenix auth. The architecture draft notes the backend
-    must know who uploaded, edited or approved. For the prototype the
-    frontend sends an X-User header."""
-    return x_user or "demo-user"
 
 
 def _doc_from_protocol(p: Protocol) -> ingest.Document:
@@ -38,8 +38,9 @@ def _doc_from_protocol(p: Protocol) -> ingest.Document:
 # ----------------------------------------------------------------- list
 
 @router.get("")
-def list_protocols(s: Session = Depends(db.get_session)):
-    rows = s.scalars(select(Protocol).order_by(Protocol.uploaded_at.desc())).all()
+def list_protocols(cu: CurrentUser = Depends(require("protocol.view")),
+                   s: Session = Depends(db.get_session)):
+    rows = s.scalars(scope.visible_protocols(cu).order_by(Protocol.uploaded_at.desc())).all()
     latest_jobs = jobs.latest_for(s, [p.id for p in rows])
     out = []
     for p in rows:
@@ -49,8 +50,10 @@ def list_protocols(s: Session = Depends(db.get_session)):
             "tokens_estimate": p.tokens_estimate, "uploaded_by": p.uploaded_by,
             "uploaded_at": p.uploaded_at.isoformat(),
             "latest_version": v.version if v else None,
+            "state": v.state if v else None,
             "summary": (v.content.get("summary") if v else None),
             "job": (jobs.to_dict(latest_jobs[p.id]) if p.id in latest_jobs else None),
+            "plan": _plan_response(p) if p.extraction_plan else None,
         })
     return out
 
@@ -58,7 +61,8 @@ def list_protocols(s: Session = Depends(db.get_session)):
 # --------------------------------------------------------------- upload
 
 @router.post("/upload")
-async def upload(file: UploadFile = File(...), x_user: str | None = Header(None),
+async def upload(file: UploadFile = File(...),
+                 cu: CurrentUser = Depends(require("protocol.upload")),
                  s: Session = Depends(db.get_session)):
     if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(400, "Only PDF protocols are supported in the prototype")
@@ -76,12 +80,22 @@ async def upload(file: UploadFile = File(...), x_user: str | None = Header(None)
     finally:
         Path(tmp).unlink(missing_ok=True)
 
+    # The same document uploaded twice must not become two protocols that
+    # drift apart under review. Match on the hash of the normalised text, so
+    # a renamed file still counts as the same protocol.
+    existing = s.scalars(select(Protocol).where(
+        Protocol.text_hash == doc.hash, Protocol.org_id == cu.org.id)).first()
+    if existing:
+        return {"id": existing.id, "name": existing.name, "pages": existing.pages,
+                "tokens_estimate": existing.tokens_estimate, "already_loaded": True}
+
     name = Path(file.filename).name.removesuffix(".pdf").removesuffix(".PDF").replace("_", " ")
     p = Protocol(
         name=name, filename=Path(file.filename).name, text_hash=doc.hash, normalised=doc.text,
         sections=[{"number": x.number, "title": x.title, "page": x.page_start,
                    "start": x.start, "end": x.end} for x in doc.sections],
-        pages=doc.pages, tokens_estimate=doc.tokens_estimate, uploaded_by=_user(x_user),
+        pages=doc.pages, tokens_estimate=doc.tokens_estimate,
+        uploaded_by=cu.user.email, org_id=cu.org.id,
     )
     s.add(p)
     s.commit()
@@ -91,12 +105,14 @@ async def upload(file: UploadFile = File(...), x_user: str | None = Header(None)
 
 
 @router.post("/sample")
-def load_sample(x_user: str | None = Header(None), s: Session = Depends(db.get_session)):
+def load_sample(cu: CurrentUser = Depends(require("protocol.upload")),
+                s: Session = Depends(db.get_session)):
     """Load the bundled synthetic protocol without a file picker."""
     src = SAMPLE_PDF
     if not src.exists():
         raise HTTPException(500, "sample protocol missing; run data/sample/make_sample_protocol.py")
-    existing = s.scalars(select(Protocol).where(Protocol.filename == src.name)).first()
+    existing = s.scalars(select(Protocol).where(
+        Protocol.filename == src.name, Protocol.org_id == cu.org.id)).first()
     if existing:
         return {"id": existing.id, "name": existing.name, "already_loaded": True}
     doc = ingest.load(str(src))
@@ -105,7 +121,8 @@ def load_sample(x_user: str | None = Header(None), s: Session = Depends(db.get_s
         normalised=doc.text,
         sections=[{"number": x.number, "title": x.title, "page": x.page_start,
                    "start": x.start, "end": x.end} for x in doc.sections],
-        pages=doc.pages, tokens_estimate=doc.tokens_estimate, uploaded_by=_user(x_user),
+        pages=doc.pages, tokens_estimate=doc.tokens_estimate,
+        uploaded_by=cu.user.email, org_id=cu.org.id,
     )
     s.add(p)
     s.commit()
@@ -114,23 +131,77 @@ def load_sample(x_user: str | None = Header(None), s: Session = Depends(db.get_s
 
 # ------------------------------------------------------------- extract
 
+LOCKED = ("Form is locked. Changing a locked form is out of scope for this sprint; "
+          "a later sprint will add versioned amendments.")
+
+
+def _lock_blockers(content: dict) -> dict[str, int]:
+    counts = {"draft": 0, "flagged": 0}
+    for form in content.get("forms", []):
+        for f in form.get("fields", []):
+            if f.get("status") in counts:
+                counts[f["status"]] += 1
+    return counts
+
+
+def _reviewed(v: ECRFVersion) -> bool:
+    """Has a human touched this version? A review always writes a version
+    whose note is not the extraction note, and approval is only ever set by
+    a person."""
+    if not (v.note or "").startswith("initial extraction"):
+        return True
+    return any(f.get("status") == "approved"
+               for form in v.content.get("forms", []) for f in form.get("fields", []))
+
+
+def _guard_extract(s: Session, protocol_id: int, force: bool) -> None:
+    latest = db.latest_version(s, protocol_id)
+    if latest and latest.state == "locked":
+        raise HTTPException(409, LOCKED)
+    if latest and not force and _reviewed(latest):
+        # Extraction writes a fresh draft with every status reset, so running
+        # it on a reviewed protocol throws the review away. That happened
+        # once for real before this check existed.
+        raise HTTPException(
+            409, f"Version {latest.version} of this protocol has been reviewed. Extracting "
+                 f"again would start a new draft and none of the approvals or edits would "
+                 f"carry over. Add ?force=true to do it anyway; the reviewed version is "
+                 f"kept and a new version is created.")
+
+
+def _plan_response(p: Protocol) -> dict:
+    plan = p.extraction_plan or {}
+    return {"visits": plan.get("visits", []), "forms": plan.get("forms", []),
+            "confirmed": bool(plan.get("confirmed")), "usage": plan.get("usage"),
+            "strategy": config.extract_strategy,
+            "estimated_calls": pipeline.estimated_calls(
+                ExtractionPlan(visits=plan.get("visits", []), forms=plan.get("forms", []))) if plan else 0}
+
+
 @router.post("/{protocol_id}/extract")
-def extract(protocol_id: int, backend: str | None = None, refresh: bool = False,
-            x_user: str | None = Header(None), s: Session = Depends(db.get_session)):
-    """Queue mode (production): store a job and return 202 at once; the
+def extract(protocol_id: int, backend: str | None = None, refresh: bool = False, force: bool = False,
+            cu: CurrentUser = Depends(require("protocol.extract")),
+            s: Session = Depends(db.get_session)):
+    """Both passes in one go, no human step. The two-step route below is what
+    the UI uses; this one serves the job queue, the mock and the tests.
+    Queue mode (production): store a job and return 202 at once; the
     worker runs it. Poll GET /api/jobs/{job_id}.
     Inline mode (local dev, tests): run now and return the result.
     A protocol already extracted with the same model and settings reuses
-    that result for free; pass ?refresh=true to pay for a fresh run."""
-    p = s.get(Protocol, protocol_id)
-    if not p:
-        raise HTTPException(404, "protocol not found")
+    that result for free; pass ?refresh=true to pay for a fresh run.
+    Once a version has been reviewed, extracting again returns 409 unless
+    ?force=true is passed, which also skips both caches."""
+    p = scope.protocol_or_404(s, cu, protocol_id)
+    _guard_extract(s, protocol_id, force)
     if config.extract_mode == "queue":
-        j = jobs.enqueue(s, p.id, _user(x_user), backend, refresh=refresh)
+        j = jobs.enqueue(s, p.id, cu.user.email, backend, refresh=refresh or force)
         s.commit()
         return JSONResponse(status_code=202, content={"job": jobs.to_dict(j)})
     try:
-        v, draft = extraction.run_extraction(s, p, _user(x_user), backend=backend, refresh=refresh)
+        v, draft = extraction.run_extraction(s, p, cu.user.email, backend=backend,
+                                             refresh=refresh or force)
+    except db.FormLocked:
+        raise
     except Exception as e:  # surface provider errors plainly
         raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
     s.commit()
@@ -138,22 +209,117 @@ def extract(protocol_id: int, backend: str | None = None, refresh: bool = False,
 
 
 @router.get("/{protocol_id}/jobs")
-def protocol_jobs(protocol_id: int, limit: int = 10, s: Session = Depends(db.get_session)):
+def protocol_jobs(protocol_id: int, limit: int = 10,
+                  cu: CurrentUser = Depends(require("protocol.view")),
+                  s: Session = Depends(db.get_session)):
+    scope.protocol_or_404(s, cu, protocol_id)
     rows = s.scalars(select(ExtractionJob).where(ExtractionJob.protocol_id == protocol_id)
                      .order_by(ExtractionJob.id.desc()).limit(min(limit, 50))).all()
     return [jobs.to_dict(j) for j in rows]
 
 
+# ------------------------------------------------- two-step extraction
+
+@router.post("/{protocol_id}/extract/visits")
+def extract_visits(protocol_id: int, backend: str | None = None, force: bool = False,
+                   cu: CurrentUser = Depends(require("protocol.extract")),
+                   s: Session = Depends(db.get_session)):
+    """Pass one only. The proposed visit list is stored on the protocol for
+    a person to correct before any per-visit call is paid for."""
+    p = scope.protocol_or_404(s, cu, protocol_id)
+    _guard_extract(s, protocol_id, force)
+    doc = _doc_from_protocol(p)
+    ex = get_extractor(backend)
+    ex.begin_run(doc.hash, force=force)
+    try:
+        plan = pipeline.plan(doc, ex)
+    except Exception as e:
+        raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
+    p.extraction_plan = {**plan.model_dump(), "confirmed": False, "usage": ex.usage.summary(),
+                         "backend": ex.name, "model": ex.model}
+    s.commit()
+    return _plan_response(p)
+
+
+class VisitsRequest(BaseModel):
+    visits: list[str]
+    # Old name -> new name for visits renamed on the Visits page, so their
+    # form assignments follow them. A visit absent from this map and from
+    # the saved list is new.
+    renamed: dict[str, str] = {}
+
+
+@router.get("/{protocol_id}/visits")
+def get_visits(protocol_id: int, cu: CurrentUser = Depends(require("protocol.view")),
+               s: Session = Depends(db.get_session)):
+    return _plan_response(scope.protocol_or_404(s, cu, protocol_id))
+
+
+@router.put("/{protocol_id}/visits")
+def put_visits(protocol_id: int, body: VisitsRequest,
+               cu: CurrentUser = Depends(require("protocol.extract")),
+               s: Session = Depends(db.get_session)):
+    """Save the corrected visit list. A renamed visit keeps its forms under
+    the new name. Forms keep only the visits that still exist; a form left
+    with none is dropped. A new visit has no form yet, so per_form extracts
+    it with its own call."""
+    p = scope.protocol_or_404(s, cu, protocol_id)
+    _guard_extract(s, protocol_id, force=True)
+    visits = [v.strip() for v in body.visits if v.strip()]
+    if len(set(visits)) != len(visits):
+        raise HTTPException(422, "visit names must be unique")
+    if not visits:
+        raise HTTPException(422, "at least one visit is needed")
+    plan = dict(p.extraction_plan or {})
+    forms = []
+    renamed = {old.strip(): new.strip() for old, new in body.renamed.items()}
+    for f in plan.get("forms", []):
+        moved = [renamed.get(v, v) for v in f.get("visits", [])]
+        kept = [v for v in visits if v in moved]
+        if kept:
+            forms.append({"name": f["name"], "visits": kept})
+    plan.update({"visits": visits, "forms": forms, "confirmed": True})
+    p.extraction_plan = plan
+    s.commit()
+    return _plan_response(p)
+
+
+@router.post("/{protocol_id}/extract/fields")
+def extract_fields(protocol_id: int, backend: str | None = None, force: bool = False,
+                   cu: CurrentUser = Depends(require("protocol.extract")),
+                   s: Session = Depends(db.get_session)):
+    """Pass two on the confirmed visit list, then verification, enrichment
+    and a new version. Usage from pass one is folded into the summary so
+    calls = visits + 1 still reads correctly."""
+    p = scope.protocol_or_404(s, cu, protocol_id)
+    _guard_extract(s, protocol_id, force)
+    if not p.extraction_plan or not p.extraction_plan.get("visits"):
+        raise HTTPException(409, "Extract the visits first")
+    plan = ExtractionPlan(visits=p.extraction_plan["visits"], forms=p.extraction_plan.get("forms", []))
+    doc = _doc_from_protocol(p)
+    ex = get_extractor(backend)
+    ex.begin_run(doc.hash, force=force)
+    pass_one = Usage.from_summary(p.extraction_plan.get("usage") or {})
+    try:
+        draft = pipeline.run_fields(doc, plan, ex, protocol_id, pass_one_usage=pass_one)
+    except Exception as e:
+        raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
+    v = db.save_version(s, p, draft.model_dump(), cu.user.email, note="initial extraction")
+    s.commit()
+    return {"version": v.version, "summary": draft.summary}
+
+
 # --------------------------------------------------------------- draft
 
 @router.get("/{protocol_id}/draft")
-def get_draft(protocol_id: int, s: Session = Depends(db.get_session)):
-    p = s.get(Protocol, protocol_id)
-    if not p:
-        raise HTTPException(404, "protocol not found")
+def get_draft(protocol_id: int,
+              cu: CurrentUser = Depends(require("protocol.view", "study.view")),
+              s: Session = Depends(db.get_session)):
+    p = scope.protocol_or_404(s, cu, protocol_id)
     v = db.latest_version(s, protocol_id)
     if not v:
-        return {"protocol": {"id": p.id, "name": p.name}, "version": None, "draft": None}
+        return {"protocol": {"id": p.id, "name": p.name}, "version": None, "draft": None,
+                "plan": _plan_response(p) if p.extraction_plan else None}
     draft = DraftECRF.model_validate(v.content)
     sugg = {f.visit: cdash.suggestions(f) for f in draft.forms}
     return {
@@ -161,11 +327,17 @@ def get_draft(protocol_id: int, s: Session = Depends(db.get_session)):
                      "tokens_estimate": p.tokens_estimate, "hash": p.text_hash[:12]},
         "version": v.version, "created_by": v.created_by, "created_at": v.created_at.isoformat(),
         "note": v.note, "draft": draft.model_dump(), "library_suggestions": sugg,
+        "state": v.state, "locked_by": v.locked_by,
+        "locked_at": v.locked_at.isoformat() if v.locked_at else None,
+        "lock_blockers": _lock_blockers(v.content),
     }
 
 
 @router.get("/{protocol_id}/versions")
-def versions(protocol_id: int, s: Session = Depends(db.get_session)):
+def versions(protocol_id: int,
+             cu: CurrentUser = Depends(require("protocol.view", "study.view")),
+             s: Session = Depends(db.get_session)):
+    scope.protocol_or_404(s, cu, protocol_id)
     rows = s.scalars(select(ECRFVersion).where(ECRFVersion.protocol_id == protocol_id)
                      .order_by(ECRFVersion.version)).all()
     return [{"version": r.version, "created_by": r.created_by,
@@ -174,11 +346,11 @@ def versions(protocol_id: int, s: Session = Depends(db.get_session)):
 
 
 @router.get("/{protocol_id}/section/{number}")
-def section_text(protocol_id: int, number: str, s: Session = Depends(db.get_session)):
+def section_text(protocol_id: int, number: str,
+                 cu: CurrentUser = Depends(require("protocol.view", "study.view")),
+                 s: Session = Depends(db.get_session)):
     """Lets the reviewer read the cited section without opening the PDF."""
-    p = s.get(Protocol, protocol_id)
-    if not p:
-        raise HTTPException(404, "protocol not found")
+    p = scope.protocol_or_404(s, cu, protocol_id)
     for sec in p.sections:
         if sec["number"] == number:
             return {"number": number, "title": sec["title"], "page": sec["page"],
@@ -206,13 +378,16 @@ class ReviewRequest(BaseModel):
 
 
 @router.post("/{protocol_id}/review")
-def review(protocol_id: int, body: ReviewRequest, x_user: str | None = Header(None),
+def review(protocol_id: int, body: ReviewRequest,
+           cu: CurrentUser = Depends(require("form.edit")),
            s: Session = Depends(db.get_session)):
     """Apply reviewer edits and write a NEW version. Never updates in place."""
-    p = s.get(Protocol, protocol_id)
+    p = scope.protocol_or_404(s, cu, protocol_id)
     v = db.latest_version(s, protocol_id)
-    if not p or not v:
+    if not v:
         raise HTTPException(404, "no draft to review")
+    if v.state == "locked":
+        raise HTTPException(409, LOCKED)
     draft = DraftECRF.model_validate(v.content)
 
     by_key = {(f.visit, fld.name): fld for f in draft.forms for fld in f.fields}
@@ -235,6 +410,36 @@ def review(protocol_id: int, body: ReviewRequest, x_user: str | None = Header(No
                 fld.status = "approved"
 
     draft.version = v.version + 1
-    nv = db.save_version(s, p, draft.model_dump(), _user(x_user), note=body.note or f"review: {applied} change(s)")
+    nv = db.save_version(s, p, draft.model_dump(), cu.user.email,
+                         note=body.note or f"review: {applied} change(s)")
     s.commit()
     return {"version": nv.version, "applied": applied}
+
+
+# ---------------------------------------------------------------- lock
+
+@router.post("/{protocol_id}/lock")
+def lock(protocol_id: int, cu: CurrentUser = Depends(require("form.lock")),
+         s: Session = Depends(db.get_session)):
+    """Freeze the latest version. Allowed only once every field has been
+    approved or rejected; sites only ever see a locked form."""
+    scope.protocol_or_404(s, cu, protocol_id)
+    db.lock_protocol_row(s, protocol_id)
+    v = db.latest_version(s, protocol_id)
+    if not v:
+        raise HTTPException(404, "no draft to lock")
+    if v.state == "locked":
+        return {"version": v.version, "state": "locked", "locked_by": v.locked_by,
+                "locked_at": v.locked_at.isoformat() if v.locked_at else None}
+    if jobs.active_job(s, protocol_id):
+        raise HTTPException(409, "An extraction is queued or running for this protocol. Wait for "
+                                 "it to finish and review its result before locking.")
+    left = _lock_blockers(v.content)
+    if left["draft"] or left["flagged"]:
+        raise HTTPException(
+            409, f"{left['draft']} draft and {left['flagged']} flagged field(s) still need a "
+                 f"decision before the form can be locked")
+    v.state, v.locked_by, v.locked_at = "locked", cu.user.email, utcnow()
+    s.commit()
+    return {"version": v.version, "state": "locked", "locked_by": v.locked_by,
+            "locked_at": v.locked_at.isoformat()}

@@ -56,17 +56,38 @@ export interface Summary {
   flagged: number;
   threshold: number;
   seconds: number;
-  // Added with cost tracking; older versions do not have them.
+  // Present on new extractions. cache says whether the whole run was
+  // reused from an earlier identical one (then nothing was paid).
   cache?: "hit" | "miss" | "refresh";
-  estimated_cost_usd?: number;
-  usage?: Usage;
+  cached_from?: string | null;
+  strategy?: string;
+  forms?: number;
+  llm_calls_made?: number;
+  llm_calls_from_cache?: number;
+  input_tokens?: number;
+  cached_input_tokens?: number;
+  output_tokens?: number;
+  reasoning_tokens?: number;
+  est_cost_usd?: number;
 }
 
-export interface Usage {
-  calls: number;
-  prompt_tokens: number;
-  cached_prompt_tokens: number;
-  completion_tokens: number;
+export interface PlanUsage {
+  llm_calls_made: number;
+  llm_calls_from_cache: number;
+  input_tokens: number;
+  cached_input_tokens: number;
+  output_tokens: number;
+  reasoning_tokens: number;
+  est_cost_usd: number;
+}
+
+export interface Plan {
+  visits: string[];
+  forms: { name: string; visits: string[] }[];
+  confirmed: boolean;
+  usage: PlanUsage | null;
+  strategy: string;
+  estimated_calls: number;
 }
 
 export type JobStatus = "queued" | "running" | "done" | "failed";
@@ -114,8 +135,10 @@ export interface ProtocolListItem {
   uploaded_by: string;
   uploaded_at: string;
   latest_version: number | null;
+  state: "draft" | "locked" | null;
   summary: Summary | null;
   job: Job | null;
+  plan: Plan | null;
 }
 
 export interface DraftResponse {
@@ -126,6 +149,11 @@ export interface DraftResponse {
   note?: string | null;
   draft: DraftECRF | null;
   library_suggestions?: Record<string, LibrarySuggestion[]>;
+  state?: "draft" | "locked";
+  locked_by?: string | null;
+  locked_at?: string | null;
+  lock_blockers?: { draft: number; flagged: number };
+  plan?: Plan | null;
 }
 
 export interface VersionRow {
@@ -173,8 +201,70 @@ export interface DashboardResponse {
     backend: string;
     model: string;
   } | null;
-  data: { subjects: number; readings: number };
+  // readings counts approved rows only; entered_total counts every row
+  data: { subjects: number; readings: number; entered_total: number };
   stats: StatResult[];
+}
+
+export type OrgType = "sponsor" | "site";
+export type Role = "builder" | "approver" | "site_staff";
+
+export interface Me {
+  user: { id: number; name: string; email: string };
+  org: { id: number; name: string; type: OrgType; code: string };
+  role: Role;
+  permissions: string[];
+}
+
+export interface StudyListItem {
+  id: number;
+  name: string;
+  pages: number;
+  locked_at: string | null;
+  visits: string[];
+  subjects: number;
+}
+
+export interface SiteRow {
+  org_id: number;
+  name: string;
+  code: string;
+  assigned: boolean;
+}
+
+export interface SubjectRow {
+  id: number;
+  code: string;
+  site: string | null;
+  site_name: string | null;
+  created_by: string;
+  created_at: string;
+  readings: number;
+}
+
+export type ObservationStatus = "entered" | "approved" | "queried";
+
+export interface DataRow {
+  id: number;
+  site: string | null;
+  subject: string;
+  visit: string;
+  field: string;
+  repeat: number;
+  value: string | null;
+  status: ObservationStatus;
+  entered_by: string;
+  entered_at: string;
+  updated_at: string | null;
+  approved_by: string | null;
+}
+
+export interface HistoryRow {
+  old_value: string | null;
+  new_value: string | null;
+  changed_by: string;
+  changed_at: string;
+  reason: string | null;
 }
 
 export interface Health {

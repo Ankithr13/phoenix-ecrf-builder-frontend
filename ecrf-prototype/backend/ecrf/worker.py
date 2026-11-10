@@ -16,7 +16,6 @@ import time
 
 from ecrf import jobs
 from ecrf.config import config
-from ecrf.storage import db
 
 log = logging.getLogger("ecrf.worker")
 _stop = False
@@ -34,7 +33,8 @@ def main() -> None:
     signal.signal(signal.SIGTERM, _request_stop)
     signal.signal(signal.SIGINT, _request_stop)
     worker_id = f"{socket.gethostname()}:{os.getpid()}"
-    db.init_db()
+    # The schema is owned by Alembic: start.sh (API service) and run.sh apply
+    # migrations. Until they have, the loop below logs the error and retries.
     log.info("worker %s started (backend=%s, poll every %ss)",
              worker_id, config.backend, config.worker_poll_seconds)
     while not _stop:

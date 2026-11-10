@@ -51,7 +51,7 @@ def test_model_that_rejects_temperature_is_retried_without_it():
     assert fake.calls[-1]["response_format"] == {"type": "json_object"}
     ex._chat([{"role": "user", "content": "again"}])  # remembered: no second failure
     assert len(fake.calls) == 3
-    assert ex.usage["calls"] == 2 and ex.usage["prompt_tokens"] == 20
+    assert ex.usage.calls_made == 2 and ex.usage.input_tokens == 20
 
 
 def test_server_without_json_mode_is_retried_without_it():

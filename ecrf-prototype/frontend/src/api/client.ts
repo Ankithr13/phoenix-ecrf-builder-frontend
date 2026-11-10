@@ -1,17 +1,16 @@
 /* The only file that knows URLs. Pages call these functions and nothing
-   else. In dev, Vite proxies /api to the backend. When the frontend is
+   else. In dev, Vite proxies /api to the backend, so the session cookie is
+   same-origin and travels with every request. When the frontend is
    deployed separately (Railway), VITE_API_BASE_URL is the API's address,
    set at build time, e.g. https://ecrf-api.up.railway.app */
 
 import type {
-  DashboardResponse, DraftResponse, FieldChange, Health, Job, JobStatus,
-  ProtocolListItem, Reading, Summary, VersionRow,
+  DashboardResponse, DataRow, DraftResponse, FieldChange, Health, HistoryRow, Job, JobStatus, Me,
+  Plan, ProtocolListItem, Reading, SiteRow, StudyListItem, SubjectRow, Summary, VersionRow,
 } from "./types";
 
 const BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 const POLL_MS = 2000;
-
-const USER = "demo-reviewer"; // stand-in for Phoenix auth
 
 /** True for the error thrown when a page cancels its own polling. */
 export const isAbort = (e: unknown) => e instanceof DOMException && e.name === "AbortError";
@@ -27,39 +26,67 @@ function sleep(ms: number, signal?: AbortSignal): Promise<void> {
   });
 }
 
-async function req<T>(path: string, init: RequestInit = {}): Promise<T> {
+export class ApiError extends Error {
+  status: number;
+  detail: unknown;
+  constructor(status: number, detail: unknown) {
+    // Same message shape pages already parse: "422 {...}".
+    super(`${status} ${typeof detail === "string" ? detail : JSON.stringify(detail)}`);
+    this.status = status;
+    this.detail = detail;
+  }
+}
+
+/* The AuthProvider registers what to do on a 401 (send the user to the
+   login page). Calls that expect a 401 as a normal answer opt out. */
+let onUnauthorized: (() => void) | null = null;
+export function setUnauthorizedHandler(fn: (() => void) | null) { onUnauthorized = fn; }
+
+async function req<T>(path: string, init: RequestInit = {}, opts: { allow401?: boolean } = {}): Promise<T> {
   const r = await fetch(BASE + path, {
+    credentials: "include",
     ...init,
-    headers: { "X-User": USER, ...(init.body instanceof FormData ? {} : { "Content-Type": "application/json" }), ...(init.headers || {}) },
+    headers: { ...(init.body instanceof FormData ? {} : { "Content-Type": "application/json" }), ...(init.headers || {}) },
   });
   if (!r.ok) {
-    let detail = r.statusText;
-    try { detail = JSON.stringify((await r.json()).detail); } catch { /* ignore */ }
-    throw new Error(`${r.status} ${detail}`);
+    let detail: unknown = r.statusText;
+    try { detail = (await r.json()).detail; } catch { /* ignore */ }
+    if (r.status === 401 && !opts.allow401 && onUnauthorized) onUnauthorized();
+    throw new ApiError(r.status, detail);
   }
   return r.json() as Promise<T>;
 }
 
+const post = (body: unknown): RequestInit => ({ method: "POST", body: JSON.stringify(body) });
+
 export const api = {
   health: () => req<Health>("/api/health"),
+
+  me: () => req<Me>("/api/auth/me", {}, { allow401: true }),
+  login: (email: string, password: string) => req<Me>("/api/auth/login", post({ email, password }), { allow401: true }),
+  logout: () => req<{ ok: boolean }>("/api/auth/logout", { method: "POST" }),
 
   listProtocols: () => req<ProtocolListItem[]>("/api/protocols"),
   loadSample: () => req<{ id: number; name: string }>("/api/protocols/sample", { method: "POST" }),
   upload: (file: File) => {
     const fd = new FormData(); fd.append("file", file);
-    return req<{ id: number; name: string; pages: number }>("/api/protocols/upload", { method: "POST", body: fd });
+    return req<{ id: number; name: string; pages: number; already_loaded?: boolean }>("/api/protocols/upload", { method: "POST", body: fd });
   },
   /* Starts an extraction and resolves when it has finished. On a server in
      queue mode the POST returns a job at once and this polls it; onStatus
      reports "queued" then "running". Rejects with the job's error if it
-     fails. refresh=true skips the saved result and pays for a new run.
+     fails. refresh=true skips the saved result and pays for a new run;
+     force=true extracts again after a review (a new version, nothing lost).
      signal: the page aborts it when the user leaves. That only stops the
      polling (rejecting with an AbortError, see isAbort); the job itself
      carries on in the worker. */
   extract: async (id: number, opts: {
-    refresh?: boolean; onStatus?: (s: JobStatus) => void; signal?: AbortSignal;
+    refresh?: boolean; force?: boolean; onStatus?: (s: JobStatus) => void; signal?: AbortSignal;
   } = {}) => {
-    const q = opts.refresh ? "?refresh=true" : "";
+    const params = new URLSearchParams();
+    if (opts.refresh) params.set("refresh", "true");
+    if (opts.force) params.set("force", "true");
+    const q = params.toString() ? `?${params}` : "";
     const r = await req<{ version: number; summary: Summary } | { job: Job }>(
       `/api/protocols/${id}/extract${q}`, { method: "POST" });
     if (!("job" in r)) return { version: r.version };
@@ -78,22 +105,43 @@ export const api = {
     if (j.status === "failed") throw new Error(j.error || "extraction failed");
     return j;
   },
+  extractVisits: (id: number, force = false) =>
+    req<Plan>(`/api/protocols/${id}/extract/visits${force ? "?force=true" : ""}`, { method: "POST" }),
+  visits: (id: number) => req<Plan>(`/api/protocols/${id}/visits`),
+  saveVisits: (id: number, visits: string[], renamed: Record<string, string> = {}) =>
+    req<Plan>(`/api/protocols/${id}/visits`, { method: "PUT", body: JSON.stringify({ visits, renamed }) }),
+  extractFields: (id: number, force = false) =>
+    req<{ version: number }>(`/api/protocols/${id}/extract/fields${force ? "?force=true" : ""}`, { method: "POST" }),
   draft: (id: number) => req<DraftResponse>(`/api/protocols/${id}/draft`),
   versions: (id: number) => req<VersionRow[]>(`/api/protocols/${id}/versions`),
   section: (id: number, n: string) => req<{ number: string; title: string; page: number; text: string }>(`/api/protocols/${id}/section/${encodeURIComponent(n)}`),
   review: (id: number, changes: FieldChange[], note?: string, action: "save" | "approve_all_remaining" = "save") =>
-    req<{ version: number; applied: number }>(`/api/protocols/${id}/review`, {
-      method: "POST", body: JSON.stringify({ changes, note, action }),
-    }),
+    req<{ version: number; applied: number }>(`/api/protocols/${id}/review`, post({ changes, note, action })),
+
+  lock: (id: number) => req<{ version: number; state: string; locked_by: string }>(`/api/protocols/${id}/lock`, { method: "POST" }),
+
+  sites: (id: number) => req<SiteRow[]>(`/api/protocols/${id}/sites`),
+  assignSite: (id: number, site_org_id: number) => req<{ assigned: boolean }>(`/api/protocols/${id}/sites`, post({ site_org_id })),
+  unassignSite: (id: number, site_org_id: number) => req<{ assigned: boolean }>(`/api/protocols/${id}/sites/${site_org_id}`, { method: "DELETE" }),
+
+  studies: () => req<StudyListItem[]>("/api/studies"),
+  subjects: (id: number) => req<SubjectRow[]>(`/api/studies/${id}/subjects`),
+  createSubject: (id: number) => req<SubjectRow>(`/api/studies/${id}/subjects`, { method: "POST" }),
+
+  dataRows: (id: number, filters: { site?: string; visit?: string; status?: string } = {}) => {
+    const q = new URLSearchParams(Object.entries(filters).filter(([, v]) => !!v) as [string, string][]);
+    return req<DataRow[]>(`/api/protocols/${id}/data${q.toString() ? `?${q}` : ""}`);
+  },
+  // seen maps each id to the updated_at the reviewer was shown, so a value
+  // changed since the page loaded is refused rather than approved unseen.
+  approveData: (id: number, observation_ids: number[], seen: Record<number, string | null> = {}) =>
+    req<{ approved: number }>(`/api/protocols/${id}/data/approve`, post({ observation_ids, seen })),
+  history: (id: number, observationId: number) => req<HistoryRow[]>(`/api/protocols/${id}/data/${observationId}/history`),
 
   validate: (protocol_id: number, subject_id: string, visit: string, readings: Reading[]) =>
-    req<{ ok: boolean; errors: Record<string, string> }>("/api/data/validate", {
-      method: "POST", body: JSON.stringify({ protocol_id, subject_id, visit, readings }),
-    }),
+    req<{ ok: boolean; errors: Record<string, string> }>("/api/data/validate", post({ protocol_id, subject_id, visit, readings })),
   enter: (protocol_id: number, subject_id: string, visit: string, readings: Reading[]) =>
-    req<{ saved: number }>("/api/data/enter", {
-      method: "POST", body: JSON.stringify({ protocol_id, subject_id, visit, readings }),
-    }),
+    req<{ saved: number; approved_unchanged: string[] }>("/api/data/enter", post({ protocol_id, subject_id, visit, readings })),
   seed: (id: number) => req<{ seeded: number; already: boolean }>(`/api/data/seed/${id}`, { method: "POST" }),
 
   dashboard: (id: number) => req<DashboardResponse>(`/api/dashboard/${id}`),
