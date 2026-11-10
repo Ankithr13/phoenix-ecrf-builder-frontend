@@ -21,7 +21,9 @@ BACKEND = Path(__file__).resolve().parents[2]
 def alembic_config() -> AlembicConfig:
     cfg = AlembicConfig(str(BACKEND / "alembic.ini"))
     cfg.set_main_option("script_location", str(BACKEND / "migrations"))
-    cfg.set_main_option("sqlalchemy.url", config.database_url)
+    # alembic's config is configparser, where % starts an interpolation. A
+    # URL-encoded password (%40 for @) would stop the app starting.
+    cfg.set_main_option("sqlalchemy.url", config.database_url.replace("%", "%%"))
     return cfg
 
 

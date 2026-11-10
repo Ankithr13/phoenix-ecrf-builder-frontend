@@ -98,6 +98,13 @@ export default function DataEntry() {
     return (form?.fields ?? []).filter((f) => f.status === "approved");
   }, [resp, visit]);
 
+  // Values the sponsor has approved at this visit. They are shown read-only
+  // and left out of the save, so the rest of the visit stays editable.
+  const approvedHere = useMemo(() => new Map(
+    entered.filter((r) => r.visit === visit && r.status === "approved")
+      .map((r) => [slot(r.field, r.repeat), r.value ?? ""]),
+  ), [entered, visit]);
+
   const set = (k: string, v: string | boolean) => {
     setValues((prev) => ({ ...prev, [k]: v }));
     setServerErrors((prev) => { if (!(k in prev)) return prev; const n = { ...prev }; delete n[k]; return n; });
@@ -118,7 +125,7 @@ export default function DataEntry() {
         else value = v === undefined || v === "" ? null : String(v);
         return { field_name: f.name, repeat_num: i + 1, value };
       }),
-    );
+    ).filter((r) => !approvedHere.has(slot(r.field_name, r.repeat_num)));
 
   // Values that follow from others (BMI from weight and height, ...). The
   // matching fields on this visit are filled in as the inputs are typed;
@@ -163,12 +170,13 @@ export default function DataEntry() {
     for (const f of fields) {
       for (let i = 1; i <= Math.max(1, f.repeats); i++) {
         const k = slot(f.name, i);
+        if (approvedHere.has(k)) continue;
         const err = validate(f, values[k]);
         if (err) out[k] = err;
       }
     }
     return out;
-  }, [fields, values]);
+  }, [fields, values, approvedHere]);
 
   const errorFor = (k: string) => serverErrors[k] ?? (touched ? clientErrors[k] : undefined);
 
@@ -187,7 +195,9 @@ export default function DataEntry() {
         return;
       }
       const r = await api.enter(id, subject, visit, readings());
-      setMessage({ kind: "ok", text: `${r.saved} readings saved for ${subject} at ${visit}.` });
+      const kept = r.approved_unchanged.length;
+      setMessage({ kind: "ok", text: `${r.saved} readings saved for ${subject} at ${visit}.`
+        + (kept ? ` ${kept} already approved by the sponsor ${kept === 1 ? "was" : "were"} left as ${kept === 1 ? "it was" : "they were"}.` : "") });
       await loadEntered();
     } catch (e) {
       const errs = parseServerErrors((e as Error).message);
@@ -250,7 +260,14 @@ export default function DataEntry() {
                 .filter(Boolean).join(" · ");
               const cls = `input${err ? " input-invalid" : ""}`;
               let control;
-              if (f.type === "boolean") {
+              if (approvedHere.has(k)) {
+                control = (
+                  <div className="row">
+                    <span className="mono">{approvedHere.get(k) || "blank"}</span>
+                    <span className="pill chip-teal">approved</span>
+                  </div>
+                );
+              } else if (f.type === "boolean") {
                 // Two explicit answers and a blank. A single "Yes" checkbox made
                 // "not answered" indistinguishable from "No" and let a required
                 // question through unanswered.

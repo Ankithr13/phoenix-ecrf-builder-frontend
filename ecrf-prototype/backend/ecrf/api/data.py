@@ -10,11 +10,11 @@ Three rules live here:
   - every change to a value writes a history row first
 """
 
-from datetime import date
+from datetime import date, datetime
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from ecrf import derive
@@ -213,6 +213,27 @@ def record_change(s: Session, o: Observation, num, text, by: str, reason: str | 
     return True
 
 
+def _approved_left_alone(s: Session, p, subj, visit: str, fields: dict[str, FieldDef],
+                         readings: list[Reading]) -> tuple[list[Reading], list[str]]:
+    """Split off readings of approved values that come back blank or
+    unchanged. The form submits every reading at the visit, so without this
+    one approved value would stop the site saving the others."""
+    approved = {(o.field_name, o.repeat_num): o for o in s.scalars(select(Observation).where(
+        Observation.protocol_id == p.id, Observation.subject_id == subj.code,
+        Observation.visit == visit, Observation.status == "approved"))}
+    keep, skipped = [], []
+    for r in readings:
+        o, f = approved.get((r.field_name, r.repeat_num)), fields.get(r.field_name)
+        if o and f:
+            num, text = _split(f, r.value) if validate(f, r.value) is None else (None, r.value)
+            after = fmt_num(num) if num is not None else text
+            if after in (None, "") or after == shown(o):
+                skipped.append(f"{r.field_name}#{r.repeat_num}")
+                continue
+        keep.append(r)
+    return keep, skipped
+
+
 # ------------------------------------------------------------- site side
 
 def save_readings(s: Session, cu: CurrentUser, p, v, subj: Subject, visit: str,
@@ -261,17 +282,19 @@ def save_readings(s: Session, cu: CurrentUser, p, v, subj: Subject, visit: str,
 def validate_only(body: EntryRequest, cu: CurrentUser = Depends(require("data.enter")),
                   s: Session = Depends(db.get_session)):
     p, _, subj, fields = _locked_fields(s, cu, body)
-    _, recomputed, standing = _prepare(s, p, subj, body.visit, fields, body.readings)
-    return _check(fields, [*body.readings, *recomputed], subj, standing)
+    readings, _ = _approved_left_alone(s, p, subj, body.visit, fields, body.readings)
+    _, recomputed, standing = _prepare(s, p, subj, body.visit, fields, readings)
+    return _check(fields, [*readings, *recomputed], subj, standing)
 
 
 @router.post("/enter")
 def enter(body: EntryRequest, cu: CurrentUser = Depends(require("data.enter")),
           s: Session = Depends(db.get_session)):
     p, v, subj, fields = _locked_fields(s, cu, body)
-    saved = save_readings(s, cu, p, v, subj, body.visit, fields, body.readings)
+    readings, skipped = _approved_left_alone(s, p, subj, body.visit, fields, body.readings)
+    saved = save_readings(s, cu, p, v, subj, body.visit, fields, readings)
     s.commit()
-    return {"saved": saved}
+    return {"saved": saved, "approved_unchanged": skipped}
 
 
 @router.post("/seed/{protocol_id}")
@@ -313,6 +336,9 @@ def subjects(protocol_id: int, cu: CurrentUser = Depends(require("data.view")),
 
 class ApproveRequest(BaseModel):
     observation_ids: list[int]
+    # id -> the updated_at the reviewer was shown. When given, a value the
+    # site changed after the page loaded is not approved.
+    seen: dict[int, str | None] = {}
 
 
 def _row(s: Session, o: Observation, sites: dict[int, Organisation]) -> dict:
@@ -359,9 +385,26 @@ def approve_data(protocol_id: int, body: ApproveRequest,
         raise HTTPException(409, {"queried": blocked,
                                   "message": "Close the open queries on these values before approving them"})
     now = utcnow()
+    stale = []
     for o in rows:
-        if o.status != "approved":
-            o.status, o.approved_by, o.approved_at = "approved", cu.user.email, now
+        if o.status == "approved":
+            continue
+        q = update(Observation).where(Observation.id == o.id, Observation.status == o.status)
+        if o.id in body.seen:
+            # Compare and set in one statement, so an edit that lands
+            # between the read and this write is caught as well.
+            seen = body.seen[o.id]
+            q = q.where(Observation.updated_at == datetime.fromisoformat(seen)) if seen \
+                else q.where(Observation.updated_at.is_(None))
+        done = s.execute(q.values(status="approved", approved_by=cu.user.email,
+                                  approved_at=now)).rowcount
+        if not done:
+            stale.append(o.id)
+    if stale:
+        s.rollback()
+        raise HTTPException(409, {"changed": stale,
+                                  "message": "The site changed these values after you loaded them. "
+                                             "Reload and check them again before approving."})
     s.commit()
     return {"approved": len(rows)}
 
