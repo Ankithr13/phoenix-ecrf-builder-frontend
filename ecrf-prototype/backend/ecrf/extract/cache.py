@@ -44,6 +44,7 @@ def put(key: str, model: str, messages: list[dict], response_text: str, usage: d
     with db.session() as s:
         row = s.scalars(select(LLMCall).where(LLMCall.key == key)).first()
         if row is not None:
+            row.model, row.request_json = model, {"messages": messages}
             row.response_text, row.usage_json = response_text, usage
             return
         s.add(LLMCall(key=key, model=model, request_json={"messages": messages},

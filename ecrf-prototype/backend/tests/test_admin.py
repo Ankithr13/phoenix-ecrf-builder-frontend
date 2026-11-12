@@ -28,7 +28,7 @@ def test_old_roles_migrate_to_new_roles(tmp_path):
     cfg = AlembicConfig(str(migrate.BACKEND / "alembic.ini"))
     cfg.set_main_option("script_location", str(migrate.BACKEND / "migrations"))
     cfg.set_main_option("sqlalchemy.url", f"sqlite:///{path}")
-    command.upgrade(cfg, "0013")   # the revision before eight roles
+    command.upgrade(cfg, "0014")   # the revision before eight roles
     con = sqlite3.connect(path)
     con.execute("INSERT INTO organisation (id, name, type, code, created_at) VALUES (900,'B','site','BGH','2026-01-01')")
     con.execute("""INSERT INTO "user" (email, name, password_hash, org_id, role, is_active, created_at)

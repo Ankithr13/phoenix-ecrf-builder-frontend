@@ -436,6 +436,13 @@ export interface Health {
 
 export type QueryStatus = "open" | "answered" | "closed";
 
+export interface QueryAnswer {
+  text: string;
+  new_value: string | null;
+  answered_by: string;
+  answered_at: string;
+}
+
 export interface QueryRow {
   id: number;
   protocol_id: number;
@@ -465,6 +472,8 @@ export interface QueryRow {
   answered_at: string | null;
   closed_by: string | null;
   closed_at: string | null;
+  // Every answer, oldest first; answer_text and the two after it are the latest.
+  answers: QueryAnswer[];
   // For the signed-in user: their turn to answer, or theirs to close.
   can_answer: boolean;
   can_close: boolean;

@@ -117,12 +117,13 @@ export default function Queries() {
               <div className="xs muted">{q.raised_by} · {new Date(q.raised_at).toLocaleString()}</div>
               <div>{q.text}</div>
             </div>
-            {q.answer_text && (
-              <div className="query-msg query-answer">
-                <div className="xs muted">{q.answered_by} · {q.answered_at && new Date(q.answered_at).toLocaleString()}</div>
-                <div>{q.answer_text}</div>
+            {q.answers.map((a, i) => (
+              <div className="query-msg query-answer" key={i}>
+                <div className="xs muted">{a.answered_by} · {new Date(a.answered_at).toLocaleString()}</div>
+                <div>{a.text}</div>
+                {a.new_value !== null && <div className="xs muted">corrected value: {a.new_value}</div>}
               </div>
-            )}
+            ))}
             {q.status === "closed" && (
               <div className="xs muted">closed by {q.closed_by}{q.closed_at && ` · ${new Date(q.closed_at).toLocaleString()}`}</div>
             )}

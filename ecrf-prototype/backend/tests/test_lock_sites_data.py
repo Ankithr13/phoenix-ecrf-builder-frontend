@@ -156,8 +156,8 @@ def test_edits_write_history_and_approved_values_are_frozen(client, demo_account
     bgh = site_client(BGH)
     bgh.post(f"/api/studies/{pid}/subjects")
 
-    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", 130)).json() == {"saved": 1}
-    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", 135)).json() == {"saved": 1}
+    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", 130)).json()["saved"] == 1
+    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", 135)).json()["saved"] == 1
     r = bgh.post("/api/data/enter", json=entry(pid, "BGH-001", "abc"))
     assert r.status_code == 422, "a word in a number field is still refused"
     assert approver.get(f"/api/protocols/{pid}/data").json() == [], "a draft is the site's own"

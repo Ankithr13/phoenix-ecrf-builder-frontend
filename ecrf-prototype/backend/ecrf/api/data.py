@@ -16,11 +16,11 @@ A value out of range or a blank required field is a soft check, which raises a
 query at submit and never overwrites what was entered.
 """
 
-from datetime import date
+from datetime import date, datetime
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from ecrf import derive
@@ -163,7 +163,10 @@ def _recompute(fields: dict[str, FieldDef], merged: dict[tuple[str, int], object
     for d in computed:
         for f in fields.values():
             if f.name not in given and derive.role_of(f, derive.DERIVED) == d.key:
-                value = round(d.value) if f.type == "integer" else d.value
+                value = derive.in_field_unit(d.key, d.value, f.unit)
+                if value is None:
+                    continue
+                value = round(value) if f.type == "integer" else value
                 out.append(Reading(field_name=f.name, repeat_num=1, value=value))
     return out
 
@@ -278,6 +281,31 @@ def _overlay(standing: list[Reading]) -> dict[tuple[str, int], tuple[object, str
 
 MIN_REASON = 5
 
+def _approved_left_alone(s: Session, p, subj, visit: str, fields: dict[str, FieldDef],
+                         readings: list[Reading]) -> tuple[list[Reading], list[str]]:
+    """Split off readings of approved values that come back blank or
+    unchanged. The form submits every reading at the visit, so without this
+    one approved value would stop the site saving the others."""
+    approved = {(o.field_name, o.repeat_num): o for o in s.scalars(select(Observation).where(
+        Observation.protocol_id == p.id, Observation.subject_id == subj.code,
+        Observation.visit == visit, Observation.status == "approved"))}
+    keep, skipped = [], []
+    for r in readings:
+        o, f = approved.get((r.field_name, r.repeat_num)), fields.get(r.field_name)
+        if o and f:
+            as_value = r.completion_status == "value"
+            blank = as_value and r.value in (None, "")
+            same = False
+            if not blank and (validate(f, r.value) is None if as_value else r.completion_status in _COMPLETIONS):
+                num, text = _split(f, r.value) if as_value else (None, None)
+                same = _after(num, text, r.completion_status, r.completion_reason) == shown(o)
+            if blank or same:
+                skipped.append(f"{r.field_name}#{r.repeat_num}")
+                continue
+        keep.append(r)
+    return keep, skipped
+
+
 
 def save_readings(s: Session, cu: CurrentUser, p, v, subj: Subject, visit: str,
                   fields: dict[str, FieldDef], readings: list[Reading], reason: str | None = None) -> int:
@@ -370,8 +398,9 @@ def validate_only(body: EntryRequest, cu: CurrentUser = Depends(require("data.en
     """Errors would stop the save. Warnings are what would become queries at
     submit. Nothing is written."""
     p, v, subj, fields = _locked_fields(s, cu, body)
-    _, recomputed, standing = _prepare(s, p, subj, body.visit, fields, body.readings)
-    result = _check(fields, [*body.readings, *recomputed], subj, standing)
+    readings, _ = _approved_left_alone(s, p, subj, body.visit, fields, body.readings)
+    _, recomputed, standing = _prepare(s, p, subj, body.visit, fields, readings)
+    result = _check(fields, [*readings, *recomputed], subj, standing)
     draft = DraftECRF.model_validate(v.content)
     checks.ensure(s, p, draft, v.version)
     s.commit()
@@ -383,9 +412,10 @@ def validate_only(body: EntryRequest, cu: CurrentUser = Depends(require("data.en
 def enter(body: EntryRequest, cu: CurrentUser = Depends(require("data.enter")),
           s: Session = Depends(db.get_session)):
     p, v, subj, fields = _locked_fields(s, cu, body)
-    saved = save_readings(s, cu, p, v, subj, body.visit, fields, body.readings, body.reason)
+    readings, skipped = _approved_left_alone(s, p, subj, body.visit, fields, body.readings)
+    saved = save_readings(s, cu, p, v, subj, body.visit, fields, readings, body.reason)
     s.commit()
-    return {"saved": saved}
+    return {"saved": saved, "approved_unchanged": skipped}
 
 
 class SubmitRequest(BaseModel):
@@ -464,6 +494,9 @@ def subjects(protocol_id: int, cu: CurrentUser = Depends(require(*DATA_READERS))
 
 class ApproveRequest(BaseModel):
     observation_ids: list[int]
+    # id -> the updated_at the reviewer was shown. When given, a value the
+    # site changed after the page loaded is not approved.
+    seen: dict[int, str | None] = {}
 
 
 def _row(s: Session, o: Observation, sites: dict[int, Organisation], queries: dict[int, int] | None = None) -> dict:
@@ -513,9 +546,26 @@ def approve_data(protocol_id: int, body: ApproveRequest,
         raise HTTPException(409, {"queried": blocked,
                                   "message": "Close the open queries on these values before approving them"})
     now = utcnow()
+    stale = []
     for o in rows:
-        if o.status != "approved":
-            o.status, o.approved_by, o.approved_at = "approved", cu.user.email, now
+        if o.status == "approved":
+            continue
+        q = update(Observation).where(Observation.id == o.id, Observation.status == o.status)
+        if o.id in body.seen:
+            # Compare and set in one statement, so an edit that lands
+            # between the read and this write is caught as well.
+            seen = body.seen[o.id]
+            q = q.where(Observation.updated_at == datetime.fromisoformat(seen)) if seen \
+                else q.where(Observation.updated_at.is_(None))
+        done = s.execute(q.values(status="approved", approved_by=cu.user.email,
+                                  approved_at=now)).rowcount
+        if not done:
+            stale.append(o.id)
+    if stale:
+        s.rollback()
+        raise HTTPException(409, {"changed": stale,
+                                  "message": "The site changed these values after you loaded them. "
+                                             "Reload and check them again before approving."})
     s.commit()
     return {"approved": len(rows)}
 
