@@ -34,6 +34,7 @@ WHY = {
     "observation": "One entered value, or an answer such as Not done, with how far it has got through the approval chain.",
     "observation_history": "Every change to an entered value: old, new, who, when and why. Nothing is overwritten without a row here.",
     "query": "A question about a value, a visit, a patient or the study, raised by a person or an edit check.",
+    "query_answer": "One answer to a query. Answering again adds a row, so earlier answers and corrected values are kept.",
     "signoff": "An investigator's recorded confirmation of a visit, kept even after a later change undoes it.",
     "notification": "Messages in the app for one person about one event. Nothing is emailed.",
     "sap_item": "One row of the statistical analysis plan: which field and visits the fixed calculations work on.",

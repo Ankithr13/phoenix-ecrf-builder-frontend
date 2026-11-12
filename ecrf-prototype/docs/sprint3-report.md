@@ -5,9 +5,10 @@ series of pull requests, together with the Railway work already there. All testi
 extractor, so no paid API calls were made.
 
 **Migration numbers on `dev`.** The sprint's migrations come after the four from the Railway work,
-so each is three higher than when it was written. File names in these documents are the names on
-`dev`. Revision numbers quoted for `backend/ecrf.db` below, and in `sprint3-progress.md`, are the
-old local ones.
+so each is three higher than when it was written. Review of the second pull request added
+`0014_query_answers.py`, so every migration after it is four higher. File names in these documents
+are the names on `dev`. Revision numbers quoted for `backend/ecrf.db` below, and in
+`sprint3-progress.md`, are the old local ones.
 
 ## Result
 
@@ -15,8 +16,8 @@ old local ones.
 |---|---|---|
 | Start of sprint | 143 | 0 |
 | End of sprint | 317 | 1 |
-| On `dev`, with the Railway work, SQLite | 349 | 4 |
-| On `dev`, with the Railway work, Postgres | 352 | 1 |
+| On `dev`, with the Railway work and review fixes, SQLite | 365 | 4 |
+| On `dev`, with the Railway work and review fixes, Postgres | 368 | 1 |
 
 The skip on every run is `test_ec_011`: that check needs an intervention form this system does
 not model. The other three skips on SQLite are the Railway tests that only run on Postgres. Lint,

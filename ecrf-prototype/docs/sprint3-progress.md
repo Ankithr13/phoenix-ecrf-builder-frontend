@@ -48,7 +48,7 @@ For when this comes back: running the migrations on real Postgres 16 found that 
 
 Tests: 203 passed, was 159 at Stage 1 (Stage 2 tests were removed with the stage).
 
-1. Roles: done. `ecrf/auth/permissions.py`, `test_matrix` asserts every cell, `test_old_roles_migrate_to_new_roles`, migration `0014_eight_roles.py`
+1. Roles: done. `ecrf/auth/permissions.py`, `test_matrix` asserts every cell, `test_old_roles_migrate_to_new_roles`, migration `0015_eight_roles.py`
 2. Users and `user_access_event`: done. `test_admin_creates_user_and_access_event_is_written`, `test_admin_edits_role_and_monitor_sites`
 3. Admin panel: done. `frontend/src/pages/Admin.tsx`, `ecrf/api/admin.py`, `test_deactivated_user_cannot_log_in`, `test_approval_chain_switches`
 4. First login: done. `test_must_change_password_blocks_other_routes`, `pages/ChangePassword.tsx`, redirect in `App.tsx` `RequireAuth`
@@ -75,7 +75,7 @@ Choices to confirm:
 Tests: 213 passed, was 203.
 
 1. Foundation form: done. `ecrf/foundation.py`, `test_foundation_form_is_first_and_has_fixed_fields`, `test_foundation_fields_skip_quote_verifier_only_by_origin`, `test_foundation_fields_cannot_be_deleted`, `test_bmi_and_age_are_derived_from_foundation_fields`
-2. Field comments: done. `test_reviewer_note_is_stored_as_comment`, thread and count on `components/FieldCard.tsx`, migration `0015_comments_and_form_history.py`
+2. Field comments: done. `test_reviewer_note_is_stored_as_comment`, thread and count on `components/FieldCard.tsx`, migration `0016_comments_and_form_history.py`
 3. Form audit trail: done. `test_field_edit_writes_old_and_new_values`, `test_approve_and_reject_write_history`, `test_lock_writes_history_row`, History drawer on Review
 4. Observation history screen: done. Clock on each value in `pages/DataReview.tsx` and `pages/DataEntry.tsx`, `components/HistoryDrawer.tsx`
 5. Approve and reject feedback: done. `pages/Review.tsx` `decided`, CSS in `styles/global.css`, `prefers-reduced-motion` turns the slide off
@@ -95,7 +95,7 @@ Choices to confirm:
 Tests: 236 passed, 1 skipped.
 
 1. Submit button: done. `test_submit_moves_draft_to_submitted_and_runs_checks`, `test_hard_check_blocks_submit`, `/api/data/submit`, `pages/DataEntry.tsx`
-2. Field status: done. `test_not_done_requires_reason_and_permission_on_field`, migration `0016_edit_checks_and_statuses.py`
+2. Field status: done. `test_not_done_requires_reason_and_permission_on_field`, migration `0017_edit_checks_and_statuses.py`
 3. Reason for change: done. `test_edit_after_submit_requires_reason`
 4. Edit check engine: done. `ecrf/checks/engine.py`, one evaluator per type; `manual` is stored and never evaluated
 5. Built-in checks: done. `ecrf/checks/builtin.py`, `test_builtin_checks_bind_by_cdash_code`, `test_ec_001` to `test_ec_012`; `test_ec_011` is skipped with its reason
@@ -120,7 +120,7 @@ Choices to confirm:
 
 Tests: 262 passed, 1 skipped (the same skip as Stage 5, `test_ec_011`).
 
-1. Query lifecycle (open, answered, closed, cancelled): done. `test_query_status_transitions`, `test_close_with_unchanged_value_needs_reason`, `test_cancel_needs_reason_and_raiser`, migration `0017_chain_and_notifications.py`
+1. Query lifecycle (open, answered, closed, cancelled): done. `test_query_status_transitions`, `test_close_with_unchanged_value_needs_reason`, `test_cancel_needs_reason_and_raiser`, migration `0018_chain_and_notifications.py`
 2. Query page (tabs by status, filters by site, visit, raised-by and check code, count badges): done. `pages/Queries.tsx`, seen in the browser
 3. Monitor review: done. `test_monitor_review_gate_when_required`, `test_monitor_review_not_required_lets_approval_through`, `pages/DataReview.tsx`
 4. Investigator sign-off: done. `test_signoff_blocked_by_open_query`, `test_signoff_needs_all_values_approved`, `test_signoff_reenters_password`, `test_signoff_not_required_refuses`, `test_edit_after_signoff_invalidates_it`, `pages/DataEntry.tsx`. The UI says "Investigator sign-off" and never calls it an e-signature.
@@ -148,7 +148,7 @@ Choices to confirm:
 Tests: 276 passed, 1 skipped (the same skip). 262 from Stage 6 plus the 14 listed for this stage.
 
 1. Remove the hard-coding: done. `test_calculations_have_no_hardcoded_fields`. `stats/seed.py` still names visits and fields because it makes the demo data; it computes nothing.
-2. SAP mapping: done. `test_sap_item_crud_needs_dm`, migration `0018_sap_item.py`, `pages/Sap.tsx`
+2. SAP mapping: done. `test_sap_item_crud_needs_dm`, migration `0019_sap_item.py`, `pages/Sap.tsx`
 3. Registry: done. `stats/registry.py`, `test_descriptive_matches_verifier`, `test_change_from_baseline_matches_verifier_including_ci`, `test_responder_rate_with_wilson_ci`, `test_teae_count_uses_first_visit_date`, `test_percent_missing_uses_form_definition`, `test_unsupported_still_refused`
 4. Independent verifier: done. `verification/expected_results.py` uses SQL, `statistics` and `scipy.stats`, with no `ecrf/` import, and the same 0.01 tolerance. It reaches some results differently on purpose: the CI and p by formula where the app calls `ttest_rel`, and Wilson through `binomtest` where the app uses the formula. The tests also check the values against numbers worked by hand.
 5. Dashboard, three tabs: done. `test_queries_360_by_week`, `test_page_status_counts`, `pages/Dashboard.tsx`, `components/charts/LineChart.tsx`
@@ -213,9 +213,7 @@ Choices to confirm:
 - The demo database is built with the mock extractor. The server still follows `.env`, so with a paid model set, extracting an uploaded PDF is still a live paid call, as it was for the recording. `ECRF_BACKEND=mock ./demo.sh start` avoids that.
 - `demo.sh` was untracked. It is committed on its own, without the rest of `midterm-assets/`.
 
-### Fix 2. Investigator views and signs, does not enter data: done, not committed
-
-Everything from this fix on is uncommitted, because Tarushi asked for no commits for now.
+### Fix 2. Investigator views and signs, does not enter data: done
 
 - `test_matrix` updated: done. `data.enter` and `data.submit` are now coordinator and data entry only.
 - Cannot enter or submit: done. `test_investigator_cannot_enter_or_submit_data`, which also covers correcting a value through a query answer.
@@ -225,7 +223,7 @@ Everything from this fix on is uncommitted, because Tarushi asked for no commits
 
 Choice to confirm: the fix's keep list does not name `listing.export`. Only `data.enter` and `data.submit` were to be removed, so the investigator keeps it.
 
-### Fix 3. Builder does not see subject-level status: done, not committed
+### Fix 3. Builder does not see subject-level status: done
 
 - Builder has no Page status or listing, as a route-level 403: done. `test_builder_has_no_page_status_or_listing`. New permission `dashboard.subject_level`, asserted cell by cell in `test_matrix`. The Page status tab is hidden too.
 - Admin and read only keep Page status: done. `test_admin_and_read_only_keep_page_status`
@@ -233,7 +231,7 @@ Choice to confirm: the fix's keep list does not name `listing.export`. Only `dat
 
 Choice to confirm: the system has no query type for "about the form". The nearest is a query about the study as a whole, with no value, visit or patient attached, so that is what the builder sees.
 
-### Fix 4. Visit date can be "not done": done, not committed
+### Fix 4. Visit date can be "not done": done
 
 - EC-005 satisfied by a visit not done, with the spec's message: done. `test_ec_005_is_satisfied_by_visit_not_done`
 - Every other field becomes Not applicable with history rows: done. `test_visit_not_done_cascades_with_history`
@@ -247,12 +245,12 @@ Choices to confirm:
 - **A field newly created by the cascade also gets a history row**, though a first entry normally has none, because the spec asks for them and no person typed it.
 - A form locked before this change also gets the option, set when the form is read, so its stored version is not rewritten.
 
-### Fix 5. Edit check owners from the spec: done, not committed
+### Fix 5. Edit check owners from the spec: done
 
 - Owners match the spec for the eleven codes: done. `test_builtin_check_owners_match_spec`, parametrised over the eleven.
 - Generated checks carry them, and custom checks default to DM: done. `test_generated_checks_carry_their_owner_and_custom_defaults_to_dm`
 - Shown on the Edit checks page and in `docs/edit-checks.md`: done.
-- Forms locked earlier: done. Migration `0019_edit_check_owners.py` updates their built-in checks, and EC-005's message. It was applied to `backend/ecrf.db`, so the running app keeps working.
+- Forms locked earlier: done. Migration `0020_edit_check_owners.py` updates their built-in checks, and EC-005's message. It was applied to `backend/ecrf.db`, so the running app keeps working.
 
 Choices to confirm:
 
@@ -260,7 +258,7 @@ Choices to confirm:
 - An owner is a label for now. It says who is responsible for a check, and does not change who can answer its queries.
 - Custom checks made earlier keep the email of whoever made them, since that is the only record of it.
 
-### Fix 6. Frequency statistic for categorical fields: done, not committed
+### Fix 6. Frequency statistic for categorical fields: done
 
 - Counts and percents match the verifier: done. `test_frequency_counts_and_percents_match_verifier`. The verifier counts from raw SQL rows with `collections.Counter`.
 - Numeric refused: done. `test_frequency_rejects_numeric_field`
@@ -274,9 +272,9 @@ Choices to confirm:
 - A baseline or disposition row on a date field is refused, since neither statistic fits it.
 - A field with several readings counts each subject's first.
 
-### Fix 7. SAP page columns match the client's matrix: done, not committed
+### Fix 7. SAP page columns match the client's matrix: done
 
-- `endpoint_concept` is required, and the form is derived and read only: done. `test_sap_item_has_endpoint_concept`, migration `0020_sap_endpoint_concept.py`, which starts existing rows from their label.
+- `endpoint_concept` is required, and the form is derived and read only: done. `test_sap_item_has_endpoint_concept`, migration `0021_sap_endpoint_concept.py`, which starts existing rows from their label.
 - The eight headers in order: done. `test_sap_page_headers_are_the_eight_in_order` pins the list, and the rendered headers were read from the page in a browser. **The frontend has no test runner, so there is no snapshot or DOM test in the repo.** Adding one means a new dev dependency, so that was left out.
 - `docs/sap-mapping.md` updated: done.
 
@@ -286,7 +284,7 @@ Choices to confirm:
 - The Visit / Window column shows visits, because windows are not in this round.
 - A safety row with no visits set shows "All visits with this field".
 
-### Fix 8. Site completion guide follows the client's template: done, not committed
+### Fix 8. Site completion guide follows the client's template: done
 
 - Each of the eight section headings, in order: done. `test_completion_guide_follows_the_client_template`, which also checks the header block, the field and form rows, the seven checklist boxes, and that section 6 never says "signature".
 - Manual read for accuracy: done. Each rule was checked against the code: date and yes/no handling in `pages/DataEntry.tsx`, completion rules and approved values in `api/data.py`, Foundation fields in `foundation.py`, checks in `checks/builtin.py`, sign-off in `api/chain.py`.
@@ -298,7 +296,7 @@ Choices to confirm:
 - "Signature" appears once, as the column in the client's Training Acknowledgment table. That is a person signing a paper record, and the fix only rules the word out of section 6.
 - Medical History, Concomitant Medications and Study Completion say "not collected in this system as a standard form", because they appear only if a protocol's generated form includes them.
 
-### Fix 9. Demo script matches the build: done, not committed
+### Fix 9. Demo script matches the build: done
 
 The script is `docs/demo-script.md`, which is new. `Demo script.pdf` is the older recording script and was not changed.
 
@@ -315,12 +313,12 @@ Every step names a button or route that exists, each used in a browser run on a 
 
 **Not as the fix was written:** it says a BMI of 52 raises EC-006. It does not. The client library's BMI range is 10 to 80, so the browser run at 52 reported "Every check passes". The script uses height 150 and weight 190, which give 84.4 and do raise EC-006, and says why.
 
-### Fix 10. Sprint report tells the truth: done, not committed
+### Fix 10. Sprint report tells the truth: done
 
 - `docs/sprint3-report.md` has the comparison result, these fixes and the open items that went to the client (roles G, SAP populations J, drill-down K, EC-011 L): done.
 - Test count matches `pytest`: done. 317 passed and 1 skipped, the same `test_ec_011`.
 
 Final gate after all ten fixes: `ruff` and `eslint` clean, 317 passed and 1 skipped, `npm run build` passes, `alembic check` clean on a temp DB, the verifier grep returns nothing.
 
-Fix 1 is commit `a175da1`. Fixes 2 to 10 are uncommitted, at Tarushi's request. Nothing is pushed.
+Fixes 2 to 10 were held back from commits until local testing was done. On `dev` they arrive in the fifth pull request.
 

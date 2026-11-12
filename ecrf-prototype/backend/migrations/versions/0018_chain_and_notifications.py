@@ -1,7 +1,7 @@
 """Query lifecycle, monitor review, investigator sign-off, study lock, notifications.
 
-Revision ID: 0017
-Revises: 0016
+Revision ID: 0018
+Revises: 0017
 Create Date: 2026-11-05
 
 Existing query statuses, open, answered and closed, carry over unchanged.
@@ -9,8 +9,8 @@ Existing query statuses, open, answered and closed, carry over unchanged.
 import sqlalchemy as sa
 from alembic import op
 
-revision = "0017"
-down_revision = "0016"
+revision = "0018"
+down_revision = "0017"
 branch_labels = None
 depends_on = None
 

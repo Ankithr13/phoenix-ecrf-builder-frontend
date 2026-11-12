@@ -289,6 +289,19 @@ A question about a value, a visit, a patient or the study, raised by a person or
 | `cancelled_at` | DateTime | yes |  |
 | `cancel_reason` | String(500) | yes |  |
 
+## `query_answer`
+
+One answer to a query. Answering again adds a row, so earlier answers and corrected values are kept.
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| `id` | INTEGER | no | primary key |
+| `query_id` | INTEGER | no | → `query.id` |
+| `text` | String(1000) | no |  |
+| `new_value` | String(500) | yes |  |
+| `answered_by` | String(100) | no |  |
+| `answered_at` | DateTime | no |  |
+
 ## `sap_item`
 
 One row of the statistical analysis plan: which field and visits the fixed calculations work on.

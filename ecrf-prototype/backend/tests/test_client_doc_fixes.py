@@ -20,7 +20,7 @@ from ecrf.checks import builtin
 from ecrf.storage import db
 from ecrf.storage.models import Observation, ObservationHistory, Query
 
-MIGRATION = Path(__file__).resolve().parent.parent / "migrations" / "versions" / "0019_edit_check_owners.py"
+MIGRATION = Path(__file__).resolve().parent.parent / "migrations" / "versions" / "0020_edit_check_owners.py"
 
 
 def _site():

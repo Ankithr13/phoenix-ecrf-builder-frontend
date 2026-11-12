@@ -26,8 +26,15 @@ def _monitors(s: Session, p: Protocol, site_id: int) -> list[User]:
                                                        MonitorSite.site_org_id == site_id)).first()]
 
 
+_BODY_MAX = Notification.__table__.c.body.type.length
+
+
 def _send(s: Session, users: list[User], kind: str, p: Protocol, body: str, subject: str | None = None,
           visit: str | None = None, query_id: int | None = None) -> None:
+    # A query's text can fill its own 1,000 characters, and the body adds a
+    # prefix. The notification links to the query, so a shortened copy is enough.
+    if len(body) > _BODY_MAX:
+        body = body[:_BODY_MAX - 1] + "…"
     for user_id in {u.id for u in users}:
         s.add(Notification(user_id=user_id, kind=kind, protocol_id=p.id, subject=subject, visit=visit,
                            query_id=query_id, body=body))

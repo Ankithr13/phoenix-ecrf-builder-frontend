@@ -16,6 +16,9 @@ export default function Visits() {
   const [plan, setPlan] = useState<Plan | null>(null);
   const [name, setName] = useState("");
   const [visits, setVisits] = useState<string[]>([]);
+  // The saved name each row started as, or null for a row added here. Sent
+  // as renames so a visit keeps its forms when it is renamed.
+  const [origin, setOrigin] = useState<(string | null)[]>([]);
   const [busy, setBusy] = useState<"visits" | "save" | "fields" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [needsForce, setNeedsForce] = useState(false);
@@ -29,11 +32,20 @@ export default function Visits() {
       setHasDraft(d.version !== null);
       setPlan(p);
       setVisits(p.visits);
+      setOrigin(p.visits);
       setError(null);
     } catch (e) { setError((e as Error).message); }
   }, [id]);
 
   useEffect(() => { load(); }, [load]);
+
+  function reset(p: Plan) { setVisits(p.visits); setOrigin(p.visits); }
+
+  const renamed = (): Record<string, string> => {
+    const out: Record<string, string> = {};
+    origin.forEach((o, i) => { if (o !== null && o !== visits[i]) out[o] = visits[i]; });
+    return out;
+  };
 
   const fail = (e: unknown) => {
     const err = e as ApiError;
@@ -43,14 +55,14 @@ export default function Visits() {
 
   const findVisits = async (force = false) => {
     setBusy("visits"); setError(null); setNeedsForce(false);
-    try { const p = await api.extractVisits(id, force); setPlan(p); setVisits(p.visits); }
+    try { const p = await api.extractVisits(id, force); setPlan(p); reset(p); }
     catch (e) { fail(e); }
     finally { setBusy(null); }
   };
 
   const save = async () => {
     setBusy("save"); setError(null);
-    try { const p = await api.saveVisits(id, visits); setPlan(p); setVisits(p.visits); }
+    try { const p = await api.saveVisits(id, visits, renamed()); setPlan(p); reset(p); }
     catch (e) { fail(e); }
     finally { setBusy(null); }
   };
@@ -59,30 +71,38 @@ export default function Visits() {
     if (hasDraft && !force && !window.confirm("This protocol already has an unreviewed draft. Extracting again replaces it with a new version. Carry on?")) return;
     setBusy("fields"); setError(null); setNeedsForce(false);
     try {
-      const p = await api.saveVisits(id, visits);
+      const p = await api.saveVisits(id, visits, renamed());
       setPlan(p);
+      reset(p);
       await api.extractFields(id, force);
       navigate(`/sponsor/p/${id}/review`);
     } catch (e) { fail(e); }
     finally { setBusy(null); }
   };
 
-  const move = (i: number, d: -1 | 1) => setVisits((v) => {
-    const j = i + d; if (j < 0 || j >= v.length) return v;
-    const n = [...v]; [n[i], n[j]] = [n[j], n[i]]; return n;
-  });
+  const swap = <T,>(a: T[], i: number, j: number) => { const n = [...a]; [n[i], n[j]] = [n[j], n[i]]; return n; };
+  const move = (i: number, d: -1 | 1) => {
+    const j = i + d; if (j < 0 || j >= visits.length) return;
+    setVisits((v) => swap(v, i, j)); setOrigin((o) => swap(o, i, j));
+  };
   const rename = (i: number, val: string) => setVisits((v) => v.map((x, k) => (k === i ? val : x)));
-  const remove = (i: number) => setVisits((v) => v.filter((_, k) => k !== i));
+  const remove = (i: number) => {
+    setVisits((v) => v.filter((_, k) => k !== i)); setOrigin((o) => o.filter((_, k) => k !== i));
+  };
   const add = () => {
     const v = newVisit.trim();
     if (!v || visits.includes(v)) return;
-    setVisits((prev) => [...prev, v]); setNewVisit("");
+    setVisits((prev) => [...prev, v]); setOrigin((prev) => [...prev, null]); setNewVisit("");
   };
 
   const dirty = plan ? JSON.stringify(plan.visits) !== JSON.stringify(visits) : false;
   const dupes = new Set(visits).size !== visits.length;
   const perForm = plan?.strategy === "per_form" && plan.forms.length > 0;
-  const calls = perForm ? plan!.forms.length : visits.length;
+  // per_form: one call per form, plus one for each visit no form covers
+  // (an added visit, for example).
+  const covered = new Set((plan?.forms ?? []).flatMap((f) => f.visits));
+  const uncovered = visits.filter((v, i) => !covered.has(origin[i] ?? v)).length;
+  const calls = perForm ? plan!.forms.length + uncovered : visits.length;
   const usage = plan?.usage;
 
   if (!plan && !error) return <div className="page"><p className="muted">Loading…</p></div>;
@@ -119,7 +139,7 @@ export default function Visits() {
             <div className="stat">
               <div className="stat-label">Calls to extract fields</div>
               <div className="stat-value">{calls}</div>
-              <div className="stat-sub">{perForm ? `one per form, ${plan.forms.length} forms` : "one per visit"} · strategy {plan.strategy}</div>
+              <div className="stat-sub">{perForm ? `one per form, ${plan.forms.length} forms${uncovered ? `, plus ${uncovered} for visits no form covers` : ""}` : "one per visit"} · strategy {plan.strategy}</div>
             </div>
             <div className="stat">
               <div className="stat-label">Pass one so far</div>

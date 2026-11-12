@@ -4,7 +4,7 @@ import { api, ApiError } from "../api/client";
 import type { CheckWarning, CompletionStatus, DataRow, DraftResponse, FieldDef, Reading, SignoffRow, SubjectRow } from "../api/types";
 import { useAuth } from "../auth/useAuth";
 import HistoryDrawer, { HistoryButton, type HistoryLine } from "../components/HistoryDrawer";
-import { DERIVED, INPUTS, LABEL, compute, roleOf } from "../derive";
+import { DERIVED, INPUTS, LABEL, compute, inFieldUnit, roleOf } from "../derive";
 
 type Values = Record<string, string>;
 type Completion = Record<string, { status: CompletionStatus; reason: string }>;
@@ -174,7 +174,9 @@ export default function DataEntry() {
         const f = derivedFields[d.key];
         if (!f) continue;
         const k = slot(f.name, 1);
-        const want = f.type === "integer" ? String(Math.round(d.value)) : String(d.value);
+        const v = inFieldUnit(d.key, d.value, f.unit);
+        if (v === null) continue;
+        const want = f.type === "integer" ? String(Math.round(v)) : String(v);
         if (prev[k] !== want) { if (!changed) { next = { ...prev }; changed = true; } next[k] = want; }
       }
       return changed ? next : prev;

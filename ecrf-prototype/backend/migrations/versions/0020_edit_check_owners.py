@@ -1,15 +1,15 @@
 """Built-in edit checks take their owner from the client's specification, and
 EC-005 its wording. Checks on forms locked earlier were written with "system".
 
-Revision ID: 0019
-Revises: 0018
+Revision ID: 0020
+Revises: 0019
 Create Date: 2026-11-06
 """
 import sqlalchemy as sa
 from alembic import op
 
-revision = "0019"
-down_revision = "0018"
+revision = "0020"
+down_revision = "0019"
 branch_labels = None
 depends_on = None
 

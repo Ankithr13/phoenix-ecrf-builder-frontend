@@ -79,8 +79,18 @@ def plan(doc: Document, ex: Extractor, strategy: str | None = None) -> Extractio
     return p
 
 
+def uncovered_visits(p: ExtractionPlan) -> list[str]:
+    """Visits no form is scheduled at, such as one a reviewer added on the
+    Visits page. per_form gives each of them a per-visit call so none comes
+    back empty."""
+    covered = {v for f in p.forms for v in f.visits}
+    return [v for v in p.visits if v not in covered]
+
+
 def estimated_calls(p: ExtractionPlan, strategy: str | None = None) -> int:
-    return len(p.forms) if _strategy(strategy) == "per_form" and p.forms else len(p.visits)
+    if _strategy(strategy) == "per_form" and p.forms:
+        return len(p.forms) + len(uncovered_visits(p))
+    return len(p.visits)
 
 
 def run_fields(doc: Document, p: ExtractionPlan, ex: Extractor, protocol_id: int,
@@ -94,7 +104,8 @@ def run_fields(doc: Document, p: ExtractionPlan, ex: Extractor, protocol_id: int
     by_visit: dict[str, list[FieldDef]] = {v: [] for v in p.visits}
     form_names: dict[str, list[str]] = {v: [] for v in p.visits}
 
-    if strategy == "per_form" and p.forms:
+    per_form = strategy == "per_form" and bool(p.forms)
+    if per_form:
         for form in p.forms:
             ctx = _context_for(doc, form.name)
             ff = ex.fields_for_form(ctx, form.name, form.visits, p.visits)
@@ -110,16 +121,15 @@ def run_fields(doc: Document, p: ExtractionPlan, ex: Extractor, protocol_id: int
                 by_visit[v].extend(f.model_copy(deep=True) for f in kept if f.name not in have)
             log.info("[pipeline] form %s: kept %s, rejected %s, at %s visits",
                      form.name, len(kept), len(rej), len(form.visits))
-    else:
-        for v in p.visits:
-            ctx = _context_for(doc, v)
-            form = ex.fields_for_visit(ctx, v, p.visits)
-            kept, rej = verify.filter_fields(v, form.fields, doc, threshold)
-            rej = [*_invalid(ex, v), *rej]
-            by_visit[v] = [_enrich(f, doc) for f in kept]
-            form_names[v] = [form.form]
-            rejections.extend(rej)
-            log.info("[pipeline] %s: kept %s, rejected %s", v, len(kept), len(rej))
+    for v in (uncovered_visits(p) if per_form else p.visits):
+        ctx = _context_for(doc, v)
+        form = ex.fields_for_visit(ctx, v, p.visits)
+        kept, rej = verify.filter_fields(v, form.fields, doc, threshold)
+        rej = [*_invalid(ex, v), *rej]
+        by_visit[v] = [_enrich(f, doc) for f in kept]
+        form_names[v] = [form.form]
+        rejections.extend(rej)
+        log.info("[pipeline] %s: kept %s, rejected %s", v, len(kept), len(rej))
 
     forms = [VisitForm(visit=v, form="; ".join(form_names[v]) or "Assessments", fields=by_visit[v])
              for v in p.visits]
