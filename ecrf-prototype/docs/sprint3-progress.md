@@ -28,7 +28,7 @@ Tests: 159 passed, was 143.
 10. `unsupported` route: done. `test_unsupported_route_is_scoped_and_404s`
 11. Dead code: done. `api.extract`, `api.history`, `.column_descriptions` and `section_ok` removed; `GET /api/data/{id}/subjects` kept
 12. Deployment defaults: done. `test_prod_refuses_default_secret`, `scripts/seed_demo.py`. SECRET_KEY now keys the session token hash, so it does real work
-13. Initials: done. `test_subject_has_no_initials`, migration `0010_audit_fixes.py`
+13. Initials: done. `test_subject_has_no_initials`, migration `0013_audit_fixes.py`
 14. Price config: done. `test_cost_not_configured_when_prices_missing`, `format.ts` `costText`
 15. Stale docs: done. `CLAUDE.md`, `ecrf-prototype/README.md`
 
@@ -48,7 +48,7 @@ For when this comes back: running the migrations on real Postgres 16 found that 
 
 Tests: 203 passed, was 159 at Stage 1 (Stage 2 tests were removed with the stage).
 
-1. Roles: done. `ecrf/auth/permissions.py`, `test_matrix` asserts every cell, `test_old_roles_migrate_to_new_roles`, migration `0011_eight_roles.py`
+1. Roles: done. `ecrf/auth/permissions.py`, `test_matrix` asserts every cell, `test_old_roles_migrate_to_new_roles`, migration `0015_eight_roles.py`
 2. Users and `user_access_event`: done. `test_admin_creates_user_and_access_event_is_written`, `test_admin_edits_role_and_monitor_sites`
 3. Admin panel: done. `frontend/src/pages/Admin.tsx`, `ecrf/api/admin.py`, `test_deactivated_user_cannot_log_in`, `test_approval_chain_switches`
 4. First login: done. `test_must_change_password_blocks_other_routes`, `pages/ChangePassword.tsx`, redirect in `App.tsx` `RequireAuth`
@@ -75,7 +75,7 @@ Choices to confirm:
 Tests: 213 passed, was 203.
 
 1. Foundation form: done. `ecrf/foundation.py`, `test_foundation_form_is_first_and_has_fixed_fields`, `test_foundation_fields_skip_quote_verifier_only_by_origin`, `test_foundation_fields_cannot_be_deleted`, `test_bmi_and_age_are_derived_from_foundation_fields`
-2. Field comments: done. `test_reviewer_note_is_stored_as_comment`, thread and count on `components/FieldCard.tsx`, migration `0012_comments_and_form_history.py`
+2. Field comments: done. `test_reviewer_note_is_stored_as_comment`, thread and count on `components/FieldCard.tsx`, migration `0016_comments_and_form_history.py`
 3. Form audit trail: done. `test_field_edit_writes_old_and_new_values`, `test_approve_and_reject_write_history`, `test_lock_writes_history_row`, History drawer on Review
 4. Observation history screen: done. Clock on each value in `pages/DataReview.tsx` and `pages/DataEntry.tsx`, `components/HistoryDrawer.tsx`
 5. Approve and reject feedback: done. `pages/Review.tsx` `decided`, CSS in `styles/global.css`, `prefers-reduced-motion` turns the slide off
@@ -95,7 +95,7 @@ Choices to confirm:
 Tests: 236 passed, 1 skipped.
 
 1. Submit button: done. `test_submit_moves_draft_to_submitted_and_runs_checks`, `test_hard_check_blocks_submit`, `/api/data/submit`, `pages/DataEntry.tsx`
-2. Field status: done. `test_not_done_requires_reason_and_permission_on_field`, migration `0013_edit_checks_and_statuses.py`
+2. Field status: done. `test_not_done_requires_reason_and_permission_on_field`, migration `0017_edit_checks_and_statuses.py`
 3. Reason for change: done. `test_edit_after_submit_requires_reason`
 4. Edit check engine: done. `ecrf/checks/engine.py`, one evaluator per type; `manual` is stored and never evaluated
 5. Built-in checks: done. `ecrf/checks/builtin.py`, `test_builtin_checks_bind_by_cdash_code`, `test_ec_001` to `test_ec_012`; `test_ec_011` is skipped with its reason
@@ -120,7 +120,7 @@ Choices to confirm:
 
 Tests: 262 passed, 1 skipped (the same skip as Stage 5, `test_ec_011`).
 
-1. Query lifecycle (open, answered, closed, cancelled): done. `test_query_status_transitions`, `test_close_with_unchanged_value_needs_reason`, `test_cancel_needs_reason_and_raiser`, migration `0014_chain_and_notifications.py`
+1. Query lifecycle (open, answered, closed, cancelled): done. `test_query_status_transitions`, `test_close_with_unchanged_value_needs_reason`, `test_cancel_needs_reason_and_raiser`, migration `0018_chain_and_notifications.py`
 2. Query page (tabs by status, filters by site, visit, raised-by and check code, count badges): done. `pages/Queries.tsx`, seen in the browser
 3. Monitor review: done. `test_monitor_review_gate_when_required`, `test_monitor_review_not_required_lets_approval_through`, `pages/DataReview.tsx`
 4. Investigator sign-off: done. `test_signoff_blocked_by_open_query`, `test_signoff_needs_all_values_approved`, `test_signoff_reenters_password`, `test_signoff_not_required_refuses`, `test_edit_after_signoff_invalidates_it`, `pages/DataEntry.tsx`. The UI says "Investigator sign-off" and never calls it an e-signature.
@@ -148,7 +148,7 @@ Choices to confirm:
 Tests: 276 passed, 1 skipped (the same skip). 262 from Stage 6 plus the 14 listed for this stage.
 
 1. Remove the hard-coding: done. `test_calculations_have_no_hardcoded_fields`. `stats/seed.py` still names visits and fields because it makes the demo data; it computes nothing.
-2. SAP mapping: done. `test_sap_item_crud_needs_dm`, migration `0015_sap_item.py`, `pages/Sap.tsx`
+2. SAP mapping: done. `test_sap_item_crud_needs_dm`, migration `0019_sap_item.py`, `pages/Sap.tsx`
 3. Registry: done. `stats/registry.py`, `test_descriptive_matches_verifier`, `test_change_from_baseline_matches_verifier_including_ci`, `test_responder_rate_with_wilson_ci`, `test_teae_count_uses_first_visit_date`, `test_percent_missing_uses_form_definition`, `test_unsupported_still_refused`
 4. Independent verifier: done. `verification/expected_results.py` uses SQL, `statistics` and `scipy.stats`, with no `ecrf/` import, and the same 0.01 tolerance. It reaches some results differently on purpose: the CI and p by formula where the app calls `ttest_rel`, and Wilson through `binomtest` where the app uses the formula. The tests also check the values against numbers worked by hand.
 5. Dashboard, three tabs: done. `test_queries_360_by_week`, `test_page_status_counts`, `pages/Dashboard.tsx`, `components/charts/LineChart.tsx`

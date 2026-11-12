@@ -144,6 +144,10 @@ def fill(field: FieldDef) -> FieldDef:
         # A unit nobody recognises ("L and % predicted"): fall back to the
         # range for the unit the name implies, then to the name itself.
         rng = rng or _lookup(BY_UNIT, _lookup(UNIT_BY_NAME, field.name)) or _lookup(BY_NAME, field.name)
+        lo = field.min if field.min is not None else (rng[0] if rng else None)
+        hi = field.max if field.max is not None else (rng[1] if rng else None)
+        if rng is not None and lo is not None and hi is not None and lo >= hi:
+            rng = None  # a guess must not cross a limit the field already has
         if rng is not None:
             if field.min is None:
                 field.min = rng[0]
@@ -157,6 +161,13 @@ def fill(field: FieldDef) -> FieldDef:
         return field
     field.suggested = [*field.suggested, *filled]
     field.suggested_from = "heuristic"
+    # A guess always needs a person's decision. Flagging the field keeps it
+    # out of "Approve all remaining", so it goes through the guessed-range
+    # action or is approved on its own.
+    if field.issue == "none":
+        field.issue = "missing"
+    if field.status == "draft":
+        field.status = "flagged"
     parts = []
     if "min" in filled or "max" in filled:
         parts.append(f"range {_fmt(field.min)} to {_fmt(field.max)}")

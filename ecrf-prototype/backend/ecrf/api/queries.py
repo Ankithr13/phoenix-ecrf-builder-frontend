@@ -39,6 +39,7 @@ from ecrf.storage.models import (
     Protocol,
     ProtocolSite,
     Query,
+    QueryAnswer,
     Subject,
     utcnow,
 )
@@ -120,6 +121,11 @@ def _row(s: Session, q: Query, cu: CurrentUser | None = None) -> dict:
         "raised_by": q.raised_by, "raised_by_org": q.raised_by_org, "raised_at": q.raised_at.isoformat(),
         "answer_text": q.answer_text, "answered_by": q.answered_by,
         "answered_at": q.answered_at.isoformat() if q.answered_at else None,
+        # Every answer, oldest first. The three fields above are the latest.
+        "answers": [{"text": a.text, "new_value": a.new_value, "answered_by": a.answered_by,
+                     "answered_at": a.answered_at.isoformat()}
+                    for a in s.scalars(select(QueryAnswer).where(QueryAnswer.query_id == q.id)
+                                       .order_by(QueryAnswer.id))],
         "closed_by": q.closed_by, "closed_at": q.closed_at.isoformat() if q.closed_at else None,
         "close_reason": q.close_reason, "raised_by_role": q.raised_by_role,
         "cancelled_at": q.cancelled_at.isoformat() if q.cancelled_at else None, "cancel_reason": q.cancel_reason,
@@ -129,6 +135,19 @@ def _row(s: Session, q: Query, cu: CurrentUser | None = None) -> dict:
         "can_answer": can_answer, "can_close": can_close,
         "for_me": (can_answer and q.status == "open") or (can_close and q.status == "answered"),
     }
+
+
+_REASON_MAX = ObservationHistory.__table__.c.reason.type.length
+
+
+def _history_reason(q: Query) -> str:
+    """The reason written on a corrected value's history row. It names the
+    query, and copies as much of its text as the column holds; the full
+    text stays on the query."""
+    head = f"query {q.id}: "
+    room = _REASON_MAX - len(head)
+    text = q.text if len(q.text) <= room else q.text[:room - 1] + "…"
+    return head + text
 
 
 def _visible_queries(s: Session, cu: CurrentUser, protocol_id: int):
@@ -251,8 +270,11 @@ def answer_query(query_id: int, body: AnswerRequest,
             raise HTTPException(404, "field is no longer on the locked form")
         save_readings(s, cu, p, v, subj, o.visit, fields,
                       [Reading(field_name=o.field_name, repeat_num=o.repeat_num, value=body.new_value)],
-                      reason=f"query {q.id}: {q.text}")
-    q.status, q.answer_text, q.answered_by, q.answered_at = "answered", body.text.strip(), cu.user.email, utcnow()
+                      reason=_history_reason(q))
+    now = utcnow()
+    s.add(QueryAnswer(query_id=q.id, text=body.text.strip(), answered_by=cu.user.email, answered_at=now,
+                      new_value=str(body.new_value) if has_value else None))
+    q.status, q.answer_text, q.answered_by, q.answered_at = "answered", body.text.strip(), cu.user.email, now
     subj = s.get(Subject, q.subject_ref) if q.subject_ref else None
     notify.query_answered(s, s.get(Protocol, q.protocol_id), q, subj.code if subj else None)
     s.commit()

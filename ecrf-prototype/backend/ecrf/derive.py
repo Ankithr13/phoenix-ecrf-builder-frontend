@@ -26,7 +26,8 @@ INPUTS: dict[str, tuple[tuple[str, ...], str]] = {
     "height": (("HEIGHT",), r"\b(body )?height\b"),
     "sbp": (("SYSBP",), r"\bsystolic\b"),
     "dbp": (("DIABP",), r"\bdiastolic\b"),
-    "hr": (("PULSE", "EGHR"), r"\b(heart rate|pulse)\b"),
+    # "Pulse pressure" is a derived value, not a heart rate.
+    "hr": (("PULSE", "EGHR"), r"\b(heart rate|pulse)\b(?! pressure)"),
     "qt": (("QT",), r"\bqt\b(?!c)|\bqt interval\b|\buncorrected qt\b"),
     "rr": (("RR",), r"\brr interval\b"),
     "creat": (("CREAT",), r"\b(serum )?creatinine\b"),
@@ -48,6 +49,31 @@ TOLERANCE = {"bmi": 0.2, "bsa": 0.05, "map": 1.0, "pulse_pressure": 0.5, "qtcf":
              "age_at_consent": 0.0}
 LABEL = {"bmi": "BMI", "bsa": "BSA", "map": "Mean arterial pressure", "pulse_pressure": "Pulse pressure",
          "qtcf": "QTcF", "egfr": "eGFR (CKD-EPI 2021)", "age_at_consent": "Age at consent"}
+
+
+# Derived values are computed in the unit named in compute(). A form may
+# state another one for the same quantity; these are the multipliers.
+_FACTORS = {
+    "qtcf": {"ms": 1.0, "msec": 1.0, "s": 0.001, "sec": 0.001, "second": 0.001, "seconds": 0.001},
+    "map": {"mmhg": 1.0, "kpa": 0.133322},
+    "pulse_pressure": {"mmhg": 1.0, "kpa": 0.133322},
+}
+
+
+def unit_factor(key: str, unit: str | None) -> float | None:
+    """Multiplier from the computed unit to the field's unit. 1 when the
+    field states no unit, or the quantity has only one. None for a unit
+    this module cannot convert to; such a field is neither filled in nor
+    checked, rather than being refused for a correct value."""
+    table = _FACTORS.get(key)
+    if not unit or table is None:
+        return 1.0
+    return table.get(unit.lower().replace(" ", ""))
+
+
+def in_field_unit(key: str, value: float, unit: str | None) -> float | None:
+    factor = unit_factor(key, unit)
+    return None if factor is None else round(value * factor, 6)
 
 
 @dataclass
@@ -168,7 +194,11 @@ def check(fields: dict[str, FieldDef], readings: list, birth_year: int | None = 
     for d in compute(inputs, birth_year, sex, year):
         if d.key in entered:
             name, v = entered[d.key]
-            if abs(v - d.value) > TOLERANCE[d.key]:
+            factor = unit_factor(d.key, fields[name].unit)
+            if factor is None:
+                continue
+            expected = d.value * factor
+            if abs(v - expected) > TOLERANCE[d.key] * factor:
                 shown = ", ".join(f"{k} {val:g}" if isinstance(val, float) else f"{k} {val}" for k, val in d.inputs.items())
-                errors[f"{name}#1"] = f"{LABEL[d.key]} from {shown} is {d.value:g}, not {v:g}"
+                errors[f"{name}#1"] = f"{LABEL[d.key]} from {shown} is {expected:g}, not {v:g}"
     return errors

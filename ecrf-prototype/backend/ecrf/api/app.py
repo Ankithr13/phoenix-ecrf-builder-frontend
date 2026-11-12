@@ -51,6 +51,11 @@ logging.basicConfig(
 
 app = FastAPI(title="eCRF Pipeline", version=__version__, lifespan=lifespan, **docs_settings(config))
 
+
+@app.exception_handler(db.FormLocked)
+def _form_locked(_request, _exc):
+    return JSONResponse(status_code=409, content={"detail": protocols.LOCKED})
+
 # Comma separated list, e.g. "https://ecrf-web.up.railway.app". Local dev
 # origins are always allowed so nothing changes on a laptop.
 _origins = ["http://localhost:5173", "http://127.0.0.1:5173"]

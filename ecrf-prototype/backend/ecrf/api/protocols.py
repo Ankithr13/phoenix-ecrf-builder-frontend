@@ -274,6 +274,8 @@ def extract(protocol_id: int, backend: str | None = None, refresh: bool = False,
     try:
         v, draft = extraction.run_extraction(s, p, cu.user.email, backend=backend,
                                              refresh=refresh or force)
+    except db.FormLocked:
+        raise
     except Exception as e:  # surface provider errors plainly
         raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
     s.commit()
@@ -315,6 +317,10 @@ def extract_visits(protocol_id: int, backend: str | None = None, force: bool = F
 
 class VisitsRequest(BaseModel):
     visits: list[str]
+    # Old name -> new name for visits renamed on the Visits page, so their
+    # form assignments follow them. A visit absent from this map and from
+    # the saved list is new.
+    renamed: dict[str, str] = {}
 
 
 @router.get("/{protocol_id}/visits")
@@ -327,8 +333,10 @@ def get_visits(protocol_id: int, cu: CurrentUser = Depends(require("protocol.vie
 def put_visits(protocol_id: int, body: VisitsRequest,
                cu: CurrentUser = Depends(require("protocol.extract")),
                s: Session = Depends(db.get_session)):
-    """Save the corrected visit list. Forms keep only the visits that still
-    exist; a form left with none is dropped."""
+    """Save the corrected visit list. A renamed visit keeps its forms under
+    the new name. Forms keep only the visits that still exist; a form left
+    with none is dropped. A new visit has no form yet, so per_form extracts
+    it with its own call."""
     p = scope.protocol_or_404(s, cu, protocol_id)
     _guard_extract(s, protocol_id, force=True)
     visits = [v.strip() for v in body.visits if v.strip()]
@@ -340,8 +348,10 @@ def put_visits(protocol_id: int, body: VisitsRequest,
         raise HTTPException(422, "at least one visit is needed")
     plan = dict(p.extraction_plan or {})
     forms = []
+    renamed = {old.strip(): new.strip() for old, new in body.renamed.items()}
     for f in plan.get("forms", []):
-        kept = [v for v in f.get("visits", []) if v in visits]
+        moved = [renamed.get(v, v) for v in f.get("visits", [])]
+        kept = [v for v in visits if v in moved]
         if kept:
             forms.append({"name": f["name"], "visits": kept})
     plan.update({"visits": visits, "forms": forms, "confirmed": True})
@@ -481,6 +491,9 @@ class FieldChange(BaseModel):
 # Reviewer-editable attributes, applied in this order.
 _EDITABLE = ("type", "unit", "min", "max", "required", "repeats", "choices",
              "allow_not_done", "allow_not_applicable", "allow_unknown")
+# The ones a reviewer may clear by sending null. An attribute left out of
+# the change is not touched; one sent as null is removed.
+_CLEARABLE = ("unit", "min", "max", "choices")
 # Foundation fields are fixed: later checks bind to them.
 _FOUNDATION_FIXED = ("new_name", "type")
 
@@ -556,15 +569,18 @@ def review(protocol_id: int, body: ReviewRequest,
             fld.domain, fld.cdash = hit[0], ch.cdash
         edited = []
         for attr in _EDITABLE:
+            if attr not in ch.model_fields_set:
+                continue
             val = getattr(ch, attr)
-            if val is not None:
-                if attr == "unit" and not val.strip():
-                    val = None
-                if attr == "choices":
-                    val = [c.strip() for c in val if c.strip()] or None
-                record(fld, attr, getattr(fld, attr), val)
-                setattr(fld, attr, val)
-                edited.append(attr)
+            if val is None and attr not in _CLEARABLE:
+                continue
+            if attr == "unit" and val is not None and not val.strip():
+                val = None
+            if attr == "choices" and val is not None:
+                val = [c.strip() for c in val if c.strip()] or None
+            record(fld, attr, getattr(fld, attr), val)
+            setattr(fld, attr, val)
+            edited.append(attr)
         if fld.min is not None and fld.max is not None and fld.min > fld.max:
             raise HTTPException(422, f"{ch.name}: min {fld.min} is above max {fld.max}")
         if fld.type == "choice" and not fld.choices:
@@ -708,12 +724,16 @@ def lock(protocol_id: int, cu: CurrentUser = Depends(require("protocol.lock")),
     approved or rejected; sites only ever see a locked form. The built-in
     edit checks are generated here, from the form as it stands."""
     p = scope.protocol_or_404(s, cu, protocol_id)
+    db.lock_protocol_row(s, protocol_id)
     v = db.latest_version(s, protocol_id)
     if not v:
         raise HTTPException(404, "no draft to lock")
     if v.state == "locked":
         return {"version": v.version, "state": "locked", "locked_by": v.locked_by,
                 "locked_at": v.locked_at.isoformat() if v.locked_at else None}
+    if jobs.active_job(s, protocol_id):
+        raise HTTPException(409, "An extraction is queued or running for this protocol. Wait for "
+                                 "it to finish and review its result before locking.")
     left = _lock_blockers(v.content)
     if left["draft"] or left["flagged"]:
         raise HTTPException(
