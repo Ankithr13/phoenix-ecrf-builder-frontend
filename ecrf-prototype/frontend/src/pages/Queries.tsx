@@ -3,6 +3,8 @@ import { api } from "../api/client";
 import type { QueryRow, QueryStatus } from "../api/types";
 import { useAuth } from "../auth/useAuth";
 import NewQuery from "../components/NewQuery";
+import PendingDataTable from "../components/PendingDataTable";
+import "../styles/query-workspace.css";
 
 const CHIP: Record<QueryStatus, string> = { open: "chip-rust", answered: "chip-amber", closed: "chip-teal", cancelled: "" };
 
@@ -14,6 +16,15 @@ type Filter = "mine" | "open" | "answered" | "closed" | "cancelled" | "";
    server says per row whose turn it is (can_answer / can_close / for_me), so this
    page never has to know which side it is on. */
 export default function Queries() {
+  const { can } = useAuth();
+  const allowed = can("query.raise") || can("query.answer") || can("query.close");
+  return allowed ? <LiveQueries /> : <div className="page">
+    <div className="page-head"><h1 className="page-title">Queries</h1><p className="muted small">Your role does not have access to hospital query conversations.</p></div>
+    <PendingDataTable title="Hospital queries" description="No protected conversations are loaded." availability="Role access required" columns={["Protocol", "Hospital", "Query", "Status", "Updated"]} empty="Query conversations will be available when your role is authorized." />
+  </div>;
+}
+
+function LiveQueries() {
   const { me, can } = useAuth();
   const [rows, setRows] = useState<QueryRow[] | null>(null);
   const [filter, setFilter] = useState<Filter>("mine");
@@ -21,6 +32,7 @@ export default function Queries() {
   const [busy, setBusy] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [composing, setComposing] = useState(false);
+  const [fText, setFText] = useState("");
   const [fSite, setFSite] = useState("");
   const [fVisit, setFVisit] = useState("");
   const [fBy, setFBy] = useState("");
@@ -39,7 +51,8 @@ export default function Queries() {
   const pass = (q: QueryRow, f: Filter) => (f === "mine" ? q.for_me : !f || q.status === f);
   const narrow = (q: QueryRow) => (!fSite || q.site === fSite) && (!fVisit || q.visit === fVisit)
     && (!fBy || (fBy === "system" ? q.raised_by === "system" : q.raised_by !== "system"))
-    && (!fCode || q.check_code === fCode);
+    && (!fCode || q.check_code === fCode)
+    && `${q.text} ${q.protocol_name ?? ""} ${q.site_name ?? ""} ${q.subject ?? ""} ${q.visit ?? ""}`.toLowerCase().includes(fText.trim().toLowerCase());
   const narrowed = (rows ?? []).filter(narrow);
   const shown = narrowed.filter((q) => pass(q, filter));
   const options = (pick: (q: QueryRow) => string | null) => Array.from(new Set((rows ?? []).map(pick).filter(Boolean) as string[])).sort();
@@ -78,8 +91,9 @@ export default function Queries() {
   if (!rows && !error) return <div className="page"><p className="muted">Loading…</p></div>;
 
   return (
-    <div className="page">
+    <div className="page query-workspace">
       <div className="page-head">
+        <p className="study-eyebrow">Hospital communication</p>
         <h1 className="page-title">Queries</h1>
         <div className="row row-wrap">
           <div className="muted small">
@@ -107,6 +121,8 @@ export default function Queries() {
       </div>
 
       <div className="row row-wrap filters mb-3">
+        <input className="input query-search" type="search" aria-label="Search queries" placeholder="Search queries, protocols or patients…" value={fText} onChange={(event) => setFText(event.target.value)} />
+        <button className="btn btn-secondary btn-sm" type="button" onClick={() => void load()} disabled={busy !== null}>Refresh queries</button>
         <select className="input" value={fSite} onChange={(e) => setFSite(e.target.value)} aria-label="Site">
           <option value="">All sites</option>
           {options((q) => q.site).map((x) => <option key={x} value={x}>{x}</option>)}

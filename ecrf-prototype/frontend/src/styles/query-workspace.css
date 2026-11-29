@@ -1,0 +1,5 @@
+.query-workspace { max-width: none; }
+.query-workspace .query-search { width: min(100%, 360px); }
+.query-workspace .card { border-color: var(--sidebar-line); }
+.query-workspace .tab.active { color: var(--sidebar-teal); border-color: var(--sidebar-teal); }
+.query-workspace .query-msg { overflow-wrap: anywhere; }
