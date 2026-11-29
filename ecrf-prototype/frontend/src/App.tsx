@@ -22,6 +22,7 @@ import WorkspaceDashboard from "./pages/WorkspaceDashboard";
 import WorkspacePlaceholder from "./components/WorkspacePlaceholder";
 import ProtocolUpload from "./pages/ProtocolUpload";
 import ProtocolWorkspace from "./pages/ProtocolWorkspace";
+import EcrfStatus from "./pages/EcrfStatus";
 
 const HOME: Record<OrgType, string> = { sponsor: "/sponsor", site: "/site" };
 
@@ -78,7 +79,7 @@ export default function App() {
             <Route path="/sponsor/studies" element={<Navigate to="/sponsor/protocols" replace />} />
             <Route path="/sponsor/upload" element={<ProtocolUpload />} />
             <Route path="/sponsor/ecrfs" element={<ProtocolWorkspace destination="review" />} />
-            <Route path="/sponsor/ecrf-status" element={<WorkspacePlaceholder section="ecrf-status" />} />
+            <Route path="/sponsor/ecrf-status" element={<EcrfStatus />} />
             <Route path="/sponsor/data" element={<WorkspacePlaceholder section="data" />} />
             <Route path="/sponsor/reports" element={<WorkspacePlaceholder section="reports" />} />
             <Route path="/sponsor/notifications" element={<Notifications />} />
