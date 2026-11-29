@@ -1,0 +1,148 @@
+.shell .sidebar {
+  color: var(--sidebar-ink);
+  border-right-color: var(--sidebar-line);
+  height: 100dvh;
+}
+
+.sidebar .brand {
+  margin-bottom: var(--s-5);
+}
+
+.sidebar .brand-logo img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.sidebar .brand-name {
+  color: var(--sidebar-muted);
+  border-top-color: var(--sidebar-line);
+}
+
+.sidebar .identity {
+  margin: 0 0 var(--s-5);
+  padding-top: var(--s-3);
+  border-top-color: var(--sidebar-line);
+  gap: var(--s-1);
+  overflow-wrap: anywhere;
+}
+
+.sidebar .identity-org {
+  color: var(--sidebar-ink);
+}
+
+.sidebar .identity-user {
+  color: var(--sidebar-muted);
+}
+
+.sidebar .identity-out {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--sidebar-teal);
+}
+
+.sidebar .nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  gap: var(--s-2);
+  margin: 0 calc(-1 * var(--s-4));
+  padding: 0 var(--s-4);
+}
+
+.sidebar .nav-group {
+  gap: var(--s-2);
+  margin-top: var(--s-5);
+}
+
+.sidebar .nav-group-label {
+  padding: 0 var(--s-4);
+  color: var(--sidebar-subtle);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sidebar .nav a {
+  position: relative;
+  gap: var(--s-3);
+  min-height: 48px;
+  padding: var(--s-3) var(--s-4);
+  color: var(--sidebar-muted);
+  font-size: var(--text-md);
+}
+
+.sidebar .nav a::before {
+  content: none;
+}
+
+.sidebar .nav a:hover {
+  color: var(--sidebar-teal);
+  background: var(--sidebar-surface);
+}
+
+.sidebar .nav a.active {
+  color: var(--sidebar-teal);
+  background: var(--sidebar-active);
+}
+
+.sidebar .nav a.active::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--s-4));
+  top: var(--s-3);
+  bottom: var(--s-3);
+  width: 3px;
+  height: auto;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--sidebar-teal);
+  transform: none;
+}
+
+.sidebar .nav a:focus-visible,
+.sidebar .identity-out:focus-visible {
+  box-shadow: var(--sidebar-ring);
+}
+
+.sidebar .sidebar-icon {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.sidebar .identity-out .sidebar-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.sidebar .sidebar-foot {
+  flex-shrink: 0;
+  padding-top: var(--s-4);
+}
+
+@media (max-width: 760px) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .shell .sidebar {
+    position: static;
+    width: 100%;
+    flex-basis: auto;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--sidebar-line);
+  }
+
+  .sidebar .nav {
+    flex: initial;
+    overflow-y: visible;
+  }
+
+  .shell > main > .page {
+    padding: var(--s-5) var(--s-4);
+  }
+}
