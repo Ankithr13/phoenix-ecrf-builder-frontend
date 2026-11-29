@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api/client";
 import type { JobStatus, ProtocolListItem } from "../api/types";
@@ -13,9 +13,7 @@ export default function Protocols() {
   const { can } = useAuth();
   const [items, setItems] = useState<ProtocolListItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [busy, setBusy] = useState<string | null>(null);       // "sample" | "upload"
   const [error, setError] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
   const refresh = useCallback(async () => {
     try {
       setItems(await api.listProtocols());
@@ -46,49 +44,17 @@ export default function Protocols() {
     return () => { stopped = true; clearTimeout(t); };
   }, [pending, refresh]);
 
-  const loadSample = async () => {
-    setBusy("sample"); setError(null);
-    try { await api.loadSample(); await refresh(); }
-    catch (e) { setError((e as Error).message); }
-    finally { setBusy(null); }
-  };
-
-  const upload = async (e: ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    setBusy("upload"); setError(null);
-    try { await api.upload(f); await refresh(); }
-    catch (err) { setError((err as Error).message); }
-    finally { setBusy(null); if (fileRef.current) fileRef.current.value = ""; }
-  };
-
   return (
     <div className="page">
       <h1 className="page-title">Protocols</h1>
 
-      {/* Only roles that can upload get this card; for everyone else it would be an empty box. */}
-      {can("protocol.upload") && (
-        <div className="card">
-          <div className="row row-top">
-            <button type="button" className="btn btn-primary" onClick={loadSample} disabled={busy !== null}>
-              {busy === "sample" ? "Loading…" : "Load sample protocol"}
-            </button>
-            <label className="drop">
-              <input ref={fileRef} type="file" accept="application/pdf,.pdf" onChange={upload} disabled={busy !== null} />
-              {busy === "upload" ? "Uploading…" : "Upload a protocol PDF"}
-            </label>
-          </div>
-          <p className="muted small mt-3">
-            The sample is a short made-up study for practice. A real protocol is read by the AI after you click Extract.
-          </p>
-        </div>
-      )}
+      {can("protocol.upload") && <Link className="btn btn-teal" to="/sponsor/upload">Upload Protocol</Link>}
       {error && <p className="error mt-3">{error}</p>}
 
       <div className="mt-5 stack">
         {loading && <p className="muted">Loading…</p>}
         {!loading && items.length === 0 && (
-          <div className="empty">No protocols yet.{can("protocol.upload") ? " Load the sample or upload a PDF." : ""}</div>
+          <div className="empty">No protocols yet.{can("protocol.upload") ? " Upload a protocol PDF to get started." : ""}</div>
         )}
         {items.map((p) => (
           <div className="card card-hover" key={p.id} style={{ marginTop: 0 }}>
