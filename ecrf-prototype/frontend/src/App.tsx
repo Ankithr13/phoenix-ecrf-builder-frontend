@@ -23,6 +23,7 @@ import WorkspacePlaceholder from "./components/WorkspacePlaceholder";
 import ProtocolUpload from "./pages/ProtocolUpload";
 import ProtocolWorkspace from "./pages/ProtocolWorkspace";
 import EcrfStatus from "./pages/EcrfStatus";
+import ClinicalDataReview from "./pages/ClinicalDataReview";
 
 const HOME: Record<OrgType, string> = { sponsor: "/sponsor", site: "/site" };
 
@@ -80,7 +81,7 @@ export default function App() {
             <Route path="/sponsor/upload" element={<ProtocolUpload />} />
             <Route path="/sponsor/ecrfs" element={<ProtocolWorkspace destination="review" />} />
             <Route path="/sponsor/ecrf-status" element={<EcrfStatus />} />
-            <Route path="/sponsor/data" element={<WorkspacePlaceholder section="data" />} />
+            <Route path="/sponsor/data" element={<ClinicalDataReview />} />
             <Route path="/sponsor/reports" element={<WorkspacePlaceholder section="reports" />} />
             <Route path="/sponsor/notifications" element={<Notifications />} />
             <Route path="/sponsor/queries" element={<Queries />} />
