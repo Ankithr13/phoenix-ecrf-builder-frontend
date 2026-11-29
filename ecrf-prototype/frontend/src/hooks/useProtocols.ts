@@ -3,11 +3,11 @@ import { api } from "../api/client";
 import type { ProtocolListItem } from "../api/types";
 import { useAuth } from "../auth/useAuth";
 
-export function useProtocols() {
+export function useProtocols(requested = true) {
   const { me, can } = useAuth();
-  const enabled = can("protocol.view");
+  const enabled = requested && !me?.must_change_password && can("protocol.view");
   const [attempt, setAttempt] = useState(0);
-  const key = JSON.stringify([me?.user.id, me?.role, enabled, attempt]);
+  const key = JSON.stringify([me?.user.id, me?.org.id, me?.role, enabled, attempt]);
   const [result, setResult] = useState<{ key: string; rows: ProtocolListItem[]; error: string | null } | null>(null);
   useEffect(() => {
     if (!enabled) return;
