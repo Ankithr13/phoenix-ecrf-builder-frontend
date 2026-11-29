@@ -1,0 +1,6 @@
+.review-management-filters { display: grid; grid-template-columns: 1fr auto; gap: var(--s-3); margin-bottom: var(--s-5); }
+.review-management-stages { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.protocol-name { font-size: var(--text-lg); overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .review-management-filters { grid-template-columns: 1fr; }
+}

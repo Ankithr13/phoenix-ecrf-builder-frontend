@@ -13,7 +13,6 @@ import Listing from "./pages/Listing";
 import Login from "./pages/Login";
 import Notifications from "./pages/Notifications";
 import Patients from "./pages/Patients";
-import Protocols from "./pages/Protocols";
 import Queries from "./pages/Queries";
 import Review from "./pages/Review";
 import Sites from "./pages/Sites";
@@ -22,6 +21,7 @@ import Visits from "./pages/Visits";
 import WorkspaceDashboard from "./pages/WorkspaceDashboard";
 import WorkspacePlaceholder from "./components/WorkspacePlaceholder";
 import ProtocolUpload from "./pages/ProtocolUpload";
+import ProtocolWorkspace from "./pages/ProtocolWorkspace";
 
 const HOME: Record<OrgType, string> = { sponsor: "/sponsor", site: "/site" };
 
@@ -74,10 +74,10 @@ export default function App() {
 
           <Route element={<Portal type="sponsor" />}>
             <Route path="/sponsor" element={<WorkspaceDashboard />} />
-            <Route path="/sponsor/protocols" element={<Protocols />} />
+            <Route path="/sponsor/protocols" element={<ProtocolWorkspace />} />
             <Route path="/sponsor/studies" element={<Navigate to="/sponsor/protocols" replace />} />
             <Route path="/sponsor/upload" element={<ProtocolUpload />} />
-            <Route path="/sponsor/ecrfs" element={<WorkspacePlaceholder section="ecrfs" />} />
+            <Route path="/sponsor/ecrfs" element={<ProtocolWorkspace destination="review" />} />
             <Route path="/sponsor/ecrf-status" element={<WorkspacePlaceholder section="ecrf-status" />} />
             <Route path="/sponsor/data" element={<WorkspacePlaceholder section="data" />} />
             <Route path="/sponsor/reports" element={<WorkspacePlaceholder section="reports" />} />
