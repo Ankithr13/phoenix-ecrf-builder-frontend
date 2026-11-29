@@ -20,8 +20,9 @@ import Review from "./pages/Review";
 import Sites from "./pages/Sites";
 import Studies from "./pages/Studies";
 import Visits from "./pages/Visits";
-import WorkspacePlaceholder from "./components/WorkspacePlaceholder";
 import WorkspaceDashboard from "./pages/WorkspaceDashboard";
+import WorkspacePlaceholder from "./components/WorkspacePlaceholder";
+import StudyWorkspace from "./pages/StudyWorkspace";
 
 const HOME: Record<OrgType, string> = { sponsor: "/sponsor", site: "/site" };
 
@@ -75,7 +76,7 @@ export default function App() {
           <Route element={<Portal type="sponsor" />}>
             <Route path="/sponsor" element={<WorkspaceDashboard />} />
             <Route path="/sponsor/protocols" element={<Protocols />} />
-            <Route path="/sponsor/studies" element={<WorkspacePlaceholder section="studies" />} />
+            <Route path="/sponsor/studies" element={<StudyWorkspace />} />
             <Route path="/sponsor/upload" element={<WorkspacePlaceholder section="upload" />} />
             <Route path="/sponsor/ecrfs" element={<WorkspacePlaceholder section="ecrfs" />} />
             <Route path="/sponsor/ecrf-status" element={<WorkspacePlaceholder section="ecrf-status" />} />
