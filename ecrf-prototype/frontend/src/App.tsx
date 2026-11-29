@@ -19,7 +19,6 @@ import Sites from "./pages/Sites";
 import Studies from "./pages/Studies";
 import Visits from "./pages/Visits";
 import WorkspaceDashboard from "./pages/WorkspaceDashboard";
-import WorkspacePlaceholder from "./components/WorkspacePlaceholder";
 import ProtocolUpload from "./pages/ProtocolUpload";
 import ProtocolWorkspace from "./pages/ProtocolWorkspace";
 import EcrfStatus from "./pages/EcrfStatus";
@@ -82,7 +81,7 @@ export default function App() {
             <Route path="/sponsor/ecrfs" element={<ProtocolWorkspace destination="review" />} />
             <Route path="/sponsor/ecrf-status" element={<EcrfStatus />} />
             <Route path="/sponsor/data" element={<ClinicalDataReview />} />
-            <Route path="/sponsor/reports" element={<WorkspacePlaceholder section="reports" />} />
+            <Route path="/sponsor/reports" element={<ProtocolWorkspace destination="dashboard" />} />
             <Route path="/sponsor/notifications" element={<Notifications />} />
             <Route path="/sponsor/queries" element={<Queries />} />
             <Route path="/sponsor/p/:id/visits" element={<Visits />} />
