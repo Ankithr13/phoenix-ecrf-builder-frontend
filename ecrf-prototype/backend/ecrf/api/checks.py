@@ -71,6 +71,15 @@ def _validate(body: CheckIn, draft: DraftECRF) -> None:
     for key in ("a", "b", "if_field"):
         if key in body.logic and body.logic[key] not in known:
             raise HTTPException(422, f"Unknown field in logic: {key}")
+    allowed = engine.OPERATORS.get(body.type)
+    if allowed is not None:
+        # A comparing check needs both sides, and an operator its type knows:
+        # a temporal check left on "<" used to save and then fail at entry.
+        if "a" not in body.logic or "b" not in body.logic:
+            raise HTTPException(422, "A comparing check needs both fields, a and b")
+        op = body.logic.get("op", "before" if body.type == "temporal" else "<")
+        if op not in allowed:
+            raise HTTPException(422, f"A {body.type} check compares with one of: {', '.join(allowed)}")
 
 
 @router.get("/{protocol_id}/checks")

@@ -5,6 +5,10 @@ import type { DraftResponse, EditCheck } from "../api/types";
 import { useAuth } from "../auth/useAuth";
 
 const TYPES = ["required", "range", "format", "cross_field", "cross_form", "temporal", "conditional", "manual"] as const;
+// The operator each comparing type starts with. A temporal check takes words,
+// the others take symbols, so the operator is reset whenever the type changes
+// (the API refuses an operator the type does not support).
+const DEFAULT_OP: Partial<Record<(typeof TYPES)[number], string>> = { cross_field: "<", cross_form: "<", temporal: "before" };
 type CheckType = (typeof TYPES)[number];
 const TYPE_HELP: Record<CheckType, string> = {
   required: "The field must be answered.",
@@ -110,7 +114,7 @@ export default function Checks() {
           <div className="section-title">Add a check</div>
           <div className="register">
             <label className="ctl">Type
-              <select className="input input-sm" value={type} onChange={(e) => { setType(e.target.value as CheckType); setSeverity("soft"); setTried(null); }}>
+              <select className="input input-sm" value={type} onChange={(e) => { const t = e.target.value as CheckType; setType(t); setOp(DEFAULT_OP[t] ?? "<"); setSeverity("soft"); setTried(null); }}>
                 {TYPES.map((t) => <option key={t} value={t}>{t.replace("_", " ")}</option>)}
               </select>
             </label>

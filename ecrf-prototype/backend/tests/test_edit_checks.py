@@ -219,6 +219,42 @@ def test_ec_007():
     assert not _fails(d, "EC-007", {("Day 1", "Systolic"): 120})
 
 
+def test_ec_007_compares_every_pair_of_readings():
+    # Review: only the first pair was compared, so a bad second reading passed.
+    d = _draft(("Day 1", [_f("Systolic", "integer", "SYSBP", repeats=3), _f("Diastolic", "integer", "DIABP", repeats=3)]))
+    sbp, dbp = (next(f.field_id for f in d.forms[1].fields if f.name == n) for n in ("Systolic", "Diastolic"))
+    spec = next(s for s in builtin.specs(d) if s.code == "EC-007")
+
+    def hit(readings):
+        ctx = run.context_from(d, {("Day 1", n, rep): (v, "value") for (n, rep), v in readings.items()})
+        return engine.evaluate(spec, ctx)
+
+    ok = {("Systolic", 1): 120, ("Diastolic", 1): 80, ("Systolic", 2): 118, ("Diastolic", 2): 78}
+    assert hit(ok) is None
+    bad = {**ok, ("Systolic", 2): 75, ("Diastolic", 2): 82}
+    h = hit(bad)
+    assert h is not None and h.field_id == dbp and h.repeat == 2, "the failing reading, not the first"
+    # One systolic against three diastolic readings: each one is compared.
+    assert hit({("Systolic", 1): 120, ("Diastolic", 1): 80, ("Diastolic", 2): 85, ("Diastolic", 3): 125}).repeat == 3
+    assert sbp
+
+
+def test_comparing_checks_refuse_an_operator_their_type_does_not_know(client, demo_accounts):
+    # Review: switching a check to temporal left the operator on "<", which
+    # saved and then failed at data entry.
+    pid = sponsor_draft()
+    b = site_client(BUILDER)
+    draft = b.get(f"/api/protocols/{pid}/draft").json()["draft"]
+    w4 = next(f for f in draft["forms"] if f["visit"] == "Week 4")
+    d1, d2 = (f["field_id"] for f in w4["fields"][:2])
+    body = {"type": "temporal", "form": "Week 4", "field_ids": [d1, d2], "message": "Check the dates"}
+    assert b.post(f"/api/protocols/{pid}/checks", json={**body, "logic": {"a": d1, "b": d2, "op": "<"}}).status_code == 422
+    assert b.post(f"/api/protocols/{pid}/checks", json={**body, "logic": {"a": d1}}).status_code == 422
+    assert b.post(f"/api/protocols/{pid}/checks", json={**body, "logic": {"a": d1, "b": d2, "op": "before"}}).status_code == 200
+    cross = {**body, "type": "cross_field", "logic": {"a": d1, "b": d2, "op": "before"}}
+    assert b.post(f"/api/protocols/{pid}/checks", json=cross).status_code == 422
+
+
 def test_ec_008():
     d = _draft(("Day 1", [_f("AE start", "date", "AESTDTC"), _f("AE end", "date", "AEENDTC")]))
     assert _fails(d, "EC-008", {("Day 1", "AE start"): "2026-03-02", ("Day 1", "AE end"): "2026-03-01"})
