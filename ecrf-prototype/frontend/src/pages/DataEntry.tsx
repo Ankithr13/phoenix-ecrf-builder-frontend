@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api } from "../api/client";
 import type { DataRow, DraftResponse, FieldDef, Reading, SubjectRow } from "../api/types";
 import { useAuth } from "../auth/useAuth";
-import { DERIVED, INPUTS, LABEL, compute, inFieldUnit, roleOf } from "../derive";
+import { DERIVED, INPUTS, LABEL, compute, fieldValue, roleOf } from "../derive";
 
 type Values = Record<string, string | boolean>;
 
@@ -153,9 +153,9 @@ export default function DataEntry() {
         const f = derivedFields[d.key];
         if (!f) continue;
         const k = slot(f.name, 1);
-        const v = inFieldUnit(d.key, d.value, f.unit);
+        const v = fieldValue(d.key, d.value, f);
         if (v === null) continue;
-        const want = f.type === "integer" ? String(Math.round(v)) : String(v);
+        const want = String(v);
         if (prev[k] !== want) { if (!changed) { next = { ...prev }; changed = true; } next[k] = want; }
       }
       return changed ? next : prev;
