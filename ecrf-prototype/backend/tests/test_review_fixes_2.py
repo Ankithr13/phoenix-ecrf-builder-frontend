@@ -137,7 +137,8 @@ def test_a_choice_field_without_choices_can_still_be_rejected(client, demo_accou
         v = db.latest_version(s, pid)
         content = dict(v.content)
         form = next(f for f in content["forms"] if f["visit"] == "Week 4")
-        form["fields"].append({**form["fields"][0], "name": "Smoking status", "type": "choice", "choices": None,
+        base = {k: v for k, v in form["fields"][0].items() if k not in ("origin", "cdash", "domain")}
+        form["fields"].append({**base, "name": "Smoking status", "type": "choice", "choices": None,
                                "status": "flagged", "issue": "missing"})
         db.save_version(s, s.get(Protocol, pid), content, "test")
         s.commit()
