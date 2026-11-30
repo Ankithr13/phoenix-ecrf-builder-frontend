@@ -172,9 +172,9 @@ export default function Queries() {
 
           {q.can_answer && (
             <div className="row row-wrap mt-3 query-reply">
-              <input className="input grow" placeholder="Your answer" value={draft(q.id).text} onChange={(e) => setDraft(q.id, { text: e.target.value })} />
+              <input className="input grow" placeholder="Your answer" maxLength={1000} value={draft(q.id).text} onChange={(e) => setDraft(q.id, { text: e.target.value })} />
               {can("data.enter") && q.about === "value" && (
-                <input className="input input-mono query-value" placeholder="Corrected value (optional)" value={draft(q.id).value} onChange={(e) => setDraft(q.id, { value: e.target.value })} />
+                <input className="input input-mono query-value" placeholder="Corrected value (optional)" maxLength={500} value={draft(q.id).value} onChange={(e) => setDraft(q.id, { value: e.target.value })} />
               )}
               <button type="button" className="btn btn-primary btn-sm" onClick={() => answer(q)} disabled={busy === q.id || !draft(q.id).text.trim()}>
                 {busy === q.id ? "Sending…" : q.status === "answered" ? "Answer again" : "Answer"}
@@ -184,7 +184,7 @@ export default function Queries() {
           {q.can_close && (
             <div className="row row-wrap mt-3">
               {q.needs_close_reason && (
-                <input className="input input-sm grow" placeholder="The value has not changed. Why close this?" aria-label="Reason for closing"
+                <input className="input input-sm grow" placeholder="The value has not changed. Why close this?" aria-label="Reason for closing" maxLength={500}
                        value={closing[q.id] ?? ""} onChange={(e) => setClosing((m) => ({ ...m, [q.id]: e.target.value }))} />
               )}
               <button type="button" className="btn btn-teal btn-sm" onClick={() => close(q)}
@@ -199,7 +199,7 @@ export default function Queries() {
           )}
           {q.can_cancel && (
             <div className="row row-wrap mt-2">
-              <input className="input input-sm grow" placeholder="Raised by mistake? Say why, then cancel." aria-label="Reason for cancelling"
+              <input className="input input-sm grow" placeholder="Raised by mistake? Say why, then cancel." aria-label="Reason for cancelling" maxLength={500}
                      value={cancelling[q.id] ?? ""} onChange={(e) => setCancelling((m) => ({ ...m, [q.id]: e.target.value }))} />
               <button type="button" className="btn btn-secondary btn-sm" onClick={() => cancel(q)} disabled={busy === q.id || !cancelling[q.id]?.trim()}>Cancel query</button>
             </div>

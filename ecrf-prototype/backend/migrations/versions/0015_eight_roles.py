@@ -1,7 +1,7 @@
 """Eight roles, the access record, monitor sites, and the approval chain switches.
 
 Revision ID: 0015
-Revises: 0014
+Revises: 0014b
 Create Date: 2026-11-05
 
 The old sponsor role becomes data_manager and site_staff becomes
@@ -11,7 +11,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision = "0015"
-down_revision = "0014"
+down_revision = "0014b"
 branch_labels = None
 depends_on = None
 

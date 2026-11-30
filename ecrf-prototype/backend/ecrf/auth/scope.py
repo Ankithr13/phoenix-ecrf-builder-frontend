@@ -10,7 +10,7 @@ A row outside the scope is reported as 404."""
 
 from fastapi import HTTPException
 from sqlalchemy import Select, exists, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, object_session
 
 from ecrf.auth.permissions import CurrentUser
 from ecrf.storage.models import ECRFVersion, Observation, Protocol, ProtocolSite, Subject
@@ -61,8 +61,20 @@ def visible_observations(cu: CurrentUser, protocol_id: int) -> Select:
 
 
 def check_study_open(p: Protocol) -> None:
-    """After the study lock, every write to its data is refused."""
-    if p.study_locked_at is not None:
+    """After the study lock, every write to its data is refused.
+
+    The check takes the protocol's row lock (PostgreSQL; SQLite has one
+    writer at a time) and reads the lock state afresh, and the study lock
+    takes the same row lock. So a write that passes here holds the row until
+    it commits, and a study lock that starts meanwhile waits for it, then
+    sees its data; a write that starts after the lock sees it and stops.
+    Without the lock, a write could pass this check, then commit after the
+    study was locked."""
+    s = object_session(p)
+    locked_at = p.study_locked_at
+    if s is not None:
+        locked_at = s.execute(select(Protocol.study_locked_at).where(Protocol.id == p.id).with_for_update()).scalar_one()
+    if locked_at is not None:
         raise HTTPException(409, "This study is locked; its data can no longer change")
 
 

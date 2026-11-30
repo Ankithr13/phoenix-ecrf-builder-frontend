@@ -2,7 +2,10 @@ import type { FieldDef } from "./api/types";
 
 /* Mirrors backend/ecrf/derive.py. The server is the guarantee: it refuses
    a derived value that disagrees with its inputs. This copy fills the
-   derived field in as the inputs are typed and shows the working. */
+   derived field in as the inputs are typed and shows the working.
+   Both copies run the cases in ecrf-prototype/shared/derive-cases.json
+   (pytest, and `npm test` here), so a change to one that the other does
+   not follow fails a test. */
 
 type Table = Record<string, { codes: string[]; pattern: RegExp }>;
 
@@ -43,9 +46,17 @@ const FACTORS: Record<string, Record<string, number>> = {
     cannot convert to (the field is then left for the person to fill). */
 export function inFieldUnit(key: string, value: number, unit: string | null): number | null {
   const table = FACTORS[key];
-  if (!unit || !table) return value;
-  const f = table[unit.toLowerCase().replace(/ /g, "")];
+  const f = !unit || !table ? 1 : table[unit.toLowerCase().replace(/ /g, "")];
   return f === undefined ? null : Math.round(value * f * 1e6) / 1e6;
+}
+
+/** A derived value as it is stored in this field: in the field's unit, and
+    a whole number for an integer field. Same rule as field_value() on the
+    server, which refuses anything else. */
+export function fieldValue(key: string, value: number, field: Pick<FieldDef, "unit" | "type">): number | null {
+  const v = inFieldUnit(key, value, field.unit);
+  if (v === null) return null;
+  return field.type === "integer" ? Math.round(v) : v;
 }
 
 export interface Derived { key: string; value: number; unit: string; from: string }
@@ -65,6 +76,8 @@ const cm = (v: number, u?: string | null) => {
   return v;
 };
 const ms = (v: number, u?: string | null) => (["s", "sec", "seconds", "second"].includes((u ?? "ms").toLowerCase()) ? v * 1000 : v);
+// Pressures go into the formulas in mmHg: 16/10 kPa is 120/75 mmHg.
+const mmhg = (v: number, u?: string | null) => ((u ?? "mmHg").toLowerCase().replace(/ /g, "") === "kpa" ? v / 0.133322 : v);
 const mgdl = (v: number, u?: string | null) => (["umol/l", "µmol/l", "micromol/l"].includes((u ?? "mg/dl").toLowerCase()) ? v / 88.42 : v);
 const r1 = (x: number) => Math.round(x * 10) / 10;
 const r2 = (x: number) => Math.round(x * 100) / 100;
@@ -72,6 +85,7 @@ const r2 = (x: number) => Math.round(x * 100) / 100;
 export function compute(
   values: Record<string, { value: number; unit: string | null }>,
   subject: { birth_year: number | null; sex: string | null } | null,
+  year: number = new Date().getFullYear(),
 ): Derived[] {
   const out: Derived[] = [];
   const g = (k: string) => values[k]?.value;
@@ -84,7 +98,7 @@ export function compute(
     }
   }
   if (g("sbp") !== undefined && g("dbp") !== undefined) {
-    const s = g("sbp"), d = g("dbp");
+    const s = mmhg(g("sbp"), u("sbp")), d = mmhg(g("dbp"), u("dbp"));
     out.push({ key: "map", value: r1(d + (s - d) / 3), unit: "mmHg", from: `systolic ${s}, diastolic ${d}` });
     out.push({ key: "pulse_pressure", value: r1(s - d), unit: "mmHg", from: `systolic ${s}, diastolic ${d}` });
   }
@@ -94,7 +108,7 @@ export function compute(
     if (rrS > 0) out.push({ key: "qtcf", value: Math.round(qt / Math.cbrt(rrS)), unit: "ms", from: `QT ${qt} ms, RR ${rrS.toFixed(3)} s` });
   }
   if (g("creat") !== undefined && subject?.birth_year && (subject.sex === "Female" || subject.sex === "Male")) {
-    const age = new Date().getFullYear() - subject.birth_year;
+    const age = year - subject.birth_year;
     const scr = mgdl(g("creat"), u("creat"));
     if (scr > 0 && age > 0 && age < 130) {
       const [kappa, alpha] = subject.sex === "Female" ? [0.7, -0.241] : [0.9, -0.302];

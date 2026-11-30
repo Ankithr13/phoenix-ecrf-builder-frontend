@@ -170,6 +170,7 @@ def test_pipeline_order_protocol_then_library_then_guess():
     a = _f("Systolic Blood Pressure", unit="mmHg")
     _enrich(a, DOC)
     assert a.suggested_from == "protocol" and a.status == "draft" and a.cdash == "SYSBP"
+    assert a.suggested == ["min", "max"], "library enrichment must not wipe what the protocol filled"
     # Protocol silent, library answers: label is "library", flag stays.
     b = _f("Potassium")
     _enrich(b, DOC)
@@ -180,3 +181,29 @@ def test_pipeline_order_protocol_then_library_then_guess():
     _enrich(c, DOC)
     assert c.unit == "mL/min/mmHg" and (c.min, c.max) == (0, 100) and c.suggested_from == "heuristic"
     assert c.status == "flagged"
+
+
+def test_library_adds_to_a_partial_protocol_fill_and_keeps_its_note():
+    from ecrf.pipeline import _enrich
+    doc = Document(text="Systolic blood pressure of at least 70 mmHg is required at every visit.")
+    f = _f("Systolic Blood Pressure", unit="mmHg")
+    _enrich(f, doc)
+    assert (f.min, f.max) == (70, 260), "protocol gave the minimum, the library the maximum"
+    assert f.suggested == ["min", "max"] and f.suggested_from == "library"
+    assert "Found in the protocol text" in f.issue_note and "CDASH library" in f.issue_note
+
+
+def test_library_range_is_converted_to_the_fields_unit_or_left_out():
+    # Fahrenheit field, library range in Celsius (30-45): converted, not copied.
+    t = _f("Temperature", unit="F")
+    cdash.enrich(t)
+    assert (t.min, t.max) == (86.0, 113.0) and t.unit == "F"
+    assert 98.6 >= t.min and 98.6 <= t.max
+    # Spellings of the same unit are the same unit.
+    w = _f("Weight", unit="kilograms")
+    cdash.enrich(w)
+    assert (w.min, w.max) == (2, 300)
+    # A unit with no conversion gets no range rather than a wrong one.
+    k = _f("Temperature", unit="K")
+    cdash.enrich(k)
+    assert k.min is None and k.max is None and k.suggested == [] and k.cdash == "TEMP"

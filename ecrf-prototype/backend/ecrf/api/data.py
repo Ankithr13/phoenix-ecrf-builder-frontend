@@ -165,10 +165,9 @@ def _recompute(fields: dict[str, FieldDef], merged: dict[tuple[str, int], object
     for d in computed:
         for f in fields.values():
             if f.name not in given and derive.role_of(f, derive.DERIVED) == d.key:
-                value = derive.in_field_unit(d.key, d.value, f.unit)
+                value = derive.field_value(d.key, d.value, f)
                 if value is None:
                     continue
-                value = round(value) if f.type == "integer" else value
                 out.append(Reading(field_name=f.name, repeat_num=1, value=value))
     return out
 
@@ -333,7 +332,11 @@ def _approved_left_alone(s: Session, p, subj, visit: str, fields: dict[str, Fiel
             if not blank and (validate(f, r.value) is None if as_value else r.completion_status in _COMPLETIONS):
                 num, text = _split(f, r.value) if as_value else (None, None)
                 same = _after(num, text, r.completion_status, r.completion_reason) == shown(o)
-            if blank or same:
+            # A blank is "left alone" only while the value is frozen. Once the
+            # sponsor has reopened it with a query, clearing it is a real
+            # change: it goes through the save path, needs a reason, and is
+            # written to the value's history.
+            if same or (blank and not _reopened_by_sponsor(s, o)):
                 skipped.append(f"{r.field_name}#{r.repeat_num}")
                 continue
         keep.append(r)
@@ -398,6 +401,7 @@ def save_readings(s: Session, cu: CurrentUser, p, v, subj: Subject, visit: str,
 
     auto = {r.field_name for r in recomputed}
     reopened_submitted = False
+    inserted = False
     changes: list[ObservationHistory] = []
     for r in [*readings, *recomputed]:
         num, text, _ = after(r)
@@ -412,6 +416,7 @@ def save_readings(s: Session, cu: CurrentUser, p, v, subj: Subject, visit: str,
                                completion_reason=r.completion_reason if r.completion_status != "value" else None,
                                synthetic=True, status="draft", entered_by=cu.user.email)
             s.add(made)
+            inserted = True
             if r.completion_reason == VISIT_NOT_PERFORMED and any(r is c for c in cascaded):
                 # A person did not type this one, so say where it came from.
                 s.flush()
@@ -426,11 +431,14 @@ def save_readings(s: Session, cu: CurrentUser, p, v, subj: Subject, visit: str,
             o.status, o.approved_by, o.approved_at = "submitted", None, None
             reopened_submitted = True
     s.flush()
-    if changes:
+    # A signature covers the visit as it was. Adding a reading that was
+    # missing changes it as much as editing one, so either undoes it.
+    if changes or inserted:
         signed = s.scalars(select(Signoff).where(Signoff.subject_ref == subj.id, Signoff.visit == visit,
                                                  Signoff.invalidated_at.is_(None))).first()
         if signed:
-            signed.invalidated_at, signed.invalidated_by_history_id = utcnow(), changes[0].id
+            signed.invalidated_at = utcnow()
+            signed.invalidated_by_history_id = changes[0].id if changes else None
             notify.signoff_invalidated(s, p, subj.site_org_id, subj.code, visit)
     if reopened_submitted:
         _notify_raised(s, p, subj, visit, checks.sync_queries(s, p, draft, subj, visit))

@@ -9,8 +9,13 @@ inputs by more than a rounding tolerance.
 The frontend mirrors these formulas in src/derive.ts. The server is the
 guarantee; the mirror is for immediate feedback. Inputs are matched by
 CDASH code first, then by name, so a protocol's own wording still works.
-Units are converted where the form states them (lb, m, in); a missing
+Units are converted where the form states them (lb, m, in, kPa); a missing
 unit is taken as the CDASH default.
+
+Both copies round the same way, half up, with the same float steps, so the
+shared cases in ecrf-prototype/shared/derive-cases.json give one answer in
+Python and in TypeScript. Python's round() rounds halves to even, which is
+why it is not used here.
 """
 
 import math
@@ -71,9 +76,25 @@ def unit_factor(key: str, unit: str | None) -> float | None:
     return table.get(unit.lower().replace(" ", ""))
 
 
+def half_up(x: float, places: int = 0) -> float:
+    """Round half up, as JavaScript's Math.round does: 24.5 -> 25, -2.5 -> -2."""
+    scale = 10 ** places
+    return math.floor(x * scale + 0.5) / scale
+
+
 def in_field_unit(key: str, value: float, unit: str | None) -> float | None:
     factor = unit_factor(key, unit)
-    return None if factor is None else round(value * factor, 6)
+    return None if factor is None else half_up(value * factor, 6)
+
+
+def field_value(key: str, value: float, field: FieldDef) -> float | None:
+    """A derived value as it is stored in this field: in the field's unit,
+    and rounded to a whole number for an integer field. The autofill, the
+    server's recomputation and the check all use this, so they agree."""
+    v = in_field_unit(key, value, field.unit)
+    if v is None:
+        return None
+    return int(half_up(v)) if field.type == "integer" else v
 
 
 @dataclass
@@ -130,6 +151,11 @@ def _ms(v: float, unit: str | None) -> float:
     return v * 1000 if u in ("s", "sec", "seconds", "second") else v
 
 
+def _mmhg(v: float, unit: str | None) -> float:
+    u = (unit or "mmhg").lower().replace(" ", "")
+    return v / 0.133322 if u == "kpa" else v
+
+
 def _mgdl(v: float, unit: str | None) -> float:
     u = (unit or "mg/dl").lower()
     return v / 88.42 if u in ("umol/l", "µmol/l", "micromol/l") else v
@@ -144,17 +170,18 @@ def compute(values: dict[str, tuple[float, str | None]], birth_year: int | None 
     if "weight" in g and "height" in g:
         kg, cm = _kg(g["weight"], u["weight"]), _cm(g["height"], u["height"])
         if kg > 0 and cm > 0:
-            out.append(Derived("bmi", round(kg / (cm / 100) ** 2, 1), {"weight": kg, "height": cm}, "kg/m2"))
-            out.append(Derived("bsa", round(math.sqrt(cm * kg / 3600), 2), {"weight": kg, "height": cm}, "m2"))
+            out.append(Derived("bmi", half_up(kg / (cm / 100) ** 2, 1), {"weight": kg, "height": cm}, "kg/m2"))
+            out.append(Derived("bsa", half_up(math.sqrt(cm * kg / 3600), 2), {"weight": kg, "height": cm}, "m2"))
     if "sbp" in g and "dbp" in g:
-        s, d = g["sbp"], g["dbp"]
-        out.append(Derived("map", round(d + (s - d) / 3, 1), {"sbp": s, "dbp": d}, "mmHg"))
-        out.append(Derived("pulse_pressure", round(s - d, 1), {"sbp": s, "dbp": d}, "mmHg"))
+        # Both pressures in mmHg first: 16/10 kPa is 120/75 mmHg, not 16/10.
+        s, d = _mmhg(g["sbp"], u["sbp"]), _mmhg(g["dbp"], u["dbp"])
+        out.append(Derived("map", half_up(d + (s - d) / 3, 1), {"sbp": s, "dbp": d}, "mmHg"))
+        out.append(Derived("pulse_pressure", half_up(s - d, 1), {"sbp": s, "dbp": d}, "mmHg"))
     if "qt" in g and ("rr" in g or "hr" in g):
         qt = _ms(g["qt"], u["qt"])
         rr_s = _ms(g["rr"], u["rr"]) / 1000 if "rr" in g else 60 / g["hr"] if g["hr"] > 0 else None
         if rr_s and rr_s > 0:
-            out.append(Derived("qtcf", round(qt / rr_s ** (1 / 3), 0), {"qt": qt, "rr_seconds": round(rr_s, 3)}, "ms"))
+            out.append(Derived("qtcf", half_up(qt / math.cbrt(rr_s)), {"qt": qt, "rr_seconds": half_up(rr_s, 3)}, "ms"))
     if "creat" in g and birth_year and sex in ("Female", "Male") and year:
         age = year - birth_year
         scr = _mgdl(g["creat"], u["creat"])
@@ -162,7 +189,7 @@ def compute(values: dict[str, tuple[float, str | None]], birth_year: int | None 
             kappa, alpha = (0.7, -0.241) if sex == "Female" else (0.9, -0.302)
             r = scr / kappa
             egfr = 142 * min(r, 1) ** alpha * max(r, 1) ** -1.2 * 0.9938 ** age * (1.012 if sex == "Female" else 1)
-            out.append(Derived("egfr", round(egfr, 0), {"creatinine": scr, "age": age, "sex": sex}, "mL/min/1.73m2"))
+            out.append(Derived("egfr", half_up(egfr), {"creatinine": scr, "age": age, "sex": sex}, "mL/min/1.73m2"))
     if "birth_year" in g and "consent_date" in g:
         out.append(Derived("age_at_consent", g["consent_date"] - g["birth_year"],
                            {"birth_year": g["birth_year"], "consent_year": g["consent_date"]}, "years"))
@@ -195,10 +222,12 @@ def check(fields: dict[str, FieldDef], readings: list, birth_year: int | None = 
         if d.key in entered:
             name, v = entered[d.key]
             factor = unit_factor(d.key, fields[name].unit)
-            if factor is None:
+            expected = field_value(d.key, d.value, fields[name])
+            if factor is None or expected is None:
                 continue
-            expected = d.value * factor
-            if abs(v - expected) > TOLERANCE[d.key] * factor:
+            # The tolerance is for rounding the inputs; an integer field adds
+            # its own rounding, which field_value has already applied.
+            if abs(v - expected) > TOLERANCE[d.key] * factor + 1e-9:
                 shown = ", ".join(f"{k} {val:g}" if isinstance(val, float) else f"{k} {val}" for k, val in d.inputs.items())
                 errors[f"{name}#1"] = f"{LABEL[d.key]} from {shown} is {expected:g}, not {v:g}"
     return errors

@@ -154,6 +154,10 @@ def study_lock(protocol_id: int, cu: CurrentUser = Depends(require("study.lock")
                s: Session = Depends(db.get_session)):
     """After this, every write to this study's data returns 409."""
     p = scope.protocol_or_404(s, cu, protocol_id)
+    # The same row lock every data write takes in scope.check_study_open: a
+    # write in progress finishes first, and its data is counted below.
+    db.lock_protocol_row(s, protocol_id)
+    s.refresh(p)
     if p.study_locked_at is not None:
         return {"locked": True, "locked_by": p.study_locked_by}
     blockers = lock_blockers(s, p)
