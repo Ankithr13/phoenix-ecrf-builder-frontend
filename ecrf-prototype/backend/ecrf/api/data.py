@@ -298,7 +298,11 @@ def _approved_left_alone(s: Session, p, subj, visit: str, fields: dict[str, Fiel
             if not blank and (validate(f, r.value) is None if as_value else r.completion_status in _COMPLETIONS):
                 num, text = _split(f, r.value) if as_value else (None, None)
                 same = _after(num, text, r.completion_status, r.completion_reason) == shown(o)
-            if blank or same:
+            # A blank is "left alone" only while the value is frozen. Once the
+            # sponsor has reopened it with a query, clearing it is a real
+            # change: it goes through the save path, needs a reason, and is
+            # written to the value's history.
+            if same or (blank and not _reopened_by_sponsor(s, o)):
                 skipped.append(f"{r.field_name}#{r.repeat_num}")
                 continue
         keep.append(r)
