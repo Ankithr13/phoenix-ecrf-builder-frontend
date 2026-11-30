@@ -362,6 +362,7 @@ def save_readings(s: Session, cu: CurrentUser, p, v, subj: Subject, visit: str,
 
     auto = {r.field_name for r in recomputed}
     reopened_submitted = False
+    inserted = False
     changes: list[ObservationHistory] = []
     for r in [*readings, *recomputed]:
         num, text, _ = after(r)
@@ -375,6 +376,7 @@ def save_readings(s: Session, cu: CurrentUser, p, v, subj: Subject, visit: str,
                               completion_status=r.completion_status,
                               completion_reason=r.completion_reason if r.completion_status != "value" else None,
                               synthetic=True, status="draft", entered_by=cu.user.email))
+            inserted = True
             continue
         why = "recalculated after a change to its inputs" if r.field_name in auto else reason
         changed = record_change(s, o, num, text, cu.user.email, why, r.completion_status, r.completion_reason)
@@ -384,11 +386,14 @@ def save_readings(s: Session, cu: CurrentUser, p, v, subj: Subject, visit: str,
             o.status, o.approved_by, o.approved_at = "submitted", None, None
             reopened_submitted = True
     s.flush()
-    if changes:
+    # A signature covers the visit as it was. Adding a reading that was
+    # missing changes it as much as editing one, so either undoes it.
+    if changes or inserted:
         signed = s.scalars(select(Signoff).where(Signoff.subject_ref == subj.id, Signoff.visit == visit,
                                                  Signoff.invalidated_at.is_(None))).first()
         if signed:
-            signed.invalidated_at, signed.invalidated_by_history_id = utcnow(), changes[0].id
+            signed.invalidated_at = utcnow()
+            signed.invalidated_by_history_id = changes[0].id if changes else None
             notify.signoff_invalidated(s, p, subj.site_org_id, subj.code, visit)
     if reopened_submitted:
         _notify_raised(s, p, subj, visit, checks.sync_queries(s, p, draft, subj, visit))
