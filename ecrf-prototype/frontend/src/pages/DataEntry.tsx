@@ -37,10 +37,13 @@ function rangeNote(f: FieldDef, s: string): string | null {
   return null;
 }
 
-function rowValue(r: DataRow): string {
+/* The value on file as the input holds it. Only a yes/no field is stored as
+   Yes/No and edited as true/false; a choice field whose options happen to be
+   Yes and No keeps its text, or its dropdown would show blank. */
+function rowValue(r: DataRow, type: string | undefined): string {
   if (r.completion_status !== "value" || r.value === null) return "";
-  if (r.value === "Yes") return "true";
-  if (r.value === "No") return "false";
+  if (type === "boolean" && r.value === "Yes") return "true";
+  if (type === "boolean" && r.value === "No") return "false";
   return r.value;
 }
 
@@ -70,10 +73,27 @@ export default function DataEntry() {
   const [confirming, setConfirming] = useState<CheckWarning[] | null>(null);
   const [show, setShow] = useState<"" | "queries" | "not_done">("");
   const [asking, setAsking] = useState<{ id: number; text: string } | null>(null);
+  const [askBusy, setAskBusy] = useState(false);
   const [drawer, setDrawer] = useState<{ title: string; lines: HistoryLine[] | null } | null>(null);
   // Saves go one at a time. Two at once would each miss the other's value, and
   // a derived value such as BMI needs both of its inputs on file.
   const saves = useRef<Promise<unknown>>(Promise.resolve());
+  // Field type by visit and name, for reading values back (see rowValue).
+  const types = useRef<Record<string, string>>({});
+  const typeOf = (v: string, field: string) => types.current[`${v}\u0000${field}`];
+  // Edits on screen that did not reach the server: a failed autosave, a format
+  // error, Not done without a reason. Submitting would send the old value, so
+  // Submit waits until each is saved or discarded. The ref is for async code.
+  const [unsaved, setUnsaved] = useState<Set<string>>(new Set());
+  const unsavedRef = useRef<Set<string>>(new Set());
+  const markUnsaved = (k: string, on: boolean) => {
+    if (unsavedRef.current.has(k) === on) return;
+    const n = new Set(unsavedRef.current);
+    if (on) n.add(k); else n.delete(k);
+    unsavedRef.current = n;
+    setUnsaved(n);
+  };
+  const clearUnsaved = () => { unsavedRef.current = new Set(); setUnsaved(new Set()); };
 
   useEffect(() => {
     api.subjects(id).then((all) => setPatient(all.find((r) => r.code === subject) ?? null)).catch(() => setPatient(null));
@@ -90,7 +110,7 @@ export default function DataEntry() {
     setValues((prev) => {
       const next: Values = {};
       for (const k of keep) if (prev[k] !== undefined) next[k] = prev[k];
-      for (const r of all) if (r.visit === forVisit && !keep.has(slot(r.field, r.repeat))) next[slot(r.field, r.repeat)] = rowValue(r);
+      for (const r of all) if (r.visit === forVisit && !keep.has(slot(r.field, r.repeat))) next[slot(r.field, r.repeat)] = rowValue(r, typeOf(forVisit, r.field));
       return next;
     });
     setCompletion((prev) => {
@@ -108,6 +128,7 @@ export default function DataEntry() {
 
   useEffect(() => {
     api.draft(id).then((r) => {
+      for (const form of r.draft?.forms ?? []) for (const f of form.fields) types.current[`${form.visit}\u0000${f.name}`] = f.type;
       setResp(r);
       const first = r.draft?.forms[0]?.visit ?? "";
       setVisit(first);
@@ -116,7 +137,7 @@ export default function DataEntry() {
   }, [id, loadRows, fill]);
 
   const changeVisit = (v: string) => {
-    setVisit(v); setErrors({}); setMessage(null); setDirty(new Set()); setReason(""); setConfirming(null);
+    setVisit(v); setErrors({}); setMessage(null); setDirty(new Set()); setReason(""); setConfirming(null); clearUnsaved();
     fill(rows, v, new Set());
   };
 
@@ -187,19 +208,21 @@ export default function DataEntry() {
     const k = slot(f.name, rep);
     const row = rowAt[k];
     const unchanged = row
-      ? rowValue(row) === raw && row.completion_status === (c?.status ?? "value") && (row.completion_reason ?? "") === (c?.status && c.status !== "value" ? c.reason : "")
+      ? rowValue(row, f.type) === raw && row.completion_status === (c?.status ?? "value") && (row.completion_reason ?? "") === (c?.status && c.status !== "value" ? c.reason : "")
       : raw === "" && (c?.status ?? "value") === "value";
-    if (unchanged) { setDirty((d) => { const n = new Set(d); n.delete(k); return n; }); return; }
-    if (c && c.status !== "value" && !c.reason.trim()) return;
-    if (formatError(f, raw)) { setErrors((e) => ({ ...e, [k]: formatError(f, raw) as string })); return; }
+    if (unchanged) { setDirty((d) => { const n = new Set(d); n.delete(k); return n; }); markUnsaved(k, false); return; }
+    if (c && c.status !== "value" && !c.reason.trim()) { markUnsaved(k, true); return; }
+    if (formatError(f, raw)) { setErrors((e) => ({ ...e, [k]: formatError(f, raw) as string })); markUnsaved(k, true); return; }
     if (row && row.status !== "draft") { setDirty((d) => new Set(d).add(k)); return; }
     const job = saves.current.then(async () => {
       try {
         await api.enter(id, subject, visit, [reading(f, rep, raw, c)]);
+        markUnsaved(k, false);
         setErrors((e) => { const n = { ...e }; delete n[k]; return n; });
         setMessage(null);
         await loadRows();
       } catch (e) {
+        markUnsaved(k, true);
         const errs = serverErrors(e);
         if (errs) setErrors((prev) => ({ ...prev, ...errs }));
         else setMessage({ kind: "error", text: (e as Error).message });
@@ -231,10 +254,22 @@ export default function DataEntry() {
     } finally { setSaving(false); }
   };
 
+  // Put the unsaved edits back to what is on file. Reasoned changes waiting in
+  // `dirty` are kept.
+  const discardUnsaved = () => {
+    const gone = unsavedRef.current;
+    fill(rows, visit, new Set([...dirty].filter((k) => !gone.has(k))));
+    setErrors((e) => Object.fromEntries(Object.entries(e).filter(([k]) => !gone.has(k))));
+    clearUnsaved(); setMessage(null);
+  };
+
+  const unsavedMessage = () => setMessage({ kind: "error", text: "Some edits did not save. Fix them or discard them before submitting." });
+
   const askSubmit = async () => {
     setMessage(null);
     try {
       await saves.current;
+      if (unsavedRef.current.size > 0) { unsavedMessage(); return; }
       const check = await api.validate(id, subject, visit, []);
       setConfirming(check.warnings ?? []);
     } catch (e) { setMessage({ kind: "error", text: (e as Error).message }); }
@@ -244,6 +279,7 @@ export default function DataEntry() {
     setSaving(true);
     try {
       await saves.current;
+      if (unsavedRef.current.size > 0) { setConfirming(null); unsavedMessage(); return; }
       const r = await api.submit(id, subject, visit);
       setConfirming(null);
       setMessage({ kind: "ok", text: `${r.submitted} value${r.submitted === 1 ? "" : "s"} submitted for ${visit}.${r.queries.length ? ` ${r.queries.length} quer${r.queries.length === 1 ? "y" : "ies"} raised.` : ""}` });
@@ -258,12 +294,14 @@ export default function DataEntry() {
 
   const ask = async () => {
     if (!asking || !asking.text.trim()) return;
+    setAskBusy(true);   // one click, one query (restored: lost when part 3 was stacked on part 2)
     try {
       await api.raiseQuery(asking.id, asking.text.trim());
       setAsking(null);
       await loadRows();
       setMessage({ kind: "ok", text: "Query sent to the sponsor. Track it under Queries." });
     } catch (e) { setMessage({ kind: "error", text: (e as Error).message }); }
+    finally { setAskBusy(false); }
   };
 
   const showHistory = async (r: DataRow) => {
@@ -457,9 +495,16 @@ export default function DataEntry() {
           </div>
         )}
 
+        {unsaved.size > 0 && (
+          <div className="row row-wrap mt-4">
+            <span className="error small">{unsaved.size} edit{unsaved.size === 1 ? "" : "s"} did not save. Fix {unsaved.size === 1 ? "it" : "them"}, or go back to what is on file.</span>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={discardUnsaved}>Discard unsaved edits</button>
+          </div>
+        )}
+
         <div className="row mt-5">
           {can("data.submit") && hasDraft && !confirming && (
-            <button type="button" className="btn btn-primary" onClick={askSubmit} disabled={saving || dirty.size > 0}>Submit visit</button>
+            <button type="button" className="btn btn-primary" onClick={askSubmit} disabled={saving || dirty.size > 0 || unsaved.size > 0}>Submit visit</button>
           )}
           <span className="small muted">{hasDraft ? "Drafts save as you go. The sponsor sees nothing until you submit." : ""}</span>
           {message && <span className={message.kind === "ok" ? "ok" : "error"}>{message.text}</span>}
