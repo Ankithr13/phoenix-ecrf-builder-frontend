@@ -291,11 +291,11 @@ def answer_query(query_id: int, body: AnswerRequest,
     # A conditional write, not read-then-write: if the query was closed after
     # it was read above, this matches no row and the whole answer, including
     # any corrected value, is rolled back instead of reopening a closed query.
-    done = s.execute(update(Query).where(Query.id == q.id, Query.status != "closed").values(
+    done = s.execute(update(Query).where(Query.id == q.id, Query.status.in_(LIVE_QUERY)).values(
         status="answered", answer_text=body.text.strip(), answered_by=cu.user.email, answered_at=now))
     if done.rowcount != 1:
         s.rollback()
-        raise HTTPException(409, "this query was closed while you were answering")
+        raise HTTPException(409, "this query was closed or cancelled while you were answering")
     s.add(QueryAnswer(query_id=q.id, text=body.text.strip(), answered_by=cu.user.email, answered_at=now,
                       new_value=str(body.new_value) if has_value else None))
     subj = s.get(Subject, q.subject_ref) if q.subject_ref else None
@@ -305,8 +305,11 @@ def answer_query(query_id: int, body: AnswerRequest,
     return _row(s, q, cu)
 
 
+REASON_MAX = Query.__table__.c.close_reason.type.length      # 500, as cancel_reason
+
+
 class CloseRequest(BaseModel):
-    reason: str | None = None
+    reason: Annotated[str, Field(max_length=REASON_MAX)] | None = None
 
 
 @router.post("/api/queries/{query_id}/close")
@@ -331,7 +334,7 @@ def close_query(query_id: int, body: CloseRequest | None = None,
 
 
 class CancelRequest(BaseModel):
-    reason: str
+    reason: Annotated[str, Field(max_length=REASON_MAX)]
 
 
 @router.post("/api/queries/{query_id}/cancel")

@@ -184,7 +184,7 @@ export default function Queries() {
           {q.can_close && (
             <div className="row row-wrap mt-3">
               {q.needs_close_reason && (
-                <input className="input input-sm grow" placeholder="The value has not changed. Why close this?" aria-label="Reason for closing"
+                <input className="input input-sm grow" placeholder="The value has not changed. Why close this?" aria-label="Reason for closing" maxLength={500}
                        value={closing[q.id] ?? ""} onChange={(e) => setClosing((m) => ({ ...m, [q.id]: e.target.value }))} />
               )}
               <button type="button" className="btn btn-teal btn-sm" onClick={() => close(q)}
@@ -199,7 +199,7 @@ export default function Queries() {
           )}
           {q.can_cancel && (
             <div className="row row-wrap mt-2">
-              <input className="input input-sm grow" placeholder="Raised by mistake? Say why, then cancel." aria-label="Reason for cancelling"
+              <input className="input input-sm grow" placeholder="Raised by mistake? Say why, then cancel." aria-label="Reason for cancelling" maxLength={500}
                      value={cancelling[q.id] ?? ""} onChange={(e) => setCancelling((m) => ({ ...m, [q.id]: e.target.value }))} />
               <button type="button" className="btn btn-secondary btn-sm" onClick={() => cancel(q)} disabled={busy === q.id || !cancelling[q.id]?.trim()}>Cancel query</button>
             </div>

@@ -331,3 +331,69 @@ def test_notification_badge_counts_unread_only(client, demo_accounts):
     assert dm.post(f"/api/notifications/{first}/read").status_code == 404
     bgh.post("/api/notifications/read-all")
     assert bgh.get("/api/notifications/unread-count").json()["unread"] == 0
+
+
+# ----------------------------------------------------- review round 2 fixes
+
+def _reading(pid, value, repeat, reason=None, field=SBP):
+    return {"protocol_id": pid, "subject_id": "BGH-001", "visit": "Week 4", "reason": reason,
+            "readings": [{"field_name": field, "repeat_num": repeat, "value": value}]}
+
+
+def test_adding_a_missing_reading_after_signoff_invalidates_it(client, demo_accounts):
+    # Review: only edits undid a signature; a new reading added to a signed
+    # visit left it valid.
+    pid, dm, bgh, _row = _approved_and_clear()
+    pi = site_client(PI)
+    assert _sign(pi, pid).status_code == 200
+    assert bgh.post("/api/data/enter", json=_reading(pid, 128, 2)).status_code == 200
+    rows = pi.get(f"/api/protocols/{pid}/signoffs").json()["rows"]
+    assert rows[0]["invalidated_at"]
+    assert dm.get(f"/api/studies/{pid}/subjects").json()[0]["needs_resign"] == ["Week 4"]
+
+
+def test_a_closed_query_on_one_reading_does_not_settle_another(client, demo_accounts):
+    # Review: once repeat 1's range query was closed, an out-of-range repeat 2
+    # was treated as settled and raised nothing.
+    pid, dm, bgh, _ = _entered(value=400)
+    q = next(x for x in dm.get("/api/queries").json() if x["check_code"] == "EC-006")
+    assert q["repeat"] == 1
+    assert dm.post(f"/api/queries/{q['id']}/close", json={"reason": "confirmed with the site"}).status_code == 200
+    assert bgh.post("/api/data/enter", json=_reading(pid, 410, 2)).status_code == 200
+    raised = [x for x in submit(bgh, pid, "BGH-001")["queries"] if x["code"] == "EC-006"]
+    assert len(raised) == 1, "repeat 2 gets its own query"
+    live = [x for x in dm.get("/api/queries").json() if x["check_code"] == "EC-006" and x["status"] == "open"]
+    assert [x["repeat"] for x in live] == [2]
+    # Repeat 1 stays settled: closing repeat 2's query leaves nothing open.
+    dm.post(f"/api/queries/{live[0]['id']}/close", json={"reason": "confirmed with the site"})
+    assert [x for x in submit(bgh, pid, "BGH-001")["queries"] if x["code"] == "EC-006"] == []
+
+
+def test_the_independent_check_handles_a_monitor_with_no_sites(client, demo_accounts):
+    # Review: an empty site list became "IN ()", which PostgreSQL refuses.
+    from verification import expected_results as er
+
+    from ecrf.config import config
+    with er._connect(config.database_url) as con:
+        assert er._approved(con, 1, []) == []
+        assert er._subject_count(con, 1, []) == 0
+
+
+def test_a_data_write_holds_the_protocol_row_until_it_commits(client, demo_accounts):
+    """Review: a write could pass the study-open check, then commit after the
+    study was locked. The check now takes the row lock the study lock takes."""
+    from sqlalchemy import text
+    from sqlalchemy.exc import OperationalError
+
+    from ecrf.auth import scope
+    from ecrf.storage.models import Protocol
+    if db.engine().dialect.name != "postgresql":
+        pytest.skip("row locks need PostgreSQL; SQLite has one writer at a time")
+    pid = sponsor_draft()
+    with db.session() as writer, db.session() as locker:
+        scope.check_study_open(writer.get(Protocol, pid))          # the write's check, not yet committed
+        locker.execute(text("SET LOCAL lock_timeout = '300ms'"))
+        with pytest.raises(OperationalError, match="lock"):
+            db.lock_protocol_row(locker, pid)                       # the study lock has to wait
+        locker.rollback()
+        writer.rollback()
