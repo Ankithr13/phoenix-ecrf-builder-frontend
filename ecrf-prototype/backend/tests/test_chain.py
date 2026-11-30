@@ -371,9 +371,8 @@ def test_a_closed_query_on_one_reading_does_not_settle_another(client, demo_acco
 
 def test_the_independent_check_handles_a_monitor_with_no_sites(client, demo_accounts):
     # Review: an empty site list became "IN ()", which PostgreSQL refuses.
-    from verification import expected_results as er
-
     from ecrf.config import config
+    from verification import expected_results as er
     with er._connect(config.database_url) as con:
         assert er._approved(con, 1, []) == []
         assert er._subject_count(con, 1, []) == 0
