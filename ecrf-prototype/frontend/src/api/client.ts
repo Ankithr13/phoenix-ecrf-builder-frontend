@@ -64,7 +64,9 @@ async function req<T>(path: string, init: RequestInit = {}, opts: { allow401?: b
 /* A file from the server, saved through the browser. The session cookie goes
    with the fetch, which a plain link in a new tab cannot promise for errors. */
 async function download(path: string, filename: string): Promise<void> {
-  const r = await fetch(path, { credentials: "include" });
+  // BASE, like every other call: with the API on its own host, a bare path
+  // would ask the frontend server, which answers with its HTML page.
+  const r = await fetch(BASE + path, { credentials: "include" });
   if (!r.ok) {
     let detail: unknown = r.statusText;
     try { detail = (await r.json()).detail; } catch { /* ignore */ }

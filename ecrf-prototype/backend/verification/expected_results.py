@@ -61,6 +61,10 @@ def _json(value):
 
 
 def _approved(con, protocol_id, site_ids):
+    # No sites (a monitor not yet assigned any): no rows, without sending
+    # "IN ()", which PostgreSQL refuses.
+    if site_ids is not None and not site_ids:
+        return []
     sql = ("SELECT o.subject_id, o.visit, o.field_name, o.repeat_num, o.value_num, o.value_text "
            "FROM observation o ")
     args = {"pid": protocol_id}
@@ -72,6 +76,8 @@ def _approved(con, protocol_id, site_ids):
 
 
 def _subject_count(con, protocol_id, site_ids) -> int:
+    if site_ids is not None and not site_ids:
+        return 0
     sql = "SELECT COUNT(*) FROM subject WHERE protocol_id = :pid"
     args = {"pid": protocol_id}
     if site_ids is not None:
