@@ -176,7 +176,7 @@ export default function DataReview() {
             <p className="small mb-3"><span className="mono">{r.subject}</span> · {r.visit} · <span className="strong">{r.field}</span> = <span className="mono">{r.value ?? "—"}</span></p>
           ) : null; })()}
           <div className="row row-wrap">
-            <input className="input grow" placeholder="What should the site check or explain?" value={asking.text} onChange={(e) => setAsking({ ...asking, text: e.target.value })} autoFocus />
+            <input className="input grow" placeholder="What should the site check or explain?" maxLength={1000} value={asking.text} onChange={(e) => setAsking({ ...asking, text: e.target.value })} autoFocus />
             <button type="button" className="btn btn-primary btn-sm" onClick={raise_} disabled={busy || !asking.text.trim()}>Send to site</button>
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => setAsking(null)}>Cancel</button>
           </div>

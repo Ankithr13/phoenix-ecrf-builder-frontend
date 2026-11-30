@@ -147,3 +147,68 @@ def test_queries_about_a_study_a_patient_or_a_visit(client, demo_accounts):
     assert q5["about"] == "value" and q5["observation_status"] == "queried" and q5["field"] == row["field"]
     # Sites cannot ask about another site's patient.
     assert mrc.post("/api/queries", json={"protocol_id": pid, "subject_code": "BGH-001", "text": "?"}).status_code == 404
+
+
+# ------------------------------------------------- review round 2 fixes
+
+def test_question_and_answer_lengths_match_the_columns(client, demo_accounts):
+    """Run with DATABASE_URL set to PostgreSQL too: it refuses an overlong
+    string where SQLite stores it, so this boundary only shows up there."""
+    pid, approver, bgh, row = _setup()
+    r = approver.post(f"/api/data/{row['id']}/queries", json={"text": "x" * 1001})
+    assert r.status_code == 422
+    q = approver.post(f"/api/data/{row['id']}/queries", json={"text": "q" * 1000})
+    assert q.status_code == 200, q.text
+    qid = q.json()["id"]
+    assert bgh.post(f"/api/queries/{qid}/answer", json={"text": "a" * 1001}).status_code == 422
+    assert bgh.post(f"/api/queries/{qid}/answer", json={"text": "fine", "new_value": "9" * 501}).status_code == 422
+    r = bgh.post(f"/api/queries/{qid}/answer", json={"text": "a" * 1000})
+    assert r.status_code == 200 and len(r.json()["answers"][0]["text"]) == 1000
+    assert approver.post("/api/queries", json={"protocol_id": pid, "text": "x", "subject_code": "BGH-001",
+                                               "visit": "v" * 201}).status_code == 422
+
+
+def test_the_database_allows_one_live_query_per_value_from_people(client, demo_accounts):
+    import pytest
+    from sqlalchemy.exc import IntegrityError
+
+    from ecrf.storage.models import Query
+    pid, approver, _bgh, row = _setup()
+    q = approver.post(f"/api/data/{row['id']}/queries", json={"text": "first"}).json()
+    with db.session() as s:
+        site = s.get(Query, q["id"]).site_org_id
+    base = {"protocol_id": pid, "site_org_id": site, "observation_id": row["id"], "text": "x", "status": "open"}
+    with db.session() as s:
+        s.add(Query(**base, raised_by="someone@phoenix.demo"))
+        with pytest.raises(IntegrityError, match=r"uq_query_one_live_per_value|UNIQUE constraint failed: query\.observation_id"):
+            s.commit()
+        s.rollback()
+    # Once the person's query is closed, a new one may be opened.
+    approver.post(f"/api/queries/{q['id']}/close")
+    assert approver.post(f"/api/data/{row['id']}/queries", json={"text": "second"}).status_code == 200
+    # An edit check's own query on the same value is allowed alongside it.
+    with db.session() as s:
+        s.add(Query(**base, raised_by="system"))
+        s.commit()
+
+
+def test_an_answer_does_not_reopen_a_query_closed_meanwhile(client, demo_accounts, monkeypatch):
+    from ecrf.api import queries
+    from ecrf.storage.models import Observation, Query
+    _pid, approver, bgh, row = _setup()
+    q = approver.post(f"/api/data/{row['id']}/queries", json={"text": "check"}).json()
+    real = queries._visible_query
+
+    def read_then_closed_elsewhere(s, cu, query_id):
+        found = real(s, cu, query_id)          # read as open
+        with db.session() as other:            # the sponsor closes it in another request
+            other.get(Query, query_id).status = "closed"
+            other.commit()
+        return found
+
+    monkeypatch.setattr(queries, "_visible_query", read_then_closed_elsewhere)
+    r = bgh.post(f"/api/queries/{q['id']}/answer", json={"text": "it was 138", "new_value": 138})
+    assert r.status_code == 409
+    with db.session() as s:
+        assert s.get(Query, q["id"]).status == "closed"
+        assert s.get(Observation, row["id"]).value_num == 130, "the corrected value is rolled back with the answer"

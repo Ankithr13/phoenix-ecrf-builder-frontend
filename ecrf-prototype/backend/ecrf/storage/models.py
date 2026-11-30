@@ -6,11 +6,13 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
     UniqueConstraint,
     false,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -224,6 +226,10 @@ class ObservationHistory(Base):
     reason: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
 
+LIVE_PERSON_QUERY_ON_VALUE = ("observation_id IS NOT NULL AND status IN ('open', 'answered') "
+                              "AND raised_by <> 'system'")
+
+
 class Query(Base):
     """A question raised by either side about a study, a patient, a visit
     or one entered value. It always belongs to one protocol and one site
@@ -236,6 +242,14 @@ class Query(Base):
     organisation type that asked, which decides who answers and who closes."""
 
     __tablename__ = "query"
+    # One live query per entered value from a person, enforced by the
+    # database as well as by the route, so two requests racing cannot both
+    # open one. Queries an edit check raises are not covered: each check has
+    # its own, and two checks may both point at one value.
+    __table_args__ = (
+        Index("uq_query_one_live_per_value", "observation_id", unique=True,
+              sqlite_where=text(LIVE_PERSON_QUERY_ON_VALUE), postgresql_where=text(LIVE_PERSON_QUERY_ON_VALUE)),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     protocol_id: Mapped[int] = mapped_column(ForeignKey("protocol.id"))

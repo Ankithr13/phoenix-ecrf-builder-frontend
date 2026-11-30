@@ -373,7 +373,7 @@ export default function DataEntry() {
         {asking && (
           <div className="row row-wrap mt-3 query-reply">
             <input className="input grow" autoFocus placeholder="Your question about this value, e.g. which unit do you want?"
-                   value={asking.text} onChange={(e) => setAsking({ ...asking, text: e.target.value })} />
+                   maxLength={1000} value={asking.text} onChange={(e) => setAsking({ ...asking, text: e.target.value })} />
             <button type="button" className="btn btn-primary btn-sm" onClick={ask} disabled={askBusy || !asking.text.trim()}>{askBusy ? "Sending…" : "Send query"}</button>
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => setAsking(null)}>Cancel</button>
           </div>

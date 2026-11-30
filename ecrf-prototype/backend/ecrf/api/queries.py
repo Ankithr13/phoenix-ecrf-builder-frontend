@@ -12,9 +12,12 @@ about one entered value that value cannot be approved while the query is
 live; closing returns a queried value to 'submitted'. A site asking about a
 value the sponsor already approved leaves the approval alone."""
 
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
-from sqlalchemy import select
+from pydantic import BaseModel, Field
+from sqlalchemy import select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ecrf.api.data import EntryRequest, Reading, _locked_fields, save_readings, shown
@@ -35,9 +38,17 @@ from ecrf.storage.models import (
 
 router = APIRouter(tags=["queries"])
 
+# The request limits are the column sizes, so an overlong question or answer
+# is a 422 with a message, not a database error (PostgreSQL refuses what
+# SQLite would quietly store). The frontend sets the same maxLength.
+TEXT_MAX = Query.__table__.c.text.type.length                 # 1000, as answer_text and query_answer.text
+VALUE_MAX = QueryAnswer.__table__.c.new_value.type.length     # 500
+VISIT_MAX = Query.__table__.c.visit.type.length               # 200
+QueryText = Annotated[str, Field(max_length=TEXT_MAX)]
+
 
 class RaiseRequest(BaseModel):
-    text: str
+    text: QueryText
 
 
 class NewQueryRequest(BaseModel):
@@ -45,16 +56,16 @@ class NewQueryRequest(BaseModel):
     `protocol_id` and `text` are required; a sponsor asking without a
     patient must name the site."""
     protocol_id: int
-    text: str
+    text: QueryText
     site_org_id: int | None = None
     subject_code: str | None = None
-    visit: str | None = None
+    visit: Annotated[str, Field(max_length=VISIT_MAX)] | None = None
     observation_id: int | None = None
 
 
 class AnswerRequest(BaseModel):
-    text: str
-    new_value: str | float | int | bool | None = None
+    text: QueryText
+    new_value: Annotated[str, Field(max_length=VALUE_MAX)] | float | int | bool | None = None
 
 
 # ------------------------------------------------------------- helpers
@@ -180,7 +191,12 @@ def _create(s: Session, cu: CurrentUser, body: NewQueryRequest) -> Query:
     if o is not None and (cu.org.type == "sponsor" or o.status != "approved"):
         o.status = "queried"
     s.add(q)
-    s.commit()
+    try:
+        s.commit()
+    except IntegrityError:
+        # Another request opened one on this value since the check above.
+        s.rollback()
+        raise HTTPException(409, "a query is already open on this value") from None
     return q
 
 
@@ -234,10 +250,18 @@ def answer_query(query_id: int, body: AnswerRequest,
                       [Reading(field_name=o.field_name, repeat_num=o.repeat_num, value=body.new_value)],
                       reason=_history_reason(q))
     now = utcnow()
+    # A conditional write, not read-then-write: if the query was closed after
+    # it was read above, this matches no row and the whole answer, including
+    # any corrected value, is rolled back instead of reopening a closed query.
+    done = s.execute(update(Query).where(Query.id == q.id, Query.status != "closed").values(
+        status="answered", answer_text=body.text.strip(), answered_by=cu.user.email, answered_at=now))
+    if done.rowcount != 1:
+        s.rollback()
+        raise HTTPException(409, "this query was closed while you were answering")
     s.add(QueryAnswer(query_id=q.id, text=body.text.strip(), answered_by=cu.user.email, answered_at=now,
                       new_value=str(body.new_value) if has_value else None))
-    q.status, q.answer_text, q.answered_by, q.answered_at = "answered", body.text.strip(), cu.user.email, now
     s.commit()
+    s.refresh(q)
     return _row(s, q, cu)
 
 
