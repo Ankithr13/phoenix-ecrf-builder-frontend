@@ -184,7 +184,8 @@ def test_the_database_allows_one_live_query_per_value_from_people(client, demo_a
             s.commit()
         s.rollback()
     # Once the person's query is closed, a new one may be opened.
-    approver.post(f"/api/queries/{q['id']}/close")
+    # (A reason, because later parts ask for one when the value did not change.)
+    assert approver.post(f"/api/queries/{q['id']}/close", json={"reason": "checked with the site"}).status_code == 200
     assert approver.post(f"/api/data/{row['id']}/queries", json={"text": "second"}).status_code == 200
     # An edit check's own query on the same value is allowed alongside it.
     with db.session() as s:
