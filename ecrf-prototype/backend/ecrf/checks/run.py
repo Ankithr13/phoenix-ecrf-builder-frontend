@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ecrf.checks import builtin
-from ecrf.checks.engine import Answer, Context, Failure, evaluate
+from ecrf.checks.engine import Answer, Context, Failure, evaluate_all
 from ecrf.schema import DraftECRF
 from ecrf.storage.models import (
     LIVE_QUERY,
@@ -63,9 +63,11 @@ def _relevant(check: EditCheck, visit: str, ctx: Context) -> bool:
 
 
 def failures(s: Session, p: Protocol, draft: DraftECRF, subj: Subject, visit: str,
-             overlay: dict[tuple[str, int], tuple[object, str]] | None = None) -> list[tuple[EditCheck, Failure]]:
-    """What fails for this subject at this visit. `overlay` holds values as
-    they would stand if the form on screen were saved, for checking in advance."""
+             overlay: dict[tuple[str, int], tuple[object, str]] | None = None,
+             every: bool = False) -> list[tuple[EditCheck, Failure]]:
+    """What fails for this subject at this visit: each check's first failure,
+    or with `every` each failing reading. `overlay` holds values as they would
+    stand if the form on screen were saved, for checking in advance."""
     answers = _answers(_subject_rows(s, p, subj))
     for (name, repeat), pair in (overlay or {}).items():
         answers[(visit, name, repeat)] = pair
@@ -75,17 +77,18 @@ def failures(s: Session, p: Protocol, draft: DraftECRF, subj: Subject, visit: st
     out = []
     for check in checks:
         if _relevant(check, visit, ctx):
-            hit = evaluate(check, ctx)
-            if hit:
-                out.append((check, hit))
+            hits = evaluate_all(check, ctx)
+            out.extend((check, hit) for hit in (hits if every else hits[:1]))
     return out
 
 
 def _settled(s: Session, subj: Subject, check: EditCheck, target: Observation | None) -> bool:
-    """A person closed this check's query and its value has not changed since.
-    Their decision stands: only a new value is a reason to ask again."""
+    """A person closed this check's query about this same value, and the value
+    has not changed since. Their decision stands: only a new value is a reason
+    to ask again. A query closed on repeat 1 settles nothing about repeat 2."""
+    same_value = Query.observation_id == target.id if target is not None else Query.observation_id.is_(None)
     closed = s.scalars(select(Query).where(
-        Query.subject_ref == subj.id, Query.check_key == str(check.id), Query.status == "closed")
+        Query.subject_ref == subj.id, Query.check_key == str(check.id), Query.status == "closed", same_value)
         .order_by(Query.closed_at.desc())).first()
     if closed is None:
         return False
@@ -114,9 +117,21 @@ def would_raise(s: Session, p: Protocol, draft: DraftECRF, subj: Subject, visit:
         Query.check_key.is_not(None))))
     rows = _subject_rows(s, p, subj)
     out = []
-    for check, hit in failures(s, p, draft, subj, visit, overlay):
-        if hit.severity == "soft" and str(check.id) not in live and not _settled(s, subj, check, _target(draft, rows, hit, visit)[0]):
+    for check, hit in _unsettled(s, draft, rows, subj, visit, failures(s, p, draft, subj, visit, overlay, every=True)):
+        if hit.severity == "soft" and str(check.id) not in live:
             out.append((check, hit))
+    return out
+
+
+def _unsettled(s: Session, draft: DraftECRF, rows: list[Observation], subj: Subject, visit: str,
+               hits: list[tuple[EditCheck, Failure]]) -> list[tuple[EditCheck, Failure]]:
+    """For each check, its first failure that a person has not settled."""
+    out, done = [], set()
+    for check, hit in hits:
+        if check.id in done or _settled(s, subj, check, _target(draft, rows, hit, visit)[0]):
+            continue
+        done.add(check.id)
+        out.append((check, hit))
     return out
 
 
@@ -124,9 +139,12 @@ def sync_queries(s: Session, p: Protocol, draft: DraftECRF, subj: Subject, visit
     """Bring the system queries in line with the checks at this visit. A failed
     soft check has one live query, never two. A query whose check now passes is
     answered and left for a person to close. Returns the queries raised."""
-    fails = {check.id: hit for check, hit in failures(s, p, draft, subj, visit) if hit.severity == "soft"}
-    ctx = context_from(draft, {})
     rows = _subject_rows(s, p, subj)
+    every = [(c, h) for c, h in failures(s, p, draft, subj, visit, every=True) if h.severity == "soft"]
+    failing = {c.id for c, _ in every}
+    # The query, when one is raised, is about the first failure not settled.
+    fails = {c.id: h for c, h in _unsettled(s, draft, rows, subj, visit, every)}
+    ctx = context_from(draft, {})
     live = {q.check_key: q for q in s.scalars(select(Query).where(
         Query.protocol_id == p.id, Query.subject_ref == subj.id, Query.raised_by == "system",
         Query.status.in_(LIVE_QUERY), Query.check_key.is_not(None)))}
@@ -134,7 +152,7 @@ def sync_queries(s: Session, p: Protocol, draft: DraftECRF, subj: Subject, visit
     for check in s.scalars(select(EditCheck).where(EditCheck.protocol_id == p.id).order_by(EditCheck.id)):
         q = live.get(str(check.id))
         hit = fails.get(check.id)
-        if hit is None:
+        if check.id not in failing:
             if q is not None and q.status == "open" and _relevant(check, visit, ctx):
                 q.status, q.answer_text, q.answered_by, q.answered_at = "answered", AUTO_ANSWER, "system", utcnow()
             continue
@@ -142,9 +160,9 @@ def sync_queries(s: Session, p: Protocol, draft: DraftECRF, subj: Subject, visit
             if q.status == "answered" and q.answered_by == "system":
                 q.status, q.answer_text, q.answered_by, q.answered_at = "open", None, None, None
             continue
+        if hit is None:
+            continue    # failing, but every failure has been settled by a person
         o, target_visit = _target(draft, rows, hit, visit)
-        if _settled(s, subj, check, o):
-            continue
         query = Query(protocol_id=p.id, site_org_id=subj.site_org_id, subject_ref=subj.id,
                       visit=None if o is not None else target_visit, observation_id=o.id if o is not None else None,
                       raised_by="system", raised_by_org="sponsor", raised_by_role="system", text=hit.message,
