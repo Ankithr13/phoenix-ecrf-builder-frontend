@@ -130,3 +130,28 @@ def test_correction_works_with_a_long_query(client, demo_accounts):
     with db.session() as s:
         bodies = s.scalars(select(Notification.body).where(Notification.query_id == q["id"])).all()
     assert bodies and all(len(b) <= 1000 for b in bodies)
+
+
+def test_a_choice_field_without_choices_can_still_be_rejected(client, demo_accounts):
+    # Review: extraction allows a choice field with no answer list, and
+    # rejecting it returned 422, so the field blocked the lock for good.
+    from ecrf.storage.models import Protocol
+    pid = sponsor_draft(approve_everything=False)
+    with db.session() as s:
+        v = db.latest_version(s, pid)
+        content = dict(v.content)
+        form = next(f for f in content["forms"] if f["visit"] == "Week 4")
+        base = {k: v for k, v in form["fields"][0].items() if k not in ("origin", "cdash", "domain")}
+        form["fields"].append({**base, "name": "Smoking status", "type": "choice", "choices": None,
+                               "status": "flagged", "issue": "missing"})
+        db.save_version(s, s.get(Protocol, pid), content, "test")
+        s.commit()
+    login(client, BUILDER)
+    r = client.post(f"/api/protocols/{pid}/review", json={"changes": [
+        {"visit": "Week 4", "name": "Smoking status", "status": "rejected"}]})
+    assert r.status_code == 200, r.text
+    assert _field(client, pid, "Smoking status")["status"] == "rejected"
+    # Keeping it still needs an answer list.
+    r = client.post(f"/api/protocols/{pid}/review", json={"changes": [
+        {"visit": "Week 4", "name": "Smoking status", "status": "approved"}]})
+    assert r.status_code == 422

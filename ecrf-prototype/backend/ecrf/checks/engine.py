@@ -141,12 +141,33 @@ def _format(check, ctx):
     return None
 
 
+def _by_repeat(ctx: Context, field_id: str) -> dict[int, object]:
+    """Each repeat's real value, leaving out blanks and Not done."""
+    return {a.repeat: a.value for a in ctx.answers.get(field_id, [])
+            if a.completion == "value" and a.value not in (None, "")}
+
+
 def _cross_field(check, ctx):
-    """Two fields, normally on one form: DBP below SBP."""
-    a, b = _value(ctx, check.logic["a"]), _value(ctx, check.logic["b"])
-    if a is None or b is None:
+    """Two fields, normally on one form: DBP below SBP. Every reading is
+    compared, not only the first: repeats are paired by number (diastolic 2
+    against systolic 2), and a field recorded once is compared with each
+    reading of the other."""
+    a_id, b_id, op = check.logic["a"], check.logic["b"], check.logic.get("op", "<")
+    av, bv = _by_repeat(ctx, a_id), _by_repeat(ctx, b_id)
+    if not av or not bv:
         return None
-    return None if _compare(a, check.logic.get("op", "<"), b) else (check.logic["a"], 1)
+    if len(av) > 1 and len(bv) > 1:
+        pairs = [(r, av[r], bv[r]) for r in sorted(av) if r in bv]
+    elif len(bv) == 1:
+        only_b = next(iter(bv.values()))
+        pairs = [(r, av[r], only_b) for r in sorted(av)]
+    else:
+        only_a, a_repeat = next(iter(av.values())), next(iter(av))
+        pairs = [(a_repeat, only_a, bv[r]) for r in sorted(bv)]
+    for repeat, x, y in pairs:
+        if not _compare(x, op, y):
+            return a_id, repeat
+    return None
 
 
 def _cross_form(check, ctx):
@@ -155,6 +176,9 @@ def _cross_form(check, ctx):
 
 
 _TEMPORAL = {"before": "<", "on_or_before": "<=", "after": ">", "on_or_after": ">="}
+# The operators each comparing type accepts. api/checks.py refuses anything
+# else when a check is saved, so evaluation never meets an unknown one.
+OPERATORS = {"cross_field": tuple(_OPS), "cross_form": tuple(_OPS), "temporal": tuple(_TEMPORAL)}
 
 
 def _temporal(check, ctx):

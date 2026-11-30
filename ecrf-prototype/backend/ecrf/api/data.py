@@ -165,10 +165,9 @@ def _recompute(fields: dict[str, FieldDef], merged: dict[tuple[str, int], object
     for d in computed:
         for f in fields.values():
             if f.name not in given and derive.role_of(f, derive.DERIVED) == d.key:
-                value = derive.in_field_unit(d.key, d.value, f.unit)
+                value = derive.field_value(d.key, d.value, f)
                 if value is None:
                     continue
-                value = round(value) if f.type == "integer" else value
                 out.append(Reading(field_name=f.name, repeat_num=1, value=value))
     return out
 
@@ -301,7 +300,11 @@ def _approved_left_alone(s: Session, p, subj, visit: str, fields: dict[str, Fiel
             if not blank and (validate(f, r.value) is None if as_value else r.completion_status in _COMPLETIONS):
                 num, text = _split(f, r.value) if as_value else (None, None)
                 same = _after(num, text, r.completion_status, r.completion_reason) == shown(o)
-            if blank or same:
+            # A blank is "left alone" only while the value is frozen. Once the
+            # sponsor has reopened it with a query, clearing it is a real
+            # change: it goes through the save path, needs a reason, and is
+            # written to the value's history.
+            if same or (blank and not _reopened_by_sponsor(s, o)):
                 skipped.append(f"{r.field_name}#{r.repeat_num}")
                 continue
         keep.append(r)

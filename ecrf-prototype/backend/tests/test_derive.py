@@ -54,3 +54,46 @@ def test_entered_bmi_must_agree_with_weight_and_height():
     assert derive.check(fields, [R("Body Mass Index", 31)]) == {}
     # Repeats beyond the first are not used as inputs.
     assert derive.check(fields, [R("Weight", 80, 2), R("Height", 175), R("Body Mass Index", 31)]) == {}
+
+
+def _reading(n, v, rep=1):
+    return SimpleNamespace(field_name=n, value=v, repeat_num=rep)
+
+
+def test_pressures_in_kpa_are_converted_before_the_formula():
+    # Review: 16/10 kPa gave a MAP of 12 labelled mmHg, so a kPa MAP field got 1.6.
+    d = {x.key: x for x in derive.compute({"sbp": (16, "kPa"), "dbp": (10, "kPa")})}
+    assert d["map"].value == 90.0 and d["map"].unit == "mmHg"
+    assert d["pulse_pressure"].value == 45.0
+    map_kpa = _f("Mean Arterial Pressure", "kPa")
+    assert derive.field_value("map", d["map"].value, map_kpa) == 11.99898
+    fields = {"Systolic": _f("Systolic Blood Pressure", "kPa", "SYSBP"),
+              "Diastolic": _f("Diastolic Blood Pressure", "kPa", "DIABP"), "MAP": map_kpa}
+    assert derive.check(fields, [_reading("Systolic", 16), _reading("Diastolic", 10), _reading("MAP", 12)]) == {}
+    assert "MAP#1" in derive.check(fields, [_reading("Systolic", 16), _reading("Diastolic", 10), _reading("MAP", 1.6)])
+
+
+def test_an_integer_derived_field_is_checked_against_the_rounded_value():
+    # Review: weight 80 kg and height 180 cm fill an integer BMI field with 25,
+    # and the check compared that with 24.7 and refused it.
+    fields = {"Weight": _f("Weight", "kg", "WEIGHT"), "Height": _f("Height", "cm", "HEIGHT"),
+              "BMI": _f("BMI", "kg/m2", "BMI", type="integer")}
+    assert derive.check(fields, [_reading("Weight", 80), _reading("Height", 180), _reading("BMI", 25)]) == {}
+    assert derive.check(fields, [_reading("Weight", 80), _reading("Height", 180), _reading("BMI", 24)]) == {
+        "BMI#1": "BMI from weight 80, height 180 is 25, not 24"}
+
+
+def test_shared_cases_match_the_typescript_copy():
+    """The same file is run by frontend/tests/derive.test.ts."""
+    import json
+    from pathlib import Path
+
+    cases = json.loads((Path(__file__).resolve().parents[2] / "shared" / "derive-cases.json").read_text())
+    for c in cases["compute"]:
+        s = c.get("subject") or {}
+        got = derive.compute({k: (v, u) for k, (v, u) in c["inputs"].items()},
+                             s.get("birth_year"), s.get("sex"), c.get("year"))
+        assert [{"key": d.key, "value": d.value, "unit": d.unit} for d in got] == c["expected"], c["name"]
+    for c in cases["field_value"]:
+        f = _f("x", c["unit"], type=c["type"])
+        assert derive.field_value(c["key"], c["value"], f) == c["expected"], c["name"]

@@ -581,9 +581,13 @@ def review(protocol_id: int, body: ReviewRequest,
             record(fld, attr, getattr(fld, attr), val)
             setattr(fld, attr, val)
             edited.append(attr)
-        if fld.min is not None and fld.max is not None and fld.min > fld.max:
+        # A field on its way off the form is never collected, so it does not
+        # need a collectable definition: rejecting a choice field the model
+        # left without choices must work, or it blocks the lock for good.
+        rejecting = (ch.status if ch.status is not None else fld.status) == "rejected"
+        if not rejecting and fld.min is not None and fld.max is not None and fld.min > fld.max:
             raise HTTPException(422, f"{ch.name}: min {fld.min} is above max {fld.max}")
-        if fld.type == "choice" and not fld.choices:
+        if not rejecting and fld.type == "choice" and not fld.choices:
             raise HTTPException(422, f"{ch.name}: a choice field needs at least one choice")
         new_name = (ch.new_name or "").strip()
         if new_name and new_name != fld.name:

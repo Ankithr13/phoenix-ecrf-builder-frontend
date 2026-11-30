@@ -105,6 +105,26 @@ def test_approved_value_edit_needs_open_sponsor_query(client, demo_accounts):
     assert sponsor.post(f"/api/protocols/{pid}/data/approve", json={"observation_ids": [row["id"]]}).status_code == 409
 
 
+def test_a_reopened_approved_value_can_be_cleared_with_a_reason(client, demo_accounts):
+    # Review: clearing a value the sponsor had reopened was silently ignored.
+    pid, sponsor, bgh, row = _entered()
+    sponsor.post(f"/api/protocols/{pid}/data/approve", json={"observation_ids": [row["id"]]})
+    # While it is frozen, a blank that comes back with the form is left alone.
+    r = bgh.post("/api/data/enter", json=entry(pid, "BGH-001", None, reason="cleared it"))
+    assert r.status_code == 200 and r.json()["approved_unchanged"] == [f"{row['field']}#1"]
+    assert sponsor.get(f"/api/protocols/{pid}/data").json()[0]["value"] == "130"
+
+    sponsor.post(f"/api/data/{row['id']}/queries", json={"text": "this reading was not taken, please remove it"})
+    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", None)).status_code == 422, "needs a reason"
+    r = bgh.post("/api/data/enter", json=entry(pid, "BGH-001", None, reason="not measured at this visit"))
+    assert r.status_code == 200 and r.json()["approved_unchanged"] == []
+    with db.session() as s:
+        o = s.get(Observation, row["id"])
+        assert o.value_num is None and o.value_text is None and o.status == "submitted"
+    hist = sponsor.get(f"/api/protocols/{pid}/data/{row['id']}/history").json()
+    assert hist[-1]["old_value"] == "130" and hist[-1]["reason"] == "not measured at this visit"
+
+
 def test_query_correction_uses_entry_validation(client, demo_accounts):
     pid = sponsor_draft()
     sponsor = lock_and_assign(pid, "BGH")
