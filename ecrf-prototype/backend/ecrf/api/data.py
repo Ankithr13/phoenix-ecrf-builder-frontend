@@ -163,10 +163,9 @@ def _recompute(fields: dict[str, FieldDef], merged: dict[tuple[str, int], object
     for d in computed:
         for f in fields.values():
             if f.name not in given and derive.role_of(f, derive.DERIVED) == d.key:
-                value = derive.in_field_unit(d.key, d.value, f.unit)
+                value = derive.field_value(d.key, d.value, f)
                 if value is None:
                     continue
-                value = round(value) if f.type == "integer" else value
                 out.append(Reading(field_name=f.name, repeat_num=1, value=value))
     return out
 

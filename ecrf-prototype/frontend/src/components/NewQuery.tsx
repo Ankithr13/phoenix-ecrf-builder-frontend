@@ -166,7 +166,7 @@ export default function NewQuery({ onDone, onCancel }: Props) {
       )}
 
       <div className="row row-wrap mt-3 query-reply">
-        <input className="input grow" placeholder="What is the question?" value={text} onChange={(e) => setText(e.target.value)} aria-label="Question" />
+        <input className="input grow" placeholder="What is the question?" maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} aria-label="Question" />
         <button type="button" className="btn btn-primary btn-sm" onClick={send} disabled={busy || !ready}>{busy ? "Sending…" : "Send query"}</button>
         <button type="button" className="btn btn-secondary btn-sm" onClick={onCancel}>Cancel</button>
       </div>

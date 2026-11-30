@@ -131,9 +131,9 @@ export default function Queries() {
 
           {q.can_answer && (
             <div className="row row-wrap mt-3 query-reply">
-              <input className="input grow" placeholder="Your answer" value={draft(q.id).text} onChange={(e) => setDraft(q.id, { text: e.target.value })} />
+              <input className="input grow" placeholder="Your answer" maxLength={1000} value={draft(q.id).text} onChange={(e) => setDraft(q.id, { text: e.target.value })} />
               {isSite && q.about === "value" && (
-                <input className="input input-mono query-value" placeholder="Corrected value (optional)" value={draft(q.id).value} onChange={(e) => setDraft(q.id, { value: e.target.value })} />
+                <input className="input input-mono query-value" placeholder="Corrected value (optional)" maxLength={500} value={draft(q.id).value} onChange={(e) => setDraft(q.id, { value: e.target.value })} />
               )}
               <button type="button" className="btn btn-primary btn-sm" onClick={() => answer(q)} disabled={busy === q.id || !draft(q.id).text.trim()}>
                 {busy === q.id ? "Sending…" : q.status === "answered" ? "Answer again" : "Answer"}

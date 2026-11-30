@@ -4,7 +4,7 @@ import { api, ApiError } from "../api/client";
 import type { CheckWarning, CompletionStatus, DataRow, DraftResponse, FieldDef, Reading, SubjectRow } from "../api/types";
 import { useAuth } from "../auth/useAuth";
 import HistoryDrawer, { HistoryButton, type HistoryLine } from "../components/HistoryDrawer";
-import { DERIVED, INPUTS, LABEL, compute, inFieldUnit, roleOf } from "../derive";
+import { DERIVED, INPUTS, LABEL, compute, fieldValue, roleOf } from "../derive";
 
 type Values = Record<string, string>;
 type Completion = Record<string, { status: CompletionStatus; reason: string }>;
@@ -160,9 +160,9 @@ export default function DataEntry() {
         const f = derivedFields[d.key];
         if (!f) continue;
         const k = slot(f.name, 1);
-        const v = inFieldUnit(d.key, d.value, f.unit);
+        const v = fieldValue(d.key, d.value, f);
         if (v === null) continue;
-        const want = f.type === "integer" ? String(Math.round(v)) : String(v);
+        const want = String(v);
         if (prev[k] !== want) { if (!changed) { next = { ...prev }; changed = true; } next[k] = want; }
       }
       return changed ? next : prev;
@@ -499,8 +499,8 @@ export default function DataEntry() {
         {asking && (
           <div className="row row-wrap mt-3 query-reply">
             <input className="input grow" autoFocus placeholder="Your question about this value, e.g. which unit do you want?"
-                   value={asking.text} onChange={(e) => setAsking({ ...asking, text: e.target.value })} />
-            <button type="button" className="btn btn-primary btn-sm" onClick={ask} disabled={!asking.text.trim()}>Send query</button>
+                   maxLength={1000} value={asking.text} onChange={(e) => setAsking({ ...asking, text: e.target.value })} />
+            <button type="button" className="btn btn-primary btn-sm" onClick={ask} disabled={askBusy || !asking.text.trim()}>{askBusy ? "Sending…" : "Send query"}</button>
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => setAsking(null)}>Cancel</button>
           </div>
         )}
