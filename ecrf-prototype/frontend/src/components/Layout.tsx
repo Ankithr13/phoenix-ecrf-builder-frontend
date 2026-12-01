@@ -81,7 +81,6 @@ export default function Layout({ children }: { children: ReactNode }) {
                   {can("sites.assign") && <NavLink to={`/sponsor/p/${id}/sites`}>Sites</NavLink>}
                   {can("listing.view") && <NavLink to={`/sponsor/p/${id}/data`}>Data review</NavLink>}
                   {can("listing.view") && <NavLink to={`/listing/${id}`}>Data listing</NavLink>}
-                  {can("dashboard.view") && <NavLink to={`/sponsor/p/${id}/sap`}>Analysis plan</NavLink>}
                   {can("dashboard.view") && <NavLink to={`/sponsor/p/${id}/dashboard`}>Dashboard</NavLink>}
                   <NavLink to={`/sponsor/p/${id}/notifications`}>Study notifications</NavLink>
                 </div>

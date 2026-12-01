@@ -439,6 +439,10 @@ class SapItem(Base):
     # {"on": "change" or "analysis", "op": "<=", "value": -10}
     responder_rule: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     method: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Filled in from the chosen field and calculation when a row is added or
+    # edited. Older rows have null, and the API works both out from the form.
+    form: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    derivation: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 class QueryAnswer(Base):
