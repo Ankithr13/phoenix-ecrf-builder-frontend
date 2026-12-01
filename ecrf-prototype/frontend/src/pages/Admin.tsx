@@ -124,6 +124,9 @@ function Users() {
                   {u.role === "monitor" && (
                     <div className="xs muted">sites: {u.monitor_site_ids.map((id) => sites.find((x) => x.id === id)?.code ?? id).join(", ") || "none"}</div>
                   )}
+                  {u.role === "investigator" && (
+                    <div className="xs muted">{u.data_entry_delegated ? "also enters data (delegated)" : "signs off only"}</div>
+                  )}
                 </td>
                 <td>
                   <span className={`pill ${u.is_active ? "chip-teal" : "chip-rust"}`}>{u.is_active ? "active" : "deactivated"}</span>
@@ -152,7 +155,8 @@ function Users() {
                 <tr>
                   <td colSpan={6}>
                     <UserForm user={u} orgs={orgs} sites={sites} onCancel={() => setEditing(null)} onSave={(body) => act(async () => {
-                      await api.adminEditUser(u.id, { role: body.role, org_id: body.org_id, monitor_site_ids: body.monitor_site_ids });
+                      await api.adminEditUser(u.id, { role: body.role, org_id: body.org_id, monitor_site_ids: body.monitor_site_ids,
+                                                      data_entry_delegated: body.role === "investigator" ? body.data_entry_delegated : false });
                       setEditing(null);
                       setSaved(`${u.email} saved`);
                     })} />
@@ -171,7 +175,7 @@ function Users() {
   );
 }
 
-interface FormBody { email: string; name: string; org_id: number; role: Role; monitor_site_ids: number[] }
+interface FormBody { email: string; name: string; org_id: number; role: Role; monitor_site_ids: number[]; data_entry_delegated: boolean }
 
 function UserForm({ user, orgs, sites, onSave, onCancel }: {
   user?: AdminUser; orgs: AdminOrg[]; sites: AdminOrg[];
@@ -182,6 +186,7 @@ function UserForm({ user, orgs, sites, onSave, onCancel }: {
   const [orgId, setOrgId] = useState<number | "">(user?.org.id ?? "");
   const [role, setRole] = useState<Role | "">(user?.role ?? "");
   const [monitorSites, setMonitorSites] = useState<number[]>(user?.monitor_site_ids ?? []);
+  const [delegated, setDelegated] = useState(user?.data_entry_delegated ?? false);
   const roles = orgs.find((o) => o.id === orgId)?.roles ?? [];
   const ok = email.includes("@") && name.trim() && orgId !== "" && role && roles.includes(role);
 
@@ -223,9 +228,17 @@ function UserForm({ user, orgs, sites, onSave, onCancel }: {
           </div>
         </div>
       )}
+      {/* Only on edit: a new account is created first, then delegated, so the
+          grant is its own line in the access record. */}
+      {user && role === "investigator" && (
+        <label className="check ctl-wide">
+          <input type="checkbox" checked={delegated} onChange={(e) => setDelegated(e.target.checked)} />
+          Delegated to enter data: this investigator may also enter and submit visit values, not just sign off
+        </label>
+      )}
       <span className="grow" />
       <button type="button" className="btn btn-primary btn-sm" disabled={!ok}
-              onClick={() => onSave({ email, name, org_id: Number(orgId), role: role as Role, monitor_site_ids: monitorSites })}>
+              onClick={() => onSave({ email, name, org_id: Number(orgId), role: role as Role, monitor_site_ids: monitorSites, data_entry_delegated: delegated })}>
         {user ? "Save" : "Create user"}
       </button>
       <button type="button" className="btn btn-secondary btn-sm" onClick={onCancel}>Cancel</button>

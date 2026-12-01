@@ -59,6 +59,7 @@ const GROUPS: Group[] = [
     title: "From submitted to locked",
     terms: [
       { word: "Monitor review", means: "When a protocol requires it, a monitor marks a submitted visit reviewed before the data manager can approve it." },
+      { word: "Delegated to enter data", means: "An investigator normally reviews and signs off. An admin can delegate data entry to one (Admin, Users, Edit), and that investigator can then enter and submit visit values too. Registering patients stays with the coordinator. Each grant and removal is in the access record." },
       { word: "Investigator sign-off", means: "The investigator confirms a visit's data, entering their password again. It is a recorded action with who, when and what it means. It needs every value approved and no query open on the patient." },
       { word: "Needs re-sign", means: "A value changed after the visit was signed, so that sign-off no longer stands." },
       { word: "Study lock", means: "The last step. Once every visit is signed, or sign-off is not required, and no query is open, an admin or data manager locks the study and its data can no longer change." },

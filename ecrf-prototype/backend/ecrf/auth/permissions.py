@@ -62,6 +62,24 @@ PERMISSIONS: dict[str, frozenset[str]] = {
 
 ROLES_FOR_ORG_TYPE: dict[str, tuple[str, ...]] = {"sponsor": SPONSOR_ROLES, "site": SITE_ROLES}
 
+# An admin option, off by default, for a site where the investigator also enters
+# data. The roles document does not ask for it: its Principal Investigator row
+# reviews and signs, and "when delegated/configured, enter or edit permitted
+# clinical data" is its Sub-Investigator row, a role this system does not have.
+# An investigator an admin has delegated (User.data_entry_delegated) gets these
+# on top of the role's own permissions. Registering patients stays with the
+# coordinator.
+DELEGATED_DATA_ENTRY = frozenset({"data.enter", "data.submit"})
+
+
+def permissions_of(user: User) -> frozenset[str]:
+    """What this person may do: their role's permissions, plus data entry for a
+    delegated investigator. Everything that asks "may this user ..." uses this."""
+    perms = PERMISSIONS.get(user.role, frozenset())
+    if user.role == "investigator" and user.data_entry_delegated:
+        perms = perms | DELEGATED_DATA_ENTRY
+    return perms
+
 # Who may read entered values row by row. Everyone who works with them; not
 # the admin, the builder or the read-only role, who see totals on the dashboard.
 DATA_READERS = ("listing.view", "data.enter", "data.approve")
@@ -92,8 +110,7 @@ def site_scope(s: Session, user: User, org: Organisation) -> frozenset[int] | No
 
 def build(s: Session, user: User) -> CurrentUser:
     org = s.get(Organisation, user.org_id)
-    return CurrentUser(user=user, org=org, role=user.role,
-                       permissions=PERMISSIONS.get(user.role, frozenset()),
+    return CurrentUser(user=user, org=org, role=user.role, permissions=permissions_of(user),
                        site_ids=site_scope(s, user, org))
 
 

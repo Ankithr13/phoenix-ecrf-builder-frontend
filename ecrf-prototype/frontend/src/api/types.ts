@@ -460,6 +460,8 @@ export interface AdminUser {
   role: Role;
   is_active: boolean;
   must_change_password: boolean;
+  /** Investigators only: may enter and submit data as well as sign off. */
+  data_entry_delegated: boolean;
   created_by: string | null;
   created_at: string;
   last_login_at: string | null;

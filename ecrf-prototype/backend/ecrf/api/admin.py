@@ -51,7 +51,8 @@ def _monitor_sites(s: Session, user_id: int) -> list[int]:
 def _row(s: Session, u: User) -> dict:
     org = s.get(Organisation, u.org_id)
     return {"id": u.id, "email": u.email, "name": u.name, "role": u.role, "is_active": u.is_active,
-            "must_change_password": u.must_change_password, "created_by": u.created_by,
+            "must_change_password": u.must_change_password, "data_entry_delegated": u.data_entry_delegated,
+            "created_by": u.created_by,
             "created_at": u.created_at.isoformat(),
             "last_login_at": u.last_login_at.isoformat() if u.last_login_at else None,
             "org": {"id": org.id, "name": org.name, "code": org.code, "type": org.type},
@@ -144,6 +145,8 @@ class UserEdit(BaseModel):
     role: str | None = None
     org_id: int | None = None
     monitor_site_ids: list[int] | None = None
+    # Investigators only: let this person enter and submit data as well as sign.
+    data_entry_delegated: bool | None = None
 
 
 @router.patch("/users/{user_id}")
@@ -163,6 +166,15 @@ def edit_user(user_id: int, body: UserEdit, cu: CurrentUser = Depends(require("r
         _event(s, cu, u, "role_changed", f"{before} to {role} at {org.code}")
     if body.monitor_site_ids is not None or role != "monitor":
         _set_monitor_sites(s, cu, u, body.monitor_site_ids or [])
+    delegated = u.data_entry_delegated if body.data_entry_delegated is None else body.data_entry_delegated
+    if delegated and role != "investigator":
+        if body.data_entry_delegated:
+            raise HTTPException(422, "Only an investigator can be delegated data entry; other site roles enter data already")
+        delegated = False   # the person stopped being an investigator, so the delegation ends with it
+    if delegated != u.data_entry_delegated:
+        u.data_entry_delegated = delegated
+        _event(s, cu, u, "data_entry_delegated" if delegated else "data_entry_withdrawn",
+               "may enter and submit data" if delegated else "signs off only")
     s.commit()
     return _row(s, u)
 

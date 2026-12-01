@@ -386,6 +386,7 @@ The people who can sign in, each with one role.
 | `role` | String(30) | no |  |
 | `is_active` | BOOLEAN | no |  |
 | `must_change_password` | BOOLEAN | no |  |
+| `data_entry_delegated` | BOOLEAN | no |  |
 | `created_by` | String(100) | yes |  |
 | `created_at` | DateTime | no |  |
 | `last_login_at` | DateTime | yes |  |

@@ -7,7 +7,7 @@ for each person, in the same transaction as the thing that happened.
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ecrf.auth.permissions import PERMISSIONS
+from ecrf.auth.permissions import permissions_of
 from ecrf.storage.models import MonitorSite, Notification, Protocol, ProtocolSite, Query, User
 
 KINDS = ("query_raised", "query_answered", "system_query", "visit_submitted", "visit_approved",
@@ -16,7 +16,7 @@ KINDS = ("query_raised", "query_answered", "system_query", "visit_submitted", "v
 
 def _people(s: Session, org_id: int, perm: str | None = None) -> list[User]:
     users = s.scalars(select(User).where(User.org_id == org_id, User.is_active.is_(True))).all()
-    return [u for u in users if perm is None or perm in PERMISSIONS.get(u.role, frozenset())]
+    return [u for u in users if perm is None or perm in permissions_of(u)]
 
 
 def _monitors(s: Session, p: Protocol, site_id: int) -> list[User]:

@@ -16,8 +16,8 @@ cell.
 | `protocol.view` | See protocols in scope | yes | yes | yes | yes | yes | yes | yes | yes |
 | `sites.assign` | Assign sites | yes |  | yes |  |  |  |  |  |
 | `subject.create` | Register a patient |  |  |  |  |  |  | yes |  |
-| `data.enter` | Enter data |  |  |  |  |  |  | yes | yes |
-| `data.submit` | Submit a visit |  |  |  |  |  |  | yes | yes |
+| `data.enter` | Enter data |  |  |  |  |  | if delegated | yes | yes |
+| `data.submit` | Submit a visit |  |  |  |  |  | if delegated | yes | yes |
 | `data.approve` | Approve values |  |  | yes |  |  |  |  |  |
 | `data.monitor_review` | Mark a visit reviewed |  |  |  | yes |  |  |  |  |
 | `query.raise` | Raise a query |  |  | yes | yes |  | yes | yes |  |
@@ -101,10 +101,18 @@ anywhere. For an auditor, and standing in for the Clinical/Data Lead the dashboa
 document lists, since that role does not exist here yet. Sees totals rather than individual values, and cannot export.
 
 **Investigator.** Responsible for a site's data: reviews it, raises and answers queries
-in words, and is the only role who can sign off a visit. Does not enter, submit or correct
-values, or register patients. This follows the client's roles document, Principal
-Investigator row: "View subject data; electronically sign/approve eCRFs when configured
-and required." In this system that approval is the recorded investigator sign-off.
+in words, and is the only role who can sign off a visit. Does not register patients. By
+default does not enter, submit or correct values either, but an admin can delegate data
+entry to a named investigator (Admin, Users, Edit, "Delegated to enter data"); that person
+then holds `data.enter` and `data.submit` as well. The client's roles document does not
+ask for this. Its Principal Investigator row reads "View subject data; electronically
+sign/approve eCRFs when configured and required", and the approval is the recorded
+investigator sign-off. Data entry "when delegated/configured" is its Sub-Investigator
+row, a role this system does not have yet; the delegation is an option for sites where
+the investigator also enters data. The flag is
+`user.data_entry_delegated`, applied in `permissions.permissions_of`; each grant and
+removal is a `data_entry_delegated` or `data_entry_withdrawn` row in the access record,
+and a role change away from investigator ends it.
 
 **Site coordinator.** Runs the site's day to day: registers patients, enters and submits
 data, raises and answers queries, reads and exports the site's listings. Cannot sign off.
