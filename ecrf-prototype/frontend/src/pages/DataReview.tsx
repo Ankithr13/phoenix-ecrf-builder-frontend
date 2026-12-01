@@ -3,9 +3,10 @@ import { useParams } from "react-router-dom";
 import { api } from "../api/client";
 import type { DataRow, ObservationStatus } from "../api/types";
 import { useAuth } from "../auth/useAuth";
+import HistoryDrawer, { HistoryButton, type HistoryLine } from "../components/HistoryDrawer";
 
 const STATUS_CHIP: Record<ObservationStatus, string> = {
-  submitted: "chip-amber", approved: "chip-teal", queried: "chip-rust",
+  draft: "", submitted: "chip-amber", monitor_reviewed: "chip-amber", approved: "chip-teal",
 };
 
 /* The sponsor's view of everything sites have entered. Approving moves a
@@ -22,6 +23,7 @@ export default function DataReview() {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [asking, setAsking] = useState<{ id: number; text: string } | null>(null);
+  const [drawer, setDrawer] = useState<{ title: string; lines: HistoryLine[] | null } | null>(null);
 
   const load = useCallback(async () => {
     try { setRows(await api.dataRows(id)); setError(null); }
@@ -33,17 +35,21 @@ export default function DataReview() {
   const sites = useMemo(() => Array.from(new Set((rows ?? []).map((r) => r.site ?? ""))).filter(Boolean).sort(), [rows]);
   const visits = useMemo(() => Array.from(new Set((rows ?? []).map((r) => r.visit))), [rows]);
   const shown = useMemo(() => (rows ?? []).filter((r) =>
-    (!site || r.site === site) && (!visit || r.visit === visit) && (!status || r.status === status)), [rows, site, visit, status]);
+    (!site || r.site === site) && (!visit || r.visit === visit) && (!status || (status === "queried" ? r.open_query_count > 0 : r.status === status))), [rows, site, visit, status]);
   const counts = useMemo(() => {
-    const c = { submitted: 0, approved: 0, queried: 0 };
-    for (const r of rows ?? []) c[r.status] += 1;
+    const c = { waiting: 0, approved: 0, queried: 0 };
+    for (const r of rows ?? []) {
+      if (r.status === "approved") c.approved += 1; else c.waiting += 1;
+      if (r.open_query_count > 0) c.queried += 1;
+    }
     return c;
   }, [rows]);
 
   const toggle = (rid: number) => setSelected((prev) => {
     const n = new Set(prev); if (n.has(rid)) n.delete(rid); else n.add(rid); return n;
   });
-  const selectable = shown.filter((r) => r.status === "submitted");
+  const canApprove = (r: DataRow) => r.status !== "approved" && r.open_query_count === 0;
+  const selectable = shown.filter(canApprove);
   const allSelected = selectable.length > 0 && selectable.every((r) => selected.has(r.id));
   const toggleAll = () => setSelected(allSelected ? new Set() : new Set(selectable.map((r) => r.id)));
 
@@ -58,6 +64,15 @@ export default function DataReview() {
       await load();
     } catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
+  };
+
+  const showHistory = async (r: DataRow) => {
+    const title = `${r.subject} · ${r.field} · history`;
+    setDrawer({ title, lines: null });
+    try {
+      const rows = await api.history(id, r.id);
+      setDrawer({ title, lines: rows.map((h, i) => ({ key: i, old_value: h.old_value, new_value: h.new_value, who: h.changed_by, when: h.changed_at, reason: h.reason })) });
+    } catch (e) { setDrawer(null); setError((e as Error).message); }
   };
 
   const raise_ = async () => {
@@ -86,7 +101,7 @@ export default function DataReview() {
       <div className="page-head">
         <h1 className="page-title">Data review</h1>
         <div className="muted small">
-          <span className="mono">{counts.approved}</span> approved · <span className="mono">{counts.submitted}</span> awaiting review
+          <span className="mono">{counts.approved}</span> approved · <span className="mono">{counts.waiting}</span> awaiting review
           {counts.queried > 0 && <> · <span className="mono">{counts.queried}</span> queried</>}
         </div>
       </div>
@@ -95,7 +110,7 @@ export default function DataReview() {
         <div className="card">
           <p className="strong">Nothing entered yet</p>
           <p className="muted small mt-2">Sites enter data through their own portal once the form is locked and they are assigned.</p>
-          {can("data.seed") && (
+          {can("data.approve") && (
             <button type="button" className="btn btn-secondary btn-sm mt-3" onClick={seed} disabled={busy}>
               {busy ? "Seeding…" : "Seed 20 synthetic subjects"}
             </button>
@@ -118,7 +133,8 @@ export default function DataReview() {
               <option value="">All statuses</option>
               <option value="submitted">Awaiting review</option>
               <option value="approved">Approved</option>
-              <option value="queried">Queried</option>
+              <option value="monitor_reviewed">Monitor reviewed</option>
+              <option value="queried">Has an open query</option>
             </select>
             <span className="grow" />
             {can("data.approve") && (
@@ -142,7 +158,7 @@ export default function DataReview() {
                 <tr key={r.id}>
                   {can("data.approve") && (
                     <td className="chk">
-                      {r.status === "submitted" && (
+                      {canApprove(r) && (
                         <input type="checkbox" checked={selected.has(r.id)} onChange={() => toggle(r.id)} aria-label={`Select ${r.field} for ${r.subject}`} />
                       )}
                     </td>
@@ -151,12 +167,17 @@ export default function DataReview() {
                   <td className="mono">{r.subject}</td>
                   <td>{r.visit}</td>
                   <td>{r.field}{r.repeat > 1 ? <span className="muted"> · {r.repeat}</span> : null}</td>
-                  <td className="num mono">{r.value ?? "—"}</td>
-                  <td><span className={`pill ${STATUS_CHIP[r.status]}`}>{r.status === "submitted" ? "awaiting review" : r.status}</span></td>
+                  <td className="num mono">
+                    {r.value ?? "—"} <HistoryButton onClick={() => showHistory(r)} label={`History of ${r.field} for ${r.subject}`} />
+                  </td>
+                  <td>
+                    <span className={`pill ${STATUS_CHIP[r.status]}`}>{r.status === "submitted" ? "awaiting review" : r.status.replace("_", " ")}</span>
+                    {r.open_query_count > 0 && <span className="pill chip-rust entry-status">{r.open_query_count} open query</span>}
+                  </td>
                   <td className="small muted">{r.entered_by}</td>
                   {can("query.raise") && (
                     <td className="num">
-                      {r.status !== "queried" && (
+                      {r.open_query_count === 0 && (
                         <button type="button" className="btn-link" onClick={() => setAsking({ id: r.id, text: "" })}>Raise query</button>
                       )}
                     </td>
@@ -183,6 +204,7 @@ export default function DataReview() {
         </div>
       )}
 
+      {drawer && <HistoryDrawer title={drawer.title} lines={drawer.lines} onClose={() => setDrawer(null)} />}
       {message && <p className="ok mt-3">{message}</p>}
       {error && <p className="error mt-3">{error}</p>}
     </div>

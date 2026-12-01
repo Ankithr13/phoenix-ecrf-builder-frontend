@@ -5,10 +5,10 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
-from conftest import BGH, BUILDER, login
+from conftest import APPROVER, BGH, BUILDER, login
 from sqlalchemy import inspect, select
 from test_cost import _run, fake_llm  # noqa: F401
-from test_lock_sites_data import _org_id, entry, lock_and_assign, site_client, sponsor_draft
+from test_lock_sites_data import _org_id, entry, lock_and_assign, site_client, sponsor_draft, submit
 
 import ecrf.extract.base as base_mod
 from ecrf.api import dashboard as dash_mod
@@ -33,6 +33,7 @@ def _entered():
     bgh = site_client(BGH)
     bgh.post(f"/api/studies/{pid}/subjects")
     assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", 130)).status_code == 200
+    submit(bgh, pid, "BGH-001")
     return pid, sponsor, bgh, sponsor.get(f"/api/protocols/{pid}/data").json()[0]
 
 
@@ -76,24 +77,44 @@ def test_site_cannot_close_a_query(client, demo_accounts):
 def test_approved_value_edit_needs_open_sponsor_query(client, demo_accounts):
     pid, sponsor, bgh, row = _entered()
     sponsor.post(f"/api/protocols/{pid}/data/approve", json={"observation_ids": [row["id"]]})
-    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", 135)).status_code == 409
+    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", 135, reason="re-read it")).status_code == 409
 
     # A site's own question changes nothing about the approval.
     q = bgh.post(f"/api/data/{row['id']}/queries", json={"text": "can I change this?"}).json()
     assert q["observation_status"] == "approved"
-    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", 135)).status_code == 409
+    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", 135, reason="re-read it")).status_code == 409
     sponsor.post(f"/api/queries/{q['id']}/close")
     assert sponsor.get(f"/api/protocols/{pid}/data").json()[0]["status"] == "approved"
 
     # A sponsor's query reopens it; the edit goes back to submitted, with history.
     sponsor.post(f"/api/data/{row['id']}/queries", json={"text": "please re-check"})
-    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", 135)).status_code == 200
+    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", 135, reason="re-read it")).status_code == 200
     now = sponsor.get(f"/api/protocols/{pid}/data").json()[0]
     assert now["status"] == "submitted" and now["approved_by"] is None and now["value"] == "135"
     hist = sponsor.get(f"/api/protocols/{pid}/data/{row['id']}/history").json()
     assert [(h["old_value"], h["new_value"]) for h in hist] == [("130", "135")]
     # Still not approvable while that query is live.
     assert sponsor.post(f"/api/protocols/{pid}/data/approve", json={"observation_ids": [row["id"]]}).status_code == 409
+
+
+def test_a_reopened_approved_value_can_be_cleared_with_a_reason(client, demo_accounts):
+    # Review: clearing a value the sponsor had reopened was silently ignored.
+    pid, sponsor, bgh, row = _entered()
+    sponsor.post(f"/api/protocols/{pid}/data/approve", json={"observation_ids": [row["id"]]})
+    # While it is frozen, a blank that comes back with the form is left alone.
+    r = bgh.post("/api/data/enter", json=entry(pid, "BGH-001", None, reason="cleared it"))
+    assert r.status_code == 200 and r.json()["approved_unchanged"] == [f"{row['field']}#1"]
+    assert sponsor.get(f"/api/protocols/{pid}/data").json()[0]["value"] == "130"
+
+    sponsor.post(f"/api/data/{row['id']}/queries", json={"text": "this reading was not taken, please remove it"})
+    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", None)).status_code == 422, "needs a reason"
+    r = bgh.post("/api/data/enter", json=entry(pid, "BGH-001", None, reason="not measured at this visit"))
+    assert r.status_code == 200 and r.json()["approved_unchanged"] == []
+    with db.session() as s:
+        o = s.get(Observation, row["id"])
+        assert o.value_num is None and o.value_text is None and o.status == "submitted"
+    hist = sponsor.get(f"/api/protocols/{pid}/data/{row['id']}/history").json()
+    assert hist[-1]["old_value"] == "130" and hist[-1]["reason"] == "not measured at this visit"
 
 
 def test_query_correction_uses_entry_validation(client, demo_accounts):
@@ -111,6 +132,7 @@ def test_query_correction_uses_entry_validation(client, demo_accounts):
 
     assert post("ECG Performed", "yes").status_code == 200
     assert post("Weight", 80).status_code == 200
+    submit(bgh, pid, "BGH-001", "Screening")
     rows = {r["field"]: r for r in sponsor.get(f"/api/protocols/{pid}/data").json()}
 
     # Yes/no is spelt the same whichever way it arrives.
@@ -118,7 +140,7 @@ def test_query_correction_uses_entry_validation(client, demo_accounts):
     r = bgh.post(f"/api/queries/{q['id']}/answer", json={"text": "was no", "new_value": "false"})
     assert r.status_code == 200 and r.json()["value"] == "No"
     q = sponsor.post(f"/api/data/{rows['Weight']['id']}/queries", json={"text": "check"}).json()
-    assert bgh.post(f"/api/queries/{q['id']}/answer", json={"text": "x", "new_value": 99999}).status_code == 422
+    assert bgh.post(f"/api/queries/{q['id']}/answer", json={"text": "x", "new_value": "abc"}).status_code == 422
 
 
 def test_query_correction_recomputes_derived_value(client, demo_accounts):
@@ -138,6 +160,7 @@ def test_query_correction_recomputes_derived_value(client, demo_accounts):
 
     assert post("Height", 180).status_code == 200
     assert post("Weight", 80).status_code == 200
+    submit(bgh, pid, "BGH-001", "Screening")
     rows = {r["field"]: r for r in sponsor.get(f"/api/protocols/{pid}/data").json()}
     assert rows["BMI"]["value"] == "24.7", "filled in once both inputs are on file"
 
@@ -168,7 +191,7 @@ def test_null_stat_on_the_dashboard_is_grey(client, demo_accounts):
 
 def test_seed_refuses_without_locked_form(client, demo_accounts):
     pid = sponsor_draft()
-    login(client, BUILDER)
+    login(client, APPROVER)
     assert client.post(f"/api/data/seed/{pid}").status_code == 409
 
 

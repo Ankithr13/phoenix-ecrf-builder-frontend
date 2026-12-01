@@ -7,10 +7,11 @@ the site's job) and the sponsor closes it, whichever side raised it.
 
 Every query belongs to one protocol and, so that a site only ever sees
 its own traffic, to one site: the site that raised it, the site of the
-patient it is about, or the site a sponsor chose to ask. When a query is
-about one entered value that value cannot be approved while the query is
-live; closing returns a queried value to 'submitted'. A site asking about a
-value the sponsor already approved leaves the approval alone."""
+patient it is about, or the site a sponsor chose to ask. A value keeps its
+status while a query is on it; it cannot be approved until the query is
+closed. An approved value can change only while the sponsor has one open, so
+a site asking about it leaves the approval alone. Edit checks raise queries
+here too, with raised_by "system"."""
 
 from typing import Annotated
 
@@ -20,7 +21,14 @@ from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from ecrf.api.data import EntryRequest, Reading, _locked_fields, save_readings, shown
+from ecrf.api.data import (
+    EntryRequest,
+    Reading,
+    _locked_fields,
+    open_query_counts,
+    save_readings,
+    shown,
+)
 from ecrf.auth import scope
 from ecrf.auth.permissions import CurrentUser, require
 from ecrf.storage import db
@@ -80,13 +88,21 @@ def _about(q: Query) -> str:
     return "study"
 
 
+def _may_answer(cu: CurrentUser, q: Query) -> bool:
+    """The side that did not raise it. On the site side that is query.answer.
+    The matrix gives the sponsor side no query.answer, but a site's question
+    still needs a reply, so whoever may close one may reply to it in words."""
+    if cu.org.type == q.raised_by_org:
+        return False
+    return cu.can("query.answer") if cu.org.type == "site" else cu.can("query.close")
+
+
 def _row(s: Session, q: Query, cu: CurrentUser | None = None) -> dict:
     p = s.get(Protocol, q.protocol_id)
     o = s.get(Observation, q.observation_id) if q.observation_id else None
     subj = s.get(Subject, q.subject_ref) if q.subject_ref else None
     site = s.get(Organisation, q.site_org_id) if q.site_org_id else None
-    mine = cu is not None and cu.org.type == q.raised_by_org
-    can_answer = cu is not None and q.status != "closed" and not mine
+    can_answer = cu is not None and q.status != "closed" and _may_answer(cu, q)
     can_close = cu is not None and q.status != "closed" and cu.can("query.close")
     return {
         "id": q.id, "protocol_id": q.protocol_id, "protocol_name": p.name if p else None,
@@ -97,6 +113,8 @@ def _row(s: Session, q: Query, cu: CurrentUser | None = None) -> dict:
         "observation_id": o.id if o else None,
         "field": o.field_name if o else None, "repeat": o.repeat_num if o else None,
         "value": shown(o) if o else None, "observation_status": o.status if o else None,
+        "open_query_count": open_query_counts(s, [o.id]).get(o.id, 0) if o else 0,
+        "check_code": q.check_code,
         "status": q.status, "text": q.text,
         "raised_by": q.raised_by, "raised_by_org": q.raised_by_org, "raised_at": q.raised_at.isoformat(),
         "answer_text": q.answer_text, "answered_by": q.answered_by,
@@ -128,8 +146,8 @@ def _history_reason(q: Query) -> str:
 
 def _visible_queries(s: Session, cu: CurrentUser, protocol_id: int):
     q = select(Query).where(Query.protocol_id == protocol_id)
-    if cu.org.type == "site":
-        q = q.where(Query.site_org_id == cu.org.id)
+    if cu.site_ids is not None:
+        q = q.where(Query.site_org_id.in_(cu.site_ids))
     return q
 
 
@@ -139,7 +157,7 @@ def _visible_query(s: Session, cu: CurrentUser, query_id: int) -> Query:
         raise HTTPException(404, "query not found")
     if s.scalars(scope.visible_protocols(cu).where(Protocol.id == q.protocol_id)).first() is None:
         raise HTTPException(404, "query not found")
-    if cu.org.type == "site" and q.site_org_id != cu.org.id:
+    if cu.site_ids is not None and q.site_org_id not in cu.site_ids:
         raise HTTPException(404, "query not found")
     return q
 
@@ -175,6 +193,8 @@ def _create(s: Session, cu: CurrentUser, body: NewQueryRequest) -> Query:
     elif subj is not None:
         site_id = subj.site_org_id
     elif body.site_org_id is not None:
+        if cu.site_ids is not None and body.site_org_id not in cu.site_ids:
+            raise HTTPException(404, "site not found")
         assigned = s.scalars(select(ProtocolSite).where(ProtocolSite.protocol_id == p.id,
                                                         ProtocolSite.site_org_id == body.site_org_id)).first()
         if assigned is None:
@@ -186,10 +206,6 @@ def _create(s: Session, cu: CurrentUser, body: NewQueryRequest) -> Query:
     q = Query(protocol_id=p.id, site_org_id=site_id, subject_ref=subj.id if subj else None,
               visit=visit if (visit and not o) else None, observation_id=o.id if o else None,
               raised_by=cu.user.email, raised_by_org=cu.org.type, text=body.text.strip(), status="open")
-    # A site's question must not undo the sponsor's approval; only a question
-    # from the sponsor reopens an approved value.
-    if o is not None and (cu.org.type == "sponsor" or o.status != "approved"):
-        o.status = "queried"
     s.add(q)
     try:
         s.commit()
@@ -224,7 +240,7 @@ def raise_query(observation_id: int, body: RaiseRequest,
 
 @router.post("/api/queries/{query_id}/answer")
 def answer_query(query_id: int, body: AnswerRequest,
-                 cu: CurrentUser = Depends(require("query.answer")),
+                 cu: CurrentUser = Depends(require("query.answer", "query.close")),
                  s: Session = Depends(db.get_session)):
     """The side that did not raise it answers. Out of scope is a 404. A
     corrected value may only come from a site, only when the query is
@@ -233,7 +249,7 @@ def answer_query(query_id: int, body: AnswerRequest,
     q = _visible_query(s, cu, query_id)
     if q.status == "closed":
         raise HTTPException(409, "this query is closed")
-    if cu.org.type == q.raised_by_org:
+    if not _may_answer(cu, q):
         raise HTTPException(403, "your side raised this query; the other side answers it")
     has_value = body.new_value is not None and body.new_value != ""
     if has_value and cu.org.type != "site":
@@ -274,22 +290,16 @@ def close_query(query_id: int, cu: CurrentUser = Depends(require("query.close"))
     if q.status == "closed":
         return _row(s, q, cu)
     q.status, q.closed_by, q.closed_at = "closed", cu.user.email, utcnow()
-    # Back to 'submitted': the value was questioned, so it is approved again
-    # deliberately rather than inheriting an approval from before.
-    if q.observation_id:
-        o = s.get(Observation, q.observation_id)
-        if o is not None and o.status == "queried":
-            o.status, o.approved_by, o.approved_at = "submitted", None, None
     s.commit()
     return _row(s, q, cu)
 
 
 @router.get("/api/queries")
 def list_queries(status: str | None = None,
-                 cu: CurrentUser = Depends(require("query.raise", "query.answer")),
+                 cu: CurrentUser = Depends(require("query.raise", "query.answer", "query.close")),
                  s: Session = Depends(db.get_session)):
     """Scoped as everything else: sponsors see queries on their protocols,
-    sites see queries that belong to their site."""
+    sites and monitors see queries that belong to their sites."""
     out = []
     for p in s.scalars(scope.visible_protocols(cu)).all():
         q = _visible_queries(s, cu, p.id)

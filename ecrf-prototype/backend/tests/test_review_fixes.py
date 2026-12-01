@@ -7,7 +7,7 @@ from dataclasses import replace
 
 import pytest
 from conftest import APPROVER, BGH, BUILDER, login
-from test_lock_sites_data import SBP, lock_and_assign, site_client, sponsor_draft
+from test_lock_sites_data import SBP, lock_and_assign, site_client, sponsor_draft, submit
 
 import ecrf.api.protocols as protocols_mod
 from ecrf import jobs, pipeline
@@ -67,7 +67,7 @@ def test_added_visit_gets_its_own_call_in_per_form(client, demo_accounts, per_fo
     p = ExtractionPlan(visits=r.json()["visits"], forms=r.json()["forms"])
     draft = pipeline.run_fields(doc, p, ex, pid)
     assert asked == ["Unscheduled"]
-    assert [f.visit for f in draft.forms] == r.json()["visits"]
+    assert [f.visit for f in draft.forms if f.visit in r.json()["visits"]] == r.json()["visits"]
 
 
 # ---------------------------------------------------------------- cache
@@ -81,8 +81,12 @@ def test_forced_refresh_replaces_the_cached_answer(client):
 
 # ------------------------------------------------------------ approvals
 
-def _entry(pid, subject, readings, visit="Week 4"):
-    return {"protocol_id": pid, "subject_id": subject, "visit": visit,
+WHY = "corrected after checking the source"
+
+
+def _entry(pid, subject, readings, visit="Week 4", reason=WHY):
+    """Changing a submitted value needs a reason; a first entry ignores it."""
+    return {"protocol_id": pid, "subject_id": subject, "visit": visit, "reason": reason,
             "readings": [{"field_name": f, "value": v} for f, v in readings]}
 
 
@@ -92,6 +96,7 @@ def test_approval_is_refused_when_the_value_changed_after_loading(client, demo_a
     bgh = site_client(BGH)
     bgh.post(f"/api/studies/{pid}/subjects")
     bgh.post("/api/data/enter", json=_entry(pid, "BGH-001", [(SBP, 130)]))
+    submit(bgh, pid, "BGH-001")
 
     row = approver.get(f"/api/protocols/{pid}/data").json()[0]
     bgh.post("/api/data/enter", json=_entry(pid, "BGH-001", [(SBP, 150)]))
@@ -114,6 +119,7 @@ def test_partly_approved_visit_stays_editable(client, demo_accounts):
     bgh = site_client(BGH)
     bgh.post(f"/api/studies/{pid}/subjects")
     bgh.post("/api/data/enter", json=_entry(pid, "BGH-001", [(SBP, 130), (DBP, 80)]))
+    submit(bgh, pid, "BGH-001")
     sbp = next(r for r in approver.get(f"/api/protocols/{pid}/data").json() if r["field"] == SBP)
     approver.post(f"/api/protocols/{pid}/data/approve", json={"observation_ids": [sbp["id"]]})
 

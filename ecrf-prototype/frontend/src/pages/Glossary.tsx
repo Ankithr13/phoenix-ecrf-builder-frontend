@@ -31,6 +31,31 @@ const GROUPS: Group[] = [
     ],
   },
   {
+    title: "Roles",
+    terms: [
+      { word: "Admin", means: "Creates accounts, assigns roles and sites, and sets the approval chain switches on each protocol. Touches no clinical data." },
+      { word: "Database builder", means: "Uploads protocols, runs extraction, and edits and decides the fields on Review." },
+      { word: "Data manager", means: "Locks the form, assigns sites, approves entered values, raises and closes queries, and owns the statistical analysis plan." },
+      { word: "Monitor", means: "Reviews data for the sites assigned to them, and raises and closes queries there. Sees no other site." },
+      { word: "Investigator", means: "At a site. Enters data, answers queries, and is the only role that gives sign-off." },
+      { word: "Site coordinator", means: "At a site. Registers patients, enters data, raises and answers queries." },
+      { word: "Site data entry", means: "At a site. Enters data and answers queries. Cannot register patients." },
+      { word: "Read only", means: "Sees dashboards and reports for the study. No write button anywhere." },
+      { word: "Access log", means: "The record of who was given what and by whom. Rows are only ever added." },
+      { word: "Approval chain", means: "The fixed order: enter, submit, monitor review if required, data manager approval, investigator sign-off if required, study lock. An admin sets the two switches per protocol." },
+    ],
+  },
+  {
+    title: "Foundation form and form history",
+    terms: [
+      { word: "Foundation form", means: "The first form on every protocol: consent, year of birth, age at consent, sex, race, ethnicity, height, weight, BMI, eligibility. Put there by code, not by the model, so it quotes nothing and the quote check does not apply to it." },
+      { word: "Not collected", means: "A builder can switch off Race and Ethnicity on the Foundation form. The other foundation fields cannot be removed." },
+      { word: "Comment", means: "A note on one field for the people reviewing the form. It stays with the field through new versions. Sites do not see it." },
+      { word: "History (clock)", means: "On a form field: each change, old and new, who, when, why. On an entered value: the same for the value." },
+      { word: "No CDASH code", means: "The library had no match for this field's name. A builder can pick a code by name on the card, and the choice is logged." },
+    ],
+  },
+  {
     title: "Filling what the protocol left out",
     terms: [
       { word: "Found in protocol", means: "Code searched the protocol text and found the unit or range stated somewhere else (eligibility criteria, a lab table). The sentence is in the note. This is the only label that clears a flag, and only when the unit was already known.",
@@ -58,9 +83,14 @@ const GROUPS: Group[] = [
     terms: [
       { word: "Assigned site", means: "A hospital the sponsor has put on the study. A site sees a study only when the form is locked and the site is assigned; otherwise the study does not exist for them." },
       { word: "Subject ID", means: "The patient's study code, e.g. BGH-001. Namespaced by site so one site can never address another's patient. Patients are registered by that code, year of birth and sex, never by name, initials or full date of birth." },
-      { word: "Submitted", means: "A value a site typed in. It is not data yet." },
+      { word: "Draft (value)", means: "Saved as the site types. The site can change it freely, and the sponsor cannot see it yet." },
+      { word: "Submitted", means: "The site clicked Submit for the visit. The checks have run and the sponsor can see it. It is not data yet." },
+      { word: "Reason for change", means: "Changing a submitted or approved value needs a reason, kept in its history." },
+      { word: "Not done / Not applicable / Unknown", means: "What a site can record instead of a value, where the form allows it, always with a reason." },
+      { word: "Edit check", means: "A rule that looks at entered values. Soft ones raise a query at submit. Hard ones block the save, and only format checks are hard. Checks never change what was entered." },
+      { word: "System query", means: "A query raised by an edit check. If the value is corrected and the check passes, it answers itself and waits for the sponsor to close it." },
       { word: "Approved (value)", means: "The sponsor accepted the value on Data review. It is now frozen for the site and counts in the statistics." },
-      { word: "Queried (value)", means: "A query is open on this value. It cannot be approved until the query is closed." },
+      { word: "Open query (on a value)", means: "A value keeps its status while a query is open on it. It cannot be approved until the query is closed." },
       { word: "History", means: "Every change to a value: old value, new value, who, when, and why (a query, if there was one)." },
       { word: "Calculated", means: "Values that follow from others: BMI from weight and height, BSA, mean arterial pressure, pulse pressure, QTcF, eGFR. Filled in automatically as the inputs are typed; a typed value that disagrees with its inputs is refused." },
     ],

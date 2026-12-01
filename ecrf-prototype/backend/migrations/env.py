@@ -24,8 +24,14 @@ if context.config.config_file_name is not None:
 target_metadata = Base.metadata
 
 
+def _url() -> str:
+    """The app's DATABASE_URL, unless a caller named another database in
+    the Alembic config (scripts and tests that migrate a separate file)."""
+    return context.config.get_main_option("sqlalchemy.url") or app_config.database_url
+
+
 def run_migrations_offline() -> None:
-    context.configure(url=app_config.database_url, target_metadata=target_metadata,
+    context.configure(url=_url(), target_metadata=target_metadata,
                       literal_binds=True, compare_type=True)
     with context.begin_transaction():
         context.run_migrations()
@@ -47,7 +53,7 @@ def _adopt_unversioned(connection) -> None:
 
 
 def run_migrations_online() -> None:
-    engine = create_engine(app_config.database_url, poolclass=pool.NullPool)
+    engine = create_engine(_url(), poolclass=pool.NullPool)
     with engine.begin() as connection:  # committed on its own, before the upgrade
         _adopt_unversioned(connection)
     with engine.connect() as connection:

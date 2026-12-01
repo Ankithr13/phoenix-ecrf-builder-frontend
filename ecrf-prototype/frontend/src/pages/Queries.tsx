@@ -14,7 +14,7 @@ type Filter = "mine" | "open" | "answered" | "closed" | "";
    server says per row whose turn it is (can_answer / can_close / for_me), so this
    page never has to know which side it is on. */
 export default function Queries() {
-  const { me } = useAuth();
+  const { me, can } = useAuth();
   const [rows, setRows] = useState<QueryRow[] | null>(null);
   const [filter, setFilter] = useState<Filter>("mine");
   const [answers, setAnswers] = useState<Record<number, { text: string; value: string }>>({});
@@ -69,7 +69,7 @@ export default function Queries() {
               ? "Questions from the sponsor about values entered here, and questions this site has asked the sponsor"
               : "Questions raised about entered values, from either side. The sponsor closes each one once it is settled."}
           </div>
-          {!composing && <button type="button" className="btn btn-primary" onClick={() => setComposing(true)}>New query</button>}
+          {!composing && can("query.raise") && <button type="button" className="btn btn-primary" onClick={() => setComposing(true)}>New query</button>}
         </div>
       </div>
 
@@ -95,7 +95,8 @@ export default function Queries() {
           <div className="row row-between row-wrap">
             <div className="row row-wrap">
               <span className={`pill ${CHIP[q.status]}`}>{q.status}</span>
-              <span className="pill">asked by {who(q.raised_by_org)}</span>
+              <span className="pill">{q.raised_by === "system" ? "raised by an edit check" : `asked by ${who(q.raised_by_org)}`}</span>
+              {q.check_code && <span className="pill mono">{q.check_code}</span>}
               <span className="pill chip-brand">about {q.about === "value" ? "a value" : q.about === "study" ? "the study" : `a ${q.about}`}</span>
               {q.subject && <span className="mono">{q.subject}</span>}
               {q.visit && <><span className="muted">·</span><span>{q.visit}</span></>}
@@ -146,7 +147,7 @@ export default function Queries() {
               </button>
               <span className="small muted">
                 {q.status === "open" ? "Waiting for the other side to answer. " : ""}
-                {q.about === "value" ? "Closing returns the value to awaiting review, so it is approved again on purpose." : "Close it once the answer settles the question."}
+                {q.about === "value" ? "The value cannot be approved until this is closed." : "Close it once the answer settles the question."}
               </span>
             </div>
           )}

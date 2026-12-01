@@ -2,9 +2,9 @@
 
 Stage 1. Fixes from the audit: done
 Stage 2. Put it online: skipped (by Tarushi, to test locally first; all of its work was removed)
-Stage 3. Roles, admin panel, approval chain: todo
-Stage 4. Foundation form, field comments, form audit trail: todo
-Stage 5. Data entry rules and edit checks: todo
+Stage 3. Roles, admin panel, approval chain: done
+Stage 4. Foundation form, field comments, form audit trail: done
+Stage 5. Data entry rules and edit checks: done
 Stage 6. Query lifecycle, notifications, investigator sign-off: todo
 Stage 7. Dashboard metrics, SAP mapping, biostatistics, PDF: todo
 Stage 8. Documentation and the regression run: todo
@@ -43,3 +43,73 @@ Choices to confirm:
 Skipped on request. The Dockerfile, Railway config, deploy notes, frontend serving, `PORT` and `CORS_ORIGINS` settings, health changes, Postgres test and the verifier's move to SQLAlchemy were all removed before being committed. Stage 1's `ECRF_ENV` and `SECRET_KEY` handling stays, because it is committed Stage 1 work.
 
 For when this comes back: running the migrations on real Postgres 16 found that a `%` in `DATABASE_URL`, such as a URL-encoded password, crashes `migrate.alembic_config` through configparser interpolation. The fix is to double the `%` before `set_main_option`.
+
+## Stage 3 acceptance
+
+Tests: 203 passed, was 159 at Stage 1 (Stage 2 tests were removed with the stage).
+
+1. Roles: done. `ecrf/auth/permissions.py`, `test_matrix` asserts every cell, `test_old_roles_migrate_to_new_roles`, migration `0011_eight_roles.py`
+2. Users and `user_access_event`: done. `test_admin_creates_user_and_access_event_is_written`, `test_admin_edits_role_and_monitor_sites`
+3. Admin panel: done. `frontend/src/pages/Admin.tsx`, `ecrf/api/admin.py`, `test_deactivated_user_cannot_log_in`, `test_approval_chain_switches`
+4. First login: done. `test_must_change_password_blocks_other_routes`, `pages/ChangePassword.tsx`, redirect in `App.tsx` `RequireAuth`
+5. Protocol chain config: done. `test_approval_chain_switches`. Enforced in Stages 5 and 6
+6. Portals: done. `components/Layout.tsx` filters by permission. Browser check as `auditor@phoenix.demo`: Review shows no Approve, Reject, Flag, Edit, Lock or Save button
+7. Demo accounts: done. `ecrf/auth/demo.py`, listed on the login page only under `import.meta.env.DEV`
+8. Glossary and instructions: done. `pages/Glossary.tsx` Roles section, `instructions.md`
+9. Other tests named in the stage: done. `test_monitor_sees_only_assigned_sites`, `test_read_only_has_no_write_route`, `test_site_data_entry_cannot_create_subject`, `test_builder_cannot_lock_and_dm_cannot_edit_form`
+10. Route walk: done. `test_every_router_route_declares_a_permission`. Every router route uses `require(perm)` except login and logout; `/me` and change-password need a signed-in user and nothing more. Health is on the app itself and open
+
+Browser check on a throwaway database: admin lands on `/admin`; a new user sees the temporary password once; signing in with it lands on `/change-password` and nothing else opens until it is changed.
+
+Choices to confirm:
+
+- The matrix gives sponsor roles no `query.answer`, but queries run both ways, so a site's question would have no one to reply. Whoever holds `query.close` may reply in words to a query a site raised.
+- The matrix has no permission for reading entered values row by row. `DATA_READERS` is `listing.view`, `data.enter` or `data.approve`, so the admin, builder and read-only roles see totals only.
+- Seeding, which is not in the matrix, needs `data.approve`.
+- The `unsupported` demonstration route needs `sap.edit`, so `read_only` gets 403 on every non-GET route as `test_read_only_has_no_write_route` requires.
+- The stage says the login page lists demo accounts in dev only. That brings back the list removed for the midterm video, so a recording made under `npm run dev` will show it.
+- Until Stage 7, site and monitor roles see scoped totals on the dashboard and no statistics, because the statistics describe the whole study.
+
+## Stage 4 acceptance
+
+Tests: 213 passed, was 203.
+
+1. Foundation form: done. `ecrf/foundation.py`, `test_foundation_form_is_first_and_has_fixed_fields`, `test_foundation_fields_skip_quote_verifier_only_by_origin`, `test_foundation_fields_cannot_be_deleted`, `test_bmi_and_age_are_derived_from_foundation_fields`
+2. Field comments: done. `test_reviewer_note_is_stored_as_comment`, thread and count on `components/FieldCard.tsx`, migration `0012_comments_and_form_history.py`
+3. Form audit trail: done. `test_field_edit_writes_old_and_new_values`, `test_approve_and_reject_write_history`, `test_lock_writes_history_row`, History drawer on Review
+4. Observation history screen: done. Clock on each value in `pages/DataReview.tsx` and `pages/DataEntry.tsx`, `components/HistoryDrawer.tsx`
+5. Approve and reject feedback: done. `pages/Review.tsx` `decided`, CSS in `styles/global.css`, `prefers-reduced-motion` turns the slide off
+6. CDASH coverage: done. `test_manual_cdash_code_is_saved_and_logged`, "no CDASH code" pill and name search on the card
+
+Screenshot check on the mock protocol, Screening tab: before approving, one group "Needs a decision" with 12 cards. 250 ms after clicking Approve on the first card it is green, labelled "Approved", and still first in place. At 1250 ms the groups read "Needs a decision" 11 and "Approved" 1, with that card in Approved and the slide class on it. Reject flashed red with the label "Rejected" the same way.
+
+Choices to confirm:
+
+- The spec's codes for the foundation fields were used as given. Consent version and Age at consent have no code in the spec, so none is shown.
+- Sex, Race and Ethnicity use the codelists in the client's library, so Sex is M, F, U, UNDIFFERENTIATED, not the Female and Male used at patient registration.
+- Besides Reject being refused, a foundation field's name and type are fixed, because later checks bind to them.
+- Comments can be written by the builder and the data manager, and read by sponsor roles. The matrix has no comment permission and sites do not see them.
+
+## Stage 5 acceptance
+
+1. Submit button: done. `test_submit_moves_draft_to_submitted_and_runs_checks`, `test_hard_check_blocks_submit`, `/api/data/submit`, `pages/DataEntry.tsx`
+2. Field status: done. `test_not_done_requires_reason_and_permission_on_field`, migration `0013_edit_checks_and_statuses.py`
+3. Reason for change: done. `test_edit_after_submit_requires_reason`
+4. Edit check engine: done. `ecrf/checks/engine.py`, one evaluator per type; `manual` is stored and never evaluated
+5. Built-in checks: done. `ecrf/checks/builtin.py`, `test_builtin_checks_bind_by_cdash_code`, `test_ec_001` to `test_ec_012`; `test_ec_011` is skipped with its reason
+6. Custom checks: done. `pages/Checks.tsx`, `test_custom_check_crud_and_evaluation`, `test_check_change_after_lock_needs_dm_and_is_logged`
+7. System queries: done. `ecrf/checks/run.py`, `test_soft_check_raises_system_query_once`, `test_system_query_auto_answers_when_fixed`
+8. Lab reference ranges: done. `data/lab_reference_ranges.yaml` has 16 rows for 13 analytes, each with its MedlinePlus page and `status: unconfirmed`, `test_lab_reference_rows_all_have_source`. Offered on the Review card and never applied without a click
+9. Site page filters: done. `test_filters_return_expected_subjects`, `pages/Patients.tsx`, Show filter on `pages/DataEntry.tsx`
+10. Entry UI: done. Status picker only where allowed, reason box, inline notes, confirmation listing what will be queried
+
+End-to-end run in a browser on the mock protocol, as `crc@bgh.demo`: registered BGH-001. On the Foundation form, typed consent date, year of birth, height and weight; BMI 25 and Age at consent 56 filled in. The confirmation listed 6 queries; submit reported 6 values and 6 queries. On Screening, typed systolic 400, which showed "above 250: this will raise a query on submit", and marked ECG Performed Not done with a reason. Submit raised system queries including one EC-006 on the value 400, with text "Systolic Blood Pressure is outside the expected range 60 to 250. Please check the value." The data manager then saw the query and the row "Not done: machine was down". The run found two bugs, both fixed: autosaves racing so BMI was not stored, and the preview counting a Not done field as missing.
+
+Choices to confirm:
+
+- **A value out of range now saves.** The sprint says only format checks are hard. So the midterm demo's "BMI of 52 is refused" no longer happens: the value saves, a note shows at once, and a query is raised at submit. Demo scripts that say "refused" are out of date.
+- A derived value that disagrees with its inputs is still refused. That is the existing guarantee, not an edit check.
+- Every required field gets a soft `REQ` check, so a half-empty visit raises many queries at submit, one per blank. The confirmation lists them first.
+- Every visit now opens with a code-inserted "Visit date" field, because EC-003, EC-005 and the Stage 7 safety window need one and protocols rarely name it.
+- The built-in `decimal` format check has no precision limit, because there is no source for one. A custom check can set `max_decimals`.
+- ALT in the lab table comes from MedlinePlus's metabolic panel page, because the ALT page itself was not read. That panel page also gives slightly different calcium and glucose ranges from their own pages; the file notes this.

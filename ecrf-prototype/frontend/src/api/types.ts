@@ -31,6 +31,12 @@ export interface FieldDef {
   // what the CDASH library filled in because the protocol was silent
   suggested: string[];
   suggested_from: "protocol" | "library" | "heuristic" | null;
+  field_id: string;
+  origin: "model" | "foundation";
+  collected: boolean;
+  allow_not_done: boolean;
+  allow_not_applicable: boolean;
+  allow_unknown: boolean;
 }
 
 export interface VisitForm {
@@ -188,12 +194,92 @@ export interface FieldChange {
   required?: boolean;
   repeats?: number;
   choices?: string[] | null;
+  reviewer_note?: string;
+  collected?: boolean;
+  cdash?: string;
+  allow_not_done?: boolean;
+  allow_not_applicable?: boolean;
+  allow_unknown?: boolean;
 }
+
+export interface EditCheck {
+  id: number;
+  code: string;
+  form: string | null;
+  field_ids: string[];
+  type: string;
+  logic: Record<string, unknown>;
+  message: string;
+  severity: "soft" | "hard";
+  owner: string;
+  enabled: boolean;
+  origin: "builtin" | "custom";
+  form_version: number;
+}
+
+export interface CheckWarning {
+  code: string;
+  field: string | null;
+  repeat: number;
+  message: string;
+}
+
+export interface LabRange {
+  name: string;
+  sex?: string;
+  aliases?: string[];
+  unit: string;
+  low: number;
+  high: number;
+  source: string;
+  status: string;
+}
+
+export interface FieldComment {
+  id: number;
+  version: number;
+  field_id: string;
+  author: string;
+  body: string;
+  created_at: string;
+  resolved_at: string | null;
+  resolved_by: string | null;
+}
+
+export interface FormHistoryRow {
+  id: number;
+  version: number;
+  field_id: string | null;
+  attribute: string;
+  old_value: string | null;
+  new_value: string | null;
+  by: string;
+  at: string;
+  reason: string | null;
+}
+
+export interface CdashEntry {
+  cdash: string;
+  name: string;
+  domain: string;
+}
+
+export interface HistoryRow {
+  old_value: string | null;
+  new_value: string | null;
+  changed_by: string;
+  changed_at: string;
+  reason: string | null;
+}
+
+export type CompletionStatus = "value" | "not_done" | "not_applicable" | "unknown";
 
 export interface Reading {
   field_name: string;
   repeat_num: number;
   value: string | number | boolean | null;
+  completion_status?: CompletionStatus;
+  completion_reason?: string | null;
 }
 
 export interface StatResult {
@@ -225,13 +311,53 @@ export interface DashboardResponse {
 }
 
 export type OrgType = "sponsor" | "site";
-export type Role = "sponsor" | "site_staff";
+export type Role = "admin" | "builder" | "data_manager" | "monitor" | "read_only"
+  | "investigator" | "site_coordinator" | "site_data_entry";
 
 export interface Me {
   user: { id: number; name: string; email: string };
   org: { id: number; name: string; type: OrgType; code: string };
   role: Role;
   permissions: string[];
+  must_change_password: boolean;
+}
+
+export interface AdminOrg {
+  id: number;
+  name: string;
+  code: string;
+  type: OrgType;
+  roles: Role[];
+}
+
+export interface AdminUser {
+  id: number;
+  email: string;
+  name: string;
+  role: Role;
+  is_active: boolean;
+  must_change_password: boolean;
+  created_by: string | null;
+  created_at: string;
+  last_login_at: string | null;
+  org: { id: number; name: string; code: string; type: OrgType };
+  monitor_site_ids: number[];
+}
+
+export interface AccessEvent {
+  id: number;
+  user: string;
+  action: string;
+  by: string;
+  at: string;
+  detail: string | null;
+}
+
+export interface ChainRow {
+  id: number;
+  name: string;
+  monitor_review_required: boolean;
+  investigator_signature_required: boolean;
 }
 
 export interface StudyListItem {
@@ -258,6 +384,9 @@ export interface SubjectRow {
   created_by: string;
   created_at: string;
   readings: number;
+  statuses: ObservationStatus[];
+  open_queries: number;
+  needs_signoff: boolean;
   birth_year: number | null;
   sex: string | null;
   enrolled_on: string | null;
@@ -273,7 +402,7 @@ export interface SubjectCreate {
   note?: string;
 }
 
-export type ObservationStatus = "submitted" | "approved" | "queried";
+export type ObservationStatus = "draft" | "submitted" | "monitor_reviewed" | "approved";
 
 export interface DataRow {
   id: number;
@@ -284,6 +413,9 @@ export interface DataRow {
   repeat: number;
   value: string | null;
   status: ObservationStatus;
+  open_query_count: number;
+  completion_status: CompletionStatus;
+  completion_reason: string | null;
   entered_by: string;
   entered_at: string;
   updated_at: string | null;
@@ -328,6 +460,8 @@ export interface QueryRow {
   repeat: number | null;
   value: string | null;
   observation_status: ObservationStatus | null;
+  open_query_count: number;
+  check_code: string | null;
   status: QueryStatus;
   text: string;
   raised_by: string;
