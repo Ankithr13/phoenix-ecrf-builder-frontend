@@ -45,6 +45,10 @@ jobs:
       - name: Run tests and collect coverage
         run: npm run test:coverage
 
+      - name: Run eCRF frontend tests
+        working-directory: ecrf-prototype/frontend
+        run: npm test
+
       - name: Upload coverage reports
         uses: actions/upload-artifact@v4
         with:
