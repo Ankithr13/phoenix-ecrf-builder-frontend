@@ -23,7 +23,7 @@ from pydantic import BaseModel
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
-from ecrf import derive, notify
+from ecrf import clock, derive, notify
 from ecrf.auth import scope
 from ecrf.auth.permissions import DATA_READERS, CurrentUser, require
 from ecrf.checks import run as checks
@@ -117,7 +117,7 @@ def validate(field: FieldDef, value) -> str | None:
             d = date.fromisoformat(str(value))
         except ValueError:
             return "must be a date, YYYY-MM-DD"
-        if not 1900 <= d.year <= date.today().year + 1:
+        if not 1900 <= d.year <= clock.today().year + 1:
             return "date is out of range"
     return None
 
@@ -161,7 +161,7 @@ def _recompute(fields: dict[str, FieldDef], merged: dict[tuple[str, int], object
         if number is not None and key not in inputs:
             inputs[key] = (number, f.unit)
     out = []
-    computed = derive.compute(inputs, subj.birth_year if subj else None, subj.sex if subj else None, date.today().year)
+    computed = derive.compute(inputs, subj.birth_year if subj else None, subj.sex if subj else None, clock.today().year)
     for d in computed:
         for f in fields.values():
             if f.name not in given and derive.role_of(f, derive.DERIVED) == d.key:
@@ -239,7 +239,7 @@ def _check(fields: dict[str, FieldDef], readings: list[Reading], subj: Subject |
     if not errors:
         errors.update(derive.check(fields, standing if standing is not None else readings,
                                    subj.birth_year if subj else None,
-                                   subj.sex if subj else None, date.today().year))
+                                   subj.sex if subj else None, clock.today().year))
     return {"ok": not errors, "errors": errors}
 
 
