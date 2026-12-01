@@ -147,6 +147,7 @@ export interface ProtocolListItem {
   summary: Summary | null;
   job: Job | null;
   plan: Plan | null;
+  study_locked_at?: string | null;
 }
 
 export interface DraftResponse {
@@ -163,6 +164,39 @@ export interface DraftResponse {
   lock_blockers?: { draft: number; flagged: number };
   lock_warnings?: LockWarning[];
   plan?: Plan | null;
+  monitor_review_required?: boolean;
+  investigator_signature_required?: boolean;
+  study_locked_at?: string | null;
+}
+
+export interface SignoffRow {
+  id: number;
+  subject: string;
+  visit: string;
+  signed_by: string;
+  signed_at: string;
+  meaning: string;
+  invalidated_at: string | null;
+}
+
+export interface StudyLockState {
+  locked: boolean;
+  locked_by: string | null;
+  locked_at: string | null;
+  blockers: string[];
+}
+
+export interface NotificationRow {
+  id: number;
+  kind: string;
+  protocol_id: number;
+  protocol_name: string | null;
+  subject: string | null;
+  visit: string | null;
+  query_id: number | null;
+  body: string;
+  created_at: string;
+  read_at: string | null;
 }
 
 /* Approved fields a site will struggle with. Shown next to the Lock
@@ -282,17 +316,83 @@ export interface Reading {
   completion_reason?: string | null;
 }
 
+export type StatValue = number | null | { [key: string]: StatValue };
+
 export interface StatResult {
+  item_id: number;
+  item_label: string;
+  item_kind: string;
+  unit: string | null;
+  baseline: string | null;
+  analysis: string | null;
+  method: string | null;
   name: string;
   label: string;
-  unit: string;
-  kind: "scalar" | "by_visit";
-  // null when the statistic could not be computed for this protocol
-  app: number | Record<string, number> | null;
-  independent: number | Record<string, number> | null;
+  // null when the statistic could not be computed
+  app: { [key: string]: StatValue } | null;
+  independent: { [key: string]: StatValue } | null;
   // not_available when either side could not compute it; never a pass
   status: "pass" | "fail" | "not_available";
   pass: boolean;
+}
+
+export interface Queries360 {
+  counts: Record<"open" | "answered" | "closed" | "cancelled", number>;
+  weeks: { week: string; open: number; answered: number; closed: number }[];
+  by_site: { site: string; open: number; answered: number; closed: number; cancelled: number }[];
+  sites: string[];
+}
+
+export interface PageStatusNumbers {
+  expected: number;
+  not_started: number;
+  draft: number;
+  submitted: number;
+  monitor_reviewed: number;
+  approved: number;
+  signed: number;
+  needs_review: number;
+  needs_approval: number;
+  needs_signoff: number;
+  open_queries: number;
+}
+
+export interface PageStatus {
+  locked: boolean;
+  visits: number;
+  sites: (PageStatusNumbers & { site: string; site_name: string; subjects: (PageStatusNumbers & { id: number; code: string })[] })[];
+}
+
+export interface ResponderRule { on: "change" | "analysis"; op: string; value: number }
+
+export interface SapItemIn {
+  label: string;
+  kind: string;
+  field_id: string;
+  baseline_visit_id: string | null;
+  analysis_visit_id: string | null;
+  unit: string | null;
+  responder_rule: ResponderRule | null;
+  method: string | null;
+}
+
+export interface SapItem extends SapItemIn {
+  id: number;
+  field: string | null;
+}
+
+export interface SapResponse {
+  items: SapItem[];
+  kinds: string[];
+  operators: string[];
+  visits: string[];
+  fields: { field_id: string; name: string; visit: string; type: string; unit: string | null }[];
+}
+
+export interface ListingResponse {
+  form: string;
+  columns: string[];
+  rows: { subject: string; site: string | null; visit: string; repeat: number; status: string; values: Record<string, string | null> }[];
 }
 
 export interface DashboardResponse {
@@ -387,6 +487,7 @@ export interface SubjectRow {
   statuses: ObservationStatus[];
   open_queries: number;
   needs_signoff: boolean;
+  needs_resign: string[];
   birth_year: number | null;
   sex: string | null;
   enrolled_on: string | null;
@@ -434,7 +535,7 @@ export interface Health {
   database_ok?: boolean;
 }
 
-export type QueryStatus = "open" | "answered" | "closed";
+export type QueryStatus = "open" | "answered" | "closed" | "cancelled";
 
 export interface QueryAnswer {
   text: string;
@@ -472,6 +573,13 @@ export interface QueryRow {
   answered_at: string | null;
   closed_by: string | null;
   closed_at: string | null;
+  close_reason: string | null;
+  raised_by_role: string | null;
+  cancelled_at: string | null;
+  cancel_reason: string | null;
+  can_cancel: boolean;
+  // Closing needs a reason when the value it is about has not changed.
+  needs_close_reason: boolean;
   // Every answer, oldest first; answer_text and the two after it are the latest.
   answers: QueryAnswer[];
   // For the signed-in user: their turn to answer, or theirs to close.

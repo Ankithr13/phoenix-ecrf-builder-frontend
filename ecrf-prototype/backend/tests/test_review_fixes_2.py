@@ -16,7 +16,7 @@ from test_queries import _setup
 from ecrf import derive, guess, hints
 from ecrf.schema import FieldDef, Source
 from ecrf.storage import db
-from ecrf.storage.models import ObservationHistory
+from ecrf.storage.models import Notification, ObservationHistory
 
 SRC = Source(section="7", quote="measured at every visit in the clinic")
 DBP = "Diastolic Blood Pressure"
@@ -126,6 +126,10 @@ def test_correction_works_with_a_long_query(client, demo_accounts):
     with db.session() as s:
         reason = s.scalars(select(ObservationHistory.reason).order_by(ObservationHistory.id.desc())).first()
     assert reason.startswith(f"query {q['id']}: Please check") and len(reason) <= 500
+    # The notifications that copy the query text fit their column too.
+    with db.session() as s:
+        bodies = s.scalars(select(Notification.body).where(Notification.query_id == q["id"])).all()
+    assert bodies and all(len(b) <= 1000 for b in bodies)
 
 
 def test_a_choice_field_without_choices_can_still_be_rejected(client, demo_accounts):

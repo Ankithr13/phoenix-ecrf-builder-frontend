@@ -31,7 +31,7 @@ def test_verification_engine_checks_connections_before_use():
     # After a Postgres restart the dashboard's independent check must not
     # reuse a dead pooled connection.
     from verification import expected_results as er
-    er.subjects_per_visit(config.database_url, 1)
+    er.item_results(config.database_url, 1, 1)  # no such row: {} after connecting
     assert er._ENGINES[config.database_url].pool._pre_ping
 
 
