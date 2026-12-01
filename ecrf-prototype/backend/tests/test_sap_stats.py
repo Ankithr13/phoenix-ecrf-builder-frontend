@@ -1,13 +1,12 @@
 """Sprint 3, stage 7: SAP mapping, biostatistics, dashboard tabs, listing, PDFs."""
 
 import io
-import re
 from datetime import timedelta
 from pathlib import Path
 
 import pdfplumber
 import pytest
-from conftest import AUDITOR, BGH, BUILDER, MONITOR, MRC, PASSWORD, PI
+from conftest import ADMIN, AUDITOR, BGH, BUILDER, ENTRY, MONITOR, MRC, PASSWORD, PI
 from sqlalchemy import select
 from test_lock_sites_data import _org_id, entry, lock_and_assign, site_client, sponsor_draft, submit
 
@@ -495,16 +494,19 @@ def test_descriptive_rejects_categorical_field():
 
 # ------------------------------------------------ Fix 7: the client's matrix
 
-SAP_PAGE = ROOT.parent / "frontend" / "src" / "pages" / "Sap.tsx"
+FRONTEND = ROOT.parent / "frontend" / "src"
+MATRIX = ["SAP Item", "Endpoint / Concept", "eCRF Form", "eCRF Field(s)", "Visit / Window", "Unit",
+          "Analysis Derivation", "SAP Method"]
 
 
 def test_sap_item_has_endpoint_concept(client, demo_accounts):
     pid, dm = _locked()
     field = _field_id(dm, pid, "Day 1", SBP)
-    body = {"label": "Primary endpoint", "kind": "endpoint", "field_id": field,
+    body = {"field_id": field, "calculation": "change_from_baseline",
             "baseline_visit_id": "Day 1", "analysis_visit_id": "Week 12"}
-    assert dm.post(f"/api/protocols/{pid}/sap", json=body).status_code == 422, "it is required"
-    assert dm.post(f"/api/protocols/{pid}/sap", json={**body, "endpoint_concept": "  "}).status_code == 422
+    # Left out or blank, it defaults to the field and the calculation, and stays editable.
+    assert dm.post(f"/api/protocols/{pid}/sap", json=body).json()["endpoint_concept"] == f"{SBP} change from baseline"
+    assert dm.post(f"/api/protocols/{pid}/sap", json={**body, "endpoint_concept": "  "}).json()["endpoint_concept"] == f"{SBP} change from baseline"
     item = dm.post(f"/api/protocols/{pid}/sap", json={**body, "endpoint_concept": "Change in SBP"}).json()
     assert item["endpoint_concept"] == "Change in SBP"
     # The form comes from the field and cannot be typed.
@@ -513,16 +515,123 @@ def test_sap_item_has_endpoint_concept(client, demo_accounts):
     assert item["form"] == "; ".join(dict.fromkeys(at)) and "Screening" not in item["form"]
     r = dm.post(f"/api/protocols/{pid}/sap", json={**body, "endpoint_concept": "x", "form": "Invented"}).json()
     assert r["form"] == item["form"]
-    # The derivation names each registry item with its formula.
+    # The registry lines name each calculation the row gets, with its formula.
     names = [line.split(":")[0] for line in item["derivation"]]
     assert names == [n for n in registry.CALCULATIONS if n in ("descriptive", "change_from_baseline", "percent_missing")]
     assert "paired t-test" in next(x for x in item["derivation"] if x.startswith("change_from_baseline"))
 
 
-def test_sap_page_headers_are_the_eight_in_order():
-    """Pinned here because the frontend has no test runner. The rendered order
-    was also read from the page in a browser, see the progress file."""
-    match = re.search(r"const SAP_COLUMNS = \[(.*?)\];", SAP_PAGE.read_text())
-    assert re.findall(r'"([^"]+)"', match.group(1)) == [
-        "SAP Item", "Endpoint / Concept", "eCRF Form", "eCRF Field(s)", "Visit / Window", "Unit",
-        "Analysis Derivation", "SAP Method"]
+# ------------------------------------- results on the Dashboard, and the matrix
+
+def test_analysis_plan_route_removed():
+    """Results are managed on the Dashboard. The frontend has no test runner,
+    so its source is read here."""
+    assert not (FRONTEND / "pages" / "Sap.tsx").exists()
+    assert "/sap" not in (FRONTEND / "App.tsx").read_text()
+    assert "Analysis plan" not in (FRONTEND / "components" / "Layout.tsx").read_text()
+
+
+def test_add_result_autofills_form_unit_method_and_derivation(client, demo_accounts):
+    pid, dm = _locked()
+    draft = dm.get(f"/api/protocols/{pid}/draft").json()["draft"]
+    unit = next(f["unit"] for form in draft["forms"] for f in form["fields"] if f["name"] == SBP)
+    four = {"field_id": _field_id(dm, pid, "Day 1", SBP), "baseline_visit_id": "Day 1", "analysis_visit_id": "Week 12"}
+
+    r = dm.post(f"/api/protocols/{pid}/sap", json={**four, "calculation": "change_from_baseline"})
+    assert r.status_code == 200, r.text
+    item = r.json()
+    at = [f["form"] for f in draft["forms"] if f["visit"] in ("Day 1", "Week 12")]
+    assert item["kind"] == "endpoint" and item["calculation"] == "change_from_baseline"
+    assert item["label"] == "Endpoint 1" and item["unit"] == unit
+    assert item["form"] == "; ".join(dict.fromkeys(at))
+    assert item["endpoint_concept"] == f"{SBP} change from baseline"
+    assert item["analysis_derivation"] == "Week 12 value minus Day 1 value, paired by subject"
+    assert item["method"] == "Paired t-test, 95% CI"
+    # Stored on the row, not only worked out on the way out.
+    with db.session() as s:
+        row = s.get(SapItem, item["id"])
+        assert (row.form, row.derivation, row.unit, row.method) == (item["form"], item["analysis_derivation"], unit, item["method"])
+
+    rule = {"on": "change", "op": "<=", "value": -10}
+    assert dm.post(f"/api/protocols/{pid}/sap", json={**four, "calculation": "responder_rate"}).status_code == 422, "needs its rule"
+    resp = dm.post(f"/api/protocols/{pid}/sap", json={**four, "calculation": "responder_rate", "responder_rule": rule}).json()
+    assert resp["label"] == "Endpoint 2" and resp["calculation"] == "responder_rate"
+    assert resp["analysis_derivation"].startswith("Responder: a drop of 10 or more from Day 1 to Week 12")
+    assert resp["method"] == "Responder rate, Wilson 95% CI"
+
+    # A summary is at one visit, and only the calculation that fits the field is accepted.
+    one = {"field_id": _field_id(dm, pid, "Day 1", POSITION), "baseline_visit_id": "Day 1"}
+    freq = dm.post(f"/api/protocols/{pid}/sap", json={**one, "calculation": "frequency"}).json()
+    assert freq["kind"] == "baseline" and freq["label"] == "Baseline 1" and freq["method"] == "Counts and percentages"
+    assert dm.post(f"/api/protocols/{pid}/sap", json={**one, "calculation": "descriptive"}).status_code == 422
+    assert dm.post(f"/api/protocols/{pid}/sap", json={**four, "calculation": "frequency"}).status_code == 422
+    assert dm.post(f"/api/protocols/{pid}/sap", json={**one, "calculation": "frequency", "analysis_visit_id": "Week 12"}).status_code == 422
+    ae = dm.post(f"/api/protocols/{pid}/sap", json={"field_id": _field_id(dm, pid, "Day 1", "AE Start Date"),
+                                                     "calculation": "teae_count"}).json()
+    assert ae["kind"] == "safety" and "first visit date" in ae["analysis_derivation"]
+
+    # Edit keeps the label and refills the rest from the new choice.
+    edited = dm.put(f"/api/protocols/{pid}/sap/{item['id']}", json={**four, "calculation": "responder_rate",
+                                                                  "responder_rule": {"on": "change", "op": ">=", "value": 5}}).json()
+    assert edited["label"] == "Endpoint 1" and edited["analysis_derivation"].startswith("Responder: a rise of 5 or more")
+    # The statistics behind a result are the same as before.
+    assert {st["name"] for st in _stats(dm, pid) if st["item_id"] == item["id"]} >= {"change_from_baseline", "responder_rate"}
+
+
+def test_only_data_manager_can_add_edit_delete_results(client, demo_accounts):
+    pid, dm = _locked()
+    body = {"field_id": _field_id(dm, pid, "Day 1", SBP), "calculation": "change_from_baseline",
+            "baseline_visit_id": "Day 1", "analysis_visit_id": "Week 12"}
+    item = dm.post(f"/api/protocols/{pid}/sap", json=body).json()
+    for email in (ADMIN, BUILDER, MONITOR, AUDITOR, PI, BGH, ENTRY):
+        other = site_client(email)
+        assert other.post(f"/api/protocols/{pid}/sap", json=body).status_code == 403, email
+        assert other.put(f"/api/protocols/{pid}/sap/{item['id']}", json=body).status_code == 403, email
+        assert other.delete(f"/api/protocols/{pid}/sap/{item['id']}").status_code == 403, email
+    # Everyone who sees the dashboard sees the cards and the matrix, and gets the PDF.
+    for email in (ADMIN, BUILDER, MONITOR, AUDITOR, PI, BGH):
+        other = site_client(email)
+        assert other.get(f"/api/protocols/{pid}/sap").status_code == 200, email
+        assert other.get(f"/api/protocols/{pid}/traceability").status_code == 200, email
+        assert other.get(f"/api/protocols/{pid}/pdf/traceability").status_code == 200, email
+    entry_clerk = site_client(ENTRY)
+    for path in ("sap", "traceability", "pdf/traceability"):
+        assert entry_clerk.get(f"/api/protocols/{pid}/{path}").status_code == 403, path
+    assert dm.put(f"/api/protocols/{pid}/sap/{item['id']}", json={**body, "endpoint_concept": "SBP"}).status_code == 200
+    assert dm.delete(f"/api/protocols/{pid}/sap/{item['id']}").json() == {"deleted": item["id"]}
+
+
+def test_traceability_matrix_has_eight_columns_in_order(client, demo_accounts):
+    pid, dm = _locked()
+    dm.post(f"/api/protocols/{pid}/sap", json={"field_id": _field_id(dm, pid, "Day 1", SBP), "calculation": "change_from_baseline",
+                                               "baseline_visit_id": "Day 1", "analysis_visit_id": "Week 12"})
+    m = site_client(AUDITOR).get(f"/api/protocols/{pid}/traceability").json()
+    assert m["columns"] == MATRIX
+    assert m["rows"] == [["Endpoint 1", f"{SBP} change from baseline", m["rows"][0][2], SBP, "Day 1 → Week 12",
+                          m["rows"][0][5], "Week 12 value minus Day 1 value, paired by subject", "Paired t-test, 95% CI"]]
+    assert m["rows"][0][2] and m["locked"] is True
+    # The page renders the server's columns rather than a list of its own.
+    assert "m.columns.map" in (FRONTEND / "components" / "ResultsPanel.tsx").read_text()
+
+
+def test_traceability_pdf_renders_one_row_per_result(client, demo_accounts):
+    pid, dm = _locked()
+    four = {"field_id": _field_id(dm, pid, "Day 1", SBP), "baseline_visit_id": "Day 1", "analysis_visit_id": "Week 12"}
+    dm.post(f"/api/protocols/{pid}/sap", json={**four, "calculation": "change_from_baseline"})
+    dm.post(f"/api/protocols/{pid}/sap", json={**four, "calculation": "responder_rate",
+                                               "responder_rule": {"on": "change", "op": "<=", "value": -10}})
+    dm.post(f"/api/protocols/{pid}/sap", json={"field_id": _field_id(dm, pid, "Day 1", POSITION),
+                                               "baseline_visit_id": "Day 1", "calculation": "frequency"})
+    r = site_client(PI).get(f"/api/protocols/{pid}/pdf/traceability")
+    assert r.status_code == 200 and r.content[:4] == b"%PDF" and r.headers["content-type"] == "application/pdf"
+    with pdfplumber.open(io.BytesIO(r.content)) as doc:
+        page = doc.pages[0]
+        assert page.width > page.height, "landscape, so the eight columns fit"
+        tables = [t for p in doc.pages for t in p.extract_tables()]
+        text = " ".join(" ".join((p.extract_text() or "") for p in doc.pages).split())
+    draft_version = dm.get(f"/api/protocols/{pid}/draft").json()["version"]
+    assert "PHX-401-201" in text and f"form version {draft_version}" in text
+    rows = [row for t in tables for row in t]
+    assert [" ".join((c or "").split()) for c in rows[0]] == MATRIX
+    labels = [(row[0] or "").strip() for row in rows[1:]]
+    assert labels == ["Endpoint 1", "Endpoint 2", "Baseline 1"]

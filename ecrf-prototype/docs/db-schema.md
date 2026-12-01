@@ -319,6 +319,8 @@ One row of the statistical analysis plan: which field and visits the fixed calcu
 | `unit` | String(50) | yes |  |
 | `responder_rule` | JSON | yes |  |
 | `method` | TEXT | yes |  |
+| `form` | String(200) | yes |  |
+| `derivation` | TEXT | yes |  |
 
 ## `session`
 

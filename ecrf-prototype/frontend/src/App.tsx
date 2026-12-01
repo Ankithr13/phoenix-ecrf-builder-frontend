@@ -17,7 +17,6 @@ import Patients from "./pages/Patients";
 import Protocols from "./pages/Protocols";
 import Queries from "./pages/Queries";
 import Review from "./pages/Review";
-import Sap from "./pages/Sap";
 import Sites from "./pages/Sites";
 import Studies from "./pages/Studies";
 import Visits from "./pages/Visits";
@@ -80,7 +79,6 @@ export default function App() {
             <Route path="/sponsor/p/:id/sites" element={<Sites />} />
             <Route path="/sponsor/p/:id/data" element={<DataReview />} />
             <Route path="/sponsor/p/:id/dashboard" element={<Dashboard />} />
-            <Route path="/sponsor/p/:id/sap" element={<Sap />} />
             <Route path="/sponsor/p/:id/notifications" element={<Notifications />} />
           </Route>
 

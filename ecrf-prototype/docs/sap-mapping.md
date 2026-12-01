@@ -1,26 +1,71 @@
-# The statistical analysis plan page
+# Results and the traceability matrix
 
-The **Analysis plan** page (`/sponsor/p/<id>/sap`) is a table with one row per thing
-to analyse. The data manager edits it. Everyone else with dashboard access can read
-it. A row only points the fixed calculations at a field: nothing on the page can add
-a new calculation.
+**Results are managed on the Dashboard**, in the Results tab. There is no separate
+Analysis plan page. Each result is one `sap_item` row and one card, showing the app's
+value, the independent verifier's value and PASS, FAIL or Not available.
 
-## How it maps to the client's traceability matrix
+The data manager adds, edits and deletes results (`sap.edit`). Every other role that
+sees the dashboard sees the cards and the matrix and can download the PDF. Site data
+entry sees no dashboard. A result only points the fixed calculations at a field:
+nothing on the page can add a new calculation.
 
-The page's columns are the eight in section 3 of the client's SAP guide, in the same order.
+## Adding a result
 
-| Column on the page | Where it comes from |
+**Add result** asks for four things:
+
+1. **Field**
+2. **Before visit** (baseline)
+3. **After visit** (analysis)
+4. **Calculation**: only the ones that fit the field are offered
+
+A responder rate also takes its rule, such as "a drop of 10 or more", which is stored as
+`{"on": "change", "op": "<=", "value": -10}`.
+
+| Calculation | Field | Visits | Stored as kind |
+|---|---|---|---|
+| Descriptive statistics | numeric | one: before or after | `baseline` (before) or `disposition` (after) |
+| Frequency | choice, yes/no or text | one: before or after | `baseline` or `disposition` |
+| Change from baseline | numeric | both, different | `endpoint` |
+| Responder rate | numeric | both, plus the rule | `endpoint` with `responder_rule` |
+| Treatment-emergent adverse events | the AE start date | before visit optional, as the start of treatment | `safety` |
+
+Missing values come with every result and are not a choice. The kind is what the
+registry and the verifier read, so neither changed.
+
+The server fills in and stores the rest:
+
+| Column | Filled with |
 |---|---|
-| SAP Item | `sap_item.label`, typed. The row's kind (endpoint, safety, disposition or baseline) is shown under it. |
-| Endpoint / Concept | `endpoint_concept`, typed and required |
-| eCRF Form | Read only, from the form holding the chosen field |
-| eCRF Field(s) | `field_id`, the field's stable id, which survives a rename. One field per row. |
-| Visit / Window | `baseline_visit_id` and `analysis_visit_id`, which hold the visit's name. Visits, not windows. |
-| Unit | `unit`, filled from the field when you pick it |
-| Analysis Derivation | Read only: each registry item this row gets and its formula. A responder rule such as `{"on": "change", "op": "<=", "value": -10}` is shown above them. |
-| SAP Method | `method`, free text shown with the result. It describes and does not choose the calculation. |
+| `label` (SAP Item) | The kind and a number, such as "Endpoint 1". Kept on edit. |
+| `endpoint_concept` | "<field name> <calculation>", such as "Systolic Blood Pressure change from baseline". Editable. |
+| `form` | The forms holding the field at the chosen visits |
+| `unit` | The field's unit |
+| `derivation` | In words, such as "Week 12 value minus Screening value, paired by subject" |
+| `method` | From the calculation, such as "Paired t-test, 95% CI" |
 
-Each change to a row writes `form_field_history`.
+Rows made before this have null `form` and `derivation`, and the API works both out
+from the form instead. Each change to a row writes `form_field_history`.
+
+## The traceability matrix
+
+**Traceability matrix** on the Results tab opens a read-only table, generated from the
+results, in the eight columns of section 3 of Phoenix's eCRF-to-SAP guide, in its order:
+
+| Column | From |
+|---|---|
+| SAP Item | `label` |
+| Endpoint / Concept | `endpoint_concept` |
+| eCRF Form | `form` |
+| eCRF Field(s) | the field named by `field_id`, the stable id that survives a rename. One field per row. |
+| Visit / Window | `baseline_visit_id` → `analysis_visit_id`. Visits, not windows. |
+| Unit | `unit` |
+| Analysis Derivation | `derivation` |
+| SAP Method | `method` |
+
+**Download PDF** gets `GET /api/protocols/{id}/pdf/traceability`: the same table,
+landscape, in the blank eCRF's style, with the protocol and form version in the header.
+`GET /api/protocols/{id}/traceability` returns it as JSON. Both are scoped like the
+dashboard.
 
 ## What each kind computes
 
@@ -66,7 +111,7 @@ Site roles see their own site's numbers, and a monitor sees assigned sites. Both
 app and the verifier apply that limit. The data manager, builder, admin and read-only
 roles see the whole study.
 
-## What the plan cannot express
+## What results cannot express
 
 The client's SAP guide covers these. This system does not have them, so a real analysis
 still needs a statistician and the SAP itself:
