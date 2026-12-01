@@ -5,8 +5,9 @@
    set at build time, e.g. https://ecrf-api.up.railway.app */
 
 import type {
-  DashboardResponse, DataRow, DraftResponse, FieldChange, Health, HistoryRow, Job, JobStatus, Me,
-  Plan, ProtocolListItem, Reading, SiteRow, StudyListItem, SubjectRow, Summary, VersionRow,
+  DashboardResponse, DataRow, DraftResponse, FieldChange, Health, Job, JobStatus, Me,
+  NewQuery, Plan, ProtocolListItem, QueryRow, Reading, SiteRow, StudyListItem, SubjectCreate,
+  SubjectRow, Summary, VersionRow,
 } from "./types";
 
 const BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
@@ -72,7 +73,8 @@ export const api = {
     const fd = new FormData(); fd.append("file", file);
     return req<{ id: number; name: string; pages: number; already_loaded?: boolean }>("/api/protocols/upload", { method: "POST", body: fd });
   },
-  /* Starts an extraction and resolves when it has finished. On a server in
+  /* One-shot extraction, for a server in queue mode (the UI itself uses
+     the two-step routes below). Resolves when it has finished. On a server in
      queue mode the POST returns a job at once and this polls it; onStatus
      reports "queued" then "running". Rejects with the job's error if it
      fails. refresh=true skips the saved result and pays for a new run;
@@ -111,22 +113,24 @@ export const api = {
   saveVisits: (id: number, visits: string[], renamed: Record<string, string> = {}) =>
     req<Plan>(`/api/protocols/${id}/visits`, { method: "PUT", body: JSON.stringify({ visits, renamed }) }),
   extractFields: (id: number, force = false) =>
-    req<{ version: number }>(`/api/protocols/${id}/extract/fields${force ? "?force=true" : ""}`, { method: "POST" }),
+    req<{ version: number; replaced_draft: boolean }>(`/api/protocols/${id}/extract/fields${force ? "?force=true" : ""}`, { method: "POST" }),
   draft: (id: number) => req<DraftResponse>(`/api/protocols/${id}/draft`),
   versions: (id: number) => req<VersionRow[]>(`/api/protocols/${id}/versions`),
   section: (id: number, n: string) => req<{ number: string; title: string; page: number; text: string }>(`/api/protocols/${id}/section/${encodeURIComponent(n)}`),
-  review: (id: number, changes: FieldChange[], note?: string, action: "save" | "approve_all_remaining" = "save") =>
-    req<{ version: number; applied: number }>(`/api/protocols/${id}/review`, post({ changes, note, action })),
+  review: (id: number, changes: FieldChange[], note?: string, action: "save" | "approve_all_remaining" | "approve_suggested" = "save", include_guesses = false) =>
+    req<{ version: number; applied: number }>(`/api/protocols/${id}/review`, post({ changes, note, action, include_guesses })),
 
   lock: (id: number) => req<{ version: number; state: string; locked_by: string }>(`/api/protocols/${id}/lock`, { method: "POST" }),
 
   sites: (id: number) => req<SiteRow[]>(`/api/protocols/${id}/sites`),
   assignSite: (id: number, site_org_id: number) => req<{ assigned: boolean }>(`/api/protocols/${id}/sites`, post({ site_org_id })),
-  unassignSite: (id: number, site_org_id: number) => req<{ assigned: boolean }>(`/api/protocols/${id}/sites/${site_org_id}`, { method: "DELETE" }),
+  unassignSite: (id: number, site_org_id: number, force = false) =>
+    req<{ assigned: boolean }>(`/api/protocols/${id}/sites/${site_org_id}${force ? "?force=true" : ""}`, { method: "DELETE" }),
 
   studies: () => req<StudyListItem[]>("/api/studies"),
   subjects: (id: number) => req<SubjectRow[]>(`/api/studies/${id}/subjects`),
-  createSubject: (id: number) => req<SubjectRow>(`/api/studies/${id}/subjects`, { method: "POST" }),
+  createSubject: (id: number, body: SubjectCreate = {}) =>
+    req<SubjectRow>(`/api/studies/${id}/subjects`, { method: "POST", body: JSON.stringify(body) }),
 
   dataRows: (id: number, filters: { site?: string; visit?: string; status?: string } = {}) => {
     const q = new URLSearchParams(Object.entries(filters).filter(([, v]) => !!v) as [string, string][]);
@@ -136,7 +140,6 @@ export const api = {
   // changed since the page loaded is refused rather than approved unseen.
   approveData: (id: number, observation_ids: number[], seen: Record<number, string | null> = {}) =>
     req<{ approved: number }>(`/api/protocols/${id}/data/approve`, post({ observation_ids, seen })),
-  history: (id: number, observationId: number) => req<HistoryRow[]>(`/api/protocols/${id}/data/${observationId}/history`),
 
   validate: (protocol_id: number, subject_id: string, visit: string, readings: Reading[]) =>
     req<{ ok: boolean; errors: Record<string, string> }>("/api/data/validate", post({ protocol_id, subject_id, visit, readings })),
@@ -145,4 +148,11 @@ export const api = {
   seed: (id: number) => req<{ seeded: number; already: boolean }>(`/api/data/seed/${id}`, { method: "POST" }),
 
   dashboard: (id: number) => req<DashboardResponse>(`/api/dashboard/${id}`),
+
+  queries: (status?: string) => req<QueryRow[]>(`/api/queries${status ? `?status=${status}` : ""}`),
+  raiseQuery: (observationId: number, text: string) => req<QueryRow>(`/api/data/${observationId}/queries`, post({ text })),
+  newQuery: (body: NewQuery) => req<QueryRow>("/api/queries", post(body)),
+  answerQuery: (queryId: number, text: string, new_value?: string) =>
+    req<QueryRow>(`/api/queries/${queryId}/answer`, post({ text, new_value: new_value === undefined || new_value === "" ? null : new_value })),
+  closeQuery: (queryId: number) => req<QueryRow>(`/api/queries/${queryId}/close`, { method: "POST" }),
 };

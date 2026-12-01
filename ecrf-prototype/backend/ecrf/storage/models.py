@@ -6,11 +6,13 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
     UniqueConstraint,
     false,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -80,7 +82,8 @@ class Protocol(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     org_id: Mapped[int] = mapped_column(ForeignKey("organisation.id"))
     name: Mapped[str] = mapped_column(String(200))
-    filename: Mapped[str] = mapped_column(String(300))
+    filename: Mapped[str] = mapped_column(String(300))        # as uploaded, never used as a path
+    stored_filename: Mapped[str | None] = mapped_column(String(300), nullable=True)  # <uuid>.pdf
     text_hash: Mapped[str] = mapped_column(String(64), index=True)
     normalised: Mapped[str] = mapped_column(Text)
     sections: Mapped[list] = mapped_column(JSON)       # [{number,title,start,end,page}]
@@ -152,9 +155,14 @@ class ProtocolSite(Base):
 
 
 class Subject(Base):
-    """A patient at one site on one protocol. The code is made by the
-    server (BGH-001), never typed, so a site cannot address a patient it
-    does not own."""
+    """A patient at one site on one protocol. The code is namespaced by the
+    site (BGH-001): the server makes it unless the site supplies one with
+    its own prefix, so a site can never address another site's patient.
+
+    What is stored at registration is what a case report form may hold:
+    the study code, year of birth, sex and the enrolment date.
+    Never a name, full date of birth or any contact detail; the link from
+    code to person lives in the site's own enrolment log, not here."""
 
     __tablename__ = "subject"
     __table_args__ = (UniqueConstraint("protocol_id", "code", name="uq_subject_code"),)
@@ -163,6 +171,10 @@ class Subject(Base):
     protocol_id: Mapped[int] = mapped_column(ForeignKey("protocol.id"))
     site_org_id: Mapped[int] = mapped_column(ForeignKey("organisation.id"))
     code: Mapped[str] = mapped_column(String(50))
+    birth_year: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    sex: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    enrolled_on: Mapped[str | None] = mapped_column(String(10), nullable=True)  # ISO date
+    note: Mapped[str | None] = mapped_column(String(500), nullable=True)
     created_by: Mapped[str] = mapped_column(String(100))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
@@ -193,8 +205,8 @@ class Observation(Base):
     # keep working; subject_ref is the row it came from.
     subject_ref: Mapped[int | None] = mapped_column(ForeignKey("subject.id"), nullable=True)
     ecrf_version_id: Mapped[int | None] = mapped_column(ForeignKey("ecrf_version.id"), nullable=True)
-    # entered -> approved by the sponsor; queried while a query is open.
-    status: Mapped[str] = mapped_column(String(20), default="entered", server_default="entered")
+    # submitted -> approved by the sponsor; queried while a query is open.
+    status: Mapped[str] = mapped_column(String(20), default="submitted", server_default="submitted")
     approved_by: Mapped[str | None] = mapped_column(String(100), nullable=True)
     approved_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     updated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
@@ -212,6 +224,64 @@ class ObservationHistory(Base):
     changed_by: Mapped[str] = mapped_column(String(100))
     changed_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     reason: Mapped[str | None] = mapped_column(String(500), nullable=True)
+
+
+LIVE_PERSON_QUERY_ON_VALUE = ("observation_id IS NOT NULL AND status IN ('open', 'answered') "
+                              "AND raised_by <> 'system'")
+
+
+class Query(Base):
+    """A question raised by either side about a study, a patient, a visit
+    or one entered value. It always belongs to one protocol and one site
+    (the site that asked, the patient's site, or the site a sponsor chose
+    to ask), which is what keeps a site's traffic its own. The other side
+    answers (a site may attach a corrected value when the query is about
+    one value; a sponsor cannot, data entry is the site's job) and the side
+    that raised it closes it, which sends a queried value back to 'entered'
+    so it is approved again on purpose. `raised_by_org` is the
+    organisation type that asked, which decides who answers and who closes."""
+
+    __tablename__ = "query"
+    # One live query per entered value from a person, enforced by the
+    # database as well as by the route, so two requests racing cannot both
+    # open one. Queries an edit check raises are not covered: each check has
+    # its own, and two checks may both point at one value.
+    __table_args__ = (
+        Index("uq_query_one_live_per_value", "observation_id", unique=True,
+              sqlite_where=text(LIVE_PERSON_QUERY_ON_VALUE), postgresql_where=text(LIVE_PERSON_QUERY_ON_VALUE)),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    protocol_id: Mapped[int] = mapped_column(ForeignKey("protocol.id"))
+    site_org_id: Mapped[int] = mapped_column(ForeignKey("organisation.id"))
+    subject_ref: Mapped[int | None] = mapped_column(ForeignKey("subject.id"), nullable=True)
+    visit: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    observation_id: Mapped[int | None] = mapped_column(ForeignKey("observation.id"), nullable=True)
+    raised_by: Mapped[str] = mapped_column(String(100))
+    raised_by_org: Mapped[str] = mapped_column(String(20), default="sponsor", server_default="sponsor")  # sponsor | site
+    raised_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    text: Mapped[str] = mapped_column(String(1000))
+    status: Mapped[str] = mapped_column(String(20), default="open", server_default="open")  # open | answered | closed
+    answer_text: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    answered_by: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    answered_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    closed_by: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class QueryAnswer(Base):
+    """One answer to a query. A query can be answered more than once before
+    it is closed, and each answer is kept; the answer columns on the query
+    hold the latest. new_value is the corrected value a site sent with it."""
+
+    __tablename__ = "query_answer"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    query_id: Mapped[int] = mapped_column(ForeignKey("query.id"), index=True)
+    text: Mapped[str] = mapped_column(String(1000))
+    new_value: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    answered_by: Mapped[str] = mapped_column(String(100))
+    answered_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
 
 class ExtractionJob(Base):

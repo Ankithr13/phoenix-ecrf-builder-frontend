@@ -75,10 +75,14 @@ def test_lock_needs_every_field_decided_and_then_freezes_the_form(client, demo_a
     assert client.get("/api/protocols").json()[0]["state"] == "locked"
 
 
-def test_builder_cannot_lock(client, demo_accounts):
+def test_site_staff_cannot_lock(client, demo_accounts):
+    # Any sponsor account may lock (the builder/approver split was dropped);
+    # the boundary that matters is sponsor versus site.
     pid = sponsor_draft()
-    login(client, BUILDER)
+    login(client, BGH)
     assert client.post(f"/api/protocols/{pid}/lock").status_code == 403
+    login(client, BUILDER)
+    assert client.post(f"/api/protocols/{pid}/lock").status_code in (200, 409)
 
 
 # ----------------------------------------------------------------- sites
@@ -145,10 +149,10 @@ def test_edits_write_history_and_approved_values_are_frozen(client, demo_account
     assert r.status_code == 422, "range check still applies"
 
     rows = approver.get(f"/api/protocols/{pid}/data").json()
-    assert len(rows) == 1 and rows[0]["value"] == "135.0" and rows[0]["status"] == "entered"
+    assert len(rows) == 1 and rows[0]["value"] == "135" and rows[0]["status"] == "submitted"
     assert rows[0]["site"] == "BGH" and rows[0]["entered_by"] == BGH
     hist = approver.get(f"/api/protocols/{pid}/data/{rows[0]['id']}/history").json()
-    assert [(h["old_value"], h["new_value"], h["changed_by"]) for h in hist] == [("130.0", "135.0", BGH)]
+    assert [(h["old_value"], h["new_value"], h["changed_by"]) for h in hist] == [("130", "135", BGH)]
     with db.session() as s:
         assert s.scalar(select(ObservationHistory.id)) is not None
 
@@ -157,26 +161,91 @@ def test_edits_write_history_and_approved_values_are_frozen(client, demo_account
     r = bgh.post("/api/data/enter", json=entry(pid, "BGH-001", 140))
     assert r.status_code == 409 and r.json()["detail"]["approved"] == [f"{SBP}#1"]
     rows = approver.get(f"/api/protocols/{pid}/data", params={"status": "approved"}).json()
-    assert rows[0]["value"] == "135.0" and rows[0]["approved_by"] == APPROVER
+    assert rows[0]["value"] == "135" and rows[0]["approved_by"] == APPROVER
 
 
 def test_stats_count_only_approved_rows_in_both_implementations(client, demo_accounts):
     pid = sponsor_draft()
-    login(client, BUILDER)
-    assert client.post(f"/api/data/seed/{pid}").json()["already"] is False
-    dash = client.get(f"/api/dashboard/{pid}").json()
+    approver = lock_and_assign(pid, "BGH", "MRC")
+    assert approver.post(f"/api/data/seed/{pid}").json()["already"] is False
+    dash = approver.get(f"/api/dashboard/{pid}").json()
+    assert dash["data"]["readings"] == 0 < dash["data"]["entered_total"], "nothing seeded is approved"
+
+    # Approving a subset moves both implementations together.
+    pending = [r["id"] for r in approver.get(f"/api/protocols/{pid}/data", params={"status": "submitted"}).json()]
+    approver.post(f"/api/protocols/{pid}/data/approve", json={"observation_ids": pending[::2]})
+    dash = approver.get(f"/api/dashboard/{pid}").json()
     assert 0 < dash["data"]["readings"] < dash["data"]["entered_total"]
     assert all(st["pass"] for st in dash["stats"]), "app and independent results must agree on approved rows"
     before = dash["data"]["readings"]
 
     # Approving the rest changes both implementations the same way.
-    login(client, APPROVER)
-    pending = [r["id"] for r in client.get(f"/api/protocols/{pid}/data", params={"status": "entered"}).json()]
-    client.post(f"/api/protocols/{pid}/data/approve", json={"observation_ids": pending})
-    dash = client.get(f"/api/dashboard/{pid}").json()
+    approver.post(f"/api/protocols/{pid}/data/approve", json={"observation_ids": pending[1::2]})
+    dash = approver.get(f"/api/dashboard/{pid}").json()
     assert dash["data"]["readings"] == dash["data"]["entered_total"] > before
     assert all(st["pass"] for st in dash["stats"])
 
     # The seeded subjects are real rows owned by the two demo sites.
-    rows = client.get(f"/api/protocols/{pid}/data", params={"site": "MRC"}).json()
+    rows = approver.get(f"/api/protocols/{pid}/data", params={"site": "MRC"}).json()
     assert rows and all(r["subject"].startswith("MRC-") for r in rows)
+
+
+def test_patient_registration_details_and_rules(client, demo_accounts):
+    pid = sponsor_draft()
+    sponsor = lock_and_assign(pid, "BGH")
+    bgh = site_client(BGH)
+    # Full registration; the code always comes from the server.
+    r = bgh.post(f"/api/studies/{pid}/subjects", json={
+        "birth_year": 1975, "sex": "Female", "enrolled_on": "2026-10-01", "note": "screened at clinic B"})
+    assert r.status_code == 200, r.text
+    row = r.json()
+    assert row["code"] == "BGH-001" and row["birth_year"] == 1975
+    assert row["sex"] == "Female" and row["enrolled_on"] == "2026-10-01" and row["note"] == "screened at clinic B"
+    # Empty body still works and the server numbers it.
+    assert bgh.post(f"/api/studies/{pid}/subjects").json()["code"] == "BGH-002"
+    # Rules.
+    assert bgh.post(f"/api/studies/{pid}/subjects", json={"code": "BGH-0101"}).status_code == 422, "no typed codes"
+    assert bgh.post(f"/api/studies/{pid}/subjects", json={"birth_year": 1850}).status_code == 422
+    assert bgh.post(f"/api/studies/{pid}/subjects", json={"sex": "F"}).status_code == 422
+    assert bgh.post(f"/api/studies/{pid}/subjects", json={"enrolled_on": "2099-01-01"}).status_code == 422
+    assert bgh.post(f"/api/studies/{pid}/subjects", json={"enrolled_on": "01/10/2026"}).status_code == 422
+    # Listed with the details, to the site and to the sponsor.
+    codes = {x["code"]: x for x in bgh.get(f"/api/studies/{pid}/subjects").json()}
+    assert codes["BGH-001"]["birth_year"] == 1975 and codes["BGH-002"]["birth_year"] is None
+    assert {x["code"] for x in sponsor.get(f"/api/studies/{pid}/subjects").json()} >= {"BGH-001", "BGH-002"}
+
+
+def test_an_unanswered_yes_no_is_not_a_no():
+    """Seen in the UI: a lone 'Yes' checkbox meant an untouched required
+    question was saved as False. The server has always treated a blank as
+    missing; this pins that down for booleans so the form cannot regress."""
+    from ecrf.api.data import validate
+    from ecrf.schema import FieldDef, Source
+    f = FieldDef(name="Informed Consent Obtained", type="boolean", required=True,
+                 source=Source(section="4", quote="written informed consent must be obtained"))
+    assert validate(f, None) == "required"
+    assert validate(f, "") == "required"
+    assert validate(f, False) is None, "an explicit No is an answer"
+    assert validate(f, True) is None
+    assert validate(f, "maybe") == "must be yes or no"
+    g = f.model_copy(update={"required": False})
+    assert validate(g, None) is None
+
+
+def test_value_rules_dates_booleans_and_display():
+    from ecrf.api.data import _split, as_bool, validate
+    from ecrf.schema import FieldDef, Source
+    src = Source(section="4", quote="recorded at every visit in the clinic")
+    d = FieldDef(name="Visit Date", type="date", source=src)
+    assert validate(d, "2026-10-01") is None
+    assert validate(d, "01/10/2026") == "must be a date, YYYY-MM-DD"
+    assert validate(d, "1850-01-01") == "date is out of range"
+    n = FieldDef(name="Heart Rate", type="integer", min=20, max=250, source=src)
+    assert validate(n, True) == "must be a number", "a boolean is not an integer 1"
+    assert validate(n, "nan") == "must be a number"
+    b = FieldDef(name="ECG Performed", type="boolean", source=src)
+    for v in (True, "true", "Yes", "y", 1):
+        assert as_bool(v) is True and _split(b, v) == (None, "Yes")
+    for v in (False, "false", "No", "0"):
+        assert as_bool(v) is False and _split(b, v) == (None, "No")
+    assert _split(n, "138") == (138.0, None)

@@ -5,8 +5,35 @@ import type { DraftResponse, FieldChange, FieldDef, VersionRow } from "../api/ty
 import FieldCard from "../components/FieldCard";
 import Stat from "../components/Stat";
 import { useAuth } from "../auth/useAuth";
+import { costText } from "../format";
 
-type SectionView = { number: string; title: string; page: number; text: string };
+type SectionView = { number: string; title: string; page: number | null; text: string; located_by?: "number" | "title" | "text" };
+
+/* PDF text comes hard-wrapped with running headers and footers in it.
+   Rebuild paragraphs: a bullet ("o ", "•", "-") or a numbered line starts
+   a new block, a short line ending in a full stop ends one, and footer
+   lines like "9 | P a g e 26 Feb 2019" or "Confidential Page 31" go. */
+function formatSection(text: string): { kind: "p" | "li" | "h"; text: string }[] {
+  const junk = /^(\d+\s*\|\s*P\s*a\s*g\s*e.*|.*\bPage\s*\d+\s*(of\s*\d+)?\s*$|Confidential.*|Version\s*Date.*|CONFIDENTIAL.*)$/i;
+  const bullet = /^\s*(?:[o•\-–▪■]|\(?[a-z0-9]{1,3}[.)])\s+(.*)$/;
+  const heading = /^[A-Z][A-Za-z /&-]{2,60}$/;
+  const out: { kind: "p" | "li" | "h"; text: string }[] = [];
+  let buf = "";
+  const flush = () => { if (buf.trim()) out.push({ kind: "p", text: buf.trim() }); buf = ""; };
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || junk.test(line)) continue;
+    const b = bullet.exec(line);
+    if (b) { flush(); out.push({ kind: "li", text: b[1] }); continue; }
+    if (heading.test(line) && line.split(" ").length <= 8 && !/[.:;]$/.test(line)) { flush(); out.push({ kind: "h", text: line }); continue; }
+    const last = out[out.length - 1];
+    if (!buf && last && last.kind === "li" && /^[a-z(]/.test(line)) { last.text += " " + line; continue; }
+    buf += (buf ? " " : "") + line;
+    if (/[.!?]$/.test(line) && line.length < 70) flush();
+  }
+  flush();
+  return out;
+}
 
 const key = (visit: string, name: string) => `${visit}\u0000${name}`;
 
@@ -22,6 +49,10 @@ export default function Review() {
   const [section, setSection] = useState<{ loading: boolean; data: SectionView | null; error: string | null } | null>(null);
   const [versions, setVersions] = useState<VersionRow[] | null>(null);
   const [locking, setLocking] = useState(false);
+  const [fStatus, setFStatus] = useState<"all" | "needs" | "draft" | "flagged" | "approved" | "rejected">("all");
+  const [fIssue, setFIssue] = useState<string>("");
+  const [fSuggest, setFSuggest] = useState<"" | "protocol" | "library" | "heuristic" | "none">("");
+  const [fText, setFText] = useState("");
 
   const load = useCallback(async () => {
     try {
@@ -48,10 +79,10 @@ export default function Review() {
     });
   };
 
-  const save = async (action: "save" | "approve_all_remaining") => {
+  const save = async (action: "save" | "approve_all_remaining" | "approve_suggested", includeGuesses = false) => {
     setSaving(true); setError(null);
     try {
-      await api.review(id, Object.values(changes), note.trim() || undefined, action);
+      await api.review(id, Object.values(changes), note.trim() || undefined, action, includeGuesses);
       setChanges({});
       setNote("");
       await load();
@@ -86,11 +117,15 @@ export default function Review() {
     if (!c) return f;
     return {
       ...f,
+      name: c.new_name ?? f.name,
+      type: c.type ?? f.type,
+      unit: c.unit !== undefined ? c.unit : f.unit,
       status: c.status ?? f.status,
       min: c.min !== undefined ? c.min : f.min,
       max: c.max !== undefined ? c.max : f.max,
       required: c.required ?? f.required,
       repeats: c.repeats ?? f.repeats,
+      choices: c.choices !== undefined ? c.choices : f.choices,
     };
   };
 
@@ -117,6 +152,28 @@ export default function Review() {
   const s = draft.summary;
   const sugg = resp.library_suggestions ?? {};
   const locked = resp.state === "locked";
+  const pendingSuggested = (from: "library" | "heuristic") => draft.forms.reduce(
+    (n, f) => n + f.fields.filter((x) => x.status === "flagged" && x.issue === "missing" && x.suggested?.length && x.suggested_from === from).length, 0);
+  const suggestedCount = pendingSuggested("library");
+  const guessedCount = pendingSuggested("heuristic");
+
+  // The filter bar works on the active visit's fields, after pending
+  // local edits are merged in, so a field you just approved moves out of
+  // "needs a decision" immediately.
+  const matches = (f: FieldDef): boolean => {
+    const st = f.status;
+    if (fStatus === "needs" && st !== "draft" && st !== "flagged") return false;
+    if (fStatus !== "all" && fStatus !== "needs" && st !== fStatus) return false;
+    if (fIssue && f.issue !== fIssue) return false;
+    if (fSuggest === "none" && f.suggested?.length) return false;
+    if ((fSuggest === "protocol" || fSuggest === "library" || fSuggest === "heuristic") && f.suggested_from !== fSuggest) return false;
+    if (fText && !`${f.name} ${f.cdash ?? ""} ${f.source.quote}`.toLowerCase().includes(fText.toLowerCase())) return false;
+    return true;
+  };
+  const visible = form
+    ? form.fields.map((f) => ({ original: f.name, field: merged(f, form.visit) })).filter((x) => matches(x.field))
+    : [];
+  const countBy = (pred: (f: FieldDef) => boolean) => (form ? form.fields.map((f) => merged(f, form.visit)).filter(pred).length : 0);
   const blockers = resp.lock_blockers ?? { draft: 0, flagged: 0 };
   const left = blockers.draft + blockers.flagged;
 
@@ -128,7 +185,7 @@ export default function Review() {
           <div className="mono small muted">
             v{resp.version} · {draft.backend} · {draft.model} · hash {resp.protocol.hash} · threshold {s.threshold}
             {s.est_cost_usd !== undefined && (
-              <> · {s.llm_calls_made} call{s.llm_calls_made === 1 ? "" : "s"}{s.llm_calls_from_cache ? ` + ${s.llm_calls_from_cache} cached` : ""} · ${s.est_cost_usd.toFixed(4)}{s.strategy ? ` · ${s.strategy}` : ""}{s.cache === "hit" ? " · reused earlier result" : ""}</>
+              <> · {s.llm_calls_made} call{s.llm_calls_made === 1 ? "" : "s"}{s.llm_calls_from_cache ? ` + ${s.llm_calls_from_cache} cached` : ""} · {costText(s.est_cost_usd)}{s.strategy ? ` · ${s.strategy}` : ""}{s.cache === "hit" ? " · reused earlier result" : ""}</>
             )}
           </div>
           {!locked && can("form.lock") && (
@@ -151,6 +208,23 @@ export default function Review() {
           )}
         </div>
       </div>
+
+      {!locked && can("form.lock") && (resp.lock_warnings ?? []).length > 0 && (
+        <div className="card warn-card">
+          <p className="strong">Before you lock</p>
+          <p className="muted small">These will not stop the lock, but a site will run into them. Edit the field, or lock anyway if it is deliberate.</p>
+          <ul className="warn-list">
+            {(resp.lock_warnings ?? []).map((w) => (
+              <li key={w.kind}>
+                <span className="strong">{w.count}</span> {w.text}
+                <details className="inline-details"><summary className="btn-link small">which</summary>
+                  <div className="small muted mono">{w.fields.join(" · ")}</div>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {locked && (
         <div className="lock-banner">
@@ -208,11 +282,52 @@ export default function Review() {
         {form && (
           <>
             {form.fields.length === 0 && <p className="muted">No fields survived verification for this visit.</p>}
-            {form.fields.map((f) => (
+            {form.fields.length > 0 && (
+              <div className="filter-bar">
+                <div className="row row-wrap">
+                  {([
+                    ["all", "All", () => true],
+                    ["needs", "Needs a decision", (f: FieldDef) => f.status === "draft" || f.status === "flagged"],
+                    ["flagged", "Flagged", (f: FieldDef) => f.status === "flagged"],
+                    ["draft", "Draft", (f: FieldDef) => f.status === "draft"],
+                    ["approved", "Approved", (f: FieldDef) => f.status === "approved"],
+                    ["rejected", "Rejected", (f: FieldDef) => f.status === "rejected"],
+                  ] as const).map(([key, label, pred]) => (
+                    <button key={key} type="button" className={`tab${fStatus === key ? " active" : ""}`} onClick={() => setFStatus(key)}>
+                      {label}<span className="tab-count">{countBy(pred)}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="row row-wrap mt-2">
+                  <select className="input filter-select" value={fIssue} onChange={(e) => setFIssue(e.target.value)} aria-label="Issue">
+                    <option value="">Any issue</option>
+                    <option value="missing">missing</option>
+                    <option value="conflicting">conflicting</option>
+                    <option value="ambiguous">ambiguous</option>
+                    <option value="unsupported">unsupported</option>
+                    <option value="none">no issue</option>
+                  </select>
+                  <select className="input filter-select" value={fSuggest} onChange={(e) => setFSuggest(e.target.value as typeof fSuggest)} aria-label="Suggestion">
+                    <option value="">Any source</option>
+                    <option value="protocol">found in protocol</option>
+                    <option value="library">suggested by library</option>
+                    <option value="heuristic">range guessed</option>
+                    <option value="none">nothing suggested</option>
+                  </select>
+                  <input className="input filter-text" placeholder="Search name, code or quote" value={fText} onChange={(e) => setFText(e.target.value)} />
+                  <span className="small muted">{visible.length} of {form.fields.length}</span>
+                  {(fStatus !== "all" || fIssue || fSuggest || fText) && (
+                    <button type="button" className="btn-link" onClick={() => { setFStatus("all"); setFIssue(""); setFSuggest(""); setFText(""); }}>clear</button>
+                  )}
+                </div>
+              </div>
+            )}
+            {form.fields.length > 0 && visible.length === 0 && <p className="muted small">No fields match the filter.</p>}
+            {visible.map(({ original, field: f }) => (
               <FieldCard
-                key={`${form.visit}-${f.name}`}
-                field={merged(f, form.visit)}
-                onChange={(c) => onChange(form.visit, f.name, c)}
+                key={`${form.visit}-${original}`}
+                field={f}
+                onChange={(c) => onChange(form.visit, original, c)}
                 onShowSection={showSection}
                 readOnly={locked}
               />
@@ -269,6 +384,22 @@ export default function Review() {
         <button type="button" className="btn btn-primary" onClick={() => save("save")} disabled={saving || pending === 0}>
           {saving ? "Saving…" : "Save review"}
         </button>
+        {suggestedCount > 0 && (
+          <button
+            type="button" className="btn btn-secondary" onClick={() => save("approve_suggested")} disabled={saving}
+            title="Flagged only because the protocol gave no unit, range or choices and the CDASH library has a standard one. Approving accepts the library's values."
+          >
+            Accept {suggestedCount} library suggestion{suggestedCount === 1 ? "" : "s"}
+          </button>
+        )}
+        {guessedCount > 0 && (
+          <button
+            type="button" className="btn btn-secondary" onClick={() => save("approve_suggested", true)} disabled={saving}
+            title="Also approves fields whose range was guessed from the unit or name. Look at them first: they are plausibility limits, not clinical ranges."
+          >
+            Accept {guessedCount} guessed range{guessedCount === 1 ? "" : "s"} too
+          </button>
+        )}
         <button type="button" className="btn btn-secondary" onClick={() => save("approve_all_remaining")} disabled={saving}>
           Approve all remaining
         </button>
@@ -278,7 +409,11 @@ export default function Review() {
         <aside className="side-panel" aria-label="Protocol section">
           <div className="row row-between mb-3">
             <div className="section-title" style={{ marginBottom: 0 }}>
-              {section.data ? `§${section.data.number} ${section.data.title}` : "Section"}
+              {section.data
+                ? (section.data.number === section.data.title || !/^[\d.]+$/.test(section.data.number)
+                    ? section.data.title
+                    : `§${section.data.number} ${section.data.title}`)
+                : "Section"}
             </div>
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => setSection(null)}>Close</button>
           </div>
@@ -286,8 +421,17 @@ export default function Review() {
           {section.error && <p className="error">{section.error}</p>}
           {section.data && (
             <>
-              <div className="mono xs muted mb-3">page {section.data.page}</div>
-              <pre>{section.data.text}</pre>
+              <div className="mono xs muted mb-3">
+                {section.data.page ? `page ${section.data.page}` : ""}
+                {section.data.located_by === "text" && (section.data.page ? " · " : "") + "passage found by searching the protocol text for this phrase"}
+                {section.data.located_by === "title" && (section.data.page ? " · " : "") + "matched by heading"}
+              </div>
+              <div className="section-body">
+                {formatSection(section.data.text).map((b, i) =>
+                  b.kind === "h" ? <h4 key={i}>{b.text}</h4>
+                  : b.kind === "li" ? <li key={i}>{b.text}</li>
+                  : <p key={i}>{b.text}</p>)}
+              </div>
             </>
           )}
         </aside>

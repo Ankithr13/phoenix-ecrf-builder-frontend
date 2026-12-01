@@ -13,7 +13,7 @@ cost and most of the instability live.
 import logging
 import time
 
-from ecrf import cdash, sections, verify
+from ecrf import cdash, guess, hints, sections, verify
 from ecrf.config import config
 from ecrf.extract import get_extractor
 from ecrf.extract.base import Extractor, Usage
@@ -33,6 +33,23 @@ def _context_for(doc: Document, key: str) -> str:
     if doc.tokens_estimate > config.context_token_limit:
         return sections.select(doc, key)
     return doc.text
+
+
+def _enrich(f: FieldDef, doc: Document) -> FieldDef:
+    """Fill what the model left blank, most trustworthy source first: the
+    protocol's own text, then the CDASH library, then a plausibility guess.
+    Only the first can clear a flag; the other two leave it for a person."""
+    return guess.fill(cdash.enrich(hints.fill(f, doc)))
+
+
+def _invalid(ex: Extractor, visit: str) -> list[Rejection]:
+    """Fields the model wrote that did not fit the schema. Logged with the
+    rest of the rejections so the drop is visible, never silent."""
+    bad = getattr(ex, "invalid_fields", None) or []
+    out = [Rejection(visit=visit, name=b["name"], quote=b["quote"], section=b["section"], score=0.0,
+                     reason=f"model gave an invalid field: {b['reason']}") for b in bad]
+    bad.clear()
+    return out
 
 
 def _strategy(strategy: str | None) -> str:
@@ -86,7 +103,8 @@ def run_fields(doc: Document, p: ExtractionPlan, ex: Extractor, protocol_id: int
             ctx = _context_for(doc, form.name)
             ff = ex.fields_for_form(ctx, form.name, form.visits, p.visits)
             kept, rej = verify.filter_fields(form.name, ff.fields, doc, threshold)
-            kept = [cdash.enrich(f) for f in kept]
+            rej = [*_invalid(ex, form.name), *rej]
+            kept = [_enrich(f, doc) for f in kept]
             rejections.extend(rej)
             for v in form.visits:
                 if v not in by_visit:
@@ -100,7 +118,8 @@ def run_fields(doc: Document, p: ExtractionPlan, ex: Extractor, protocol_id: int
         ctx = _context_for(doc, v)
         form = ex.fields_for_visit(ctx, v, p.visits)
         kept, rej = verify.filter_fields(v, form.fields, doc, threshold)
-        by_visit[v] = [cdash.enrich(f) for f in kept]
+        rej = [*_invalid(ex, v), *rej]
+        by_visit[v] = [_enrich(f, doc) for f in kept]
         form_names[v] = [form.form]
         rejections.extend(rej)
         log.info("[pipeline] %s: kept %s, rejected %s", v, len(kept), len(rej))

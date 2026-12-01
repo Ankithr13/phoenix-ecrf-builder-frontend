@@ -1,0 +1,295 @@
+{
+  "_about": "Shared cases for backend/ecrf/derive.py and frontend/src/derive.ts. Both test suites read this file and must produce exactly these values. Regenerate the expected values from Python only after a deliberate change, then make the TypeScript copy pass.",
+  "compute": [
+    {
+      "name": "BMI and BSA, kg and cm",
+      "inputs": {
+        "weight": [
+          80,
+          "kg"
+        ],
+        "height": [
+          180,
+          "cm"
+        ]
+      },
+      "expected": [
+        {
+          "key": "bmi",
+          "value": 24.7,
+          "unit": "kg/m2"
+        },
+        {
+          "key": "bsa",
+          "value": 2.0,
+          "unit": "m2"
+        }
+      ]
+    },
+    {
+      "name": "BMI and BSA, lb and in",
+      "inputs": {
+        "weight": [
+          176,
+          "lb"
+        ],
+        "height": [
+          70,
+          "in"
+        ]
+      },
+      "expected": [
+        {
+          "key": "bmi",
+          "value": 25.3,
+          "unit": "kg/m2"
+        },
+        {
+          "key": "bsa",
+          "value": 1.99,
+          "unit": "m2"
+        }
+      ]
+    },
+    {
+      "name": "BMI, height in metres",
+      "inputs": {
+        "weight": [
+          62.5,
+          null
+        ],
+        "height": [
+          1.68,
+          "m"
+        ]
+      },
+      "expected": [
+        {
+          "key": "bmi",
+          "value": 22.1,
+          "unit": "kg/m2"
+        },
+        {
+          "key": "bsa",
+          "value": 1.71,
+          "unit": "m2"
+        }
+      ]
+    },
+    {
+      "name": "MAP and pulse pressure, mmHg",
+      "inputs": {
+        "sbp": [
+          121,
+          "mmHg"
+        ],
+        "dbp": [
+          80,
+          "mmHg"
+        ]
+      },
+      "expected": [
+        {
+          "key": "map",
+          "value": 93.7,
+          "unit": "mmHg"
+        },
+        {
+          "key": "pulse_pressure",
+          "value": 41.0,
+          "unit": "mmHg"
+        }
+      ]
+    },
+    {
+      "name": "MAP and pulse pressure, kPa inputs",
+      "inputs": {
+        "sbp": [
+          16,
+          "kPa"
+        ],
+        "dbp": [
+          10,
+          "kPa"
+        ]
+      },
+      "expected": [
+        {
+          "key": "map",
+          "value": 90.0,
+          "unit": "mmHg"
+        },
+        {
+          "key": "pulse_pressure",
+          "value": 45.0,
+          "unit": "mmHg"
+        }
+      ]
+    },
+    {
+      "name": "MAP, one input in kPa and one in mmHg",
+      "inputs": {
+        "sbp": [
+          16,
+          "kPa"
+        ],
+        "dbp": [
+          75,
+          "mmHg"
+        ]
+      },
+      "expected": [
+        {
+          "key": "map",
+          "value": 90.0,
+          "unit": "mmHg"
+        },
+        {
+          "key": "pulse_pressure",
+          "value": 45.0,
+          "unit": "mmHg"
+        }
+      ]
+    },
+    {
+      "name": "QTcF from heart rate",
+      "inputs": {
+        "qt": [
+          400,
+          "ms"
+        ],
+        "hr": [
+          60,
+          "beats/min"
+        ]
+      },
+      "expected": [
+        {
+          "key": "qtcf",
+          "value": 400.0,
+          "unit": "ms"
+        }
+      ]
+    },
+    {
+      "name": "QTcF from QT in seconds and RR in ms",
+      "inputs": {
+        "qt": [
+          0.42,
+          "s"
+        ],
+        "rr": [
+          800,
+          "ms"
+        ]
+      },
+      "expected": [
+        {
+          "key": "qtcf",
+          "value": 452.0,
+          "unit": "ms"
+        }
+      ]
+    },
+    {
+      "name": "eGFR, female, mg/dL",
+      "inputs": {
+        "creat": [
+          1.0,
+          "mg/dL"
+        ]
+      },
+      "subject": {
+        "birth_year": 1970,
+        "sex": "Female"
+      },
+      "year": 2026,
+      "expected": [
+        {
+          "key": "egfr",
+          "value": 66.0,
+          "unit": "mL/min/1.73m2"
+        }
+      ]
+    },
+    {
+      "name": "eGFR, male, umol/L",
+      "inputs": {
+        "creat": [
+          88.42,
+          "umol/L"
+        ]
+      },
+      "subject": {
+        "birth_year": 1958,
+        "sex": "Male"
+      },
+      "year": 2026,
+      "expected": [
+        {
+          "key": "egfr",
+          "value": 82.0,
+          "unit": "mL/min/1.73m2"
+        }
+      ]
+    }
+  ],
+  "field_value": [
+    {
+      "name": "integer BMI field takes the rounded value",
+      "key": "bmi",
+      "value": 24.7,
+      "unit": "kg/m2",
+      "type": "integer",
+      "expected": 25
+    },
+    {
+      "name": "a half rounds up, as in JavaScript",
+      "key": "bmi",
+      "value": 24.5,
+      "unit": "kg/m2",
+      "type": "integer",
+      "expected": 25
+    },
+    {
+      "name": "a negative half rounds up too",
+      "key": "pulse_pressure",
+      "value": -2.5,
+      "unit": "mmHg",
+      "type": "integer",
+      "expected": -2
+    },
+    {
+      "name": "MAP into a kPa field",
+      "key": "map",
+      "value": 90.0,
+      "unit": "kPa",
+      "type": "decimal",
+      "expected": 11.99898
+    },
+    {
+      "name": "QTcF into a field in seconds",
+      "key": "qtcf",
+      "value": 400,
+      "unit": "s",
+      "type": "decimal",
+      "expected": 0.4
+    },
+    {
+      "name": "a unit that cannot be converted gives nothing",
+      "key": "map",
+      "value": 90.0,
+      "unit": "cmH2O",
+      "type": "decimal",
+      "expected": null
+    },
+    {
+      "name": "no unit on the field keeps the computed unit",
+      "key": "bmi",
+      "value": 24.7,
+      "unit": null,
+      "type": "decimal",
+      "expected": 24.7
+    }
+  ]
+}

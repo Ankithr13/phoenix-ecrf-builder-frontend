@@ -39,12 +39,11 @@ def get(key: str) -> tuple[str, dict] | None:
 
 
 def put(key: str, model: str, messages: list[dict], response_text: str, usage: dict) -> None:
-    """Store an answer. After a forced refresh the key already exists, and
-    the fresh answer replaces the old one, so the next ordinary run reuses
-    what the model said most recently."""
+    """Store an answer. A forced re-run replaces the stored one, so a later
+    ordinary run gets the fresh answer rather than the one that was forced past."""
     with db.session() as s:
         row = s.scalars(select(LLMCall).where(LLMCall.key == key)).first()
-        if row:
+        if row is not None:
             row.model, row.request_json = model, {"messages": messages}
             row.response_text, row.usage_json = response_text, usage
             return

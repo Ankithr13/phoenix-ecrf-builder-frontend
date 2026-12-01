@@ -26,9 +26,11 @@ export interface FieldDef {
   status: Status;
   verdict: Verdict;
   match_score: number | null;
-  section_ok: boolean | null;
   cdash: string | null;
   domain: string | null;
+  // what the CDASH library filled in because the protocol was silent
+  suggested: string[];
+  suggested_from: "protocol" | "library" | "heuristic" | null;
 }
 
 export interface VisitForm {
@@ -68,7 +70,7 @@ export interface Summary {
   cached_input_tokens?: number;
   output_tokens?: number;
   reasoning_tokens?: number;
-  est_cost_usd?: number;
+  est_cost_usd?: number | null;
 }
 
 export interface PlanUsage {
@@ -78,7 +80,7 @@ export interface PlanUsage {
   cached_input_tokens: number;
   output_tokens: number;
   reasoning_tokens: number;
-  est_cost_usd: number;
+  est_cost_usd: number | null;
 }
 
 export interface Plan {
@@ -153,7 +155,17 @@ export interface DraftResponse {
   locked_by?: string | null;
   locked_at?: string | null;
   lock_blockers?: { draft: number; flagged: number };
+  lock_warnings?: LockWarning[];
   plan?: Plan | null;
+}
+
+/* Approved fields a site will struggle with. Shown next to the Lock
+   button; none of them block the lock. */
+export interface LockWarning {
+  kind: "choice_without_choices" | "numeric_without_range" | "numeric_without_unit";
+  count: number;
+  fields: string[];
+  text: string;
 }
 
 export interface VersionRow {
@@ -166,12 +178,16 @@ export interface VersionRow {
 
 export interface FieldChange {
   visit: string;
-  name: string;
+  name: string;          // identifies the field; a rename goes in new_name
   status?: Status;
+  new_name?: string;
+  type?: FieldType;
+  unit?: string | null;
   min?: number | null;
   max?: number | null;
   required?: boolean;
   repeats?: number;
+  choices?: string[] | null;
 }
 
 export interface Reading {
@@ -188,6 +204,8 @@ export interface StatResult {
   // null when the statistic could not be computed for this protocol
   app: number | Record<string, number> | null;
   independent: number | Record<string, number> | null;
+  // not_available when either side could not compute it; never a pass
+  status: "pass" | "fail" | "not_available";
   pass: boolean;
 }
 
@@ -207,7 +225,7 @@ export interface DashboardResponse {
 }
 
 export type OrgType = "sponsor" | "site";
-export type Role = "builder" | "approver" | "site_staff";
+export type Role = "sponsor" | "site_staff";
 
 export interface Me {
   user: { id: number; name: string; email: string };
@@ -240,9 +258,22 @@ export interface SubjectRow {
   created_by: string;
   created_at: string;
   readings: number;
+  birth_year: number | null;
+  sex: string | null;
+  enrolled_on: string | null;
+  note: string | null;
 }
 
-export type ObservationStatus = "entered" | "approved" | "queried";
+/* Registration. Everything optional; the code always comes from the server.
+   No name, no initials, no full date of birth: a CRF is pseudonymous. */
+export interface SubjectCreate {
+  birth_year?: number;
+  sex?: string;
+  enrolled_on?: string;
+  note?: string;
+}
+
+export type ObservationStatus = "submitted" | "approved" | "queried";
 
 export interface DataRow {
   id: number;
@@ -259,14 +290,6 @@ export interface DataRow {
   approved_by: string | null;
 }
 
-export interface HistoryRow {
-  old_value: string | null;
-  new_value: string | null;
-  changed_by: string;
-  changed_at: string;
-  reason: string | null;
-}
-
 export interface Health {
   ok: boolean;
   version: string;
@@ -277,4 +300,57 @@ export interface Health {
   extract_mode?: "inline" | "queue";
   database?: string;
   database_ok?: boolean;
+}
+
+export type QueryStatus = "open" | "answered" | "closed";
+
+export interface QueryAnswer {
+  text: string;
+  new_value: string | null;
+  answered_by: string;
+  answered_at: string;
+}
+
+export interface QueryRow {
+  id: number;
+  protocol_id: number;
+  protocol_name: string | null;
+  // What the question is about: the study as a whole, one patient, one
+  // visit of a patient, or one entered value. Narrower levels fill in more
+  // of the fields below.
+  about: "study" | "patient" | "visit" | "value";
+  site: string | null;
+  site_name: string | null;
+  subject: string | null;
+  visit: string | null;
+  observation_id: number | null;
+  field: string | null;
+  repeat: number | null;
+  value: string | null;
+  observation_status: ObservationStatus | null;
+  status: QueryStatus;
+  text: string;
+  raised_by: string;
+  raised_by_org: "sponsor" | "site";
+  raised_at: string;
+  answer_text: string | null;
+  answered_by: string | null;
+  answered_at: string | null;
+  closed_by: string | null;
+  closed_at: string | null;
+  // Every answer, oldest first; answer_text and the two after it are the latest.
+  answers: QueryAnswer[];
+  // For the signed-in user: their turn to answer, or theirs to close.
+  can_answer: boolean;
+  can_close: boolean;
+  for_me: boolean;
+}
+
+export interface NewQuery {
+  protocol_id: number;
+  text: string;
+  site_org_id?: number;
+  subject_code?: string;
+  visit?: string;
+  observation_id?: number;
 }

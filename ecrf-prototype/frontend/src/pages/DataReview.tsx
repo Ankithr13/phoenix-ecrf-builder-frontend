@@ -5,7 +5,7 @@ import type { DataRow, ObservationStatus } from "../api/types";
 import { useAuth } from "../auth/useAuth";
 
 const STATUS_CHIP: Record<ObservationStatus, string> = {
-  entered: "chip-amber", approved: "chip-teal", queried: "chip-rust",
+  submitted: "chip-amber", approved: "chip-teal", queried: "chip-rust",
 };
 
 /* The sponsor's view of everything sites have entered. Approving moves a
@@ -21,6 +21,7 @@ export default function DataReview() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [asking, setAsking] = useState<{ id: number; text: string } | null>(null);
 
   const load = useCallback(async () => {
     try { setRows(await api.dataRows(id)); setError(null); }
@@ -34,7 +35,7 @@ export default function DataReview() {
   const shown = useMemo(() => (rows ?? []).filter((r) =>
     (!site || r.site === site) && (!visit || r.visit === visit) && (!status || r.status === status)), [rows, site, visit, status]);
   const counts = useMemo(() => {
-    const c = { entered: 0, approved: 0, queried: 0 };
+    const c = { submitted: 0, approved: 0, queried: 0 };
     for (const r of rows ?? []) c[r.status] += 1;
     return c;
   }, [rows]);
@@ -42,7 +43,7 @@ export default function DataReview() {
   const toggle = (rid: number) => setSelected((prev) => {
     const n = new Set(prev); if (n.has(rid)) n.delete(rid); else n.add(rid); return n;
   });
-  const selectable = shown.filter((r) => r.status === "entered");
+  const selectable = shown.filter((r) => r.status === "submitted");
   const allSelected = selectable.length > 0 && selectable.every((r) => selected.has(r.id));
   const toggleAll = () => setSelected(allSelected ? new Set() : new Set(selectable.map((r) => r.id)));
 
@@ -54,6 +55,18 @@ export default function DataReview() {
       const r = await api.approveData(id, ids, seen);
       setMessage(`${r.approved} value${r.approved === 1 ? "" : "s"} approved`);
       setSelected(new Set());
+      await load();
+    } catch (e) { setError((e as Error).message); }
+    finally { setBusy(false); }
+  };
+
+  const raise_ = async () => {
+    if (!asking || !asking.text.trim()) return;
+    setBusy(true); setError(null); setMessage(null);
+    try {
+      await api.raiseQuery(asking.id, asking.text.trim());
+      setMessage("Query raised; the site will see it in its portal");
+      setAsking(null);
       await load();
     } catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
@@ -73,7 +86,7 @@ export default function DataReview() {
       <div className="page-head">
         <h1 className="page-title">Data review</h1>
         <div className="muted small">
-          <span className="mono">{counts.approved}</span> approved · <span className="mono">{counts.entered}</span> awaiting review
+          <span className="mono">{counts.approved}</span> approved · <span className="mono">{counts.submitted}</span> awaiting review
           {counts.queried > 0 && <> · <span className="mono">{counts.queried}</span> queried</>}
         </div>
       </div>
@@ -103,7 +116,7 @@ export default function DataReview() {
             </select>
             <select className="input" value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status">
               <option value="">All statuses</option>
-              <option value="entered">Awaiting review</option>
+              <option value="submitted">Awaiting review</option>
               <option value="approved">Approved</option>
               <option value="queried">Queried</option>
             </select>
@@ -121,7 +134,7 @@ export default function DataReview() {
                 {can("data.approve") && (
                   <th className="chk"><input type="checkbox" checked={allSelected} onChange={toggleAll} aria-label="Select all awaiting review" /></th>
                 )}
-                <th>Site</th><th>Subject</th><th>Visit</th><th>Field</th><th className="num">Value</th><th>Status</th><th>Entered by</th>
+                <th>Site</th><th>Subject</th><th>Visit</th><th>Field</th><th className="num">Value</th><th>Status</th><th>Entered by</th>{can("query.raise") && <th />}
               </tr>
             </thead>
             <tbody>
@@ -129,7 +142,7 @@ export default function DataReview() {
                 <tr key={r.id}>
                   {can("data.approve") && (
                     <td className="chk">
-                      {r.status === "entered" && (
+                      {r.status === "submitted" && (
                         <input type="checkbox" checked={selected.has(r.id)} onChange={() => toggle(r.id)} aria-label={`Select ${r.field} for ${r.subject}`} />
                       )}
                     </td>
@@ -139,13 +152,34 @@ export default function DataReview() {
                   <td>{r.visit}</td>
                   <td>{r.field}{r.repeat > 1 ? <span className="muted"> · {r.repeat}</span> : null}</td>
                   <td className="num mono">{r.value ?? "—"}</td>
-                  <td><span className={`pill ${STATUS_CHIP[r.status]}`}>{r.status === "entered" ? "awaiting review" : r.status}</span></td>
+                  <td><span className={`pill ${STATUS_CHIP[r.status]}`}>{r.status === "submitted" ? "awaiting review" : r.status}</span></td>
                   <td className="small muted">{r.entered_by}</td>
+                  {can("query.raise") && (
+                    <td className="num">
+                      {r.status !== "queried" && (
+                        <button type="button" className="btn-link" onClick={() => setAsking({ id: r.id, text: "" })}>Raise query</button>
+                      )}
+                    </td>
+                  )}
                 </tr>
               ))}
-              {shown.length === 0 && <tr><td colSpan={8} className="muted small">No rows match these filters.</td></tr>}
+              {shown.length === 0 && <tr><td colSpan={9} className="muted small">No rows match these filters.</td></tr>}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {asking && (
+        <div className="card card-amber mt-4">
+          <div className="section-title">Raise a query</div>
+          {(() => { const r = rows?.find((x) => x.id === asking.id); return r ? (
+            <p className="small mb-3"><span className="mono">{r.subject}</span> · {r.visit} · <span className="strong">{r.field}</span> = <span className="mono">{r.value ?? "—"}</span></p>
+          ) : null; })()}
+          <div className="row row-wrap">
+            <input className="input grow" placeholder="What should the site check or explain?" maxLength={1000} value={asking.text} onChange={(e) => setAsking({ ...asking, text: e.target.value })} autoFocus />
+            <button type="button" className="btn btn-primary btn-sm" onClick={raise_} disabled={busy || !asking.text.trim()}>Send to site</button>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => setAsking(null)}>Cancel</button>
+          </div>
         </div>
       )}
 

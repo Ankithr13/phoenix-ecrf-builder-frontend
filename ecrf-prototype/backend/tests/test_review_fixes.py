@@ -98,14 +98,14 @@ def test_approval_is_refused_when_the_value_changed_after_loading(client, demo_a
     r = approver.post(f"/api/protocols/{pid}/data/approve",
                       json={"observation_ids": [row["id"]], "seen": {str(row["id"]): row["updated_at"]}})
     assert r.status_code == 409 and r.json()["detail"]["changed"] == [row["id"]]
-    assert approver.get(f"/api/protocols/{pid}/data").json()[0]["status"] == "entered"
+    assert approver.get(f"/api/protocols/{pid}/data").json()[0]["status"] == "submitted"
 
     row = approver.get(f"/api/protocols/{pid}/data").json()[0]
     r = approver.post(f"/api/protocols/{pid}/data/approve",
                       json={"observation_ids": [row["id"]], "seen": {str(row["id"]): row["updated_at"]}})
     assert r.json() == {"approved": 1}
     row = approver.get(f"/api/protocols/{pid}/data").json()[0]
-    assert row["value"] == "150.0" and row["approved_by"] == APPROVER
+    assert row["value"] == "150" and row["approved_by"] == APPROVER
 
 
 def test_partly_approved_visit_stays_editable(client, demo_accounts):
@@ -123,13 +123,13 @@ def test_partly_approved_visit_stays_editable(client, demo_accounts):
         assert r.status_code == 200
         assert r.json() == {"saved": 1, "approved_unchanged": [f"{SBP}#1"]}
     rows = {r["field"]: r for r in approver.get(f"/api/protocols/{pid}/data").json()}
-    assert rows[DBP]["value"] == "85.0" and rows[SBP]["status"] == "approved"
+    assert rows[DBP]["value"] == "85" and rows[SBP]["status"] == "approved"
 
     # A real change to the approved one is still refused, and nothing saves.
     r = bgh.post("/api/data/enter", json=_entry(pid, "BGH-001", [(SBP, 140), (DBP, 90)]))
     assert r.status_code == 409 and r.json()["detail"]["approved"] == [f"{SBP}#1"]
     rows = {r["field"]: r for r in approver.get(f"/api/protocols/{pid}/data").json()}
-    assert rows[DBP]["value"] == "85.0"
+    assert rows[DBP]["value"] == "85"
 
 
 # ----------------------------------------------------------- migrations

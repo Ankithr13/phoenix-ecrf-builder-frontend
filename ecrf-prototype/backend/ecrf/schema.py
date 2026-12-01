@@ -47,9 +47,18 @@ class FieldDef(BaseModel):
     status: Status = "draft"
     verdict: Verdict = "unchecked"
     match_score: float | None = None
-    section_ok: bool | None = None
     cdash: str | None = None
     domain: str | None = None
+    # Attributes the CDASH library filled in because the protocol was
+    # silent: any of "unit", "min", "max", "choices". A suggestion, never a
+    # fact about the protocol; the field stays flagged until a person
+    # approves it.
+    suggested: list[str] = []
+    # Where they came from, weakest source wins: "protocol" when code found
+    # them stated in the protocol text, "library" when the CDASH library
+    # supplied them, "heuristic" when a plausibility guess from the unit or
+    # name did. None when nothing was filled in.
+    suggested_from: Literal["protocol", "library", "heuristic"] | None = None
 
 
 class VisitForm(BaseModel):

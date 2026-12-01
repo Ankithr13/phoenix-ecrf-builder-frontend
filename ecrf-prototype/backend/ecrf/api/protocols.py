@@ -4,8 +4,10 @@ Every route needs a signed-in user. What they may do comes from the one
 permission table; what they may see comes from the scope helpers."""
 
 import os
+import re
 import shutil
 import tempfile
+import uuid
 from pathlib import Path
 from typing import Literal
 
@@ -21,13 +23,15 @@ from ecrf.auth.permissions import CurrentUser, require
 from ecrf.config import config
 from ecrf.extract import get_extractor
 from ecrf.extract.base import Usage
-from ecrf.schema import DraftECRF, ExtractionPlan, Status
+from ecrf.schema import DraftECRF, ExtractionPlan, FieldType, Status
 from ecrf.storage import db
 from ecrf.storage.models import ECRFVersion, ExtractionJob, Protocol, utcnow
 
 router = APIRouter(prefix="/api/protocols", tags=["protocols"])
 
 SAMPLE_PDF = config.data_dir / "sample" / "PHX-401-201_protocol.pdf"
+UPLOAD_DIR = config.upload_dir
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def _doc_from_protocol(p: Protocol) -> ingest.Document:
@@ -64,34 +68,39 @@ def list_protocols(cu: CurrentUser = Depends(require("protocol.view")),
 async def upload(file: UploadFile = File(...),
                  cu: CurrentUser = Depends(require("protocol.upload")),
                  s: Session = Depends(db.get_session)):
-    if not file.filename or not file.filename.lower().endswith(".pdf"):
+    # The name only ever labels the protocol. The file is stored under a
+    # generated name, so nothing a client sends can choose a path.
+    original = os.path.basename((file.filename or "").replace("\\", "/"))
+    if not original.lower().endswith(".pdf") or original.lower() == ".pdf":
         raise HTTPException(400, "Only PDF protocols are supported in the prototype")
-    # Everything the pipeline needs (text, sections, hash) is stored in the
-    # database at upload, so the PDF itself is only needed for a moment. A
-    # temp file keeps this working on hosts whose disk is wiped on redeploy,
-    # and when several API instances run side by side.
-    fd, tmp = tempfile.mkstemp(suffix=".pdf")
-    try:
-        with os.fdopen(fd, "wb") as f:
+
+    # Every check runs on a temporary copy. A file reaches the upload folder
+    # only once it is known to be a new, readable protocol, so a failed or
+    # duplicate upload can never touch a stored PDF.
+    with tempfile.TemporaryDirectory() as tmp:
+        probe = Path(tmp) / "upload.pdf"
+        with probe.open("wb") as f:
             shutil.copyfileobj(file.file, f)
-        doc = ingest.load(tmp)
-    except ingest.ScannedPDFError as e:
-        raise HTTPException(422, str(e)) from e
-    finally:
-        Path(tmp).unlink(missing_ok=True)
+        try:
+            doc = ingest.load(str(probe))
+        except ingest.ScannedPDFError as e:
+            raise HTTPException(422, str(e)) from e
 
-    # The same document uploaded twice must not become two protocols that
-    # drift apart under review. Match on the hash of the normalised text, so
-    # a renamed file still counts as the same protocol.
-    existing = s.scalars(select(Protocol).where(
-        Protocol.text_hash == doc.hash, Protocol.org_id == cu.org.id)).first()
-    if existing:
-        return {"id": existing.id, "name": existing.name, "pages": existing.pages,
-                "tokens_estimate": existing.tokens_estimate, "already_loaded": True}
+        # The same document uploaded twice must not become two protocols that
+        # drift apart under review. Match on the hash of the normalised text,
+        # so a renamed file still counts as the same protocol.
+        existing = s.scalars(select(Protocol).where(
+            Protocol.text_hash == doc.hash, Protocol.org_id == cu.org.id)).first()
+        if existing:
+            return {"id": existing.id, "name": existing.name, "pages": existing.pages,
+                    "tokens_estimate": existing.tokens_estimate, "already_loaded": True}
 
-    name = Path(file.filename).name.removesuffix(".pdf").removesuffix(".PDF").replace("_", " ")
+        stored = f"{uuid.uuid4().hex}.pdf"
+        shutil.move(str(probe), UPLOAD_DIR / stored)
+
     p = Protocol(
-        name=name, filename=Path(file.filename).name, text_hash=doc.hash, normalised=doc.text,
+        name=Path(original).stem.replace("_", " "), filename=original, stored_filename=stored,
+        text_hash=doc.hash, normalised=doc.text,
         sections=[{"number": x.number, "title": x.title, "page": x.page_start,
                    "start": x.start, "end": x.end} for x in doc.sections],
         pages=doc.pages, tokens_estimate=doc.tokens_estimate,
@@ -144,6 +153,36 @@ def _lock_blockers(content: dict) -> dict[str, int]:
     return counts
 
 
+def _lock_warnings(content: dict) -> list[dict]:
+    """Approved fields a site cannot answer well. None of these block the
+    lock, because each can be a deliberate choice, but the reviewer should
+    see them before freezing the form."""
+    choice_no_list, num_no_range, num_no_unit = [], [], []
+    for form in content.get("forms", []):
+        for f in form.get("fields", []):
+            if f.get("status") != "approved":
+                continue
+            tag = f"{form['visit']}: {f['name']}"
+            if f.get("type") == "choice" and not f.get("choices"):
+                choice_no_list.append(tag)
+            if f.get("type") in ("integer", "decimal"):
+                if f.get("min") is None or f.get("max") is None:
+                    num_no_range.append(tag)
+                if not f.get("unit"):
+                    num_no_unit.append(tag)
+    out = []
+    if choice_no_list:
+        out.append({"kind": "choice_without_choices", "count": len(choice_no_list), "fields": choice_no_list,
+                    "text": "choice fields with no answer list; the site will get a free-text box"})
+    if num_no_range:
+        out.append({"kind": "numeric_without_range", "count": len(num_no_range), "fields": num_no_range,
+                    "text": "numeric fields with no min or max; any number will be accepted"})
+    if num_no_unit:
+        out.append({"kind": "numeric_without_unit", "count": len(num_no_unit), "fields": num_no_unit,
+                    "text": "numeric fields with no unit; sites may record in different units"})
+    return out
+
+
 def _reviewed(v: ECRFVersion) -> bool:
     """Has a human touched this version? A review always writes a version
     whose note is not the extraction note, and approval is only ever set by
@@ -167,6 +206,13 @@ def _guard_extract(s: Session, protocol_id: int, force: bool) -> None:
                  f"again would start a new draft and none of the approvals or edits would "
                  f"carry over. Add ?force=true to do it anyway; the reviewed version is "
                  f"kept and a new version is created.")
+
+
+def _replaces_draft(s: Session, protocol_id: int) -> bool:
+    """True when this extraction supersedes a draft nobody has reviewed. It
+    is allowed without force, and the response says so."""
+    latest = db.latest_version(s, protocol_id)
+    return latest is not None and not _reviewed(latest)
 
 
 def _plan_response(p: Protocol) -> dict:
@@ -193,10 +239,11 @@ def extract(protocol_id: int, backend: str | None = None, refresh: bool = False,
     ?force=true is passed, which also skips both caches."""
     p = scope.protocol_or_404(s, cu, protocol_id)
     _guard_extract(s, protocol_id, force)
+    replaced = _replaces_draft(s, protocol_id)
     if config.extract_mode == "queue":
         j = jobs.enqueue(s, p.id, cu.user.email, backend, refresh=refresh or force)
         s.commit()
-        return JSONResponse(status_code=202, content={"job": jobs.to_dict(j)})
+        return JSONResponse(status_code=202, content={"job": jobs.to_dict(j), "replaced_draft": replaced})
     try:
         v, draft = extraction.run_extraction(s, p, cu.user.email, backend=backend,
                                              refresh=refresh or force)
@@ -205,7 +252,7 @@ def extract(protocol_id: int, backend: str | None = None, refresh: bool = False,
     except Exception as e:  # surface provider errors plainly
         raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
     s.commit()
-    return {"version": v.version, "summary": draft.summary}
+    return {"version": v.version, "summary": draft.summary, "replaced_draft": replaced}
 
 
 @router.get("/{protocol_id}/jobs")
@@ -293,6 +340,7 @@ def extract_fields(protocol_id: int, backend: str | None = None, force: bool = F
     calls = visits + 1 still reads correctly."""
     p = scope.protocol_or_404(s, cu, protocol_id)
     _guard_extract(s, protocol_id, force)
+    replaced = _replaces_draft(s, protocol_id)
     if not p.extraction_plan or not p.extraction_plan.get("visits"):
         raise HTTPException(409, "Extract the visits first")
     plan = ExtractionPlan(visits=p.extraction_plan["visits"], forms=p.extraction_plan.get("forms", []))
@@ -306,7 +354,7 @@ def extract_fields(protocol_id: int, backend: str | None = None, force: bool = F
         raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
     v = db.save_version(s, p, draft.model_dump(), cu.user.email, note="initial extraction")
     s.commit()
-    return {"version": v.version, "summary": draft.summary}
+    return {"version": v.version, "summary": draft.summary, "replaced_draft": replaced}
 
 
 # --------------------------------------------------------------- draft
@@ -330,6 +378,7 @@ def get_draft(protocol_id: int,
         "state": v.state, "locked_by": v.locked_by,
         "locked_at": v.locked_at.isoformat() if v.locked_at else None,
         "lock_blockers": _lock_blockers(v.content),
+        "lock_warnings": _lock_warnings(v.content),
     }
 
 
@@ -349,32 +398,72 @@ def versions(protocol_id: int,
 def section_text(protocol_id: int, number: str,
                  cu: CurrentUser = Depends(require("protocol.view", "study.view")),
                  s: Session = Depends(db.get_session)):
-    """Lets the reviewer read the cited section without opening the PDF."""
+    """Lets the reviewer read the cited section without opening the PDF.
+
+    Three ways to find it, because models cite sections three ways: the
+    number ("7.3.2"), the heading ("Schedule of Events"), or a phrase that
+    is not a heading at all. Section detection also misses headings on
+    some protocols, so a title or phrase falls back to a text search and
+    returns the passage around the first hit, labelled as such."""
     p = scope.protocol_or_404(s, cu, protocol_id)
+    want = number.strip()
     for sec in p.sections:
-        if sec["number"] == number:
-            return {"number": number, "title": sec["title"], "page": sec["page"],
-                    "text": p.normalised[sec["start"]:sec["end"]]}
+        if sec["number"] == want:
+            return {"number": want, "title": sec["title"], "page": sec["page"],
+                    "text": p.normalised[sec["start"]:sec["end"]], "located_by": "number"}
+    low = want.lower()
+    if len(low) >= 4:
+        for sec in p.sections:
+            title = (sec.get("title") or "").lower()
+            if title and (low in title or title in low):
+                return {"number": sec["number"], "title": sec["title"], "page": sec["page"],
+                        "text": p.normalised[sec["start"]:sec["end"]], "located_by": "title"}
+        # Whitespace-insensitive: the protocol breaks lines where the model's
+        # citation has a space.
+        pat = re.compile(r"\s+".join(re.escape(w) for w in low.split()), re.IGNORECASE)
+        m = pat.search(p.normalised)
+        if m:
+            i = m.start()
+            start, end = max(0, i - 200), min(len(p.normalised), i + 1800)
+            return {"number": want, "title": want, "page": None,
+                    "text": p.normalised[start:end], "located_by": "text"}
     raise HTTPException(404, "section not found")
 
 
 # ------------------------------------------------------------- approve
 
 class FieldChange(BaseModel):
+    """One reviewer edit. `name` identifies the field; everything else is
+    optional and only what is sent is changed. Renaming goes through
+    `new_name` so the identifier and the edit cannot be confused."""
     visit: str
     name: str
     status: Status | None = None
+    new_name: str | None = None
+    type: FieldType | None = None
+    unit: str | None = None
     min: float | None = None
     max: float | None = None
     required: bool | None = None
     repeats: int | None = None
+    choices: list[str] | None = None
     reviewer_note: str | None = None
+
+
+# Reviewer-editable attributes, applied in this order.
+_EDITABLE = ("type", "unit", "min", "max", "required", "repeats", "choices")
+# The ones a reviewer may clear by sending null. An attribute left out of
+# the change is not touched; one sent as null is removed.
+_CLEARABLE = ("unit", "min", "max", "choices")
 
 
 class ReviewRequest(BaseModel):
     changes: list[FieldChange]
     note: str | None = None
-    action: Literal["save", "approve_all_remaining"] = "save"
+    action: Literal["save", "approve_all_remaining", "approve_suggested"] = "save"
+    # approve_suggested takes library values by default; guessed ranges only
+    # when the reviewer asks for them explicitly.
+    include_guesses: bool = False
 
 
 @router.post("/{protocol_id}/review")
@@ -396,10 +485,43 @@ def review(protocol_id: int, body: ReviewRequest,
         fld = by_key.get((ch.visit, ch.name))
         if not fld:
             continue
-        for attr in ("status", "min", "max", "required", "repeats"):
+        if ch.repeats is not None and ch.repeats < 1:
+            raise HTTPException(422, f"{ch.name}: repeats must be at least 1")
+        edited = []
+        for attr in _EDITABLE:
+            if attr not in ch.model_fields_set:
+                continue
             val = getattr(ch, attr)
-            if val is not None:
-                setattr(fld, attr, val)
+            if val is None and attr not in _CLEARABLE:
+                continue
+            if attr == "unit" and val is not None and not val.strip():
+                val = None
+            if attr == "choices" and val is not None:
+                val = [c.strip() for c in val if c.strip()] or None
+            setattr(fld, attr, val)
+            edited.append(attr)
+        # A field on its way off the form is never collected, so it does not
+        # need a collectable definition: rejecting a choice field the model
+        # left without choices must work, or it blocks the lock for good.
+        rejecting = (ch.status if ch.status is not None else fld.status) == "rejected"
+        if not rejecting and fld.min is not None and fld.max is not None and fld.min > fld.max:
+            raise HTTPException(422, f"{ch.name}: min {fld.min} is above max {fld.max}")
+        if not rejecting and fld.type == "choice" and not fld.choices:
+            raise HTTPException(422, f"{ch.name}: a choice field needs at least one choice")
+        new_name = (ch.new_name or "").strip()
+        if new_name and new_name != fld.name:
+            if (ch.visit, new_name) in by_key:
+                raise HTTPException(422, f"{ch.visit} already has a field called {new_name}")
+            del by_key[(ch.visit, fld.name)]
+            fld.name = new_name
+            by_key[(ch.visit, new_name)] = fld
+        # A reviewer's value replaces a suggestion, so the label comes off.
+        if edited and fld.suggested:
+            fld.suggested = [a for a in fld.suggested if a not in edited]
+            if not fld.suggested:
+                fld.suggested_from = None
+        if ch.status is not None:
+            fld.status = ch.status
         if ch.status == "approved":
             fld.issue = "none"
         applied += 1
@@ -408,6 +530,17 @@ def review(protocol_id: int, body: ReviewRequest,
         for fld in by_key.values():
             if fld.status == "draft":
                 fld.status = "approved"
+    if body.action == "approve_suggested":
+        # Flagged only because the protocol was silent on something the
+        # library has a standard answer for. One click is still a sign-off:
+        # the reviewer chose to accept the library's values.
+        for fld in by_key.values():
+            if fld.status != "flagged" or fld.issue != "missing" or not fld.suggested:
+                continue
+            if fld.suggested_from == "heuristic" and not body.include_guesses:
+                continue
+            fld.status, fld.issue = "approved", "none"
+            applied += 1
 
     draft.version = v.version + 1
     nv = db.save_version(s, p, draft.model_dump(), cu.user.email,

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api/client";
-import type { DraftResponse, FieldDef, Reading } from "../api/types";
+import type { DataRow, DraftResponse, FieldDef, Reading, SubjectRow } from "../api/types";
 import { useAuth } from "../auth/useAuth";
+import { DERIVED, INPUTS, LABEL, compute, fieldValue, roleOf } from "../derive";
 
 type Values = Record<string, string | boolean>;
 
@@ -11,8 +12,9 @@ const slot = (name: string, rep: number) => `${name}#${rep}`;
 /* Mirrors backend/ecrf/api/data.py validate(). The server check is the
    guarantee; this one is for immediate feedback. */
 function validate(f: FieldDef, v: string | boolean | undefined): string | null {
-  if (f.type === "boolean") return null;
   const s = v === undefined || v === null ? "" : String(v);
+  // A yes/no question left blank is unanswered, not "no". It is required
+  // like any other field; nothing is recorded until someone chooses.
   if (s.trim() === "") return f.required ? "required" : null;
   if (f.type === "integer" || f.type === "decimal") {
     const x = Number(s);
@@ -49,6 +51,33 @@ export default function DataEntry() {
   const [touched, setTouched] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [entered, setEntered] = useState<DataRow[]>([]);
+  const [patient, setPatient] = useState<SubjectRow | null>(null);
+  useEffect(() => {
+    api.subjects(id).then((rows) => setPatient(rows.find((r) => r.code === subject) ?? null)).catch(() => setPatient(null));
+  }, [id, subject]);
+  const [asking, setAsking] = useState<{ id: number; text: string } | null>(null);
+  const [askBusy, setAskBusy] = useState(false);
+
+  // What this patient already has on file, with a way to ask the sponsor
+  // about any value. The rows come back scoped to this site.
+  const loadEntered = useCallback(async () => {
+    try { setEntered((await api.dataRows(id)).filter((r) => r.subject === subject)); }
+    catch { setEntered([]); }
+  }, [id, subject]);
+  useEffect(() => { loadEntered(); }, [loadEntered]);
+
+  const ask = async () => {
+    if (!asking || !asking.text.trim()) return;
+    setAskBusy(true);
+    try {
+      await api.raiseQuery(asking.id, asking.text.trim());
+      setAsking(null);
+      await loadEntered();
+      setMessage({ kind: "ok", text: "Query sent to the sponsor. Track it under Queries." });
+    } catch (e) { setMessage({ kind: "error", text: (e as Error).message }); }
+    finally { setAskBusy(false); }
+  };
 
   const load = useCallback(async () => {
     try {
@@ -69,6 +98,13 @@ export default function DataEntry() {
     return (form?.fields ?? []).filter((f) => f.status === "approved");
   }, [resp, visit]);
 
+  // Values the sponsor has approved at this visit. They are shown read-only
+  // and left out of the save, so the rest of the visit stays editable.
+  const approvedHere = useMemo(() => new Map(
+    entered.filter((r) => r.visit === visit && r.status === "approved")
+      .map((r) => [slot(r.field, r.repeat), r.value ?? ""]),
+  ), [entered, visit]);
+
   const set = (k: string, v: string | boolean) => {
     setValues((prev) => ({ ...prev, [k]: v }));
     setServerErrors((prev) => { if (!(k in prev)) return prev; const n = { ...prev }; delete n[k]; return n; });
@@ -85,23 +121,64 @@ export default function DataEntry() {
         const k = slot(f.name, i + 1);
         const v = values[k];
         let value: Reading["value"];
-        if (f.type === "boolean") value = v === true;
+        if (f.type === "boolean") value = v === "true" ? true : v === "false" ? false : null;
         else value = v === undefined || v === "" ? null : String(v);
         return { field_name: f.name, repeat_num: i + 1, value };
       }),
-    );
+    ).filter((r) => !approvedHere.has(slot(r.field_name, r.repeat_num)));
+
+  // Values that follow from others (BMI from weight and height, ...). The
+  // matching fields on this visit are filled in as the inputs are typed;
+  // the server refuses a derived value that disagrees with its inputs.
+  const derived = useMemo(() => {
+    const inputs: Record<string, { value: number; unit: string | null }> = {};
+    for (const f of fields) {
+      const role = roleOf(f, INPUTS);
+      if (!role || inputs[role]) continue;
+      const v = values[slot(f.name, 1)];
+      const n = v === undefined || v === "" ? NaN : Number(v);
+      if (Number.isFinite(n)) inputs[role] = { value: n, unit: f.unit };
+    }
+    return compute(inputs, patient ? { birth_year: patient.birth_year, sex: patient.sex } : null);
+  }, [fields, values, patient]);
+  const derivedFields = useMemo(() => {
+    const out: Record<string, FieldDef> = {};
+    for (const f of fields) { const k = roleOf(f, DERIVED); if (k && !out[k]) out[k] = f; }
+    return out;
+  }, [fields]);
+  useEffect(() => {
+    setValues((prev) => {
+      let next = prev; let changed = false;
+      for (const d of derived) {
+        const f = derivedFields[d.key];
+        if (!f) continue;
+        const k = slot(f.name, 1);
+        const v = fieldValue(d.key, d.value, f);
+        if (v === null) continue;
+        const want = String(v);
+        if (prev[k] !== want) { if (!changed) { next = { ...prev }; changed = true; } next[k] = want; }
+      }
+      return changed ? next : prev;
+    });
+  }, [derived, derivedFields]);
+  const calculatedFor = (f: FieldDef): string | null => {
+    const k = roleOf(f, DERIVED);
+    const d = k ? derived.find((x) => x.key === k) : undefined;
+    return d ? `calculated from ${d.from}` : null;
+  };
 
   const clientErrors = useMemo(() => {
     const out: Record<string, string> = {};
     for (const f of fields) {
       for (let i = 1; i <= Math.max(1, f.repeats); i++) {
         const k = slot(f.name, i);
+        if (approvedHere.has(k)) continue;
         const err = validate(f, values[k]);
         if (err) out[k] = err;
       }
     }
     return out;
-  }, [fields, values]);
+  }, [fields, values, approvedHere]);
 
   const errorFor = (k: string) => serverErrors[k] ?? (touched ? clientErrors[k] : undefined);
 
@@ -123,6 +200,7 @@ export default function DataEntry() {
       const kept = r.approved_unchanged.length;
       setMessage({ kind: "ok", text: `${r.saved} readings saved for ${subject} at ${visit}.`
         + (kept ? ` ${kept} already approved by the sponsor ${kept === 1 ? "was" : "were"} left as ${kept === 1 ? "it was" : "they were"}.` : "") });
+      await loadEntered();
     } catch (e) {
       const errs = parseServerErrors((e as Error).message);
       if (errs) { setServerErrors(errs); setMessage({ kind: "error", text: "The server rejected some readings." }); }
@@ -184,12 +262,29 @@ export default function DataEntry() {
                 .filter(Boolean).join(" · ");
               const cls = `input${err ? " input-invalid" : ""}`;
               let control;
-              if (f.type === "boolean") {
+              if (approvedHere.has(k)) {
                 control = (
-                  <label className="check">
-                    <input type="checkbox" checked={values[k] === true} onChange={(e) => set(k, e.target.checked)} />
-                    Yes
-                  </label>
+                  <div className="row">
+                    <span className="mono">{approvedHere.get(k) || "blank"}</span>
+                    <span className="pill chip-teal">approved</span>
+                  </div>
+                );
+              } else if (f.type === "boolean") {
+                // Two explicit answers and a blank. A single "Yes" checkbox made
+                // "not answered" indistinguishable from "No" and let a required
+                // question through unanswered.
+                control = (
+                  <div className="yesno" role="radiogroup" aria-label={label}>
+                    {(["true", "false"] as const).map((opt) => (
+                      <label key={opt} className={`check yesno-opt${values[k] === opt ? " active" : ""}${err ? " invalid" : ""}`}>
+                        <input type="radio" name={k} value={opt} checked={values[k] === opt} onChange={() => set(k, opt)} />
+                        {opt === "true" ? "Yes" : "No"}
+                      </label>
+                    ))}
+                    {values[k] !== undefined && values[k] !== "" && (
+                      <button type="button" className="btn-link small" onClick={() => set(k, "")}>clear</button>
+                    )}
+                  </div>
                 );
               } else if (f.type === "choice" && f.choices) {
                 control = (
@@ -218,6 +313,7 @@ export default function DataEntry() {
                     {label}{f.required && <span className="req" aria-label="required">*</span>}
                   </label>
                   {control}
+                  {calculatedFor(f) && <span className="hint calc">{calculatedFor(f)}</span>}
                   {hint && <span className="hint">{hint}</span>}
                   {err && <span className="error">{err}</span>}
                 </div>
@@ -226,12 +322,62 @@ export default function DataEntry() {
           )}
         </div>
 
+        {derived.length > 0 && (
+          <div className="calc-panel mt-4">
+            <span className="strong small">Calculated</span>
+            {derived.map((d) => (
+              <span key={d.key} className="calc-item" title={`from ${d.from}`}>
+                {LABEL[d.key]} <span className="mono">{d.value} {d.unit}</span>
+                {derivedFields[d.key] ? <span className="xs muted"> · filled in</span> : <span className="xs muted"> · not a field on this form</span>}
+              </span>
+            ))}
+          </div>
+        )}
+
         <div className="row mt-5">
           <button type="button" className="btn btn-primary" onClick={save} disabled={saving || fields.length === 0}>
             {saving ? "Saving…" : "Save readings"}
           </button>
           {message && <span className={message.kind === "ok" ? "ok" : "error"}>{message.text}</span>}
         </div>
+      </div>
+
+      <div className="card mt-4">
+        <div className="row row-between row-wrap">
+          <p className="strong">On file for {subject}</p>
+          <p className="muted small">Ask the sponsor about any value. An approved value can be changed only while the sponsor has a query open on it.</p>
+        </div>
+        {entered.length === 0 && (
+          <p className="muted small mt-2">Nothing saved for this patient yet. Save readings above; each one then appears here with an <em>Ask the sponsor</em> link. You can also start a query from the Queries page.</p>
+        )}
+        {entered.length > 0 && (
+          <table className="table mt-2">
+            <thead><tr><th>Visit</th><th>Field</th><th>Value</th><th>Status</th><th /></tr></thead>
+            <tbody>
+              {entered.map((r) => (
+                <tr key={r.id}>
+                  <td>{r.visit}</td>
+                  <td>{r.field}{r.repeat > 1 ? ` · ${r.repeat}` : ""}</td>
+                  <td className="mono">{r.value ?? "—"}</td>
+                  <td><span className={`pill ${r.status === "approved" ? "chip-teal" : r.status === "queried" ? "chip-amber" : ""}`}>{r.status}</span></td>
+                  <td className="num">
+                    {r.status !== "queried" && (
+                      <button type="button" className="btn-link" onClick={() => setAsking({ id: r.id, text: "" })}>Ask the sponsor</button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {asking && (
+          <div className="row row-wrap mt-3 query-reply">
+            <input className="input grow" autoFocus placeholder="Your question about this value, e.g. which unit do you want?"
+                   maxLength={1000} value={asking.text} onChange={(e) => setAsking({ ...asking, text: e.target.value })} />
+            <button type="button" className="btn btn-primary btn-sm" onClick={ask} disabled={askBusy || !asking.text.trim()}>{askBusy ? "Sending…" : "Send query"}</button>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => setAsking(null)}>Cancel</button>
+          </div>
+        )}
       </div>
     </div>
   );

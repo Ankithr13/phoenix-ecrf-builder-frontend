@@ -3,7 +3,10 @@
 A study is visible only when the sponsor has locked the form and assigned
 the site; both conditions live in scope.visible_protocols."""
 
-from fastapi import APIRouter, Depends
+from datetime import date
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, ConfigDict
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -35,7 +38,47 @@ def _subject_row(s: Session, subj: Subject) -> dict:
     entered = s.scalar(select(func.count(Observation.id)).where(Observation.subject_ref == subj.id)) or 0
     return {"id": subj.id, "code": subj.code, "site": site.code if site else None,
             "site_name": site.name if site else None, "created_by": subj.created_by,
-            "created_at": subj.created_at.isoformat(), "readings": entered}
+            "created_at": subj.created_at.isoformat(), "readings": entered,
+            "birth_year": subj.birth_year, "sex": subj.sex,
+            "enrolled_on": subj.enrolled_on, "note": subj.note}
+
+
+SEXES = ("Female", "Male", "Other", "Unknown")
+
+
+class SubjectCreate(BaseModel):
+    """Everything optional: an empty body still registers a patient. The code
+    always comes from the server. Anything else is refused rather than
+    ignored, so a name or initials cannot slip in through an extra key."""
+    model_config = ConfigDict(extra="forbid")
+
+    birth_year: int | None = None
+    sex: str | None = None
+    enrolled_on: str | None = None   # YYYY-MM-DD
+    note: str | None = None
+
+
+def _clean(body: SubjectCreate) -> dict:
+    out: dict = {}
+    if body.birth_year is not None:
+        if not 1900 <= body.birth_year <= date.today().year:
+            raise HTTPException(422, f"Year of birth must be between 1900 and {date.today().year}")
+        out["birth_year"] = body.birth_year
+    if body.sex:
+        if body.sex not in SEXES:
+            raise HTTPException(422, f"Sex must be one of {', '.join(SEXES)}")
+        out["sex"] = body.sex
+    if body.enrolled_on:
+        try:
+            d = date.fromisoformat(body.enrolled_on)
+        except ValueError as e:
+            raise HTTPException(422, "Enrolment date must be YYYY-MM-DD") from e
+        if d > date.today():
+            raise HTTPException(422, "Enrolment date cannot be in the future")
+        out["enrolled_on"] = d.isoformat()
+    if body.note and body.note.strip():
+        out["note"] = body.note.strip()[:500]
+    return out
 
 
 @router.get("/{protocol_id}/subjects")
@@ -47,18 +90,22 @@ def list_subjects(protocol_id: int, cu: CurrentUser = Depends(require("study.vie
 
 
 @router.post("/{protocol_id}/subjects")
-def create_subject(protocol_id: int, cu: CurrentUser = Depends(require("subject.create")),
+def create_subject(protocol_id: int, body: SubjectCreate | None = None,
+                   cu: CurrentUser = Depends(require("subject.create")),
                    s: Session = Depends(db.get_session)):
-    """The server makes the code, {SITECODE}-{nnn}, so the client never
-    types a patient id and cannot claim another site's patient."""
+    """Register a patient. The code is {SITECODE}-{nnn}, always made by the
+    server, so a site can never claim another site's patient and a name can
+    never become an identifier."""
     scope.protocol_or_404(s, cu, protocol_id)
+    fields = _clean(body or SubjectCreate())
     n = s.scalar(select(func.count(Subject.id)).where(
         Subject.protocol_id == protocol_id, Subject.site_org_id == cu.org.id)) or 0
     code = f"{cu.org.code}-{n + 1:03d}"
     while s.scalars(select(Subject).where(Subject.protocol_id == protocol_id, Subject.code == code)).first():
         n += 1
         code = f"{cu.org.code}-{n + 1:03d}"
-    subj = Subject(protocol_id=protocol_id, site_org_id=cu.org.id, code=code, created_by=cu.user.email)
+    subj = Subject(protocol_id=protocol_id, site_org_id=cu.org.id, code=code,
+                   created_by=cu.user.email, **fields)
     s.add(subj)
     s.commit()
     return _subject_row(s, subj)
