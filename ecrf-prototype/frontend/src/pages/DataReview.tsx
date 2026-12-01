@@ -43,6 +43,8 @@ export default function DataReview() {
 
   const sites = useMemo(() => Array.from(new Set((rows ?? []).map((r) => r.site ?? ""))).filter(Boolean).sort(), [rows]);
   const visits = useMemo(() => Array.from(new Set((rows ?? []).map((r) => r.visit))), [rows]);
+  const subjects = useMemo(() => Array.from(new Set((rows ?? []).filter((r) => !site || r.site === site).map((r) => r.subject))).sort(), [rows, site]);
+  const pickSubject = (s: string) => setParams(s ? { subject: s } : {});
   const shown = useMemo(() => (rows ?? []).filter((r) =>
     (!subject || r.subject === subject) && (!site || r.site === site) && (!visit || r.visit === visit) && (!status || (status === "queried" ? r.open_query_count > 0 : r.status === status))), [rows, subject, site, visit, status]);
   const counts = useMemo(() => {
@@ -179,9 +181,13 @@ export default function DataReview() {
       {rows && rows.length > 0 && (
         <div className="card">
           <div className="row row-wrap filters mb-3">
-            <select className="input" value={site} onChange={(e) => setSite(e.target.value)} aria-label="Site">
+            <select className="input" value={site} onChange={(e) => { setSite(e.target.value); if (subject) pickSubject(""); }} aria-label="Site">
               <option value="">All sites</option>
               {sites.map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
+            <select className="input" value={subject ?? ""} onChange={(e) => pickSubject(e.target.value)} aria-label="Patient">
+              <option value="">All patients</option>
+              {subjects.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
             <select className="input" value={visit} onChange={(e) => setVisit(e.target.value)} aria-label="Visit">
               <option value="">All visits</option>
