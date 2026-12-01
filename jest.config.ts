@@ -14,6 +14,7 @@ const customJestConfig: Config = {
     '^@/hooks/(.*)$': '<rootDir>/app/hooks/$1',
   },
   testMatch: ['**/__tests__/**/*.test.[jt]s?(x)', '**/?(*.)+(spec|test).[jt]s?(x)'],
+  testPathIgnorePatterns: ['/node_modules/', '<rootDir>/ecrf-prototype/frontend/tests/'],
   collectCoverageFrom: [
     'app/**/*.{js,jsx,ts,tsx}',
     '!app/**/*.d.ts',

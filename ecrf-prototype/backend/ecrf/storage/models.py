@@ -429,7 +429,8 @@ class SapItem(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     protocol_id: Mapped[int] = mapped_column(ForeignKey("protocol.id"))
-    label: Mapped[str] = mapped_column(String(200))
+    label: Mapped[str] = mapped_column(String(200))  # the matrix's "SAP Item"
+    endpoint_concept: Mapped[str] = mapped_column(Text)
     kind: Mapped[str] = mapped_column(String(20))  # endpoint, safety, disposition or baseline
     field_id: Mapped[str] = mapped_column(String(32))
     baseline_visit_id: Mapped[str | None] = mapped_column(String(100), nullable=True)

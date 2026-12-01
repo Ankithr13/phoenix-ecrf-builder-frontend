@@ -189,13 +189,14 @@ export default function Checks() {
 
       <div className="card">
         <table className="table">
-          <thead><tr><th>Code</th><th>Type</th><th>Severity</th><th>Fields</th><th>Message</th><th>On</th></tr></thead>
+          <thead><tr><th>Code</th><th>Type</th><th>Severity</th><th>Owner</th><th>Fields</th><th>Message</th><th>On</th></tr></thead>
           <tbody>
             {(rows ?? []).map((c) => (
               <tr key={c.id}>
                 <td className="mono">{c.code}</td>
                 <td>{c.type.replace("_", " ")}</td>
                 <td><span className={`pill ${c.severity === "hard" ? "chip-rust" : ""}`}>{c.severity}</span></td>
+                <td className="small">{c.owner}</td>
                 <td className="small">{c.field_ids.map(nameOf).join(", ")}</td>
                 <td className="small">{c.message}</td>
                 <td>
@@ -203,7 +204,7 @@ export default function Checks() {
                 </td>
               </tr>
             ))}
-            {rows && rows.length === 0 && <tr><td colSpan={6} className="muted small">No checks yet. Built-in checks appear when the form is locked.</td></tr>}
+            {rows && rows.length === 0 && <tr><td colSpan={7} className="muted small">No checks yet. Built-in checks appear when the form is locked.</td></tr>}
           </tbody>
         </table>
       </div>

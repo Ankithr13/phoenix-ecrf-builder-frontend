@@ -29,7 +29,8 @@ def test_app_and_independent_results_agree(client, demo_accounts):
     field_id = next(f["field_id"] for form in forms if form["visit"] == "Day 1"
                     for f in form["fields"] if f["name"] == SBP)
     r = dm.post(f"/api/protocols/{pid}/sap", json={
-        "label": "Change in SBP", "kind": "endpoint", "field_id": field_id,
+        "label": "Change in SBP", "endpoint_concept": "Systolic blood pressure",
+        "kind": "endpoint", "field_id": field_id,
         "baseline_visit_id": "Day 1", "analysis_visit_id": "Week 12"})
     assert r.status_code == 200, r.text
 

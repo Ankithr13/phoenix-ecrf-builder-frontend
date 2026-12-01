@@ -42,3 +42,6 @@ docs/architecture.png
 *resume*.pdf
 *_resume.*
 test_protocols/test_protocol4.pdf
+
+# ---- demo database, rebuilt by midterm-assets/demo/demo.sh ----------
+midterm-assets/demo/db/

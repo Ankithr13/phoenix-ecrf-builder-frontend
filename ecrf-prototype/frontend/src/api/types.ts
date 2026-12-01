@@ -367,6 +367,7 @@ export interface ResponderRule { on: "change" | "analysis"; op: string; value: n
 
 export interface SapItemIn {
   label: string;
+  endpoint_concept: string;
   kind: string;
   field_id: string;
   baseline_visit_id: string | null;
@@ -379,6 +380,8 @@ export interface SapItemIn {
 export interface SapItem extends SapItemIn {
   id: number;
   field: string | null;
+  form: string | null;
+  derivation: string[];
 }
 
 export interface SapResponse {
@@ -386,7 +389,7 @@ export interface SapResponse {
   kinds: string[];
   operators: string[];
   visits: string[];
-  fields: { field_id: string; name: string; visit: string; type: string; unit: string | null }[];
+  fields: { field_id: string; name: string; visit: string; form: string; type: string; unit: string | null }[];
 }
 
 export interface ListingResponse {
