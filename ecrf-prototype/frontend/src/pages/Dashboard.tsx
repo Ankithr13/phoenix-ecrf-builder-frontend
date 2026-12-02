@@ -240,7 +240,7 @@ function FrequencyTable({ st }: { st: StatResult }) {
   };
   return (
     <table className="table">
-      <thead><tr><th>Category</th><th className="num">Registry</th><th className="num">Verifier</th></tr></thead>
+      <thead><tr><th>Category</th><th className="num" title="The number this website calculated">This website</th><th className="num" title="The same number worked out again by separate code">Checked again</th></tr></thead>
       <tbody>
         {names.map((name) => <tr key={name}><td>{name}</td><td className="num">{cell(app, name)}</td><td className="num">{cell(ind, name)}</td></tr>)}
         <tr><td>n</td><td className="num">{app?.n ?? "not available"}</td><td className="num">{ind?.n ?? "not available"}</td></tr>
@@ -363,7 +363,7 @@ function ResultsTab({ id }: { id: number }) {
                 {rows.length > 0 && st.name === "frequency" && <FrequencyTable st={st} />}
                 {rows.length > 0 && st.name !== "frequency" && (
                     <table className="table">
-                      <thead><tr><th>Statistic</th><th className="num">Registry</th><th className="num">Verifier</th></tr></thead>
+                      <thead><tr><th>Statistic</th><th className="num" title="The number this website calculated">This website</th><th className="num" title="The same number worked out again by separate code">Checked again</th></tr></thead>
                       <tbody>
                         {rows.map((r) => (
                           <tr key={r.path.join(".")}>
@@ -401,7 +401,10 @@ function ResultsTab({ id }: { id: number }) {
               ]}
               centerLabel={String(sum.fields_generated)}
             />
-            <p className="muted small mt-3">{sum.fields_kept} of {sum.fields_generated} generated fields kept. {sum.rejected} deleted before review.</p>
+            <p className="muted small mt-3">
+              {sum.fields_kept} of the {sum.fields_generated} fields the AI proposed were kept; {sum.rejected} deleted before review.
+              The form also has the Foundation fields and any added by hand, so the visits on the right add up to more.
+            </p>
           </div>
           <div className="card" style={{ marginTop: 0 }}>
             <div className="section-title">Fields per visit</div>

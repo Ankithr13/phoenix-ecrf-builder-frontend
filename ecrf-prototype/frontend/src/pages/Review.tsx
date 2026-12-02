@@ -207,6 +207,10 @@ export default function Review() {
   const locked = resp.state === "locked";
   const pendingSuggested = (from: "library" | "heuristic") => draft.forms.reduce(
     (n, f) => n + f.fields.filter((x) => x.status === "flagged" && x.issue === "missing" && x.suggested?.length && x.suggested_from === from).length, 0);
+  // The boxes describe the whole form, so they agree with the tabs below.
+  // What the model did on the first read (kept / flagged of generated) is the sub-line.
+  const formFields = draft.forms.reduce((n, f) => n + f.fields.length, 0);
+  const stillFlagged = draft.forms.reduce((n, f) => n + f.fields.filter((x) => x.status === "flagged").length, 0);
   const suggestedCount = pendingSuggested("library");
   const guessedCount = pendingSuggested("heuristic");
 
@@ -288,9 +292,11 @@ export default function Review() {
       )}
 
       <div className="grid-3">
-        <Stat label="Fields kept" value={s.fields_kept} sub={`of ${s.fields_generated} generated across ${s.visits} visits`} />
+        <Stat label="Fields on the form" value={formFields}
+              sub={`${s.fields_kept} of ${s.fields_generated} the AI proposed were kept; the rest are Foundation or added by hand`} />
         <Stat label="Dropped by verification" value={s.rejected} tone={s.rejected > 0 ? "rust" : "default"} sub="quote not found in protocol" />
-        <Stat label="Flagged for review" value={s.flagged} tone={s.flagged > 0 ? "amber" : "default"} sub="model reported an issue" />
+        <Stat label="Flagged, still to decide" value={stillFlagged} tone={stillFlagged > 0 ? "amber" : "default"}
+              sub={`the AI flagged ${s.flagged} when it read the protocol`} />
       </div>
 
       {draft.rejections.length > 0 && (

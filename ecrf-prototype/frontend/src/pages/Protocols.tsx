@@ -66,26 +66,23 @@ export default function Protocols() {
     <div className="page">
       <h1 className="page-title">Protocols</h1>
 
-      <div className="card">
-        <div className="row row-top">
-          {can("protocol.upload") && (
-            <>
-              <button type="button" className="btn btn-primary" onClick={loadSample} disabled={busy !== null}>
-                {busy === "sample" ? "Loading…" : "Load sample protocol"}
-              </button>
-              <label className="drop">
-                <input ref={fileRef} type="file" accept="application/pdf,.pdf" onChange={upload} disabled={busy !== null} />
-                {busy === "upload" ? "Uploading…" : "Upload a protocol PDF"}
-              </label>
-            </>
-          )}
-        </div>
-        {can("protocol.upload") && (
+      {/* Only roles that can upload get this card; for everyone else it would be an empty box. */}
+      {can("protocol.upload") && (
+        <div className="card">
+          <div className="row row-top">
+            <button type="button" className="btn btn-primary" onClick={loadSample} disabled={busy !== null}>
+              {busy === "sample" ? "Loading…" : "Load sample protocol"}
+            </button>
+            <label className="drop">
+              <input ref={fileRef} type="file" accept="application/pdf,.pdf" onChange={upload} disabled={busy !== null} />
+              {busy === "upload" ? "Uploading…" : "Upload a protocol PDF"}
+            </label>
+          </div>
           <p className="muted small mt-3">
-            Public protocols: run <span className="mono">backend/scripts/fetch_ctgov_protocol.py</span>
+            The sample is a short made-up study for practice. A real protocol is read by the AI after you click Extract.
           </p>
-        )}
-      </div>
+        </div>
+      )}
       {error && <p className="error mt-3">{error}</p>}
 
       <div className="mt-5 stack">
