@@ -1,5 +1,37 @@
 # Deploying to Railway
 
+## One service (how the project is hosted)
+
+One Railway service runs everything: the API, the built frontend and the
+extraction worker. Pages and `/api` share one domain, so the session cookie
+needs no cross-site settings.
+
+| Setting        | Value                  |
+|----------------|------------------------|
+| Root Directory | `/ecrf-prototype`      |
+| Builder        | Railpack (`railpack.json`; no config file path needed) |
+| Health check   | `/api/health`          |
+
+`railpack.json` installs Python 3.12, Node 22 and `poppler-utils`, and builds
+the frontend. `poppler-utils` provides `pdffonts`, which the upload check uses
+to look for text on every page; without it the check reads only the first
+three pages and turns away a protocol whose text starts later. The Dockerfile
+installs it too.
+
+`railway-start.sh` then applies the migrations, sets `EXTRACT_MODE=queue`
+unless the service sets it, starts the extraction worker in the background
+(restarted if it stops), and serves the API and the pages with uvicorn. Set
+`ECRF_WORKER=off` to leave extraction to a separate worker service instead;
+extractions are still queued, for that worker to pick up.
+
+Variables: `DATABASE_URL=${{Postgres.DATABASE_URL}}`, a private `SECRET_KEY`
+and `DEMO_PASSWORD`, `ECRF_ENV=prod`, and the model settings from
+`.env.example`. To load the demo study into the database, run
+`python scripts/load_postgres.py` from `backend/` with `DATABASE_URL` set to
+the database's public URL.
+
+## Three services (the alternative)
+
 Project: **Phoenix Clinical - ECRF tool**. It already has a Postgres
 service. These steps add three services that deploy from the `dev`
 branch. Why it is laid out this way: [ARCHITECTURE.md](ARCHITECTURE.md).

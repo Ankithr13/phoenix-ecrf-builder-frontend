@@ -16,6 +16,7 @@ from ecrf.api import (
     checks,
     dashboard,
     data,
+    frontend,
     jobs,
     protocols,
     queries,
@@ -91,3 +92,9 @@ def health():
             "database": "postgres" if not db.IS_SQLITE else "sqlite",
             "database_ok": db_ok}
     return JSONResponse(body, status_code=200 if db_ok else 503)
+
+
+# Last, so the page catch-all never shadows an API route. Set on Railway's one
+# service (railway-start.sh); locally Vite serves the pages.
+if config.frontend_dist:
+    frontend.mount(app, config.frontend_dist)

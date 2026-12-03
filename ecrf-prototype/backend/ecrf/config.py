@@ -69,6 +69,10 @@ class Config:
     job_stale_minutes: int
     job_heartbeat_seconds: float
     job_max_attempts: int
+    # The built frontend, served by FastAPI itself on Railway's one service.
+    # Unset locally and in the three-service layout, where something else
+    # serves the pages.
+    frontend_dist: Path | None
 
     database_url: str
     db_pool_size: int
@@ -146,6 +150,7 @@ def load() -> Config:
         job_stale_minutes=int(os.getenv("JOB_STALE_MINUTES", "5")),
         job_heartbeat_seconds=float(os.getenv("JOB_HEARTBEAT_SECONDS", "30")),
         job_max_attempts=int(os.getenv("JOB_MAX_ATTEMPTS", "3")),
+        frontend_dist=Path(os.environ["ECRF_FRONTEND_DIST"]) if os.getenv("ECRF_FRONTEND_DIST") else None,
         database_url=normalise_database_url(
             os.getenv("DATABASE_URL", f"sqlite:///{ROOT / 'ecrf.db'}")),
         db_pool_size=int(os.getenv("DB_POOL_SIZE", "5")),
