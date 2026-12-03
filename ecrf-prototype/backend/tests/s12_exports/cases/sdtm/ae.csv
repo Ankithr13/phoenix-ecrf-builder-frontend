@@ -1,0 +1,29 @@
+STUDYID,DOMAIN,USUBJID,SEQ,TESTCD,TEST,ORRES,ORRESU,STRESN,STAT,REASND,VISITNUM,VISIT,REPNUM
+S.SYN_0012,AE,S.SYN_0012-BGH-001,1,AETERM,Adverse Event Term,Nausea,,,,,3,Week 4,1
+S.SYN_0012,AE,S.SYN_0012-BGH-003,1,AESEV,AE Severity,Mild,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-BGH-004,1,AETERM,Adverse Event Term,Nausea,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-BGH-004,2,AESEV,AE Severity,Mild,,,,,3,Week 4,1
+S.SYN_0012,AE,S.SYN_0012-BGH-005,1,AETERM,Adverse Event Term,Fatigue,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-BGH-006,1,AETERM,Adverse Event Term,Dizziness,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-BGH-006,2,AESEV,AE Severity,Severe,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-BGH-011,1,AETERM,Adverse Event Term,Fatigue,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-BGH-014,1,AETERM,Adverse Event Term,Fatigue,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-BGH-014,2,AESEV,AE Severity,Severe,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-BGH-015,1,AESEV,AE Severity,Moderate,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-MRC-001,1,AESEV,AE Severity,Moderate,,,,,3,Week 4,1
+S.SYN_0012,AE,S.SYN_0012-MRC-002,1,AESEV,AE Severity,Moderate,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-MRC-002,2,AETERM,Adverse Event Term,Fatigue,,,,,3,Week 4,1
+S.SYN_0012,AE,S.SYN_0012-MRC-003,1,AETERM,Adverse Event Term,Headache,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-MRC-003,2,AESEV,AE Severity,Severe,,,,,3,Week 4,1
+S.SYN_0012,AE,S.SYN_0012-MRC-005,1,AESEV,AE Severity,Moderate,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-MRC-007,1,AETERM,Adverse Event Term,Nausea,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-MRC-007,2,AETERM,Adverse Event Term,Fatigue,,,,,3,Week 4,1
+S.SYN_0012,AE,S.SYN_0012-MRC-007,3,AESEV,AE Severity,Mild,,,,,3,Week 4,1
+S.SYN_0012,AE,S.SYN_0012-MRC-008,1,AETERM,Adverse Event Term,Fatigue,,,,,3,Week 4,1
+S.SYN_0012,AE,S.SYN_0012-MRC-009,1,AETERM,Adverse Event Term,Headache,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-MRC-010,1,AESEV,AE Severity,Mild,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-MRC-010,2,AETERM,Adverse Event Term,Fatigue,,,,,3,Week 4,1
+S.SYN_0012,AE,S.SYN_0012-MRC-013,1,AESEV,AE Severity,Moderate,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-MRC-013,2,AETERM,Adverse Event Term,Fatigue,,,,,3,Week 4,1
+S.SYN_0012,AE,S.SYN_0012-MRC-015,1,AETERM,Adverse Event Term,Dizziness,,,,,2,Day 1,1
+S.SYN_0012,AE,S.SYN_0012-MRC-015,2,AESEV,AE Severity,Severe,,,,,2,Day 1,1
