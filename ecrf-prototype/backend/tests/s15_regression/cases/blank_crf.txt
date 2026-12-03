@@ -1,0 +1,222 @@
+PHX-401-201 (synthetic sample) · version 2 · locked <date>
+Foundation
+Informed consent obtained
+boolean · CDASH DSDECOD · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Consent date
+date · CDASH RFICDTC · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Consent version
+text · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Year of birth
+integer · range 1900 to · CDASH BRTHDTC · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Age at consent
+integer · years · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Sex
+choice · CDASH SEX · required
+Choices: M / F / U / UNDIFFERENTIATED
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Race
+choice · CDASH RACE · required
+Choices: AMERICAN INDIAN OR ALASKA NATIVE / ASIAN / BLACK OR AFRICAN AMERICAN / NATIVE HAWAIIAN OR OTHER
+PACIFIC ISLANDER / WHITE / MULTIPLE / OTHER / UNKNOWN / NOT REPORTED
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Ethnicity
+choice · CDASH ETHNIC · required
+Choices: HISPANIC OR LATINO / NOT HISPANIC OR LATINO / UNKNOWN / NOT REPORTED
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Height
+decimal · cm · range 50 to 250 · CDASH VSORRES/HEIGHT · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Weight
+decimal · kg · range 2 to 300 · CDASH VSORRES/WEIGHT · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+BMI
+decimal · kg/m2 · range 10 to 80 · CDASH BMI · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Eligible
+boolean · CDASH IEYN · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Page 1
+PHX-401-201 (synthetic sample) · version 2 · locked <date>
+Screening
+Screening Assessments
+Visit date
+date · CDASH SVSTDTC · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Date of Birth
+date · CDASH BRTHDAT · required
+Protocol 7.1: "Date of birth and sex will be recorded at Screening"
+Sex
+choice · CDASH SEX · required
+Choices: Male / Female
+Protocol 7.1: "Date of birth and sex will be recorded at Screening"
+Systolic Blood Pressure
+integer · 3 readings · mmHg · range 60 to 250 · CDASH SYSBP · required
+Protocol 7.3.2: "Systolic values outside 60 to 250 mmHg and diastolic values outside 30 to 150 mmHg must be re-confirmed"
+Diastolic Blood Pressure
+integer · 3 readings · mmHg · range 30 to 150 · CDASH DIABP · required
+Protocol 7.3.2: "diastolic values outside 30 to 150 mmHg must be re-confirmed before the visit is closed"
+Position
+choice · CDASH VSPOS · required
+Choices: Seated / Supine
+Protocol 7.3.2: "The position of the subject during measurement must be recorded as seated or supine"
+Weight
+decimal · kg · range 2 to 300 · CDASH WEIGHT · required
+Protocol 7.2: "Body weight will be recorded in kilograms to one decimal place"
+Height
+decimal · cm · range 50 to 250 · CDASH HEIGHT · required
+Protocol 7.2: "Height will be measured in centimetres at Screening only"
+ECG Performed
+boolean · required
+Protocol 7.4: "The investigator will record whether the ECG was performed"
+ECG Result
+choice · CDASH EGINTPR · required
+Choices: Normal / Abnormal not clinically significant / Abnormal clinically significant
+Protocol 7.4: "the overall interpretation as normal, abnormal not clinically significant, or abnormal clinically significant"
+QTcF Interval
+integer · ms · range 250 to 700 · CDASH QTCF · required
+Protocol 7.4: "and the QTcF interval in milliseconds"
+Fasting Plasma Glucose
+decimal · mmol/L · range 1.1 to 44.4 · CDASH GLUC · required
+Protocol 7.5: "Fasting plasma glucose will be measured in mmol/L and HbA1c as a percentage"
+Page 2
+PHX-401-201 (synthetic sample) · version 2 · locked <date>
+HbA1c
+decimal · % · range 3 to 20 · CDASH HBA1C · required
+Protocol 7.5: "Fasting plasma glucose will be measured in mmol/L and HbA1c as a percentage"
+Page 3
+PHX-401-201 (synthetic sample) · version 2 · locked <date>
+Day 1
+Baseline Assessments
+Visit date
+date · CDASH SVSTDTC · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Systolic Blood Pressure
+integer · 3 readings · mmHg · range 60 to 250 · CDASH SYSBP · required
+Protocol 7.3.2: "Seated systolic and diastolic blood pressure will be measured in triplicate using a calibrated automated device"
+Diastolic Blood Pressure
+integer · 3 readings · mmHg · range 30 to 150 · CDASH DIABP · required
+Protocol 7.3.2: "diastolic values outside 30 to 150 mmHg must be re-confirmed before the visit is closed"
+Position
+choice · CDASH VSPOS · required
+Choices: Seated / Supine
+Protocol 7.3.2: "The position of the subject during measurement must be recorded as seated or supine"
+Weight
+decimal · kg · range 2 to 300 · CDASH WEIGHT · required
+Protocol 7.2: "Body weight will be recorded in kilograms to one decimal place"
+Adverse Event Term
+text · CDASH AETERM · optional
+Protocol 7.6: "the investigator will record the event term, the start date, and the severity"
+AE Start Date
+date · CDASH AESTDTC · optional
+Protocol 7.6: "the investigator will record the event term, the start date, and the severity"
+AE Severity
+choice · CDASH AESEV · optional
+Choices: Mild / Moderate / Severe
+Protocol 7.6: "the severity graded as mild, moderate or severe"
+Page 4
+PHX-401-201 (synthetic sample) · version 2 · locked <date>
+Week 4
+Week 4 Assessments
+Visit date
+date · CDASH SVSTDTC · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Systolic Blood Pressure
+integer · 3 readings · mmHg · range 60 to 250 · CDASH SYSBP · required
+Protocol 7.3.2: "after the subject has rested in the seated position for 5 minutes"
+Diastolic Blood Pressure
+integer · 3 readings · mmHg · range 30 to 150 · CDASH DIABP · required
+Protocol 7.3.2: "rested in the seated position for five minutes"
+Position
+choice · CDASH VSPOS · required
+Choices: Seated / Supine
+Protocol 7.3.2: "The position of the subject during measurement must be recorded as seated or supine"
+Fasting Plasma Glucose
+decimal · mmol/L · range 1.1 to 44.4 · CDASH GLUC · required
+Protocol 7.5: "Fasting plasma glucose will be measured in mmol/L and HbA1c as a percentage"
+HbA1c
+decimal · % · range 3 to 20 · CDASH HBA1C · required
+Protocol 7.5: "Fasting plasma glucose will be measured in mmol/L and HbA1c as a percentage"
+Adverse Event Term
+text · CDASH AETERM · optional
+Protocol 7.6: "the investigator will record the event term, the start date, and the severity"
+AE Start Date
+date · CDASH AESTDTC · optional
+Protocol 7.6: "the investigator will record the event term, the start date, and the severity"
+AE Severity
+choice · CDASH AESEV · optional
+Choices: Mild / Moderate / Severe
+Protocol 7.6: "the severity graded as mild, moderate or severe"
+Page 5
+PHX-401-201 (synthetic sample) · version 2 · locked <date>
+Week 12
+Week 12 Assessments
+Visit date
+date · CDASH SVSTDTC · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Systolic Blood Pressure
+integer · 3 readings · mmHg · range 60 to 250 · CDASH SYSBP · required
+Protocol 7.3.2: "Seated systolic and diastolic blood pressure will be measured in triplicate using a calibrated automated device"
+Diastolic Blood Pressure
+integer · 3 readings · mmHg · range 30 to 150 · CDASH DIABP · required
+Protocol 7.3.2: "diastolic values outside 30 to 150 mmHg must be re-confirmed before the visit is closed"
+Position
+choice · CDASH VSPOS · required
+Choices: Seated / Supine
+Protocol 7.3.2: "The position of the subject during measurement must be recorded as seated or supine"
+Weight
+decimal · kg · range 2 to 300 · CDASH WEIGHT · required
+Protocol 7.2: "Body weight will be recorded in kilograms to one decimal place"
+ECG Performed
+boolean · required
+Protocol 7.4: "The investigator will record whether the ECG was performed"
+ECG Result
+choice · CDASH EGINTPR · required
+Choices: Normal / Abnormal not clinically significant / Abnormal clinically significant
+Protocol 7.4: "the overall interpretation as normal, abnormal not clinically significant, or abnormal clinically significant"
+QTcF Interval
+integer · ms · range 250 to 700 · CDASH QTCF · required
+Protocol 7.4: "and the QTcF interval in milliseconds"
+Fasting Plasma Glucose
+decimal · mmol/L · range 1.1 to 44.4 · CDASH GLUC · required
+Protocol 7.5: "Fasting plasma glucose will be measured in mmol/L and HbA1c as a percentage"
+HbA1c
+decimal · % · range 3 to 20 · CDASH HBA1C · required
+Protocol 7.5: "Fasting plasma glucose will be measured in mmol/L and HbA1c as a percentage"
+Adverse Event Term
+text · CDASH AETERM · optional
+Protocol 7.6: "the investigator will record the event term, the start date, and the severity"
+AE Severity
+choice · CDASH AESEV · optional
+Choices: Mild / Moderate / Severe
+Protocol 7.6: "the severity graded as mild, moderate or severe"
+Page 6
+PHX-401-201 (synthetic sample) · version 2 · locked <date>
+Early Termination
+Early Termination Assessments
+Visit date
+date · CDASH SVSTDTC · required
+Standard field the system puts on every protocol. Not quoted from the protocol.
+Systolic Blood Pressure
+integer · 3 readings · mmHg · range 60 to 250 · CDASH SYSBP · required
+Protocol 7.3.2: "Seated systolic and diastolic blood pressure will be measured in triplicate using a calibrated automated device"
+Diastolic Blood Pressure
+integer · 3 readings · mmHg · range 30 to 150 · CDASH DIABP · required
+Protocol 7.3.2: "diastolic values outside 30 to 150 mmHg must be re-confirmed before the visit is closed"
+Weight
+decimal · kg · range 2 to 300 · CDASH WEIGHT · required
+Protocol 7.2: "Body weight will be recorded in kilograms to one decimal place"
+ECG Performed
+boolean · required
+Protocol 7.4: "The investigator will record whether the ECG was performed"
+QTcF Interval
+integer · ms · range 250 to 700 · CDASH QTCF · required
+Protocol 7.4: "and the QTcF interval in milliseconds"
+Adverse Event Term
+text · CDASH AETERM · optional
+Protocol 7.6: "the investigator will record the event term, the start date, and the severity"
+Page 7

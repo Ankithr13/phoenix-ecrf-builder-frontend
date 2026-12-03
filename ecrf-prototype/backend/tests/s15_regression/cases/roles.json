@@ -1,0 +1,154 @@
+{
+ "admin": {
+  "org": "PHX",
+  "permissions": [
+   "chain.configure",
+   "dashboard.subject_level",
+   "dashboard.view",
+   "protocol.view",
+   "roles.assign",
+   "sites.assign",
+   "users.manage"
+  ],
+  "role": "admin"
+ },
+ "builder": {
+  "org": "PHX",
+  "permissions": [
+   "dashboard.view",
+   "form.edit",
+   "notifications.view",
+   "protocol.extract",
+   "protocol.upload",
+   "protocol.view",
+   "report.pdf"
+  ],
+  "role": "builder"
+ },
+ "data_manager": {
+  "org": "PHX",
+  "permissions": [
+   "dashboard.subject_level",
+   "dashboard.view",
+   "data.approve",
+   "listing.export",
+   "listing.view",
+   "notifications.view",
+   "protocol.lock",
+   "protocol.view",
+   "query.close",
+   "query.raise",
+   "report.pdf",
+   "sap.edit",
+   "sites.assign",
+   "study.lock"
+  ],
+  "role": "data_manager"
+ },
+ "investigator": {
+  "org": "BGH",
+  "permissions": [
+   "dashboard.subject_level",
+   "dashboard.view",
+   "listing.export",
+   "listing.view",
+   "notifications.view",
+   "protocol.view",
+   "query.answer",
+   "query.raise",
+   "report.pdf",
+   "signoff.sign"
+  ],
+  "role": "investigator"
+ },
+ "monitor": {
+  "org": "PHX",
+  "permissions": [
+   "dashboard.subject_level",
+   "dashboard.view",
+   "data.monitor_review",
+   "listing.export",
+   "listing.view",
+   "notifications.view",
+   "protocol.view",
+   "query.close",
+   "query.raise",
+   "report.pdf"
+  ],
+  "role": "monitor"
+ },
+ "other_investigator": {
+  "org": "MRC",
+  "permissions": [
+   "dashboard.subject_level",
+   "dashboard.view",
+   "listing.export",
+   "listing.view",
+   "notifications.view",
+   "protocol.view",
+   "query.answer",
+   "query.raise",
+   "report.pdf",
+   "signoff.sign"
+  ],
+  "role": "investigator"
+ },
+ "other_site_coordinator": {
+  "org": "MRC",
+  "permissions": [
+   "dashboard.subject_level",
+   "dashboard.view",
+   "data.enter",
+   "data.submit",
+   "listing.export",
+   "listing.view",
+   "notifications.view",
+   "protocol.view",
+   "query.answer",
+   "query.raise",
+   "report.pdf",
+   "subject.create"
+  ],
+  "role": "site_coordinator"
+ },
+ "read_only": {
+  "org": "PHX",
+  "permissions": [
+   "dashboard.subject_level",
+   "dashboard.view",
+   "notifications.view",
+   "protocol.view",
+   "report.pdf"
+  ],
+  "role": "read_only"
+ },
+ "site_coordinator": {
+  "org": "BGH",
+  "permissions": [
+   "dashboard.subject_level",
+   "dashboard.view",
+   "data.enter",
+   "data.submit",
+   "listing.export",
+   "listing.view",
+   "notifications.view",
+   "protocol.view",
+   "query.answer",
+   "query.raise",
+   "report.pdf",
+   "subject.create"
+  ],
+  "role": "site_coordinator"
+ },
+ "site_data_entry": {
+  "org": "BGH",
+  "permissions": [
+   "data.enter",
+   "data.submit",
+   "notifications.view",
+   "protocol.view",
+   "query.answer"
+  ],
+  "role": "site_data_entry"
+ }
+}

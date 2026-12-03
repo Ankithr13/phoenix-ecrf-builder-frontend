@@ -1,0 +1,46 @@
+PHX-401-201 (synthetic sample) · MRC-002 · MRC
+Casebook: MRC-002
+PHX-401-201 (synthetic sample), form version 2. Site MRC. Generated <date>. Synthetic data only.
+Foundation
+Nothing entered.
+Investigator sign-off: not signed.
+Screening
+Field Rep Value Unit Status Answer Edits Open
+.
+Diastolic Blood Pressure 1 89 mmHg approved value 0 0
+Diastolic Blood Pressure 2 87 mmHg approved value 0 0
+Diastolic Blood Pressure 3 90 mmHg approved value 0 0
+Fasting Plasma Glucose 1 5.2 mmol/L approved value 0 0
+HbA1c 1 5.7 % approved value 0 0
+Height 1 186.8 cm approved value 0 0
+Position 1 Seated approved value 0 0
+Sex 1 Male approved value 0 0
+Systolic Blood Pressure 1 148 mmHg approved value 0 0
+Systolic Blood Pressure 2 148 mmHg approved value 0 0
+Systolic Blood Pressure 3 148 mmHg approved value 0 0
+Weight 1 65.8 kg approved value 0 0
+Investigator sign-off: not signed.
+Day 1
+Field Rep Value Unit Status Answer Edits Open
+.
+Diastolic Blood Pressure 1 90 mmHg approved value 0 0
+Diastolic Blood Pressure 2 87 mmHg approved value 0 0
+Diastolic Blood Pressure 3 89 mmHg approved value 0 0
+Position 1 Seated approved value 0 0
+Systolic Blood Pressure 1 150 mmHg approved value 0 0
+Systolic Blood Pressure 2 148 mmHg approved value 0 0
+Systolic Blood Pressure 3 148 mmHg approved value 0 0
+Weight 1 64.6 kg approved value 0 0
+Investigator sign-off: not signed.
+Week 4
+Nothing entered.
+Investigator sign-off: not signed.
+Week 12
+Nothing entered.
+Investigator sign-off: not signed.
+Early Termination
+Page 1
+PHX-401-201 (synthetic sample) · MRC-002 · MRC
+Nothing entered.
+Investigator sign-off: not signed.
+Page 2
