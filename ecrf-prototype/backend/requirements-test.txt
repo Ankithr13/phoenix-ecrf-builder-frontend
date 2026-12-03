@@ -1,0 +1,53 @@
+# Extra libraries used by the extended test suites under tests/s*/.
+#
+#     pip install -e ".[dev]" -r requirements-test.txt
+#
+# Nothing here is needed to run the application or the original test suite.
+# Every extended test asks for its library with ecrf_testkit.libs.need(),
+# which skips the test when the library is absent, so a machine without
+# these still runs green.
+
+# Property-based and stateful testing: generates inputs and shrinks failures.
+hypothesis>=6.100
+
+# Property-based testing of the HTTP API from its OpenAPI document.
+schemathesis>=4.0
+
+# Micro-benchmarks with statistics, for the speed guards.
+pytest-benchmark>=4.0
+
+# Freezes the clock, for expiry, staleness and week-by-week reports.
+freezegun>=1.5
+
+# Realistic synthetic names, dates and text. Synthetic data only.
+faker>=25.0
+
+# Declarative builders for model rows.
+factory_boy>=3.3
+
+# Snapshot assertions for large structured outputs.
+syrupy>=4.6
+
+# Coverage measurement, configured in .coveragerc.
+pytest-cov>=5.0
+
+# Runs test modules in parallel: pytest -n auto
+pytest-xdist>=3.6
+
+# Fails a hung test instead of blocking the run.
+pytest-timeout>=2.3
+
+# The mocker fixture, a thin layer over unittest.mock.
+pytest-mock>=3.14
+
+# Mocks httpx, for the model provider adapter.
+respx>=0.21
+
+# JSON Schema validation of API responses and data files.
+jsonschema>=4.22
+
+# Validates the OpenAPI document itself.
+openapi-spec-validator>=0.7
+
+# XML parsing and validation, for the CDISC ODM export.
+lxml>=5.2
