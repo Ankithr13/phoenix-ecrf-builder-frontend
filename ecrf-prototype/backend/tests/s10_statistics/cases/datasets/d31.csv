@@ -1,0 +1,30 @@
+subject_id,visit,field_name,repeat_num,value_num,value_text
+S-001,Screening,Visit date,1,,2026-01-06
+S-001,Screening,Systolic Blood Pressure,1,172.0,
+S-001,Screening,Position,1,,Seated
+S-002,Screening,Visit date,1,,2026-01-07
+S-002,Screening,Systolic Blood Pressure,1,148.0,
+S-002,Screening,Position,1,,Seated
+S-003,Screening,Visit date,1,,2026-01-08
+S-003,Screening,Systolic Blood Pressure,1,136.0,
+S-003,Screening,Position,1,,Supine
+S-003,Day 1,AE Start Date,1,,2026-01-08
+S-003,Day 1,AE Severity,1,,Mild
+S-004,Screening,Visit date,1,,2026-01-09
+S-004,Screening,Systolic Blood Pressure,1,144.0,
+S-004,Screening,Position,1,,Supine
+S-005,Screening,Visit date,1,,2026-01-10
+S-005,Screening,Systolic Blood Pressure,1,143.0,
+S-005,Screening,Position,1,,Seated
+S-005,Day 1,AE Start Date,1,,2026-01-10
+S-005,Day 1,AE Severity,1,,Moderate
+S-006,Screening,Visit date,1,,2026-01-11
+S-006,Screening,Systolic Blood Pressure,1,141.0,
+S-006,Screening,Position,1,,Seated
+S-006,Day 1,AE Start Date,1,,2026-01-12
+S-006,Day 1,AE Severity,1,,Severe
+S-007,Screening,Visit date,1,,2026-01-12
+S-007,Screening,Systolic Blood Pressure,1,150.0,
+S-007,Screening,Position,1,,Seated
+S-007,Day 1,AE Start Date,1,,2026-01-12
+S-007,Day 1,AE Severity,1,,Severe
