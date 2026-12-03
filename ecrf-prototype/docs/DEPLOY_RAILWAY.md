@@ -118,3 +118,106 @@ set up for Railway yet:
 - More extraction capacity: `ecrf-worker`, **Settings**, **Replicas**.
 - Never paste keys into code or commits. They live in Railway variables
   and in your local `.env`, which git ignores.
+
+## How to use load_postgres.py
+
+`backend/scripts/load_postgres.py` prepares a Postgres database for a
+hosted deployment. Run it from your own computer, in `backend/`, with the
+virtual environment active. It needs the database's **public** URL:
+Railway, Postgres service, **Variables**, `DATABASE_PUBLIC_URL`
+(`DATABASE_URL` there works only inside Railway).
+
+Put the settings for each database in its own file, for example
+`staging.env`, and pass it with `--env-file`. A database URL in that file
+always wins over one left in your shell, so a file for staging can never
+reach production. Every run first prints the host and where the URL came
+from; stop it (Ctrl+C) if that is not the database you meant.
+
+| Mode | What it does | Deletes anything? |
+|------|--------------|-------------------|
+| `--migrate-only` | Applies the migrations | Never |
+| `--admin EMAIL` | Migrations, then the first administrator | Never; refuses if any account exists |
+| `--accounts-only` | Migrations, then the ten demo accounts | Only with `--replace` |
+| *(no mode)* | Migrations, then the demo study: ten accounts, 16 synthetic patients | Only with `--replace` |
+
+### Example 1: a real deployment
+
+Real patients' data will be entered through the app, so nothing synthetic is
+loaded. `prod.env` holds the database URL and the first administrator's
+starting password, which must be private (at least 8 characters, not
+`demo1234`):
+
+```
+DATABASE_PUBLIC_URL=postgresql://postgres:...@...proxy.rlwy.net:12345/railway
+ADMIN_PASSWORD=a-long-private-starting-password
+```
+
+1. Create the tables:
+
+   ```bash
+   python scripts/load_postgres.py --env-file prod.env --migrate-only
+   ```
+
+2. Create the first administrator:
+
+   ```bash
+   python scripts/load_postgres.py --env-file prod.env --admin owner@yourorg.com --admin-name "Study Owner"
+   ```
+
+   They sign in with `ADMIN_PASSWORD` and must choose their own password
+   straight away. Every other account is then added in the app under
+   **Admin**, **Users**. Delete `ADMIN_PASSWORD` from `prod.env` afterwards.
+
+3. Check that the running app reads and writes Postgres directly:
+
+   - `https://<your-domain>/api/health` shows `"database": "postgres"` and
+     `"database_ok": true`. `sqlite` here means the service's
+     `DATABASE_URL` variable is not set to `${{Postgres.DATABASE_URL}}`.
+   - Once a study is locked and a site assigned, register a patient in the
+     site portal, then look for them in the database (Railway, Postgres,
+     **Data**, or `psql "$DATABASE_PUBLIC_URL"`):
+
+     ```sql
+     SELECT code, created_at FROM subject ORDER BY id DESC LIMIT 5;
+     ```
+
+     The new patient code (for example `BGH-001`) is there. Entering a value
+     for them adds a row you can see with
+     `SELECT subject_id, visit, field_name, value_text, value_num FROM observation ORDER BY id DESC LIMIT 5;`.
+
+### Example 2: a disposable demo
+
+`demo.env` holds the demo database's URL and a private password for all ten
+demo accounts. The default `demo1234` is refused, because it is written in
+this repository and the deployment is open to anyone with the link:
+
+```
+DATABASE_PUBLIC_URL=postgresql://postgres:...@...proxy.rlwy.net:23456/railway
+DEMO_PASSWORD=a-private-demo-password
+```
+
+```bash
+python scripts/load_postgres.py --env-file demo.env
+```
+
+The demo study is built first on a temporary SQLite file on your computer,
+through the real API, exactly as `run.sh` builds it locally. Building it
+directly over the network would take thousands of round trips to the hosted
+database; on SQLite it takes about a minute, and the finished rows are then
+copied across in a few batches. The copy is checked by running the
+independent statistics on both databases and comparing them.
+
+The script refuses a database that already holds records: patients,
+protocols, accounts, anything beyond what the migrations create. To swap
+them for the demo, add `--replace`:
+
+```bash
+python scripts/load_postgres.py --env-file demo.env --replace
+```
+
+**`--replace` deletes every record in that database**, including accounts
+and any real data. Never use it on a database that matters. It is all or
+nothing: the demo is copied into a scratch schema (`ecrf_load`) beside the
+live tables and checked there, and only then swapped in, in one transaction.
+If the build, the copy or a check fails, the database keeps exactly what it
+had.
