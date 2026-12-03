@@ -1,0 +1,812 @@
+{"cdash": "HBA1C", "domain": "LB", "name": "a1c", "variant": "as_written"}
+{"cdash": "HBA1C", "domain": "LB", "name": "A1C", "variant": "upper"}
+{"cdash": "HBA1C", "domain": "LB", "name": "  a1c  ", "variant": "padded"}
+{"cdash": "HBA1C", "domain": "LB", "name": "A1C", "variant": "title"}
+{"cdash": "AEACN", "domain": "AE", "name": "action taken", "variant": "as_written"}
+{"cdash": "AEACN", "domain": "AE", "name": "ACTION TAKEN", "variant": "upper"}
+{"cdash": "AEACN", "domain": "AE", "name": "  action taken  ", "variant": "padded"}
+{"cdash": "AEACN", "domain": "AE", "name": "Action Taken", "variant": "title"}
+{"cdash": "AEACN", "domain": "AE", "name": "action taken with investigational product", "variant": "as_written"}
+{"cdash": "AEACN", "domain": "AE", "name": "ACTION TAKEN WITH INVESTIGATIONAL PRODUCT", "variant": "upper"}
+{"cdash": "AEACN", "domain": "AE", "name": "  action taken with investigational product  ", "variant": "padded"}
+{"cdash": "AEACN", "domain": "AE", "name": "Action Taken With Investigational Product", "variant": "title"}
+{"cdash": "AETERM", "domain": "AE", "name": "adverse event", "variant": "as_written"}
+{"cdash": "AETERM", "domain": "AE", "name": "ADVERSE EVENT", "variant": "upper"}
+{"cdash": "AETERM", "domain": "AE", "name": "  adverse event  ", "variant": "padded"}
+{"cdash": "AETERM", "domain": "AE", "name": "Adverse Event", "variant": "title"}
+{"cdash": "AETERM", "domain": "AE", "name": "adverse event / symptom / sign", "variant": "as_written"}
+{"cdash": "AETERM", "domain": "AE", "name": "ADVERSE EVENT / SYMPTOM / SIGN", "variant": "upper"}
+{"cdash": "AETERM", "domain": "AE", "name": "  adverse event / symptom / sign  ", "variant": "padded"}
+{"cdash": "AETERM", "domain": "AE", "name": "Adverse Event / Symptom / Sign", "variant": "title"}
+{"cdash": "AETERM", "domain": "AE", "name": "adverse event term", "variant": "as_written"}
+{"cdash": "AETERM", "domain": "AE", "name": "ADVERSE EVENT TERM", "variant": "upper"}
+{"cdash": "AETERM", "domain": "AE", "name": "  adverse event term  ", "variant": "padded"}
+{"cdash": "AETERM", "domain": "AE", "name": "Adverse Event Term", "variant": "title"}
+{"cdash": "AEACN", "domain": "AE", "name": "ae action taken", "variant": "as_written"}
+{"cdash": "AEACN", "domain": "AE", "name": "AE ACTION TAKEN", "variant": "upper"}
+{"cdash": "AEACN", "domain": "AE", "name": "  ae action taken  ", "variant": "padded"}
+{"cdash": "AEACN", "domain": "AE", "name": "Ae Action Taken", "variant": "title"}
+{"cdash": "AESCONG", "domain": "AE", "name": "ae congenital anomaly", "variant": "as_written"}
+{"cdash": "AESCONG", "domain": "AE", "name": "AE CONGENITAL ANOMALY", "variant": "upper"}
+{"cdash": "AESCONG", "domain": "AE", "name": "  ae congenital anomaly  ", "variant": "padded"}
+{"cdash": "AESCONG", "domain": "AE", "name": "Ae Congenital Anomaly", "variant": "title"}
+{"cdash": "AESDISAB", "domain": "AE", "name": "ae disability", "variant": "as_written"}
+{"cdash": "AESDISAB", "domain": "AE", "name": "AE DISABILITY", "variant": "upper"}
+{"cdash": "AESDISAB", "domain": "AE", "name": "  ae disability  ", "variant": "padded"}
+{"cdash": "AESDISAB", "domain": "AE", "name": "Ae Disability", "variant": "title"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "ae end date", "variant": "as_written"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "AE END DATE", "variant": "upper"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "  ae end date  ", "variant": "padded"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "Ae End Date", "variant": "title"}
+{"cdash": "AESLIFE", "domain": "AE", "name": "ae life-threatening", "variant": "as_written"}
+{"cdash": "AESLIFE", "domain": "AE", "name": "AE LIFE-THREATENING", "variant": "upper"}
+{"cdash": "AESLIFE", "domain": "AE", "name": "  ae life-threatening  ", "variant": "padded"}
+{"cdash": "AESLIFE", "domain": "AE", "name": "Ae Life-Threatening", "variant": "title"}
+{"cdash": "AESMIE", "domain": "AE", "name": "ae medically important", "variant": "as_written"}
+{"cdash": "AESMIE", "domain": "AE", "name": "AE MEDICALLY IMPORTANT", "variant": "upper"}
+{"cdash": "AESMIE", "domain": "AE", "name": "  ae medically important  ", "variant": "padded"}
+{"cdash": "AESMIE", "domain": "AE", "name": "Ae Medically Important", "variant": "title"}
+{"cdash": "AEONGO", "domain": "AE", "name": "ae ongoing", "variant": "as_written"}
+{"cdash": "AEONGO", "domain": "AE", "name": "AE ONGOING", "variant": "upper"}
+{"cdash": "AEONGO", "domain": "AE", "name": "  ae ongoing  ", "variant": "padded"}
+{"cdash": "AEONGO", "domain": "AE", "name": "Ae Ongoing", "variant": "title"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "ae onset date", "variant": "as_written"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "AE ONSET DATE", "variant": "upper"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "  ae onset date  ", "variant": "padded"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "Ae Onset Date", "variant": "title"}
+{"cdash": "AEOUT", "domain": "AE", "name": "ae outcome", "variant": "as_written"}
+{"cdash": "AEOUT", "domain": "AE", "name": "AE OUTCOME", "variant": "upper"}
+{"cdash": "AEOUT", "domain": "AE", "name": "  ae outcome  ", "variant": "padded"}
+{"cdash": "AEOUT", "domain": "AE", "name": "Ae Outcome", "variant": "title"}
+{"cdash": "AEREL", "domain": "AE", "name": "ae relationship to study drug", "variant": "as_written"}
+{"cdash": "AEREL", "domain": "AE", "name": "AE RELATIONSHIP TO STUDY DRUG", "variant": "upper"}
+{"cdash": "AEREL", "domain": "AE", "name": "  ae relationship to study drug  ", "variant": "padded"}
+{"cdash": "AEREL", "domain": "AE", "name": "Ae Relationship To Study Drug", "variant": "title"}
+{"cdash": "AESHOSP", "domain": "AE", "name": "ae required hospitalization", "variant": "as_written"}
+{"cdash": "AESHOSP", "domain": "AE", "name": "AE REQUIRED HOSPITALIZATION", "variant": "upper"}
+{"cdash": "AESHOSP", "domain": "AE", "name": "  ae required hospitalization  ", "variant": "padded"}
+{"cdash": "AESHOSP", "domain": "AE", "name": "Ae Required Hospitalization", "variant": "title"}
+{"cdash": "AESDTH", "domain": "AE", "name": "ae resulted in death", "variant": "as_written"}
+{"cdash": "AESDTH", "domain": "AE", "name": "AE RESULTED IN DEATH", "variant": "upper"}
+{"cdash": "AESDTH", "domain": "AE", "name": "  ae resulted in death  ", "variant": "padded"}
+{"cdash": "AESDTH", "domain": "AE", "name": "Ae Resulted In Death", "variant": "title"}
+{"cdash": "AESEV", "domain": "AE", "name": "ae severity", "variant": "as_written"}
+{"cdash": "AESEV", "domain": "AE", "name": "AE SEVERITY", "variant": "upper"}
+{"cdash": "AESEV", "domain": "AE", "name": "  ae severity  ", "variant": "padded"}
+{"cdash": "AESEV", "domain": "AE", "name": "Ae Severity", "variant": "title"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "ae start date", "variant": "as_written"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "AE START DATE", "variant": "upper"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "  ae start date  ", "variant": "padded"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "Ae Start Date", "variant": "title"}
+{"cdash": "AETERM", "domain": "AE", "name": "ae term", "variant": "as_written"}
+{"cdash": "AETERM", "domain": "AE", "name": "AE TERM", "variant": "upper"}
+{"cdash": "AETERM", "domain": "AE", "name": "  ae term  ", "variant": "padded"}
+{"cdash": "AETERM", "domain": "AE", "name": "Ae Term", "variant": "title"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "ae toxicity grade", "variant": "as_written"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "AE TOXICITY GRADE", "variant": "upper"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "  ae toxicity grade  ", "variant": "padded"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "Ae Toxicity Grade", "variant": "title"}
+{"cdash": "AECONTRT", "domain": "AE", "name": "ae treatment given", "variant": "as_written"}
+{"cdash": "AECONTRT", "domain": "AE", "name": "AE TREATMENT GIVEN", "variant": "upper"}
+{"cdash": "AECONTRT", "domain": "AE", "name": "  ae treatment given  ", "variant": "padded"}
+{"cdash": "AECONTRT", "domain": "AE", "name": "Ae Treatment Given", "variant": "title"}
+{"cdash": "ALT", "domain": "LB", "name": "alanine aminotransferase", "variant": "as_written"}
+{"cdash": "ALT", "domain": "LB", "name": "ALANINE AMINOTRANSFERASE", "variant": "upper"}
+{"cdash": "ALT", "domain": "LB", "name": "  alanine aminotransferase  ", "variant": "padded"}
+{"cdash": "ALT", "domain": "LB", "name": "Alanine Aminotransferase", "variant": "title"}
+{"cdash": "ALP", "domain": "LB", "name": "alkaline phosphatase", "variant": "as_written"}
+{"cdash": "ALP", "domain": "LB", "name": "ALKALINE PHOSPHATASE", "variant": "upper"}
+{"cdash": "ALP", "domain": "LB", "name": "  alkaline phosphatase  ", "variant": "padded"}
+{"cdash": "ALP", "domain": "LB", "name": "Alkaline Phosphatase", "variant": "title"}
+{"cdash": "ALP", "domain": "LB", "name": "alp", "variant": "as_written"}
+{"cdash": "ALP", "domain": "LB", "name": "ALP", "variant": "upper"}
+{"cdash": "ALP", "domain": "LB", "name": "  alp  ", "variant": "padded"}
+{"cdash": "ALP", "domain": "LB", "name": "Alp", "variant": "title"}
+{"cdash": "ALT", "domain": "LB", "name": "alt", "variant": "as_written"}
+{"cdash": "ALT", "domain": "LB", "name": "ALT", "variant": "upper"}
+{"cdash": "ALT", "domain": "LB", "name": "  alt  ", "variant": "padded"}
+{"cdash": "ALT", "domain": "LB", "name": "Alt", "variant": "title"}
+{"cdash": "AST", "domain": "LB", "name": "aspartate aminotransferase", "variant": "as_written"}
+{"cdash": "AST", "domain": "LB", "name": "ASPARTATE AMINOTRANSFERASE", "variant": "upper"}
+{"cdash": "AST", "domain": "LB", "name": "  aspartate aminotransferase  ", "variant": "padded"}
+{"cdash": "AST", "domain": "LB", "name": "Aspartate Aminotransferase", "variant": "title"}
+{"cdash": "VSDTC", "domain": "VS", "name": "assessment date/time", "variant": "as_written"}
+{"cdash": "VSDTC", "domain": "VS", "name": "ASSESSMENT DATE/TIME", "variant": "upper"}
+{"cdash": "VSDTC", "domain": "VS", "name": "  assessment date/time  ", "variant": "padded"}
+{"cdash": "VSDTC", "domain": "VS", "name": "Assessment Date/Time", "variant": "title"}
+{"cdash": "AST", "domain": "LB", "name": "ast", "variant": "as_written"}
+{"cdash": "AST", "domain": "LB", "name": "AST", "variant": "upper"}
+{"cdash": "AST", "domain": "LB", "name": "  ast  ", "variant": "padded"}
+{"cdash": "AST", "domain": "LB", "name": "Ast", "variant": "title"}
+{"cdash": "HCG", "domain": "LB", "name": "beta-hcg", "variant": "as_written"}
+{"cdash": "HCG", "domain": "LB", "name": "BETA-HCG", "variant": "upper"}
+{"cdash": "HCG", "domain": "LB", "name": "  beta-hcg  ", "variant": "padded"}
+{"cdash": "HCG", "domain": "LB", "name": "Beta-Hcg", "variant": "title"}
+{"cdash": "BILI", "domain": "LB", "name": "bilirubin", "variant": "as_written"}
+{"cdash": "BILI", "domain": "LB", "name": "BILIRUBIN", "variant": "upper"}
+{"cdash": "BILI", "domain": "LB", "name": "  bilirubin  ", "variant": "padded"}
+{"cdash": "BILI", "domain": "LB", "name": "Bilirubin", "variant": "title"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "birth date", "variant": "as_written"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "BIRTH DATE", "variant": "upper"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "  birth date  ", "variant": "padded"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "Birth Date", "variant": "title"}
+{"cdash": "AESCONG", "domain": "AE", "name": "birth defect", "variant": "as_written"}
+{"cdash": "AESCONG", "domain": "AE", "name": "BIRTH DEFECT", "variant": "upper"}
+{"cdash": "AESCONG", "domain": "AE", "name": "  birth defect  ", "variant": "padded"}
+{"cdash": "AESCONG", "domain": "AE", "name": "Birth Defect", "variant": "title"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "blood sample collected", "variant": "as_written"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "BLOOD SAMPLE COLLECTED", "variant": "upper"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "  blood sample collected  ", "variant": "padded"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "Blood Sample Collected", "variant": "title"}
+{"cdash": "BMI", "domain": "VS", "name": "bmi", "variant": "as_written"}
+{"cdash": "BMI", "domain": "VS", "name": "BMI", "variant": "upper"}
+{"cdash": "BMI", "domain": "VS", "name": "  bmi  ", "variant": "padded"}
+{"cdash": "BMI", "domain": "VS", "name": "Bmi", "variant": "title"}
+{"cdash": "HEIGHT", "domain": "VS", "name": "body height", "variant": "as_written"}
+{"cdash": "HEIGHT", "domain": "VS", "name": "BODY HEIGHT", "variant": "upper"}
+{"cdash": "HEIGHT", "domain": "VS", "name": "  body height  ", "variant": "padded"}
+{"cdash": "HEIGHT", "domain": "VS", "name": "Body Height", "variant": "title"}
+{"cdash": "BMI", "domain": "VS", "name": "body mass index", "variant": "as_written"}
+{"cdash": "BMI", "domain": "VS", "name": "BODY MASS INDEX", "variant": "upper"}
+{"cdash": "BMI", "domain": "VS", "name": "  body mass index  ", "variant": "padded"}
+{"cdash": "BMI", "domain": "VS", "name": "Body Mass Index", "variant": "title"}
+{"cdash": "VSPOS", "domain": "VS", "name": "body position", "variant": "as_written"}
+{"cdash": "VSPOS", "domain": "VS", "name": "BODY POSITION", "variant": "upper"}
+{"cdash": "VSPOS", "domain": "VS", "name": "  body position  ", "variant": "padded"}
+{"cdash": "VSPOS", "domain": "VS", "name": "Body Position", "variant": "title"}
+{"cdash": "TEMP", "domain": "VS", "name": "body temperature", "variant": "as_written"}
+{"cdash": "TEMP", "domain": "VS", "name": "BODY TEMPERATURE", "variant": "upper"}
+{"cdash": "TEMP", "domain": "VS", "name": "  body temperature  ", "variant": "padded"}
+{"cdash": "TEMP", "domain": "VS", "name": "Body Temperature", "variant": "title"}
+{"cdash": "WEIGHT", "domain": "VS", "name": "body weight", "variant": "as_written"}
+{"cdash": "WEIGHT", "domain": "VS", "name": "BODY WEIGHT", "variant": "upper"}
+{"cdash": "WEIGHT", "domain": "VS", "name": "  body weight  ", "variant": "padded"}
+{"cdash": "WEIGHT", "domain": "VS", "name": "Body Weight", "variant": "title"}
+{"cdash": "RESP", "domain": "VS", "name": "breathing rate", "variant": "as_written"}
+{"cdash": "RESP", "domain": "VS", "name": "BREATHING RATE", "variant": "upper"}
+{"cdash": "RESP", "domain": "VS", "name": "  breathing rate  ", "variant": "padded"}
+{"cdash": "RESP", "domain": "VS", "name": "Breathing Rate", "variant": "title"}
+{"cdash": "AEREL", "domain": "AE", "name": "causality", "variant": "as_written"}
+{"cdash": "AEREL", "domain": "AE", "name": "CAUSALITY", "variant": "upper"}
+{"cdash": "AEREL", "domain": "AE", "name": "  causality  ", "variant": "padded"}
+{"cdash": "AEREL", "domain": "AE", "name": "Causality", "variant": "title"}
+{"cdash": "EGCNTRD", "domain": "EG", "name": "central vs. local read", "variant": "as_written"}
+{"cdash": "EGCNTRD", "domain": "EG", "name": "CENTRAL VS. LOCAL READ", "variant": "upper"}
+{"cdash": "EGCNTRD", "domain": "EG", "name": "  central vs. local read  ", "variant": "padded"}
+{"cdash": "EGCNTRD", "domain": "EG", "name": "Central Vs. Local Read", "variant": "title"}
+{"cdash": "LBDTC", "domain": "LB", "name": "collection date/time", "variant": "as_written"}
+{"cdash": "LBDTC", "domain": "LB", "name": "COLLECTION DATE/TIME", "variant": "upper"}
+{"cdash": "LBDTC", "domain": "LB", "name": "  collection date/time  ", "variant": "padded"}
+{"cdash": "LBDTC", "domain": "LB", "name": "Collection Date/Time", "variant": "title"}
+{"cdash": "AECONTRT", "domain": "AE", "name": "concomitant treatment given", "variant": "as_written"}
+{"cdash": "AECONTRT", "domain": "AE", "name": "CONCOMITANT TREATMENT GIVEN", "variant": "upper"}
+{"cdash": "AECONTRT", "domain": "AE", "name": "  concomitant treatment given  ", "variant": "padded"}
+{"cdash": "AECONTRT", "domain": "AE", "name": "Concomitant Treatment Given", "variant": "title"}
+{"cdash": "AESCONG", "domain": "AE", "name": "congenital anomaly", "variant": "as_written"}
+{"cdash": "AESCONG", "domain": "AE", "name": "CONGENITAL ANOMALY", "variant": "upper"}
+{"cdash": "AESCONG", "domain": "AE", "name": "  congenital anomaly  ", "variant": "padded"}
+{"cdash": "AESCONG", "domain": "AE", "name": "Congenital Anomaly", "variant": "title"}
+{"cdash": "QTCF", "domain": "EG", "name": "corrected qt", "variant": "as_written"}
+{"cdash": "QTCF", "domain": "EG", "name": "CORRECTED QT", "variant": "upper"}
+{"cdash": "QTCF", "domain": "EG", "name": "  corrected qt  ", "variant": "padded"}
+{"cdash": "QTCF", "domain": "EG", "name": "Corrected Qt", "variant": "title"}
+{"cdash": "COUNTRY", "domain": "DM", "name": "country", "variant": "as_written"}
+{"cdash": "COUNTRY", "domain": "DM", "name": "COUNTRY", "variant": "upper"}
+{"cdash": "COUNTRY", "domain": "DM", "name": "  country  ", "variant": "padded"}
+{"cdash": "COUNTRY", "domain": "DM", "name": "Country", "variant": "title"}
+{"cdash": "COUNTRY", "domain": "DM", "name": "country of residence", "variant": "as_written"}
+{"cdash": "COUNTRY", "domain": "DM", "name": "COUNTRY OF RESIDENCE", "variant": "upper"}
+{"cdash": "COUNTRY", "domain": "DM", "name": "  country of residence  ", "variant": "padded"}
+{"cdash": "COUNTRY", "domain": "DM", "name": "Country Of Residence", "variant": "title"}
+{"cdash": "COUNTRY", "domain": "DM", "name": "country of subject's residence", "variant": "as_written"}
+{"cdash": "COUNTRY", "domain": "DM", "name": "COUNTRY OF SUBJECT'S RESIDENCE", "variant": "upper"}
+{"cdash": "COUNTRY", "domain": "DM", "name": "  country of subject's residence  ", "variant": "padded"}
+{"cdash": "COUNTRY", "domain": "DM", "name": "Country Of Subject'S Residence", "variant": "title"}
+{"cdash": "CREAT", "domain": "LB", "name": "creatinine", "variant": "as_written"}
+{"cdash": "CREAT", "domain": "LB", "name": "CREATININE", "variant": "upper"}
+{"cdash": "CREAT", "domain": "LB", "name": "  creatinine  ", "variant": "padded"}
+{"cdash": "CREAT", "domain": "LB", "name": "Creatinine", "variant": "title"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "ctcae grade", "variant": "as_written"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "CTCAE GRADE", "variant": "upper"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "  ctcae grade  ", "variant": "padded"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "Ctcae Grade", "variant": "title"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "date ae resolved", "variant": "as_written"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "DATE AE RESOLVED", "variant": "upper"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "  date ae resolved  ", "variant": "padded"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "Date Ae Resolved", "variant": "title"}
+{"cdash": "EGDTC", "domain": "EG", "name": "date and time of ecg collection", "variant": "as_written"}
+{"cdash": "EGDTC", "domain": "EG", "name": "DATE AND TIME OF ECG COLLECTION", "variant": "upper"}
+{"cdash": "EGDTC", "domain": "EG", "name": "  date and time of ecg collection  ", "variant": "padded"}
+{"cdash": "EGDTC", "domain": "EG", "name": "Date And Time Of Ecg Collection", "variant": "title"}
+{"cdash": "LBDTC", "domain": "LB", "name": "date and time of sample collection", "variant": "as_written"}
+{"cdash": "LBDTC", "domain": "LB", "name": "DATE AND TIME OF SAMPLE COLLECTION", "variant": "upper"}
+{"cdash": "LBDTC", "domain": "LB", "name": "  date and time of sample collection  ", "variant": "padded"}
+{"cdash": "LBDTC", "domain": "LB", "name": "Date And Time Of Sample Collection", "variant": "title"}
+{"cdash": "VSDTC", "domain": "VS", "name": "date and time of vital signs assessment", "variant": "as_written"}
+{"cdash": "VSDTC", "domain": "VS", "name": "DATE AND TIME OF VITAL SIGNS ASSESSMENT", "variant": "upper"}
+{"cdash": "VSDTC", "domain": "VS", "name": "  date and time of vital signs assessment  ", "variant": "padded"}
+{"cdash": "VSDTC", "domain": "VS", "name": "Date And Time Of Vital Signs Assessment", "variant": "title"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "date of birth", "variant": "as_written"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "DATE OF BIRTH", "variant": "upper"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "  date of birth  ", "variant": "padded"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "Date Of Birth", "variant": "title"}
+{"cdash": "DIABP", "domain": "VS", "name": "dbp", "variant": "as_written"}
+{"cdash": "DIABP", "domain": "VS", "name": "DBP", "variant": "upper"}
+{"cdash": "DIABP", "domain": "VS", "name": "  dbp  ", "variant": "padded"}
+{"cdash": "DIABP", "domain": "VS", "name": "Dbp", "variant": "title"}
+{"cdash": "AESDTH", "domain": "AE", "name": "death", "variant": "as_written"}
+{"cdash": "AESDTH", "domain": "AE", "name": "DEATH", "variant": "upper"}
+{"cdash": "AESDTH", "domain": "AE", "name": "  death  ", "variant": "padded"}
+{"cdash": "AESDTH", "domain": "AE", "name": "Death", "variant": "title"}
+{"cdash": "DIABP", "domain": "VS", "name": "diastolic", "variant": "as_written"}
+{"cdash": "DIABP", "domain": "VS", "name": "DIASTOLIC", "variant": "upper"}
+{"cdash": "DIABP", "domain": "VS", "name": "  diastolic  ", "variant": "padded"}
+{"cdash": "DIABP", "domain": "VS", "name": "Diastolic", "variant": "title"}
+{"cdash": "DIABP", "domain": "VS", "name": "diastolic blood pressure", "variant": "as_written"}
+{"cdash": "DIABP", "domain": "VS", "name": "DIASTOLIC BLOOD PRESSURE", "variant": "upper"}
+{"cdash": "DIABP", "domain": "VS", "name": "  diastolic blood pressure  ", "variant": "padded"}
+{"cdash": "DIABP", "domain": "VS", "name": "Diastolic Blood Pressure", "variant": "title"}
+{"cdash": "DIABP", "domain": "VS", "name": "diastolic bp", "variant": "as_written"}
+{"cdash": "DIABP", "domain": "VS", "name": "DIASTOLIC BP", "variant": "upper"}
+{"cdash": "DIABP", "domain": "VS", "name": "  diastolic bp  ", "variant": "padded"}
+{"cdash": "DIABP", "domain": "VS", "name": "Diastolic Bp", "variant": "title"}
+{"cdash": "AESDTH", "domain": "AE", "name": "did ae result in death", "variant": "as_written"}
+{"cdash": "AESDTH", "domain": "AE", "name": "DID AE RESULT IN DEATH", "variant": "upper"}
+{"cdash": "AESDTH", "domain": "AE", "name": "  did ae result in death  ", "variant": "padded"}
+{"cdash": "AESDTH", "domain": "AE", "name": "Did Ae Result In Death", "variant": "title"}
+{"cdash": "AESDISAB", "domain": "AE", "name": "disability / incapacity", "variant": "as_written"}
+{"cdash": "AESDISAB", "domain": "AE", "name": "DISABILITY / INCAPACITY", "variant": "upper"}
+{"cdash": "AESDISAB", "domain": "AE", "name": "  disability / incapacity  ", "variant": "padded"}
+{"cdash": "AESDISAB", "domain": "AE", "name": "Disability / Incapacity", "variant": "title"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "dob", "variant": "as_written"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "DOB", "variant": "upper"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "  dob  ", "variant": "padded"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "Dob", "variant": "title"}
+{"cdash": "EGMETHOD", "domain": "EG", "name": "ecg collection method", "variant": "as_written"}
+{"cdash": "EGMETHOD", "domain": "EG", "name": "ECG COLLECTION METHOD", "variant": "upper"}
+{"cdash": "EGMETHOD", "domain": "EG", "name": "  ecg collection method  ", "variant": "padded"}
+{"cdash": "EGMETHOD", "domain": "EG", "name": "Ecg Collection Method", "variant": "title"}
+{"cdash": "EGDTC", "domain": "EG", "name": "ecg date", "variant": "as_written"}
+{"cdash": "EGDTC", "domain": "EG", "name": "ECG DATE", "variant": "upper"}
+{"cdash": "EGDTC", "domain": "EG", "name": "  ecg date  ", "variant": "padded"}
+{"cdash": "EGDTC", "domain": "EG", "name": "Ecg Date", "variant": "title"}
+{"cdash": "EGDTC", "domain": "EG", "name": "ecg date/time", "variant": "as_written"}
+{"cdash": "EGDTC", "domain": "EG", "name": "ECG DATE/TIME", "variant": "upper"}
+{"cdash": "EGDTC", "domain": "EG", "name": "  ecg date/time  ", "variant": "padded"}
+{"cdash": "EGDTC", "domain": "EG", "name": "Ecg Date/Time", "variant": "title"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "ecg finding", "variant": "as_written"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "ECG FINDING", "variant": "upper"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "  ecg finding  ", "variant": "padded"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "Ecg Finding", "variant": "title"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "ecg findings", "variant": "as_written"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "ECG FINDINGS", "variant": "upper"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "  ecg findings  ", "variant": "padded"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "Ecg Findings", "variant": "title"}
+{"cdash": "EGHR", "domain": "EG", "name": "ecg heart rate", "variant": "as_written"}
+{"cdash": "EGHR", "domain": "EG", "name": "ECG HEART RATE", "variant": "upper"}
+{"cdash": "EGHR", "domain": "EG", "name": "  ecg heart rate  ", "variant": "padded"}
+{"cdash": "EGHR", "domain": "EG", "name": "Ecg Heart Rate", "variant": "title"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "ecg interpretation", "variant": "as_written"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "ECG INTERPRETATION", "variant": "upper"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "  ecg interpretation  ", "variant": "padded"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "Ecg Interpretation", "variant": "title"}
+{"cdash": "EGMETHOD", "domain": "EG", "name": "ecg method", "variant": "as_written"}
+{"cdash": "EGMETHOD", "domain": "EG", "name": "ECG METHOD", "variant": "upper"}
+{"cdash": "EGMETHOD", "domain": "EG", "name": "  ecg method  ", "variant": "padded"}
+{"cdash": "EGMETHOD", "domain": "EG", "name": "Ecg Method", "variant": "title"}
+{"cdash": "EGCNTRD", "domain": "EG", "name": "ecg read", "variant": "as_written"}
+{"cdash": "EGCNTRD", "domain": "EG", "name": "ECG READ", "variant": "upper"}
+{"cdash": "EGCNTRD", "domain": "EG", "name": "  ecg read  ", "variant": "padded"}
+{"cdash": "EGCNTRD", "domain": "EG", "name": "Ecg Read", "variant": "title"}
+{"cdash": "EGCNTRD", "domain": "EG", "name": "ecg read centrally or locally", "variant": "as_written"}
+{"cdash": "EGCNTRD", "domain": "EG", "name": "ECG READ CENTRALLY OR LOCALLY", "variant": "upper"}
+{"cdash": "EGCNTRD", "domain": "EG", "name": "  ecg read centrally or locally  ", "variant": "padded"}
+{"cdash": "EGCNTRD", "domain": "EG", "name": "Ecg Read Centrally Or Locally", "variant": "title"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "ecg result", "variant": "as_written"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "ECG RESULT", "variant": "upper"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "  ecg result  ", "variant": "padded"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "Ecg Result", "variant": "title"}
+{"cdash": "EGFR", "domain": "LB", "name": "egfr", "variant": "as_written"}
+{"cdash": "EGFR", "domain": "LB", "name": "EGFR", "variant": "upper"}
+{"cdash": "EGFR", "domain": "LB", "name": "  egfr  ", "variant": "padded"}
+{"cdash": "EGFR", "domain": "LB", "name": "Egfr", "variant": "title"}
+{"cdash": "EGFR", "domain": "LB", "name": "estimated gfr", "variant": "as_written"}
+{"cdash": "EGFR", "domain": "LB", "name": "ESTIMATED GFR", "variant": "upper"}
+{"cdash": "EGFR", "domain": "LB", "name": "  estimated gfr  ", "variant": "padded"}
+{"cdash": "EGFR", "domain": "LB", "name": "Estimated Gfr", "variant": "title"}
+{"cdash": "EGFR", "domain": "LB", "name": "estimated glomerular filtration rate", "variant": "as_written"}
+{"cdash": "EGFR", "domain": "LB", "name": "ESTIMATED GLOMERULAR FILTRATION RATE", "variant": "upper"}
+{"cdash": "EGFR", "domain": "LB", "name": "  estimated glomerular filtration rate  ", "variant": "padded"}
+{"cdash": "EGFR", "domain": "LB", "name": "Estimated Glomerular Filtration Rate", "variant": "title"}
+{"cdash": "ETHNIC", "domain": "DM", "name": "ethnicity", "variant": "as_written"}
+{"cdash": "ETHNIC", "domain": "DM", "name": "ETHNICITY", "variant": "upper"}
+{"cdash": "ETHNIC", "domain": "DM", "name": "  ethnicity  ", "variant": "padded"}
+{"cdash": "ETHNIC", "domain": "DM", "name": "Ethnicity", "variant": "title"}
+{"cdash": "AETERM", "domain": "AE", "name": "event", "variant": "as_written"}
+{"cdash": "AETERM", "domain": "AE", "name": "EVENT", "variant": "upper"}
+{"cdash": "AETERM", "domain": "AE", "name": "  event  ", "variant": "padded"}
+{"cdash": "AETERM", "domain": "AE", "name": "Event", "variant": "title"}
+{"cdash": "LBFAST", "domain": "LB", "name": "fasting", "variant": "as_written"}
+{"cdash": "LBFAST", "domain": "LB", "name": "FASTING", "variant": "upper"}
+{"cdash": "LBFAST", "domain": "LB", "name": "  fasting  ", "variant": "padded"}
+{"cdash": "LBFAST", "domain": "LB", "name": "Fasting", "variant": "title"}
+{"cdash": "GLUC", "domain": "LB", "name": "fasting glucose", "variant": "as_written"}
+{"cdash": "GLUC", "domain": "LB", "name": "FASTING GLUCOSE", "variant": "upper"}
+{"cdash": "GLUC", "domain": "LB", "name": "  fasting glucose  ", "variant": "padded"}
+{"cdash": "GLUC", "domain": "LB", "name": "Fasting Glucose", "variant": "title"}
+{"cdash": "GLUC", "domain": "LB", "name": "fasting plasma glucose", "variant": "as_written"}
+{"cdash": "GLUC", "domain": "LB", "name": "FASTING PLASMA GLUCOSE", "variant": "upper"}
+{"cdash": "GLUC", "domain": "LB", "name": "  fasting plasma glucose  ", "variant": "padded"}
+{"cdash": "GLUC", "domain": "LB", "name": "Fasting Plasma Glucose", "variant": "title"}
+{"cdash": "LBFAST", "domain": "LB", "name": "fasting status", "variant": "as_written"}
+{"cdash": "LBFAST", "domain": "LB", "name": "FASTING STATUS", "variant": "upper"}
+{"cdash": "LBFAST", "domain": "LB", "name": "  fasting status  ", "variant": "padded"}
+{"cdash": "LBFAST", "domain": "LB", "name": "Fasting Status", "variant": "title"}
+{"cdash": "GLUC", "domain": "LB", "name": "fpg", "variant": "as_written"}
+{"cdash": "GLUC", "domain": "LB", "name": "FPG", "variant": "upper"}
+{"cdash": "GLUC", "domain": "LB", "name": "  fpg  ", "variant": "padded"}
+{"cdash": "GLUC", "domain": "LB", "name": "Fpg", "variant": "title"}
+{"cdash": "QTCF", "domain": "EG", "name": "fridericia qtc", "variant": "as_written"}
+{"cdash": "QTCF", "domain": "EG", "name": "FRIDERICIA QTC", "variant": "upper"}
+{"cdash": "QTCF", "domain": "EG", "name": "  fridericia qtc  ", "variant": "padded"}
+{"cdash": "QTCF", "domain": "EG", "name": "Fridericia Qtc", "variant": "title"}
+{"cdash": "SEX", "domain": "DM", "name": "gender", "variant": "as_written"}
+{"cdash": "SEX", "domain": "DM", "name": "GENDER", "variant": "upper"}
+{"cdash": "SEX", "domain": "DM", "name": "  gender  ", "variant": "padded"}
+{"cdash": "SEX", "domain": "DM", "name": "Gender", "variant": "title"}
+{"cdash": "GLUC", "domain": "LB", "name": "glucose", "variant": "as_written"}
+{"cdash": "GLUC", "domain": "LB", "name": "GLUCOSE", "variant": "upper"}
+{"cdash": "GLUC", "domain": "LB", "name": "  glucose  ", "variant": "padded"}
+{"cdash": "GLUC", "domain": "LB", "name": "Glucose", "variant": "title"}
+{"cdash": "HBA1C", "domain": "LB", "name": "glycated haemoglobin", "variant": "as_written"}
+{"cdash": "HBA1C", "domain": "LB", "name": "GLYCATED HAEMOGLOBIN", "variant": "upper"}
+{"cdash": "HBA1C", "domain": "LB", "name": "  glycated haemoglobin  ", "variant": "padded"}
+{"cdash": "HBA1C", "domain": "LB", "name": "Glycated Haemoglobin", "variant": "title"}
+{"cdash": "HBA1C", "domain": "LB", "name": "glycated hemoglobin", "variant": "as_written"}
+{"cdash": "HBA1C", "domain": "LB", "name": "GLYCATED HEMOGLOBIN", "variant": "upper"}
+{"cdash": "HBA1C", "domain": "LB", "name": "  glycated hemoglobin  ", "variant": "padded"}
+{"cdash": "HBA1C", "domain": "LB", "name": "Glycated Hemoglobin", "variant": "title"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "grade", "variant": "as_written"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "GRADE", "variant": "upper"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "  grade  ", "variant": "padded"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "Grade", "variant": "title"}
+{"cdash": "HCT", "domain": "LB", "name": "haematocrit", "variant": "as_written"}
+{"cdash": "HCT", "domain": "LB", "name": "HAEMATOCRIT", "variant": "upper"}
+{"cdash": "HCT", "domain": "LB", "name": "  haematocrit  ", "variant": "padded"}
+{"cdash": "HCT", "domain": "LB", "name": "Haematocrit", "variant": "title"}
+{"cdash": "HGB", "domain": "LB", "name": "haemoglobin", "variant": "as_written"}
+{"cdash": "HGB", "domain": "LB", "name": "HAEMOGLOBIN", "variant": "upper"}
+{"cdash": "HGB", "domain": "LB", "name": "  haemoglobin  ", "variant": "padded"}
+{"cdash": "HGB", "domain": "LB", "name": "Haemoglobin", "variant": "title"}
+{"cdash": "HGB", "domain": "LB", "name": "hb", "variant": "as_written"}
+{"cdash": "HGB", "domain": "LB", "name": "HB", "variant": "upper"}
+{"cdash": "HGB", "domain": "LB", "name": "  hb  ", "variant": "padded"}
+{"cdash": "HGB", "domain": "LB", "name": "Hb", "variant": "title"}
+{"cdash": "HBA1C", "domain": "LB", "name": "hba1c", "variant": "as_written"}
+{"cdash": "HBA1C", "domain": "LB", "name": "HBA1C", "variant": "upper"}
+{"cdash": "HBA1C", "domain": "LB", "name": "  hba1c  ", "variant": "padded"}
+{"cdash": "HBA1C", "domain": "LB", "name": "Hba1C", "variant": "title"}
+{"cdash": "PULSE", "domain": "VS", "name": "heart rate", "variant": "as_written"}
+{"cdash": "PULSE", "domain": "VS", "name": "HEART RATE", "variant": "upper"}
+{"cdash": "PULSE", "domain": "VS", "name": "  heart rate  ", "variant": "padded"}
+{"cdash": "PULSE", "domain": "VS", "name": "Heart Rate", "variant": "title"}
+{"cdash": "EGHR", "domain": "EG", "name": "heart rate (ecg)", "variant": "as_written"}
+{"cdash": "EGHR", "domain": "EG", "name": "HEART RATE (ECG)", "variant": "upper"}
+{"cdash": "EGHR", "domain": "EG", "name": "  heart rate (ecg)  ", "variant": "padded"}
+{"cdash": "EGHR", "domain": "EG", "name": "Heart Rate (Ecg)", "variant": "title"}
+{"cdash": "PULSE", "domain": "VS", "name": "heart rate / pulse", "variant": "as_written"}
+{"cdash": "PULSE", "domain": "VS", "name": "HEART RATE / PULSE", "variant": "upper"}
+{"cdash": "PULSE", "domain": "VS", "name": "  heart rate / pulse  ", "variant": "padded"}
+{"cdash": "PULSE", "domain": "VS", "name": "Heart Rate / Pulse", "variant": "title"}
+{"cdash": "EGHR", "domain": "EG", "name": "heart rate from ecg", "variant": "as_written"}
+{"cdash": "EGHR", "domain": "EG", "name": "HEART RATE FROM ECG", "variant": "upper"}
+{"cdash": "EGHR", "domain": "EG", "name": "  heart rate from ecg  ", "variant": "padded"}
+{"cdash": "EGHR", "domain": "EG", "name": "Heart Rate From Ecg", "variant": "title"}
+{"cdash": "HEIGHT", "domain": "VS", "name": "height", "variant": "as_written"}
+{"cdash": "HEIGHT", "domain": "VS", "name": "HEIGHT", "variant": "upper"}
+{"cdash": "HEIGHT", "domain": "VS", "name": "  height  ", "variant": "padded"}
+{"cdash": "HEIGHT", "domain": "VS", "name": "Height", "variant": "title"}
+{"cdash": "HCT", "domain": "LB", "name": "hematocrit", "variant": "as_written"}
+{"cdash": "HCT", "domain": "LB", "name": "HEMATOCRIT", "variant": "upper"}
+{"cdash": "HCT", "domain": "LB", "name": "  hematocrit  ", "variant": "padded"}
+{"cdash": "HCT", "domain": "LB", "name": "Hematocrit", "variant": "title"}
+{"cdash": "HGB", "domain": "LB", "name": "hemoglobin", "variant": "as_written"}
+{"cdash": "HGB", "domain": "LB", "name": "HEMOGLOBIN", "variant": "upper"}
+{"cdash": "HGB", "domain": "LB", "name": "  hemoglobin  ", "variant": "padded"}
+{"cdash": "HGB", "domain": "LB", "name": "Hemoglobin", "variant": "title"}
+{"cdash": "HBA1C", "domain": "LB", "name": "hemoglobin a1c", "variant": "as_written"}
+{"cdash": "HBA1C", "domain": "LB", "name": "HEMOGLOBIN A1C", "variant": "upper"}
+{"cdash": "HBA1C", "domain": "LB", "name": "  hemoglobin a1c  ", "variant": "padded"}
+{"cdash": "HBA1C", "domain": "LB", "name": "Hemoglobin A1C", "variant": "title"}
+{"cdash": "AESHOSP", "domain": "AE", "name": "hospitalisation", "variant": "as_written"}
+{"cdash": "AESHOSP", "domain": "AE", "name": "HOSPITALISATION", "variant": "upper"}
+{"cdash": "AESHOSP", "domain": "AE", "name": "  hospitalisation  ", "variant": "padded"}
+{"cdash": "AESHOSP", "domain": "AE", "name": "Hospitalisation", "variant": "title"}
+{"cdash": "AESHOSP", "domain": "AE", "name": "hospitalization", "variant": "as_written"}
+{"cdash": "AESHOSP", "domain": "AE", "name": "HOSPITALIZATION", "variant": "upper"}
+{"cdash": "AESHOSP", "domain": "AE", "name": "  hospitalization  ", "variant": "padded"}
+{"cdash": "AESHOSP", "domain": "AE", "name": "Hospitalization", "variant": "title"}
+{"cdash": "PULSE", "domain": "VS", "name": "hr", "variant": "as_written"}
+{"cdash": "PULSE", "domain": "VS", "name": "HR", "variant": "upper"}
+{"cdash": "PULSE", "domain": "VS", "name": "  hr  ", "variant": "padded"}
+{"cdash": "PULSE", "domain": "VS", "name": "Hr", "variant": "title"}
+{"cdash": "HEIGHT", "domain": "VS", "name": "ht", "variant": "as_written"}
+{"cdash": "HEIGHT", "domain": "VS", "name": "HT", "variant": "upper"}
+{"cdash": "HEIGHT", "domain": "VS", "name": "  ht  ", "variant": "padded"}
+{"cdash": "HEIGHT", "domain": "VS", "name": "Ht", "variant": "title"}
+{"cdash": "AESEV", "domain": "AE", "name": "intensity", "variant": "as_written"}
+{"cdash": "AESEV", "domain": "AE", "name": "INTENSITY", "variant": "upper"}
+{"cdash": "AESEV", "domain": "AE", "name": "  intensity  ", "variant": "padded"}
+{"cdash": "AESEV", "domain": "AE", "name": "Intensity", "variant": "title"}
+{"cdash": "AEONGO", "domain": "AE", "name": "is ae ongoing", "variant": "as_written"}
+{"cdash": "AEONGO", "domain": "AE", "name": "IS AE ONGOING", "variant": "upper"}
+{"cdash": "AEONGO", "domain": "AE", "name": "  is ae ongoing  ", "variant": "padded"}
+{"cdash": "AEONGO", "domain": "AE", "name": "Is Ae Ongoing", "variant": "title"}
+{"cdash": "AESER", "domain": "AE", "name": "is this a serious adverse event", "variant": "as_written"}
+{"cdash": "AESER", "domain": "AE", "name": "IS THIS A SERIOUS ADVERSE EVENT", "variant": "upper"}
+{"cdash": "AESER", "domain": "AE", "name": "  is this a serious adverse event  ", "variant": "padded"}
+{"cdash": "AESER", "domain": "AE", "name": "Is This A Serious Adverse Event", "variant": "title"}
+{"cdash": "K", "domain": "LB", "name": "k", "variant": "as_written"}
+{"cdash": "K", "domain": "LB", "name": "K", "variant": "upper"}
+{"cdash": "K", "domain": "LB", "name": "  k  ", "variant": "padded"}
+{"cdash": "K", "domain": "LB", "name": "K", "variant": "title"}
+{"cdash": "LBDTC", "domain": "LB", "name": "lab collection date", "variant": "as_written"}
+{"cdash": "LBDTC", "domain": "LB", "name": "LAB COLLECTION DATE", "variant": "upper"}
+{"cdash": "LBDTC", "domain": "LB", "name": "  lab collection date  ", "variant": "padded"}
+{"cdash": "LBDTC", "domain": "LB", "name": "Lab Collection Date", "variant": "title"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "lab sample collected", "variant": "as_written"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "LAB SAMPLE COLLECTED", "variant": "upper"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "  lab sample collected  ", "variant": "padded"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "Lab Sample Collected", "variant": "title"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "lab sample taken", "variant": "as_written"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "LAB SAMPLE TAKEN", "variant": "upper"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "  lab sample taken  ", "variant": "padded"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "Lab Sample Taken", "variant": "title"}
+{"cdash": "WBC", "domain": "LB", "name": "leukocytes", "variant": "as_written"}
+{"cdash": "WBC", "domain": "LB", "name": "LEUKOCYTES", "variant": "upper"}
+{"cdash": "WBC", "domain": "LB", "name": "  leukocytes  ", "variant": "padded"}
+{"cdash": "WBC", "domain": "LB", "name": "Leukocytes", "variant": "title"}
+{"cdash": "AESLIFE", "domain": "AE", "name": "life-threatening", "variant": "as_written"}
+{"cdash": "AESLIFE", "domain": "AE", "name": "LIFE-THREATENING", "variant": "upper"}
+{"cdash": "AESLIFE", "domain": "AE", "name": "  life-threatening  ", "variant": "padded"}
+{"cdash": "AESLIFE", "domain": "AE", "name": "Life-Threatening", "variant": "title"}
+{"cdash": "AESMIE", "domain": "AE", "name": "medically important event", "variant": "as_written"}
+{"cdash": "AESMIE", "domain": "AE", "name": "MEDICALLY IMPORTANT EVENT", "variant": "upper"}
+{"cdash": "AESMIE", "domain": "AE", "name": "  medically important event  ", "variant": "padded"}
+{"cdash": "AESMIE", "domain": "AE", "name": "Medically Important Event", "variant": "title"}
+{"cdash": "SODIUM", "domain": "LB", "name": "na", "variant": "as_written"}
+{"cdash": "SODIUM", "domain": "LB", "name": "NA", "variant": "upper"}
+{"cdash": "SODIUM", "domain": "LB", "name": "  na  ", "variant": "padded"}
+{"cdash": "SODIUM", "domain": "LB", "name": "Na", "variant": "title"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "o2 saturation", "variant": "as_written"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "O2 SATURATION", "variant": "upper"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "  o2 saturation  ", "variant": "padded"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "O2 Saturation", "variant": "title"}
+{"cdash": "AEONGO", "domain": "AE", "name": "ongoing at end of study", "variant": "as_written"}
+{"cdash": "AEONGO", "domain": "AE", "name": "ONGOING AT END OF STUDY", "variant": "upper"}
+{"cdash": "AEONGO", "domain": "AE", "name": "  ongoing at end of study  ", "variant": "padded"}
+{"cdash": "AEONGO", "domain": "AE", "name": "Ongoing At End Of Study", "variant": "title"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "onset date", "variant": "as_written"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "ONSET DATE", "variant": "upper"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "  onset date  ", "variant": "padded"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "Onset Date", "variant": "title"}
+{"cdash": "AESMIE", "domain": "AE", "name": "other medically important", "variant": "as_written"}
+{"cdash": "AESMIE", "domain": "AE", "name": "OTHER MEDICALLY IMPORTANT", "variant": "upper"}
+{"cdash": "AESMIE", "domain": "AE", "name": "  other medically important  ", "variant": "padded"}
+{"cdash": "AESMIE", "domain": "AE", "name": "Other Medically Important", "variant": "title"}
+{"cdash": "AEOUT", "domain": "AE", "name": "outcome", "variant": "as_written"}
+{"cdash": "AEOUT", "domain": "AE", "name": "OUTCOME", "variant": "upper"}
+{"cdash": "AEOUT", "domain": "AE", "name": "  outcome  ", "variant": "padded"}
+{"cdash": "AEOUT", "domain": "AE", "name": "Outcome", "variant": "title"}
+{"cdash": "AEOUT", "domain": "AE", "name": "outcome of adverse event", "variant": "as_written"}
+{"cdash": "AEOUT", "domain": "AE", "name": "OUTCOME OF ADVERSE EVENT", "variant": "upper"}
+{"cdash": "AEOUT", "domain": "AE", "name": "  outcome of adverse event  ", "variant": "padded"}
+{"cdash": "AEOUT", "domain": "AE", "name": "Outcome Of Adverse Event", "variant": "title"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "overall ecg interpretation", "variant": "as_written"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "OVERALL ECG INTERPRETATION", "variant": "upper"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "  overall ecg interpretation  ", "variant": "padded"}
+{"cdash": "EGINTPR", "domain": "EG", "name": "Overall Ecg Interpretation", "variant": "title"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "oxygen saturation", "variant": "as_written"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "OXYGEN SATURATION", "variant": "upper"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "  oxygen saturation  ", "variant": "padded"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "Oxygen Saturation", "variant": "title"}
+{"cdash": "AESDISAB", "domain": "AE", "name": "persistent disability", "variant": "as_written"}
+{"cdash": "AESDISAB", "domain": "AE", "name": "PERSISTENT DISABILITY", "variant": "upper"}
+{"cdash": "AESDISAB", "domain": "AE", "name": "  persistent disability  ", "variant": "padded"}
+{"cdash": "AESDISAB", "domain": "AE", "name": "Persistent Disability", "variant": "title"}
+{"cdash": "GLUC", "domain": "LB", "name": "plasma glucose", "variant": "as_written"}
+{"cdash": "GLUC", "domain": "LB", "name": "PLASMA GLUCOSE", "variant": "upper"}
+{"cdash": "GLUC", "domain": "LB", "name": "  plasma glucose  ", "variant": "padded"}
+{"cdash": "GLUC", "domain": "LB", "name": "Plasma Glucose", "variant": "title"}
+{"cdash": "PLAT", "domain": "LB", "name": "platelet count", "variant": "as_written"}
+{"cdash": "PLAT", "domain": "LB", "name": "PLATELET COUNT", "variant": "upper"}
+{"cdash": "PLAT", "domain": "LB", "name": "  platelet count  ", "variant": "padded"}
+{"cdash": "PLAT", "domain": "LB", "name": "Platelet Count", "variant": "title"}
+{"cdash": "PLAT", "domain": "LB", "name": "platelets", "variant": "as_written"}
+{"cdash": "PLAT", "domain": "LB", "name": "PLATELETS", "variant": "upper"}
+{"cdash": "PLAT", "domain": "LB", "name": "  platelets  ", "variant": "padded"}
+{"cdash": "PLAT", "domain": "LB", "name": "Platelets", "variant": "title"}
+{"cdash": "VSPOS", "domain": "VS", "name": "position", "variant": "as_written"}
+{"cdash": "VSPOS", "domain": "VS", "name": "POSITION", "variant": "upper"}
+{"cdash": "VSPOS", "domain": "VS", "name": "  position  ", "variant": "padded"}
+{"cdash": "VSPOS", "domain": "VS", "name": "Position", "variant": "title"}
+{"cdash": "VSPOS", "domain": "VS", "name": "posture", "variant": "as_written"}
+{"cdash": "VSPOS", "domain": "VS", "name": "POSTURE", "variant": "upper"}
+{"cdash": "VSPOS", "domain": "VS", "name": "  posture  ", "variant": "padded"}
+{"cdash": "VSPOS", "domain": "VS", "name": "Posture", "variant": "title"}
+{"cdash": "K", "domain": "LB", "name": "potassium", "variant": "as_written"}
+{"cdash": "K", "domain": "LB", "name": "POTASSIUM", "variant": "upper"}
+{"cdash": "K", "domain": "LB", "name": "  potassium  ", "variant": "padded"}
+{"cdash": "K", "domain": "LB", "name": "Potassium", "variant": "title"}
+{"cdash": "PR", "domain": "EG", "name": "pr", "variant": "as_written"}
+{"cdash": "PR", "domain": "EG", "name": "PR", "variant": "upper"}
+{"cdash": "PR", "domain": "EG", "name": "  pr  ", "variant": "padded"}
+{"cdash": "PR", "domain": "EG", "name": "Pr", "variant": "title"}
+{"cdash": "PR", "domain": "EG", "name": "pr interval", "variant": "as_written"}
+{"cdash": "PR", "domain": "EG", "name": "PR INTERVAL", "variant": "upper"}
+{"cdash": "PR", "domain": "EG", "name": "  pr interval  ", "variant": "padded"}
+{"cdash": "PR", "domain": "EG", "name": "Pr Interval", "variant": "title"}
+{"cdash": "HCG", "domain": "LB", "name": "pregnancy test", "variant": "as_written"}
+{"cdash": "HCG", "domain": "LB", "name": "PREGNANCY TEST", "variant": "upper"}
+{"cdash": "HCG", "domain": "LB", "name": "  pregnancy test  ", "variant": "padded"}
+{"cdash": "HCG", "domain": "LB", "name": "Pregnancy Test", "variant": "title"}
+{"cdash": "PULSE", "domain": "VS", "name": "pulse", "variant": "as_written"}
+{"cdash": "PULSE", "domain": "VS", "name": "PULSE", "variant": "upper"}
+{"cdash": "PULSE", "domain": "VS", "name": "  pulse  ", "variant": "padded"}
+{"cdash": "PULSE", "domain": "VS", "name": "Pulse", "variant": "title"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "pulse oximetry", "variant": "as_written"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "PULSE OXIMETRY", "variant": "upper"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "  pulse oximetry  ", "variant": "padded"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "Pulse Oximetry", "variant": "title"}
+{"cdash": "PULSE", "domain": "VS", "name": "pulse rate", "variant": "as_written"}
+{"cdash": "PULSE", "domain": "VS", "name": "PULSE RATE", "variant": "upper"}
+{"cdash": "PULSE", "domain": "VS", "name": "  pulse rate  ", "variant": "padded"}
+{"cdash": "PULSE", "domain": "VS", "name": "Pulse Rate", "variant": "title"}
+{"cdash": "QRS", "domain": "EG", "name": "qrs", "variant": "as_written"}
+{"cdash": "QRS", "domain": "EG", "name": "QRS", "variant": "upper"}
+{"cdash": "QRS", "domain": "EG", "name": "  qrs  ", "variant": "padded"}
+{"cdash": "QRS", "domain": "EG", "name": "Qrs", "variant": "title"}
+{"cdash": "QRS", "domain": "EG", "name": "qrs duration", "variant": "as_written"}
+{"cdash": "QRS", "domain": "EG", "name": "QRS DURATION", "variant": "upper"}
+{"cdash": "QRS", "domain": "EG", "name": "  qrs duration  ", "variant": "padded"}
+{"cdash": "QRS", "domain": "EG", "name": "Qrs Duration", "variant": "title"}
+{"cdash": "QRS", "domain": "EG", "name": "qrs interval", "variant": "as_written"}
+{"cdash": "QRS", "domain": "EG", "name": "QRS INTERVAL", "variant": "upper"}
+{"cdash": "QRS", "domain": "EG", "name": "  qrs interval  ", "variant": "padded"}
+{"cdash": "QRS", "domain": "EG", "name": "Qrs Interval", "variant": "title"}
+{"cdash": "QT", "domain": "EG", "name": "qt", "variant": "as_written"}
+{"cdash": "QT", "domain": "EG", "name": "QT", "variant": "upper"}
+{"cdash": "QT", "domain": "EG", "name": "  qt  ", "variant": "padded"}
+{"cdash": "QT", "domain": "EG", "name": "Qt", "variant": "title"}
+{"cdash": "QT", "domain": "EG", "name": "qt interval", "variant": "as_written"}
+{"cdash": "QT", "domain": "EG", "name": "QT INTERVAL", "variant": "upper"}
+{"cdash": "QT", "domain": "EG", "name": "  qt interval  ", "variant": "padded"}
+{"cdash": "QT", "domain": "EG", "name": "Qt Interval", "variant": "title"}
+{"cdash": "QTCF", "domain": "EG", "name": "qtc", "variant": "as_written"}
+{"cdash": "QTCF", "domain": "EG", "name": "QTC", "variant": "upper"}
+{"cdash": "QTCF", "domain": "EG", "name": "  qtc  ", "variant": "padded"}
+{"cdash": "QTCF", "domain": "EG", "name": "Qtc", "variant": "title"}
+{"cdash": "QTCF", "domain": "EG", "name": "qtc interval", "variant": "as_written"}
+{"cdash": "QTCF", "domain": "EG", "name": "QTC INTERVAL", "variant": "upper"}
+{"cdash": "QTCF", "domain": "EG", "name": "  qtc interval  ", "variant": "padded"}
+{"cdash": "QTCF", "domain": "EG", "name": "Qtc Interval", "variant": "title"}
+{"cdash": "QTCF", "domain": "EG", "name": "qtcf", "variant": "as_written"}
+{"cdash": "QTCF", "domain": "EG", "name": "QTCF", "variant": "upper"}
+{"cdash": "QTCF", "domain": "EG", "name": "  qtcf  ", "variant": "padded"}
+{"cdash": "QTCF", "domain": "EG", "name": "Qtcf", "variant": "title"}
+{"cdash": "QTCF", "domain": "EG", "name": "qtcf interval", "variant": "as_written"}
+{"cdash": "QTCF", "domain": "EG", "name": "QTCF INTERVAL", "variant": "upper"}
+{"cdash": "QTCF", "domain": "EG", "name": "  qtcf interval  ", "variant": "padded"}
+{"cdash": "QTCF", "domain": "EG", "name": "Qtcf Interval", "variant": "title"}
+{"cdash": "RACE", "domain": "DM", "name": "race", "variant": "as_written"}
+{"cdash": "RACE", "domain": "DM", "name": "RACE", "variant": "upper"}
+{"cdash": "RACE", "domain": "DM", "name": "  race  ", "variant": "padded"}
+{"cdash": "RACE", "domain": "DM", "name": "Race", "variant": "title"}
+{"cdash": "AEREL", "domain": "AE", "name": "relatedness", "variant": "as_written"}
+{"cdash": "AEREL", "domain": "AE", "name": "RELATEDNESS", "variant": "upper"}
+{"cdash": "AEREL", "domain": "AE", "name": "  relatedness  ", "variant": "padded"}
+{"cdash": "AEREL", "domain": "AE", "name": "Relatedness", "variant": "title"}
+{"cdash": "AEREL", "domain": "AE", "name": "relationship to investigational product", "variant": "as_written"}
+{"cdash": "AEREL", "domain": "AE", "name": "RELATIONSHIP TO INVESTIGATIONAL PRODUCT", "variant": "upper"}
+{"cdash": "AEREL", "domain": "AE", "name": "  relationship to investigational product  ", "variant": "padded"}
+{"cdash": "AEREL", "domain": "AE", "name": "Relationship To Investigational Product", "variant": "title"}
+{"cdash": "AEREL", "domain": "AE", "name": "relationship to ip", "variant": "as_written"}
+{"cdash": "AEREL", "domain": "AE", "name": "RELATIONSHIP TO IP", "variant": "upper"}
+{"cdash": "AEREL", "domain": "AE", "name": "  relationship to ip  ", "variant": "padded"}
+{"cdash": "AEREL", "domain": "AE", "name": "Relationship To Ip", "variant": "title"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "resolution date", "variant": "as_written"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "RESOLUTION DATE", "variant": "upper"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "  resolution date  ", "variant": "padded"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "Resolution Date", "variant": "title"}
+{"cdash": "RESP", "domain": "VS", "name": "respiration rate", "variant": "as_written"}
+{"cdash": "RESP", "domain": "VS", "name": "RESPIRATION RATE", "variant": "upper"}
+{"cdash": "RESP", "domain": "VS", "name": "  respiration rate  ", "variant": "padded"}
+{"cdash": "RESP", "domain": "VS", "name": "Respiration Rate", "variant": "title"}
+{"cdash": "RESP", "domain": "VS", "name": "respiratory rate", "variant": "as_written"}
+{"cdash": "RESP", "domain": "VS", "name": "RESPIRATORY RATE", "variant": "upper"}
+{"cdash": "RESP", "domain": "VS", "name": "  respiratory rate  ", "variant": "padded"}
+{"cdash": "RESP", "domain": "VS", "name": "Respiratory Rate", "variant": "title"}
+{"cdash": "RR", "domain": "EG", "name": "rr interval", "variant": "as_written"}
+{"cdash": "RR", "domain": "EG", "name": "RR INTERVAL", "variant": "upper"}
+{"cdash": "RR", "domain": "EG", "name": "  rr interval  ", "variant": "padded"}
+{"cdash": "RR", "domain": "EG", "name": "Rr Interval", "variant": "title"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "sample collected", "variant": "as_written"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "SAMPLE COLLECTED", "variant": "upper"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "  sample collected  ", "variant": "padded"}
+{"cdash": "LBSTAT", "domain": "LB", "name": "Sample Collected", "variant": "title"}
+{"cdash": "LBDTC", "domain": "LB", "name": "sample collection date", "variant": "as_written"}
+{"cdash": "LBDTC", "domain": "LB", "name": "SAMPLE COLLECTION DATE", "variant": "upper"}
+{"cdash": "LBDTC", "domain": "LB", "name": "  sample collection date  ", "variant": "padded"}
+{"cdash": "LBDTC", "domain": "LB", "name": "Sample Collection Date", "variant": "title"}
+{"cdash": "SYSBP", "domain": "VS", "name": "sbp", "variant": "as_written"}
+{"cdash": "SYSBP", "domain": "VS", "name": "SBP", "variant": "upper"}
+{"cdash": "SYSBP", "domain": "VS", "name": "  sbp  ", "variant": "padded"}
+{"cdash": "SYSBP", "domain": "VS", "name": "Sbp", "variant": "title"}
+{"cdash": "AESER", "domain": "AE", "name": "serious", "variant": "as_written"}
+{"cdash": "AESER", "domain": "AE", "name": "SERIOUS", "variant": "upper"}
+{"cdash": "AESER", "domain": "AE", "name": "  serious  ", "variant": "padded"}
+{"cdash": "AESER", "domain": "AE", "name": "Serious", "variant": "title"}
+{"cdash": "AESER", "domain": "AE", "name": "serious adverse event", "variant": "as_written"}
+{"cdash": "AESER", "domain": "AE", "name": "SERIOUS ADVERSE EVENT", "variant": "upper"}
+{"cdash": "AESER", "domain": "AE", "name": "  serious adverse event  ", "variant": "padded"}
+{"cdash": "AESER", "domain": "AE", "name": "Serious Adverse Event", "variant": "title"}
+{"cdash": "AESER", "domain": "AE", "name": "serious ae flag", "variant": "as_written"}
+{"cdash": "AESER", "domain": "AE", "name": "SERIOUS AE FLAG", "variant": "upper"}
+{"cdash": "AESER", "domain": "AE", "name": "  serious ae flag  ", "variant": "padded"}
+{"cdash": "AESER", "domain": "AE", "name": "Serious Ae Flag", "variant": "title"}
+{"cdash": "HCG", "domain": "LB", "name": "serum beta-hcg", "variant": "as_written"}
+{"cdash": "HCG", "domain": "LB", "name": "SERUM BETA-HCG", "variant": "upper"}
+{"cdash": "HCG", "domain": "LB", "name": "  serum beta-hcg  ", "variant": "padded"}
+{"cdash": "HCG", "domain": "LB", "name": "Serum Beta-Hcg", "variant": "title"}
+{"cdash": "CREAT", "domain": "LB", "name": "serum creatinine", "variant": "as_written"}
+{"cdash": "CREAT", "domain": "LB", "name": "SERUM CREATININE", "variant": "upper"}
+{"cdash": "CREAT", "domain": "LB", "name": "  serum creatinine  ", "variant": "padded"}
+{"cdash": "CREAT", "domain": "LB", "name": "Serum Creatinine", "variant": "title"}
+{"cdash": "HCG", "domain": "LB", "name": "serum pregnancy test", "variant": "as_written"}
+{"cdash": "HCG", "domain": "LB", "name": "SERUM PREGNANCY TEST", "variant": "upper"}
+{"cdash": "HCG", "domain": "LB", "name": "  serum pregnancy test  ", "variant": "padded"}
+{"cdash": "HCG", "domain": "LB", "name": "Serum Pregnancy Test", "variant": "title"}
+{"cdash": "AESEV", "domain": "AE", "name": "severity", "variant": "as_written"}
+{"cdash": "AESEV", "domain": "AE", "name": "SEVERITY", "variant": "upper"}
+{"cdash": "AESEV", "domain": "AE", "name": "  severity  ", "variant": "padded"}
+{"cdash": "AESEV", "domain": "AE", "name": "Severity", "variant": "title"}
+{"cdash": "AESEV", "domain": "AE", "name": "severity of adverse event", "variant": "as_written"}
+{"cdash": "AESEV", "domain": "AE", "name": "SEVERITY OF ADVERSE EVENT", "variant": "upper"}
+{"cdash": "AESEV", "domain": "AE", "name": "  severity of adverse event  ", "variant": "padded"}
+{"cdash": "AESEV", "domain": "AE", "name": "Severity Of Adverse Event", "variant": "title"}
+{"cdash": "SEX", "domain": "DM", "name": "sex", "variant": "as_written"}
+{"cdash": "SEX", "domain": "DM", "name": "SEX", "variant": "upper"}
+{"cdash": "SEX", "domain": "DM", "name": "  sex  ", "variant": "padded"}
+{"cdash": "SEX", "domain": "DM", "name": "Sex", "variant": "title"}
+{"cdash": "SEX", "domain": "DM", "name": "sex at birth", "variant": "as_written"}
+{"cdash": "SEX", "domain": "DM", "name": "SEX AT BIRTH", "variant": "upper"}
+{"cdash": "SEX", "domain": "DM", "name": "  sex at birth  ", "variant": "padded"}
+{"cdash": "SEX", "domain": "DM", "name": "Sex At Birth", "variant": "title"}
+{"cdash": "AST", "domain": "LB", "name": "sgot", "variant": "as_written"}
+{"cdash": "AST", "domain": "LB", "name": "SGOT", "variant": "upper"}
+{"cdash": "AST", "domain": "LB", "name": "  sgot  ", "variant": "padded"}
+{"cdash": "AST", "domain": "LB", "name": "Sgot", "variant": "title"}
+{"cdash": "ALT", "domain": "LB", "name": "sgpt", "variant": "as_written"}
+{"cdash": "ALT", "domain": "LB", "name": "SGPT", "variant": "upper"}
+{"cdash": "ALT", "domain": "LB", "name": "  sgpt  ", "variant": "padded"}
+{"cdash": "ALT", "domain": "LB", "name": "Sgpt", "variant": "title"}
+{"cdash": "SODIUM", "domain": "LB", "name": "sodium", "variant": "as_written"}
+{"cdash": "SODIUM", "domain": "LB", "name": "SODIUM", "variant": "upper"}
+{"cdash": "SODIUM", "domain": "LB", "name": "  sodium  ", "variant": "padded"}
+{"cdash": "SODIUM", "domain": "LB", "name": "Sodium", "variant": "title"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "spo2", "variant": "as_written"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "SPO2", "variant": "upper"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "  spo2  ", "variant": "padded"}
+{"cdash": "OXYSAT", "domain": "VS", "name": "Spo2", "variant": "title"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "start date", "variant": "as_written"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "START DATE", "variant": "upper"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "  start date  ", "variant": "padded"}
+{"cdash": "AESTDTC", "domain": "AE", "name": "Start Date", "variant": "title"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "stop date", "variant": "as_written"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "STOP DATE", "variant": "upper"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "  stop date  ", "variant": "padded"}
+{"cdash": "AEENDTC", "domain": "AE", "name": "Stop Date", "variant": "title"}
+{"cdash": "VSPOS", "domain": "VS", "name": "subject position", "variant": "as_written"}
+{"cdash": "VSPOS", "domain": "VS", "name": "SUBJECT POSITION", "variant": "upper"}
+{"cdash": "VSPOS", "domain": "VS", "name": "  subject position  ", "variant": "padded"}
+{"cdash": "VSPOS", "domain": "VS", "name": "Subject Position", "variant": "title"}
+{"cdash": "VSPOS", "domain": "VS", "name": "subject position during assessment", "variant": "as_written"}
+{"cdash": "VSPOS", "domain": "VS", "name": "SUBJECT POSITION DURING ASSESSMENT", "variant": "upper"}
+{"cdash": "VSPOS", "domain": "VS", "name": "  subject position during assessment  ", "variant": "padded"}
+{"cdash": "VSPOS", "domain": "VS", "name": "Subject Position During Assessment", "variant": "title"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "subject's date of birth", "variant": "as_written"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "SUBJECT'S DATE OF BIRTH", "variant": "upper"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "  subject's date of birth  ", "variant": "padded"}
+{"cdash": "BRTHDAT", "domain": "DM", "name": "Subject'S Date Of Birth", "variant": "title"}
+{"cdash": "ETHNIC", "domain": "DM", "name": "subject's ethnicity", "variant": "as_written"}
+{"cdash": "ETHNIC", "domain": "DM", "name": "SUBJECT'S ETHNICITY", "variant": "upper"}
+{"cdash": "ETHNIC", "domain": "DM", "name": "  subject's ethnicity  ", "variant": "padded"}
+{"cdash": "ETHNIC", "domain": "DM", "name": "Subject'S Ethnicity", "variant": "title"}
+{"cdash": "RACE", "domain": "DM", "name": "subject's race", "variant": "as_written"}
+{"cdash": "RACE", "domain": "DM", "name": "SUBJECT'S RACE", "variant": "upper"}
+{"cdash": "RACE", "domain": "DM", "name": "  subject's race  ", "variant": "padded"}
+{"cdash": "RACE", "domain": "DM", "name": "Subject'S Race", "variant": "title"}
+{"cdash": "SEX", "domain": "DM", "name": "subject's sex at birth", "variant": "as_written"}
+{"cdash": "SEX", "domain": "DM", "name": "SUBJECT'S SEX AT BIRTH", "variant": "upper"}
+{"cdash": "SEX", "domain": "DM", "name": "  subject's sex at birth  ", "variant": "padded"}
+{"cdash": "SEX", "domain": "DM", "name": "Subject'S Sex At Birth", "variant": "title"}
+{"cdash": "SYSBP", "domain": "VS", "name": "systolic", "variant": "as_written"}
+{"cdash": "SYSBP", "domain": "VS", "name": "SYSTOLIC", "variant": "upper"}
+{"cdash": "SYSBP", "domain": "VS", "name": "  systolic  ", "variant": "padded"}
+{"cdash": "SYSBP", "domain": "VS", "name": "Systolic", "variant": "title"}
+{"cdash": "SYSBP", "domain": "VS", "name": "systolic blood pressure", "variant": "as_written"}
+{"cdash": "SYSBP", "domain": "VS", "name": "SYSTOLIC BLOOD PRESSURE", "variant": "upper"}
+{"cdash": "SYSBP", "domain": "VS", "name": "  systolic blood pressure  ", "variant": "padded"}
+{"cdash": "SYSBP", "domain": "VS", "name": "Systolic Blood Pressure", "variant": "title"}
+{"cdash": "SYSBP", "domain": "VS", "name": "systolic bp", "variant": "as_written"}
+{"cdash": "SYSBP", "domain": "VS", "name": "SYSTOLIC BP", "variant": "upper"}
+{"cdash": "SYSBP", "domain": "VS", "name": "  systolic bp  ", "variant": "padded"}
+{"cdash": "SYSBP", "domain": "VS", "name": "Systolic Bp", "variant": "title"}
+{"cdash": "TEMP", "domain": "VS", "name": "temp", "variant": "as_written"}
+{"cdash": "TEMP", "domain": "VS", "name": "TEMP", "variant": "upper"}
+{"cdash": "TEMP", "domain": "VS", "name": "  temp  ", "variant": "padded"}
+{"cdash": "TEMP", "domain": "VS", "name": "Temp", "variant": "title"}
+{"cdash": "TEMP", "domain": "VS", "name": "temperature", "variant": "as_written"}
+{"cdash": "TEMP", "domain": "VS", "name": "TEMPERATURE", "variant": "upper"}
+{"cdash": "TEMP", "domain": "VS", "name": "  temperature  ", "variant": "padded"}
+{"cdash": "TEMP", "domain": "VS", "name": "Temperature", "variant": "title"}
+{"cdash": "VSTPT", "domain": "VS", "name": "time point", "variant": "as_written"}
+{"cdash": "VSTPT", "domain": "VS", "name": "TIME POINT", "variant": "upper"}
+{"cdash": "VSTPT", "domain": "VS", "name": "  time point  ", "variant": "padded"}
+{"cdash": "VSTPT", "domain": "VS", "name": "Time Point", "variant": "title"}
+{"cdash": "VSTPT", "domain": "VS", "name": "time point of assessment", "variant": "as_written"}
+{"cdash": "VSTPT", "domain": "VS", "name": "TIME POINT OF ASSESSMENT", "variant": "upper"}
+{"cdash": "VSTPT", "domain": "VS", "name": "  time point of assessment  ", "variant": "padded"}
+{"cdash": "VSTPT", "domain": "VS", "name": "Time Point Of Assessment", "variant": "title"}
+{"cdash": "BILI", "domain": "LB", "name": "total bilirubin", "variant": "as_written"}
+{"cdash": "BILI", "domain": "LB", "name": "TOTAL BILIRUBIN", "variant": "upper"}
+{"cdash": "BILI", "domain": "LB", "name": "  total bilirubin  ", "variant": "padded"}
+{"cdash": "BILI", "domain": "LB", "name": "Total Bilirubin", "variant": "title"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "toxicity grade", "variant": "as_written"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "TOXICITY GRADE", "variant": "upper"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "  toxicity grade  ", "variant": "padded"}
+{"cdash": "AETOXGR", "domain": "AE", "name": "Toxicity Grade", "variant": "title"}
+{"cdash": "AECONTRT", "domain": "AE", "name": "treatment for ae", "variant": "as_written"}
+{"cdash": "AECONTRT", "domain": "AE", "name": "TREATMENT FOR AE", "variant": "upper"}
+{"cdash": "AECONTRT", "domain": "AE", "name": "  treatment for ae  ", "variant": "padded"}
+{"cdash": "AECONTRT", "domain": "AE", "name": "Treatment For Ae", "variant": "title"}
+{"cdash": "QT", "domain": "EG", "name": "uncorrected qt", "variant": "as_written"}
+{"cdash": "QT", "domain": "EG", "name": "UNCORRECTED QT", "variant": "upper"}
+{"cdash": "QT", "domain": "EG", "name": "  uncorrected qt  ", "variant": "padded"}
+{"cdash": "QT", "domain": "EG", "name": "Uncorrected Qt", "variant": "title"}
+{"cdash": "EGHR", "domain": "EG", "name": "ventricular rate", "variant": "as_written"}
+{"cdash": "EGHR", "domain": "EG", "name": "VENTRICULAR RATE", "variant": "upper"}
+{"cdash": "EGHR", "domain": "EG", "name": "  ventricular rate  ", "variant": "padded"}
+{"cdash": "EGHR", "domain": "EG", "name": "Ventricular Rate", "variant": "title"}
+{"cdash": "VSDTC", "domain": "VS", "name": "vital signs date", "variant": "as_written"}
+{"cdash": "VSDTC", "domain": "VS", "name": "VITAL SIGNS DATE", "variant": "upper"}
+{"cdash": "VSDTC", "domain": "VS", "name": "  vital signs date  ", "variant": "padded"}
+{"cdash": "VSDTC", "domain": "VS", "name": "Vital Signs Date", "variant": "title"}
+{"cdash": "VSDTC", "domain": "VS", "name": "vital signs date/time", "variant": "as_written"}
+{"cdash": "VSDTC", "domain": "VS", "name": "VITAL SIGNS DATE/TIME", "variant": "upper"}
+{"cdash": "VSDTC", "domain": "VS", "name": "  vital signs date/time  ", "variant": "padded"}
+{"cdash": "VSDTC", "domain": "VS", "name": "Vital Signs Date/Time", "variant": "title"}
+{"cdash": "VSTPT", "domain": "VS", "name": "vital signs time point", "variant": "as_written"}
+{"cdash": "VSTPT", "domain": "VS", "name": "VITAL SIGNS TIME POINT", "variant": "upper"}
+{"cdash": "VSTPT", "domain": "VS", "name": "  vital signs time point  ", "variant": "padded"}
+{"cdash": "VSTPT", "domain": "VS", "name": "Vital Signs Time Point", "variant": "title"}
+{"cdash": "LBFAST", "domain": "LB", "name": "was subject fasting", "variant": "as_written"}
+{"cdash": "LBFAST", "domain": "LB", "name": "WAS SUBJECT FASTING", "variant": "upper"}
+{"cdash": "LBFAST", "domain": "LB", "name": "  was subject fasting  ", "variant": "padded"}
+{"cdash": "LBFAST", "domain": "LB", "name": "Was Subject Fasting", "variant": "title"}
+{"cdash": "WBC", "domain": "LB", "name": "wbc", "variant": "as_written"}
+{"cdash": "WBC", "domain": "LB", "name": "WBC", "variant": "upper"}
+{"cdash": "WBC", "domain": "LB", "name": "  wbc  ", "variant": "padded"}
+{"cdash": "WBC", "domain": "LB", "name": "Wbc", "variant": "title"}
+{"cdash": "WEIGHT", "domain": "VS", "name": "weight", "variant": "as_written"}
+{"cdash": "WEIGHT", "domain": "VS", "name": "WEIGHT", "variant": "upper"}
+{"cdash": "WEIGHT", "domain": "VS", "name": "  weight  ", "variant": "padded"}
+{"cdash": "WEIGHT", "domain": "VS", "name": "Weight", "variant": "title"}
+{"cdash": "WBC", "domain": "LB", "name": "white blood cell count", "variant": "as_written"}
+{"cdash": "WBC", "domain": "LB", "name": "WHITE BLOOD CELL COUNT", "variant": "upper"}
+{"cdash": "WBC", "domain": "LB", "name": "  white blood cell count  ", "variant": "padded"}
+{"cdash": "WBC", "domain": "LB", "name": "White Blood Cell Count", "variant": "title"}
+{"cdash": "WEIGHT", "domain": "VS", "name": "wt", "variant": "as_written"}
+{"cdash": "WEIGHT", "domain": "VS", "name": "WT", "variant": "upper"}
+{"cdash": "WEIGHT", "domain": "VS", "name": "  wt  ", "variant": "padded"}
+{"cdash": "WEIGHT", "domain": "VS", "name": "Wt", "variant": "title"}
