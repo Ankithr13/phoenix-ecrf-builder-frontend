@@ -35,7 +35,9 @@ def _send(s: Session, users: list[User], kind: str, p: Protocol, body: str, subj
     # prefix. The notification links to the query, so a shortened copy is enough.
     if len(body) > _BODY_MAX:
         body = body[:_BODY_MAX - 1] + "…"
-    for user_id in {u.id for u in users}:
+    # Only roles with an inbox hear anything. The admin has none.
+    readers = {u.id for u in users if "notifications.view" in permissions_of(u)}
+    for user_id in readers:
         s.add(Notification(user_id=user_id, kind=kind, protocol_id=p.id, subject=subject, visit=visit,
                            query_id=query_id, body=body))
 
