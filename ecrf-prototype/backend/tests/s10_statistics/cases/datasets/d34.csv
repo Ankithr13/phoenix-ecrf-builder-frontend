@@ -1,0 +1,147 @@
+subject_id,visit,field_name,repeat_num,value_num,value_text
+S-001,Screening,Visit date,1,,2026-01-06
+S-001,Screening,Systolic Blood Pressure,1,150.0,
+S-001,Screening,Systolic Blood Pressure,2,146.0,
+S-001,Screening,Systolic Blood Pressure,3,145.0,
+S-001,Screening,Position,1,,Seated
+S-002,Screening,Visit date,1,,2026-01-07
+S-002,Screening,Systolic Blood Pressure,1,147.0,
+S-002,Screening,Systolic Blood Pressure,2,149.0,
+S-002,Screening,Systolic Blood Pressure,3,146.0,
+S-002,Screening,Position,1,,Supine
+S-002,Week 12,Visit date,1,,2026-04-01
+S-002,Week 12,Systolic Blood Pressure,1,140.0,
+S-002,Week 12,Systolic Blood Pressure,2,137.0,
+S-002,Week 12,Systolic Blood Pressure,3,140.0,
+S-002,Week 12,Position,1,,Standing
+S-002,Week 12,Position,2,,Supine
+S-003,Screening,Visit date,1,,2026-01-08
+S-003,Screening,Systolic Blood Pressure,1,153.0,
+S-003,Screening,Systolic Blood Pressure,2,150.0,
+S-003,Screening,Systolic Blood Pressure,3,153.0,
+S-003,Screening,Position,1,,Seated
+S-003,Week 12,Visit date,1,,2026-04-02
+S-003,Week 12,Systolic Blood Pressure,1,143.0,
+S-003,Week 12,Systolic Blood Pressure,2,144.0,
+S-003,Week 12,Systolic Blood Pressure,3,140.0,
+S-003,Week 12,Position,1,,Standing
+S-003,Week 12,Position,2,,Supine
+S-004,Screening,Visit date,1,,2026-01-09
+S-004,Screening,Systolic Blood Pressure,1,150.0,
+S-004,Screening,Systolic Blood Pressure,2,153.0,
+S-004,Screening,Systolic Blood Pressure,3,148.0,
+S-004,Screening,Position,1,,Seated
+S-005,Screening,Visit date,1,,2026-01-10
+S-005,Screening,Systolic Blood Pressure,1,155.0,
+S-005,Screening,Systolic Blood Pressure,2,155.0,
+S-005,Screening,Systolic Blood Pressure,3,155.0,
+S-005,Screening,Position,1,,Seated
+S-005,Week 12,Visit date,1,,2026-04-04
+S-005,Week 12,Systolic Blood Pressure,1,129.0,
+S-005,Week 12,Systolic Blood Pressure,2,130.0,
+S-005,Week 12,Systolic Blood Pressure,3,129.0,
+S-005,Week 12,Position,1,,Seated
+S-005,Day 1,AE Start Date,1,,2026-01-10
+S-005,Day 1,AE Severity,1,,Moderate
+S-006,Screening,Visit date,1,,2026-01-11
+S-006,Screening,Systolic Blood Pressure,1,167.0,
+S-006,Screening,Systolic Blood Pressure,2,170.0,
+S-006,Screening,Systolic Blood Pressure,3,167.0,
+S-006,Screening,Position,1,,Seated
+S-006,Day 1,AE Start Date,1,,2026-01-10
+S-006,Day 1,AE Severity,1,,Severe
+S-007,Screening,Visit date,1,,2026-01-12
+S-007,Screening,Systolic Blood Pressure,1,146.0,
+S-007,Screening,Systolic Blood Pressure,2,143.0,
+S-007,Screening,Systolic Blood Pressure,3,144.0,
+S-007,Screening,Position,1,,Seated
+S-007,Week 12,Visit date,1,,2026-04-06
+S-007,Week 12,Systolic Blood Pressure,1,140.0,
+S-007,Week 12,Systolic Blood Pressure,2,139.0,
+S-007,Week 12,Systolic Blood Pressure,3,136.0,
+S-007,Week 12,Position,1,,Seated
+S-008,Screening,Visit date,1,,2026-01-13
+S-008,Screening,Systolic Blood Pressure,1,146.0,
+S-008,Screening,Systolic Blood Pressure,2,144.0,
+S-008,Screening,Systolic Blood Pressure,3,144.0,
+S-008,Screening,Position,1,,Seated
+S-009,Screening,Visit date,1,,2026-01-14
+S-009,Screening,Systolic Blood Pressure,1,160.0,
+S-009,Screening,Systolic Blood Pressure,2,162.0,
+S-009,Screening,Systolic Blood Pressure,3,162.0,
+S-009,Screening,Position,1,,Seated
+S-009,Week 12,Visit date,1,,2026-04-08
+S-009,Week 12,Systolic Blood Pressure,1,159.0,
+S-009,Week 12,Systolic Blood Pressure,2,162.0,
+S-009,Week 12,Systolic Blood Pressure,3,161.0,
+S-009,Week 12,Position,1,,Supine
+S-009,Day 1,AE Start Date,1,,not a date
+S-010,Screening,Visit date,1,,2026-01-15
+S-010,Screening,Systolic Blood Pressure,1,150.0,
+S-010,Screening,Systolic Blood Pressure,2,149.0,
+S-010,Screening,Systolic Blood Pressure,3,149.0,
+S-010,Screening,Position,1,,Seated
+S-011,Screening,Visit date,1,,2026-01-16
+S-011,Screening,Systolic Blood Pressure,1,128.0,
+S-011,Screening,Systolic Blood Pressure,2,133.0,
+S-011,Screening,Systolic Blood Pressure,3,128.0,
+S-011,Screening,Position,1,,Seated
+S-011,Week 12,Visit date,1,,2026-04-10
+S-011,Week 12,Systolic Blood Pressure,1,116.0,
+S-011,Week 12,Systolic Blood Pressure,2,117.0,
+S-011,Week 12,Systolic Blood Pressure,3,119.0,
+S-011,Week 12,Position,1,,Supine
+S-012,Screening,Visit date,1,,2026-01-17
+S-012,Screening,Systolic Blood Pressure,1,137.0,
+S-012,Screening,Systolic Blood Pressure,2,142.0,
+S-012,Screening,Systolic Blood Pressure,3,139.0,
+S-012,Screening,Position,1,,Supine
+S-012,Week 12,Visit date,1,,2026-04-11
+S-012,Week 12,Systolic Blood Pressure,1,127.0,
+S-012,Week 12,Systolic Blood Pressure,2,130.0,
+S-012,Week 12,Systolic Blood Pressure,3,129.0,
+S-012,Week 12,Position,1,,Supine
+S-012,Day 1,AE Start Date,1,,2026-02-16
+S-012,Day 1,AE Severity,1,,Mild
+S-013,Screening,Visit date,1,,2026-01-18
+S-013,Screening,Systolic Blood Pressure,1,151.0,
+S-013,Screening,Systolic Blood Pressure,2,154.0,
+S-013,Screening,Systolic Blood Pressure,3,151.0,
+S-013,Screening,Position,1,,Seated
+S-013,Week 12,Visit date,1,,2026-04-12
+S-013,Week 12,Systolic Blood Pressure,1,163.0,
+S-013,Week 12,Systolic Blood Pressure,2,165.0,
+S-013,Week 12,Systolic Blood Pressure,3,167.0,
+S-013,Week 12,Position,1,,Supine
+S-013,Day 1,AE Start Date,1,,2026-01-17
+S-013,Day 1,AE Severity,1,,Severe
+S-014,Screening,Visit date,1,,2026-01-19
+S-014,Screening,Systolic Blood Pressure,1,135.0,
+S-014,Screening,Systolic Blood Pressure,2,131.0,
+S-014,Screening,Systolic Blood Pressure,3,134.0,
+S-014,Screening,Position,1,,Supine
+S-014,Week 12,Visit date,1,,2026-04-13
+S-014,Week 12,Systolic Blood Pressure,1,117.0,
+S-014,Week 12,Systolic Blood Pressure,2,113.0,
+S-014,Week 12,Systolic Blood Pressure,3,119.0,
+S-014,Week 12,Position,1,,Supine
+S-015,Screening,Visit date,1,,2026-01-20
+S-015,Screening,Systolic Blood Pressure,1,163.0,
+S-015,Screening,Systolic Blood Pressure,2,160.0,
+S-015,Screening,Systolic Blood Pressure,3,158.0,
+S-015,Screening,Position,1,,Seated
+S-015,Week 12,Visit date,1,,2026-04-14
+S-015,Week 12,Systolic Blood Pressure,1,153.0,
+S-015,Week 12,Systolic Blood Pressure,2,153.0,
+S-015,Week 12,Systolic Blood Pressure,3,153.0,
+S-015,Week 12,Position,1,,Supine
+S-016,Screening,Visit date,1,,2026-01-21
+S-016,Screening,Systolic Blood Pressure,1,143.0,
+S-016,Screening,Systolic Blood Pressure,2,145.0,
+S-016,Screening,Systolic Blood Pressure,3,145.0,
+S-016,Screening,Position,1,,Seated
+S-016,Week 12,Visit date,1,,2026-04-15
+S-016,Week 12,Systolic Blood Pressure,1,135.0,
+S-016,Week 12,Systolic Blood Pressure,2,135.0,
+S-016,Week 12,Systolic Blood Pressure,3,135.0,
+S-016,Week 12,Position,1,,Seated

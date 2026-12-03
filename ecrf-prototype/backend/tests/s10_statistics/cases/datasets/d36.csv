@@ -1,0 +1,14 @@
+subject_id,visit,field_name,repeat_num,value_num,value_text
+S-001,Screening,Visit date,1,,2026-01-06
+S-001,Screening,Systolic Blood Pressure,1,144.0,
+S-001,Screening,Systolic Blood Pressure,2,143.0,
+S-001,Screening,Systolic Blood Pressure,3,145.0,
+S-001,Screening,Position,1,,Seated
+S-001,Week 12,Visit date,1,,2026-03-31
+S-001,Week 12,Systolic Blood Pressure,1,121.0,
+S-001,Week 12,Systolic Blood Pressure,2,124.0,
+S-001,Week 12,Systolic Blood Pressure,3,123.0,
+S-001,Week 12,Position,1,,Seated
+S-001,Week 12,Position,2,,Supine
+S-001,Day 1,AE Start Date,1,,2026-01-06
+S-001,Day 1,AE Severity,1,,Mild
