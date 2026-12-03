@@ -1,0 +1,85 @@
+{"guard": "permission", "method": "GET", "path": "/api/admin/access-log", "permissions": ["users.manage"]}
+{"guard": "permission", "method": "GET", "path": "/api/admin/chain", "permissions": ["chain.configure"]}
+{"guard": "permission", "method": "PUT", "path": "/api/admin/chain/{protocol_id}", "permissions": ["chain.configure"]}
+{"guard": "permission", "method": "GET", "path": "/api/admin/orgs", "permissions": ["users.manage"]}
+{"guard": "permission", "method": "GET", "path": "/api/admin/users", "permissions": ["users.manage"]}
+{"guard": "permission", "method": "POST", "path": "/api/admin/users", "permissions": ["users.manage"]}
+{"guard": "permission", "method": "PATCH", "path": "/api/admin/users/{user_id}", "permissions": ["roles.assign"]}
+{"guard": "permission", "method": "POST", "path": "/api/admin/users/{user_id}/deactivate", "permissions": ["users.manage"]}
+{"guard": "permission", "method": "POST", "path": "/api/admin/users/{user_id}/reactivate", "permissions": ["users.manage"]}
+{"guard": "permission", "method": "POST", "path": "/api/admin/users/{user_id}/reset-password", "permissions": ["users.manage"]}
+{"guard": "signed_in", "method": "POST", "path": "/api/auth/change-password", "permissions": []}
+{"guard": "open", "method": "POST", "path": "/api/auth/login", "permissions": []}
+{"guard": "open", "method": "POST", "path": "/api/auth/logout", "permissions": []}
+{"guard": "signed_in", "method": "GET", "path": "/api/auth/me", "permissions": []}
+{"guard": "permission", "method": "GET", "path": "/api/dashboard/calculations", "permissions": ["dashboard.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/dashboard/{protocol_id}", "permissions": ["dashboard.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/dashboard/{protocol_id}/page-status", "permissions": ["dashboard.subject_level"]}
+{"guard": "permission", "method": "GET", "path": "/api/dashboard/{protocol_id}/queries", "permissions": ["dashboard.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/dashboard/{protocol_id}/unsupported", "permissions": ["sap.edit"]}
+{"guard": "permission", "method": "POST", "path": "/api/data/enter", "permissions": ["data.enter"]}
+{"guard": "permission", "method": "POST", "path": "/api/data/seed/{protocol_id}", "permissions": ["data.approve"]}
+{"guard": "permission", "method": "POST", "path": "/api/data/submit", "permissions": ["data.submit"]}
+{"guard": "permission", "method": "POST", "path": "/api/data/validate", "permissions": ["data.enter"]}
+{"guard": "permission", "method": "POST", "path": "/api/data/{observation_id}/queries", "permissions": ["query.raise"]}
+{"guard": "permission", "method": "GET", "path": "/api/data/{protocol_id}/subjects", "permissions": ["data.approve", "data.enter", "listing.view"]}
+{"guard": "open", "method": "GET", "path": "/api/health", "permissions": []}
+{"guard": "permission", "method": "GET", "path": "/api/jobs/{job_id}", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/listing/{protocol_id}", "permissions": ["listing.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/listing/{protocol_id}/{form}", "permissions": ["listing.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/listing/{protocol_id}/{form}/export", "permissions": ["listing.export"]}
+{"guard": "permission", "method": "GET", "path": "/api/notifications", "permissions": ["notifications.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/notifications/read-all", "permissions": ["notifications.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/notifications/unread-count", "permissions": ["notifications.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/notifications/{notification_id}/read", "permissions": ["notifications.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/library/cdash", "permissions": ["form.edit"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/library/lab-ranges", "permissions": ["form.edit"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/sample", "permissions": ["protocol.upload"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/upload", "permissions": ["protocol.upload"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/checks", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/checks", "permissions": ["form.edit", "protocol.lock"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/checks/test", "permissions": ["form.edit", "protocol.lock"]}
+{"guard": "permission", "method": "PATCH", "path": "/api/protocols/{protocol_id}/checks/{check_id}", "permissions": ["form.edit", "protocol.lock"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/comments", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/comments", "permissions": ["form.edit", "protocol.lock"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/comments/{comment_id}/resolve", "permissions": ["form.edit", "protocol.lock"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/data", "permissions": ["data.approve", "data.enter", "listing.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/data/approve", "permissions": ["data.approve"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/data/{observation_id}/history", "permissions": ["data.approve", "data.enter", "listing.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/draft", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/extract", "permissions": ["protocol.extract"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/extract/fields", "permissions": ["protocol.extract"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/extract/visits", "permissions": ["protocol.extract"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/form-history", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/jobs", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/lock", "permissions": ["protocol.lock"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/monitor-review", "permissions": ["data.monitor_review"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/pdf/blank", "permissions": ["report.pdf"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/pdf/traceability", "permissions": ["dashboard.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/review", "permissions": ["form.edit"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/sap", "permissions": ["dashboard.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/sap", "permissions": ["sap.edit"]}
+{"guard": "permission", "method": "DELETE", "path": "/api/protocols/{protocol_id}/sap/{item_id}", "permissions": ["sap.edit"]}
+{"guard": "permission", "method": "PUT", "path": "/api/protocols/{protocol_id}/sap/{item_id}", "permissions": ["sap.edit"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/section/{number}", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/signoff", "permissions": ["signoff.sign"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/signoffs", "permissions": ["data.enter", "listing.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/sites", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/sites", "permissions": ["sites.assign"]}
+{"guard": "permission", "method": "DELETE", "path": "/api/protocols/{protocol_id}/sites/{site_org_id}", "permissions": ["sites.assign"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/study-lock", "permissions": ["study.lock"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/study-lock", "permissions": ["study.lock"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/traceability", "permissions": ["dashboard.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/versions", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/visits", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "PUT", "path": "/api/protocols/{protocol_id}/visits", "permissions": ["protocol.extract"]}
+{"guard": "permission", "method": "GET", "path": "/api/queries", "permissions": ["query.answer", "query.close", "query.raise"]}
+{"guard": "permission", "method": "POST", "path": "/api/queries", "permissions": ["query.raise"]}
+{"guard": "permission", "method": "POST", "path": "/api/queries/{query_id}/answer", "permissions": ["query.answer", "query.close"]}
+{"guard": "permission", "method": "POST", "path": "/api/queries/{query_id}/cancel", "permissions": ["query.raise"]}
+{"guard": "permission", "method": "POST", "path": "/api/queries/{query_id}/close", "permissions": ["query.close"]}
+{"guard": "permission", "method": "GET", "path": "/api/studies", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "GET", "path": "/api/studies/{protocol_id}/subjects", "permissions": ["data.approve", "data.enter", "listing.view"]}
+{"guard": "permission", "method": "POST", "path": "/api/studies/{protocol_id}/subjects", "permissions": ["subject.create"]}
+{"guard": "permission", "method": "GET", "path": "/api/subjects/{subject_ref}/pdf", "permissions": ["listing.view"]}
