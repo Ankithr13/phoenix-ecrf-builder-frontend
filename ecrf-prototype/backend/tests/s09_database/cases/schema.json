@@ -1,0 +1,1212 @@
+{
+ "revision": "0023",
+ "tables": {
+  "ecrf_version": {
+   "columns": {
+    "content": {
+     "nullable": false,
+     "type": "json"
+    },
+    "created_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "created_by": {
+     "nullable": false,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "locked_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "locked_by": {
+     "nullable": true,
+     "type": "text"
+    },
+    "note": {
+     "nullable": true,
+     "type": "text"
+    },
+    "protocol_hash": {
+     "nullable": false,
+     "type": "text"
+    },
+    "protocol_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "state": {
+     "nullable": false,
+     "type": "text"
+    },
+    "version": {
+     "nullable": false,
+     "type": "integer"
+    }
+   },
+   "foreign_keys": [
+    "protocol_id -> protocol.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    "protocol_id,version"
+   ]
+  },
+  "edit_check": {
+   "columns": {
+    "code": {
+     "nullable": false,
+     "type": "text"
+    },
+    "enabled": {
+     "nullable": false,
+     "type": "boolean"
+    },
+    "field_ids": {
+     "nullable": false,
+     "type": "json"
+    },
+    "form": {
+     "nullable": true,
+     "type": "text"
+    },
+    "form_version": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "logic": {
+     "nullable": false,
+     "type": "json"
+    },
+    "message": {
+     "nullable": false,
+     "type": "text"
+    },
+    "origin": {
+     "nullable": false,
+     "type": "text"
+    },
+    "owner": {
+     "nullable": false,
+     "type": "text"
+    },
+    "protocol_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "severity": {
+     "nullable": false,
+     "type": "text"
+    },
+    "type": {
+     "nullable": false,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [
+    "protocol_id -> protocol.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "extraction_cache": {
+   "columns": {
+    "backend": {
+     "nullable": false,
+     "type": "text"
+    },
+    "cache_key": {
+     "nullable": false,
+     "type": "text"
+    },
+    "content": {
+     "nullable": false,
+     "type": "json"
+    },
+    "created_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "model": {
+     "nullable": false,
+     "type": "text"
+    },
+    "protocol_hash": {
+     "nullable": false,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [
+    "protocol_hash"
+   ],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    "cache_key"
+   ]
+  },
+  "extraction_job": {
+   "columns": {
+    "attempts": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "backend": {
+     "nullable": true,
+     "type": "text"
+    },
+    "created_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "error": {
+     "nullable": true,
+     "type": "text"
+    },
+    "finished_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "heartbeat_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "protocol_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "refresh": {
+     "nullable": false,
+     "type": "boolean"
+    },
+    "requested_by": {
+     "nullable": false,
+     "type": "text"
+    },
+    "result_version": {
+     "nullable": true,
+     "type": "integer"
+    },
+    "started_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "status": {
+     "nullable": false,
+     "type": "text"
+    },
+    "worker_id": {
+     "nullable": true,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [
+    "protocol_id -> protocol.id"
+   ],
+   "indexes": [
+    "protocol_id",
+    "status"
+   ],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "field_comment": {
+   "columns": {
+    "author": {
+     "nullable": false,
+     "type": "text"
+    },
+    "body": {
+     "nullable": false,
+     "type": "text"
+    },
+    "created_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "field_id": {
+     "nullable": false,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "protocol_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "resolved_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "resolved_by": {
+     "nullable": true,
+     "type": "text"
+    },
+    "version": {
+     "nullable": false,
+     "type": "integer"
+    }
+   },
+   "foreign_keys": [
+    "protocol_id -> protocol.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "form_field_history": {
+   "columns": {
+    "at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "attribute": {
+     "nullable": false,
+     "type": "text"
+    },
+    "by": {
+     "nullable": false,
+     "type": "text"
+    },
+    "field_id": {
+     "nullable": true,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "new_value": {
+     "nullable": true,
+     "type": "text"
+    },
+    "old_value": {
+     "nullable": true,
+     "type": "text"
+    },
+    "protocol_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "reason": {
+     "nullable": true,
+     "type": "text"
+    },
+    "version": {
+     "nullable": false,
+     "type": "integer"
+    }
+   },
+   "foreign_keys": [
+    "protocol_id -> protocol.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "llm_call": {
+   "columns": {
+    "created_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "hits": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "key": {
+     "nullable": false,
+     "type": "text"
+    },
+    "model": {
+     "nullable": false,
+     "type": "text"
+    },
+    "request_json": {
+     "nullable": false,
+     "type": "json"
+    },
+    "response_text": {
+     "nullable": false,
+     "type": "text"
+    },
+    "usage_json": {
+     "nullable": false,
+     "type": "json"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    "key"
+   ]
+  },
+  "monitor_site": {
+   "columns": {
+    "assigned_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "assigned_by": {
+     "nullable": false,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "site_org_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "user_id": {
+     "nullable": false,
+     "type": "integer"
+    }
+   },
+   "foreign_keys": [
+    "site_org_id -> organisation.id",
+    "user_id -> user.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    "user_id,site_org_id"
+   ]
+  },
+  "notification": {
+   "columns": {
+    "body": {
+     "nullable": false,
+     "type": "text"
+    },
+    "created_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "kind": {
+     "nullable": false,
+     "type": "text"
+    },
+    "protocol_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "query_id": {
+     "nullable": true,
+     "type": "integer"
+    },
+    "read_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "subject": {
+     "nullable": true,
+     "type": "text"
+    },
+    "user_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "visit": {
+     "nullable": true,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [
+    "protocol_id -> protocol.id",
+    "query_id -> query.id",
+    "user_id -> user.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "observation": {
+   "columns": {
+    "approved_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "approved_by": {
+     "nullable": true,
+     "type": "text"
+    },
+    "completion_reason": {
+     "nullable": true,
+     "type": "text"
+    },
+    "completion_status": {
+     "nullable": false,
+     "type": "text"
+    },
+    "ecrf_version_id": {
+     "nullable": true,
+     "type": "integer"
+    },
+    "entered_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "entered_by": {
+     "nullable": false,
+     "type": "text"
+    },
+    "field_name": {
+     "nullable": false,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "monitor_reviewed_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "monitor_reviewed_by": {
+     "nullable": true,
+     "type": "text"
+    },
+    "protocol_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "repeat_num": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "status": {
+     "nullable": false,
+     "type": "text"
+    },
+    "subject_id": {
+     "nullable": false,
+     "type": "text"
+    },
+    "subject_ref": {
+     "nullable": true,
+     "type": "integer"
+    },
+    "synthetic": {
+     "nullable": false,
+     "type": "boolean"
+    },
+    "updated_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "value_num": {
+     "nullable": true,
+     "type": "number"
+    },
+    "value_text": {
+     "nullable": true,
+     "type": "text"
+    },
+    "visit": {
+     "nullable": false,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [
+    "ecrf_version_id -> ecrf_version.id",
+    "protocol_id -> protocol.id",
+    "subject_ref -> subject.id"
+   ],
+   "indexes": [
+    "protocol_id"
+   ],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    "protocol_id,subject_id,visit,field_name,repeat_num"
+   ]
+  },
+  "observation_history": {
+   "columns": {
+    "changed_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "changed_by": {
+     "nullable": false,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "new_value": {
+     "nullable": true,
+     "type": "text"
+    },
+    "observation_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "old_value": {
+     "nullable": true,
+     "type": "text"
+    },
+    "reason": {
+     "nullable": true,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [
+    "observation_id -> observation.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "organisation": {
+   "columns": {
+    "code": {
+     "nullable": false,
+     "type": "text"
+    },
+    "created_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "name": {
+     "nullable": false,
+     "type": "text"
+    },
+    "type": {
+     "nullable": false,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    "code"
+   ]
+  },
+  "protocol": {
+   "columns": {
+    "extraction_plan": {
+     "nullable": true,
+     "type": "json"
+    },
+    "filename": {
+     "nullable": false,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "investigator_signature_required": {
+     "nullable": false,
+     "type": "boolean"
+    },
+    "monitor_review_required": {
+     "nullable": false,
+     "type": "boolean"
+    },
+    "name": {
+     "nullable": false,
+     "type": "text"
+    },
+    "normalised": {
+     "nullable": false,
+     "type": "text"
+    },
+    "org_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "pages": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "sections": {
+     "nullable": false,
+     "type": "json"
+    },
+    "stored_filename": {
+     "nullable": true,
+     "type": "text"
+    },
+    "study_locked_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "study_locked_by": {
+     "nullable": true,
+     "type": "text"
+    },
+    "text_hash": {
+     "nullable": false,
+     "type": "text"
+    },
+    "tokens_estimate": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "uploaded_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "uploaded_by": {
+     "nullable": false,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [
+    "org_id -> organisation.id"
+   ],
+   "indexes": [
+    "text_hash"
+   ],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "protocol_site": {
+   "columns": {
+    "assigned_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "assigned_by": {
+     "nullable": false,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "protocol_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "site_org_id": {
+     "nullable": false,
+     "type": "integer"
+    }
+   },
+   "foreign_keys": [
+    "protocol_id -> protocol.id",
+    "site_org_id -> organisation.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    "protocol_id,site_org_id"
+   ]
+  },
+  "query": {
+   "columns": {
+    "answer_text": {
+     "nullable": true,
+     "type": "text"
+    },
+    "answered_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "answered_by": {
+     "nullable": true,
+     "type": "text"
+    },
+    "cancel_reason": {
+     "nullable": true,
+     "type": "text"
+    },
+    "cancelled_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "check_code": {
+     "nullable": true,
+     "type": "text"
+    },
+    "check_key": {
+     "nullable": true,
+     "type": "text"
+    },
+    "close_reason": {
+     "nullable": true,
+     "type": "text"
+    },
+    "closed_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "closed_by": {
+     "nullable": true,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "observation_id": {
+     "nullable": true,
+     "type": "integer"
+    },
+    "protocol_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "raised_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "raised_by": {
+     "nullable": false,
+     "type": "text"
+    },
+    "raised_by_org": {
+     "nullable": false,
+     "type": "text"
+    },
+    "raised_by_role": {
+     "nullable": true,
+     "type": "text"
+    },
+    "site_org_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "status": {
+     "nullable": false,
+     "type": "text"
+    },
+    "subject_ref": {
+     "nullable": true,
+     "type": "integer"
+    },
+    "text": {
+     "nullable": false,
+     "type": "text"
+    },
+    "visit": {
+     "nullable": true,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [
+    "observation_id -> observation.id",
+    "protocol_id -> protocol.id",
+    "site_org_id -> organisation.id",
+    "subject_ref -> subject.id"
+   ],
+   "indexes": [
+    "observation_id unique"
+   ],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "query_answer": {
+   "columns": {
+    "answered_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "answered_by": {
+     "nullable": false,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "new_value": {
+     "nullable": true,
+     "type": "text"
+    },
+    "query_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "text": {
+     "nullable": false,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [
+    "query_id -> query.id"
+   ],
+   "indexes": [
+    "query_id"
+   ],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "sap_item": {
+   "columns": {
+    "analysis_visit_id": {
+     "nullable": true,
+     "type": "text"
+    },
+    "baseline_visit_id": {
+     "nullable": true,
+     "type": "text"
+    },
+    "derivation": {
+     "nullable": true,
+     "type": "text"
+    },
+    "endpoint_concept": {
+     "nullable": false,
+     "type": "text"
+    },
+    "field_id": {
+     "nullable": false,
+     "type": "text"
+    },
+    "form": {
+     "nullable": true,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "kind": {
+     "nullable": false,
+     "type": "text"
+    },
+    "label": {
+     "nullable": false,
+     "type": "text"
+    },
+    "method": {
+     "nullable": true,
+     "type": "text"
+    },
+    "protocol_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "responder_rule": {
+     "nullable": true,
+     "type": "json"
+    },
+    "unit": {
+     "nullable": true,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [
+    "protocol_id -> protocol.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "session": {
+   "columns": {
+    "created_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "expires_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "revoked_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "token_hash": {
+     "nullable": false,
+     "type": "text"
+    },
+    "user_id": {
+     "nullable": false,
+     "type": "integer"
+    }
+   },
+   "foreign_keys": [
+    "user_id -> user.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    "token_hash"
+   ]
+  },
+  "signoff": {
+   "columns": {
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "invalidated_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "invalidated_by_history_id": {
+     "nullable": true,
+     "type": "integer"
+    },
+    "meaning": {
+     "nullable": false,
+     "type": "text"
+    },
+    "protocol_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "signed_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "signed_by": {
+     "nullable": false,
+     "type": "text"
+    },
+    "subject_ref": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "visit": {
+     "nullable": false,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [
+    "invalidated_by_history_id -> observation_history.id",
+    "protocol_id -> protocol.id",
+    "subject_ref -> subject.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "subject": {
+   "columns": {
+    "birth_year": {
+     "nullable": true,
+     "type": "integer"
+    },
+    "code": {
+     "nullable": false,
+     "type": "text"
+    },
+    "created_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "created_by": {
+     "nullable": false,
+     "type": "text"
+    },
+    "enrolled_on": {
+     "nullable": true,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "note": {
+     "nullable": true,
+     "type": "text"
+    },
+    "protocol_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "sex": {
+     "nullable": true,
+     "type": "text"
+    },
+    "site_org_id": {
+     "nullable": false,
+     "type": "integer"
+    }
+   },
+   "foreign_keys": [
+    "protocol_id -> protocol.id",
+    "site_org_id -> organisation.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    "protocol_id,code"
+   ]
+  },
+  "user": {
+   "columns": {
+    "created_at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "created_by": {
+     "nullable": true,
+     "type": "text"
+    },
+    "data_entry_delegated": {
+     "nullable": false,
+     "type": "boolean"
+    },
+    "email": {
+     "nullable": false,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "is_active": {
+     "nullable": false,
+     "type": "boolean"
+    },
+    "last_login_at": {
+     "nullable": true,
+     "type": "datetime"
+    },
+    "must_change_password": {
+     "nullable": false,
+     "type": "boolean"
+    },
+    "name": {
+     "nullable": false,
+     "type": "text"
+    },
+    "org_id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "password_hash": {
+     "nullable": false,
+     "type": "text"
+    },
+    "role": {
+     "nullable": false,
+     "type": "text"
+    }
+   },
+   "foreign_keys": [
+    "org_id -> organisation.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    "email"
+   ]
+  },
+  "user_access_event": {
+   "columns": {
+    "action": {
+     "nullable": false,
+     "type": "text"
+    },
+    "at": {
+     "nullable": false,
+     "type": "datetime"
+    },
+    "by": {
+     "nullable": false,
+     "type": "text"
+    },
+    "detail": {
+     "nullable": true,
+     "type": "text"
+    },
+    "id": {
+     "nullable": false,
+     "type": "integer"
+    },
+    "user_id": {
+     "nullable": false,
+     "type": "integer"
+    }
+   },
+   "foreign_keys": [
+    "user_id -> user.id"
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  }
+ }
+}
