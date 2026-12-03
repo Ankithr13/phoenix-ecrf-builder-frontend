@@ -1,0 +1,166 @@
+STUDYID,DOMAIN,USUBJID,SEQ,TESTCD,TEST,ORRES,ORRESU,STRESN,STAT,REASND,VISITNUM,VISIT,REPNUM
+S.SYN_0012,LB,S.SYN_0012-BGH-001,1,GLUC,Fasting Plasma Glucose,28.8,mmol/L,28.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-001,2,HBA1C,HbA1c,51.9,%,51.9,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-001,3,GLUC,Fasting Plasma Glucose,9.6,mmol/L,9.6,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-001,4,HBA1C,HbA1c,45.6,%,45.6,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-002,1,GLUC,Fasting Plasma Glucose,59,mmol/L,59,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-002,2,HBA1C,HbA1c,59.7,%,59.7,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-003,1,GLUC,Fasting Plasma Glucose,19,mmol/L,19,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-003,2,HBA1C,HbA1c,40.6,%,40.6,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-003,3,GLUC,Fasting Plasma Glucose,5.8,mmol/L,5.8,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-003,4,HBA1C,HbA1c,41,%,41,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-003,5,GLUC,Fasting Plasma Glucose,39.1,mmol/L,39.1,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-003,6,HBA1C,HbA1c,15.3,%,15.3,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-003,7,CREAT,Serum Creatinine,55.5,mg/dL,55.5,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-004,1,GLUC,Fasting Plasma Glucose,29.3,mmol/L,29.3,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-004,2,HBA1C,HbA1c,18.2,%,18.2,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-004,3,GLUC,Fasting Plasma Glucose,22,mmol/L,22,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-004,4,HBA1C,HbA1c,61.4,%,61.4,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-005,1,GLUC,Fasting Plasma Glucose,57.1,mmol/L,57.1,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-005,2,HBA1C,HbA1c,19.8,%,19.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-005,3,CREAT,Serum Creatinine,55.5,mg/dL,55.5,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-005,4,GLUC,Fasting Plasma Glucose,21.2,mmol/L,21.2,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-005,5,HBA1C,HbA1c,60.5,%,60.5,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-005,6,GLUC,Fasting Plasma Glucose,28.7,mmol/L,28.7,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-005,7,HBA1C,HbA1c,15,%,15,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-006,1,GLUC,Fasting Plasma Glucose,49.8,mmol/L,49.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-006,2,HBA1C,HbA1c,38.8,%,38.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-006,3,GLUC,Fasting Plasma Glucose,32.5,mmol/L,32.5,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-006,4,HBA1C,HbA1c,25.3,%,25.3,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-006,5,GLUC,Fasting Plasma Glucose,46.8,mmol/L,46.8,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-006,6,HBA1C,HbA1c,17,%,17,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-007,1,GLUC,Fasting Plasma Glucose,29.6,mmol/L,29.6,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-007,2,HBA1C,HbA1c,51.7,%,51.7,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-008,1,GLUC,Fasting Plasma Glucose,46,mmol/L,46,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-008,2,HBA1C,HbA1c,9.8,%,9.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-008,3,GLUC,Fasting Plasma Glucose,15.8,mmol/L,15.8,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-008,4,HBA1C,HbA1c,49.7,%,49.7,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-008,5,GLUC,Fasting Plasma Glucose,44.7,mmol/L,44.7,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-008,6,HBA1C,HbA1c,42.9,%,42.9,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-008,7,CREAT,Serum Creatinine,32.9,mg/dL,32.9,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-009,1,GLUC,Fasting Plasma Glucose,53.2,mmol/L,53.2,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-009,2,HBA1C,HbA1c,14.7,%,14.7,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-009,3,CREAT,Serum Creatinine,41.5,mg/dL,41.5,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-010,1,GLUC,Fasting Plasma Glucose,19.8,mmol/L,19.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-010,2,HBA1C,HbA1c,35.5,%,35.5,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-011,1,GLUC,Fasting Plasma Glucose,32.5,mmol/L,32.5,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-011,2,HBA1C,HbA1c,46.8,%,46.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-011,3,GLUC,Fasting Plasma Glucose,38,mmol/L,38,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-011,4,HBA1C,HbA1c,19.9,%,19.9,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-011,5,GLUC,Fasting Plasma Glucose,34,mmol/L,34,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-011,6,HBA1C,HbA1c,34.1,%,34.1,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-012,1,GLUC,Fasting Plasma Glucose,6,mmol/L,6,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-012,2,HBA1C,HbA1c,13.2,%,13.2,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-012,3,GLUC,Fasting Plasma Glucose,52.6,mmol/L,52.6,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-012,4,HBA1C,HbA1c,18.1,%,18.1,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-012,5,GLUC,Fasting Plasma Glucose,17.1,mmol/L,17.1,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-012,6,HBA1C,HbA1c,63,%,63,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-012,7,CREAT,Serum Creatinine,32.6,mg/dL,32.6,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-013,1,GLUC,Fasting Plasma Glucose,28.9,mmol/L,28.9,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-013,2,HBA1C,HbA1c,21.3,%,21.3,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-014,1,GLUC,Fasting Plasma Glucose,15.2,mmol/L,15.2,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-014,2,HBA1C,HbA1c,34.7,%,34.7,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-014,3,GLUC,Fasting Plasma Glucose,30.1,mmol/L,30.1,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-014,4,HBA1C,HbA1c,59.5,%,59.5,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-014,5,GLUC,Fasting Plasma Glucose,22.2,mmol/L,22.2,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-014,6,HBA1C,HbA1c,15.3,%,15.3,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-015,1,GLUC,Fasting Plasma Glucose,12.2,mmol/L,12.2,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-015,2,HBA1C,HbA1c,30.9,%,30.9,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-016,1,GLUC,Fasting Plasma Glucose,22.4,mmol/L,22.4,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-016,2,HBA1C,HbA1c,18.7,%,18.7,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-016,3,CREAT,Serum Creatinine,23.4,mg/dL,23.4,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-016,4,GLUC,Fasting Plasma Glucose,49.5,mmol/L,49.5,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-016,5,HBA1C,HbA1c,12.3,%,12.3,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-016,6,GLUC,Fasting Plasma Glucose,56.4,mmol/L,56.4,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-016,7,HBA1C,HbA1c,54,%,54,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-016,8,CREAT,Serum Creatinine,45.7,mg/dL,45.7,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-BGH-017,1,GLUC,Fasting Plasma Glucose,48.2,mmol/L,48.2,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-017,2,HBA1C,HbA1c,17.8,%,17.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-017,3,GLUC,Fasting Plasma Glucose,54.6,mmol/L,54.6,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-017,4,HBA1C,HbA1c,14.3,%,14.3,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-BGH-018,1,GLUC,Fasting Plasma Glucose,56.8,mmol/L,56.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-BGH-018,2,HBA1C,HbA1c,15.3,%,15.3,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-001,1,GLUC,Fasting Plasma Glucose,20.1,mmol/L,20.1,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-001,2,HBA1C,HbA1c,59,%,59,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-001,3,CREAT,Serum Creatinine,18,mg/dL,18,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-001,4,GLUC,Fasting Plasma Glucose,59.3,mmol/L,59.3,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-001,5,HBA1C,HbA1c,41,%,41,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-001,6,GLUC,Fasting Plasma Glucose,23.1,mmol/L,23.1,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-001,7,HBA1C,HbA1c,21.5,%,21.5,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-001,8,CREAT,Serum Creatinine,42.7,mg/dL,42.7,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-002,1,GLUC,Fasting Plasma Glucose,19.8,mmol/L,19.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-002,2,HBA1C,HbA1c,28.1,%,28.1,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-002,3,GLUC,Fasting Plasma Glucose,58.8,mmol/L,58.8,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-002,4,HBA1C,HbA1c,15.5,%,15.5,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-002,5,GLUC,Fasting Plasma Glucose,36.2,mmol/L,36.2,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-002,6,HBA1C,HbA1c,50.4,%,50.4,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-003,1,GLUC,Fasting Plasma Glucose,56.2,mmol/L,56.2,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-003,2,HBA1C,HbA1c,38.3,%,38.3,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-003,3,GLUC,Fasting Plasma Glucose,16.2,mmol/L,16.2,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-003,4,HBA1C,HbA1c,5.4,%,5.4,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-003,5,GLUC,Fasting Plasma Glucose,60.9,mmol/L,60.9,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-003,6,HBA1C,HbA1c,42.5,%,42.5,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-003,7,CREAT,Serum Creatinine,27.8,mg/dL,27.8,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-004,1,GLUC,Fasting Plasma Glucose,50.6,mmol/L,50.6,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-004,2,HBA1C,HbA1c,8.3,%,8.3,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-005,1,GLUC,Fasting Plasma Glucose,40.4,mmol/L,40.4,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-005,2,HBA1C,HbA1c,21.3,%,21.3,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-005,3,CREAT,Serum Creatinine,22.9,mg/dL,22.9,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-006,1,GLUC,Fasting Plasma Glucose,57.7,mmol/L,57.7,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-006,2,HBA1C,HbA1c,30.8,%,30.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-007,1,GLUC,Fasting Plasma Glucose,5.1,mmol/L,5.1,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-007,2,HBA1C,HbA1c,5.3,%,5.3,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-007,3,GLUC,Fasting Plasma Glucose,53.1,mmol/L,53.1,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-007,4,HBA1C,HbA1c,39.7,%,39.7,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-007,5,GLUC,Fasting Plasma Glucose,2.8,mmol/L,2.8,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-007,6,HBA1C,HbA1c,22.4,%,22.4,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-008,1,GLUC,Fasting Plasma Glucose,15.6,mmol/L,15.6,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-008,2,HBA1C,HbA1c,57.5,%,57.5,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-008,3,CREAT,Serum Creatinine,15.5,mg/dL,15.5,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-008,4,GLUC,Fasting Plasma Glucose,9,mmol/L,9,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-008,5,HBA1C,HbA1c,8.4,%,8.4,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-009,1,GLUC,Fasting Plasma Glucose,3.1,mmol/L,3.1,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-009,2,HBA1C,HbA1c,7.2,%,7.2,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-010,1,GLUC,Fasting Plasma Glucose,10.3,mmol/L,10.3,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-010,2,HBA1C,HbA1c,16,%,16,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-010,3,GLUC,Fasting Plasma Glucose,15.9,mmol/L,15.9,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-010,4,HBA1C,HbA1c,27,%,27,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-010,5,GLUC,Fasting Plasma Glucose,29.6,mmol/L,29.6,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-010,6,HBA1C,HbA1c,40.8,%,40.8,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-010,7,CREAT,Serum Creatinine,28.6,mg/dL,28.6,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-011,1,GLUC,Fasting Plasma Glucose,37.7,mmol/L,37.7,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-011,2,HBA1C,HbA1c,21.5,%,21.5,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-011,3,GLUC,Fasting Plasma Glucose,53.4,mmol/L,53.4,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-011,4,HBA1C,HbA1c,43.7,%,43.7,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-012,1,GLUC,Fasting Plasma Glucose,56.8,mmol/L,56.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-012,2,HBA1C,HbA1c,38.9,%,38.9,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-013,1,GLUC,Fasting Plasma Glucose,4.1,mmol/L,4.1,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-013,2,HBA1C,HbA1c,11.9,%,11.9,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-013,3,GLUC,Fasting Plasma Glucose,7,mmol/L,7,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-013,4,HBA1C,HbA1c,34.4,%,34.4,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-013,5,GLUC,Fasting Plasma Glucose,51.3,mmol/L,51.3,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-013,6,HBA1C,HbA1c,34.6,%,34.6,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-013,7,CREAT,Serum Creatinine,49.8,mg/dL,49.8,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-014,1,GLUC,Fasting Plasma Glucose,56.2,mmol/L,56.2,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-014,2,HBA1C,HbA1c,60.1,%,60.1,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-014,3,CREAT,Serum Creatinine,17.3,mg/dL,17.3,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-015,1,GLUC,Fasting Plasma Glucose,58.8,mmol/L,58.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-015,2,HBA1C,HbA1c,29.4,%,29.4,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-015,3,CREAT,Serum Creatinine,33,mg/dL,33,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-016,1,GLUC,Fasting Plasma Glucose,35.7,mmol/L,35.7,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-016,2,HBA1C,HbA1c,61,%,61,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-016,3,GLUC,Fasting Plasma Glucose,30.5,mmol/L,30.5,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-016,4,HBA1C,HbA1c,46.4,%,46.4,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-017,1,GLUC,Fasting Plasma Glucose,35.6,mmol/L,35.6,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-017,2,HBA1C,HbA1c,52.1,%,52.1,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-017,3,GLUC,Fasting Plasma Glucose,2.9,mmol/L,2.9,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-017,4,HBA1C,HbA1c,23.7,%,23.7,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-017,5,GLUC,Fasting Plasma Glucose,58.6,mmol/L,58.6,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-017,6,HBA1C,HbA1c,33.8,%,33.8,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-018,1,GLUC,Fasting Plasma Glucose,37.2,mmol/L,37.2,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-018,2,HBA1C,HbA1c,15.8,%,15.8,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-018,3,CREAT,Serum Creatinine,11.5,mg/dL,11.5,,,1,Screening,1
+S.SYN_0012,LB,S.SYN_0012-MRC-018,4,GLUC,Fasting Plasma Glucose,19.3,mmol/L,19.3,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-018,5,HBA1C,HbA1c,57.9,%,57.9,,,3,Week 4,1
+S.SYN_0012,LB,S.SYN_0012-MRC-018,6,GLUC,Fasting Plasma Glucose,4.7,mmol/L,4.7,,,4,Week 12,1
+S.SYN_0012,LB,S.SYN_0012-MRC-018,7,HBA1C,HbA1c,29.2,%,29.2,,,4,Week 12,1

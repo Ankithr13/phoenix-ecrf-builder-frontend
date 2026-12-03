@@ -1,0 +1,3079 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" ODMVersion="1.3.2" FileType="Snapshot" FileOID="FILE.S_SYN_0012.2026_01_01T00_00_00" CreationDateTime="2026-01-01T00:00:00" Granularity="All" SourceSystem="eCRF Builder prototype">
+  <Study OID="S.SYN_0012">
+    <GlobalVariables>
+      <StudyName>SYN-0012 Synthetic Export Study</StudyName>
+      <StudyDescription>Synthetic data. Structural export from the eCRF Builder prototype.</StudyDescription>
+      <ProtocolName>SYN-0012 Synthetic Export Study</ProtocolName>
+    </GlobalVariables>
+    <BasicDefinitions>
+      <MeasurementUnit OID="MU.PCT" Name="%">
+        <Symbol>
+          <TranslatedText>%</TranslatedText>
+        </Symbol>
+      </MeasurementUnit>
+      <MeasurementUnit OID="MU.BEATS_PER_MIN" Name="beats/min">
+        <Symbol>
+          <TranslatedText>beats/min</TranslatedText>
+        </Symbol>
+      </MeasurementUnit>
+      <MeasurementUnit OID="MU.KG" Name="kg">
+        <Symbol>
+          <TranslatedText>kg</TranslatedText>
+        </Symbol>
+      </MeasurementUnit>
+      <MeasurementUnit OID="MU.MG_PER_DL" Name="mg/dL">
+        <Symbol>
+          <TranslatedText>mg/dL</TranslatedText>
+        </Symbol>
+      </MeasurementUnit>
+      <MeasurementUnit OID="MU.MMHG" Name="mmHg">
+        <Symbol>
+          <TranslatedText>mmHg</TranslatedText>
+        </Symbol>
+      </MeasurementUnit>
+      <MeasurementUnit OID="MU.MMOL_PER_L" Name="mmol/L">
+        <Symbol>
+          <TranslatedText>mmol/L</TranslatedText>
+        </Symbol>
+      </MeasurementUnit>
+      <MeasurementUnit OID="MU.MS" Name="ms">
+        <Symbol>
+          <TranslatedText>ms</TranslatedText>
+        </Symbol>
+      </MeasurementUnit>
+    </BasicDefinitions>
+    <MetaDataVersion OID="MDV.3" Name="Form version 3">
+      <Protocol>
+        <StudyEventRef StudyEventOID="SE.SCREENING" OrderNumber="1" Mandatory="Yes" />
+        <StudyEventRef StudyEventOID="SE.DAY_1" OrderNumber="2" Mandatory="Yes" />
+        <StudyEventRef StudyEventOID="SE.WEEK_4" OrderNumber="3" Mandatory="Yes" />
+        <StudyEventRef StudyEventOID="SE.WEEK_12" OrderNumber="4" Mandatory="Yes" />
+      </Protocol>
+      <StudyEventDef OID="SE.SCREENING" Name="Screening" Repeating="No" Type="Scheduled">
+        <FormRef FormOID="F.SCREENING" Mandatory="Yes" />
+      </StudyEventDef>
+      <StudyEventDef OID="SE.DAY_1" Name="Day 1" Repeating="No" Type="Scheduled">
+        <FormRef FormOID="F.DAY_1" Mandatory="Yes" />
+      </StudyEventDef>
+      <StudyEventDef OID="SE.WEEK_4" Name="Week 4" Repeating="No" Type="Scheduled">
+        <FormRef FormOID="F.WEEK_4" Mandatory="Yes" />
+      </StudyEventDef>
+      <StudyEventDef OID="SE.WEEK_12" Name="Week 12" Repeating="No" Type="Scheduled">
+        <FormRef FormOID="F.WEEK_12" Mandatory="Yes" />
+      </StudyEventDef>
+      <FormDef OID="F.SCREENING" Name="Screening Assessments" Repeating="No">
+        <ItemGroupRef ItemGroupOID="IG.SCREENING" Mandatory="Yes" />
+      </FormDef>
+      <FormDef OID="F.DAY_1" Name="Day 1 Assessments" Repeating="No">
+        <ItemGroupRef ItemGroupOID="IG.DAY_1" Mandatory="Yes" />
+      </FormDef>
+      <FormDef OID="F.WEEK_4" Name="Week 4 Assessments" Repeating="No">
+        <ItemGroupRef ItemGroupOID="IG.WEEK_4" Mandatory="Yes" />
+      </FormDef>
+      <FormDef OID="F.WEEK_12" Name="Week 12 Assessments" Repeating="No">
+        <ItemGroupRef ItemGroupOID="IG.WEEK_12" Mandatory="Yes" />
+      </FormDef>
+      <ItemGroupDef OID="IG.SCREENING" Name="Screening" Repeating="Yes">
+        <ItemRef ItemOID="I.SCREENING.VISIT_DATE" OrderNumber="1" Mandatory="Yes" />
+        <ItemRef ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" OrderNumber="2" Mandatory="Yes" />
+        <ItemRef ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" OrderNumber="3" Mandatory="Yes" />
+        <ItemRef ItemOID="I.SCREENING.HEART_RATE" OrderNumber="4" Mandatory="Yes" />
+        <ItemRef ItemOID="I.SCREENING.WEIGHT" OrderNumber="5" Mandatory="Yes" />
+        <ItemRef ItemOID="I.SCREENING.POSITION" OrderNumber="6" Mandatory="Yes" />
+        <ItemRef ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" OrderNumber="7" Mandatory="Yes" />
+        <ItemRef ItemOID="I.SCREENING.HBA1C" OrderNumber="8" Mandatory="Yes" />
+        <ItemRef ItemOID="I.SCREENING.SERUM_CREATININE" OrderNumber="9" Mandatory="No" />
+        <ItemRef ItemOID="I.SCREENING.ECG_PERFORMED" OrderNumber="10" Mandatory="Yes" />
+        <ItemRef ItemOID="I.SCREENING.ECG_RESULT" OrderNumber="11" Mandatory="Yes" />
+        <ItemRef ItemOID="I.SCREENING.QTCF_INTERVAL" OrderNumber="12" Mandatory="Yes" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.DAY_1" Name="Day 1" Repeating="Yes">
+        <ItemRef ItemOID="I.DAY_1.VISIT_DATE" OrderNumber="1" Mandatory="Yes" />
+        <ItemRef ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" OrderNumber="2" Mandatory="Yes" />
+        <ItemRef ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" OrderNumber="3" Mandatory="Yes" />
+        <ItemRef ItemOID="I.DAY_1.HEART_RATE" OrderNumber="4" Mandatory="Yes" />
+        <ItemRef ItemOID="I.DAY_1.WEIGHT" OrderNumber="5" Mandatory="Yes" />
+        <ItemRef ItemOID="I.DAY_1.POSITION" OrderNumber="6" Mandatory="Yes" />
+        <ItemRef ItemOID="I.DAY_1.ADVERSE_EVENT_TERM" OrderNumber="7" Mandatory="No" />
+        <ItemRef ItemOID="I.DAY_1.AE_SEVERITY" OrderNumber="8" Mandatory="No" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.WEEK_4" Name="Week 4" Repeating="Yes">
+        <ItemRef ItemOID="I.WEEK_4.VISIT_DATE" OrderNumber="1" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" OrderNumber="2" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" OrderNumber="3" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_4.HEART_RATE" OrderNumber="4" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_4.WEIGHT" OrderNumber="5" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_4.POSITION" OrderNumber="6" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" OrderNumber="7" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_4.HBA1C" OrderNumber="8" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_4.ADVERSE_EVENT_TERM" OrderNumber="9" Mandatory="No" />
+        <ItemRef ItemOID="I.WEEK_4.AE_SEVERITY" OrderNumber="10" Mandatory="No" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.WEEK_12" Name="Week 12" Repeating="Yes">
+        <ItemRef ItemOID="I.WEEK_12.VISIT_DATE" OrderNumber="1" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" OrderNumber="2" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" OrderNumber="3" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_12.HEART_RATE" OrderNumber="4" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_12.WEIGHT" OrderNumber="5" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_12.POSITION" OrderNumber="6" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" OrderNumber="7" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_12.HBA1C" OrderNumber="8" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_12.SERUM_CREATININE" OrderNumber="9" Mandatory="No" />
+        <ItemRef ItemOID="I.WEEK_12.ECG_PERFORMED" OrderNumber="10" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_12.ECG_RESULT" OrderNumber="11" Mandatory="Yes" />
+        <ItemRef ItemOID="I.WEEK_12.QTCF_INTERVAL" OrderNumber="12" Mandatory="Yes" />
+      </ItemGroupDef>
+      <ItemDef OID="I.SCREENING.VISIT_DATE" Name="Visit date" DataType="date" SDSVarName="SVSTDTC">
+        <Question>
+          <TranslatedText>Visit date</TranslatedText>
+        </Question>
+      </ItemDef>
+      <ItemDef OID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Name="Systolic Blood Pressure" DataType="integer" SDSVarName="SYSBP">
+        <Question>
+          <TranslatedText>Systolic Blood Pressure</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MMHG" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>60</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>250</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Name="Diastolic Blood Pressure" DataType="integer" SDSVarName="DIABP">
+        <Question>
+          <TranslatedText>Diastolic Blood Pressure</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MMHG" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>30</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>150</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.SCREENING.HEART_RATE" Name="Heart Rate" DataType="integer" SDSVarName="PULSE">
+        <Question>
+          <TranslatedText>Heart Rate</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.BEATS_PER_MIN" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>30</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>220</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.SCREENING.WEIGHT" Name="Weight" DataType="float" SDSVarName="WEIGHT">
+        <Question>
+          <TranslatedText>Weight</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.KG" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>2</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>300</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.SCREENING.POSITION" Name="Position" DataType="text" SDSVarName="VSPOS">
+        <Question>
+          <TranslatedText>Position</TranslatedText>
+        </Question>
+        <CodeListRef CodeListOID="CL.POSITION" />
+      </ItemDef>
+      <ItemDef OID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Name="Fasting Plasma Glucose" DataType="float" SDSVarName="GLUC">
+        <Question>
+          <TranslatedText>Fasting Plasma Glucose</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MMOL_PER_L" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>1.1</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>44.4</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.SCREENING.HBA1C" Name="HbA1c" DataType="float" SDSVarName="HBA1C">
+        <Question>
+          <TranslatedText>HbA1c</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.PCT" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>3</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>20</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.SCREENING.SERUM_CREATININE" Name="Serum Creatinine" DataType="float" SDSVarName="CREAT">
+        <Question>
+          <TranslatedText>Serum Creatinine</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MG_PER_DL" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>0.1</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>20</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.SCREENING.ECG_PERFORMED" Name="ECG Performed" DataType="boolean">
+        <Question>
+          <TranslatedText>ECG Performed</TranslatedText>
+        </Question>
+      </ItemDef>
+      <ItemDef OID="I.SCREENING.ECG_RESULT" Name="ECG Result" DataType="text" SDSVarName="EGINTPR">
+        <Question>
+          <TranslatedText>ECG Result</TranslatedText>
+        </Question>
+        <CodeListRef CodeListOID="CL.ECG_RESULT" />
+      </ItemDef>
+      <ItemDef OID="I.SCREENING.QTCF_INTERVAL" Name="QTcF Interval" DataType="integer" SDSVarName="QTCF">
+        <Question>
+          <TranslatedText>QTcF Interval</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MS" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>250</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>700</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.DAY_1.VISIT_DATE" Name="Visit date" DataType="date" SDSVarName="SVSTDTC">
+        <Question>
+          <TranslatedText>Visit date</TranslatedText>
+        </Question>
+      </ItemDef>
+      <ItemDef OID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Name="Systolic Blood Pressure" DataType="integer" SDSVarName="SYSBP">
+        <Question>
+          <TranslatedText>Systolic Blood Pressure</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MMHG" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>60</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>250</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Name="Diastolic Blood Pressure" DataType="integer" SDSVarName="DIABP">
+        <Question>
+          <TranslatedText>Diastolic Blood Pressure</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MMHG" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>30</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>150</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.DAY_1.HEART_RATE" Name="Heart Rate" DataType="integer" SDSVarName="PULSE">
+        <Question>
+          <TranslatedText>Heart Rate</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.BEATS_PER_MIN" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>30</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>220</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.DAY_1.WEIGHT" Name="Weight" DataType="float" SDSVarName="WEIGHT">
+        <Question>
+          <TranslatedText>Weight</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.KG" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>2</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>300</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.DAY_1.POSITION" Name="Position" DataType="text" SDSVarName="VSPOS">
+        <Question>
+          <TranslatedText>Position</TranslatedText>
+        </Question>
+        <CodeListRef CodeListOID="CL.POSITION" />
+      </ItemDef>
+      <ItemDef OID="I.DAY_1.ADVERSE_EVENT_TERM" Name="Adverse Event Term" DataType="text" SDSVarName="AETERM">
+        <Question>
+          <TranslatedText>Adverse Event Term</TranslatedText>
+        </Question>
+      </ItemDef>
+      <ItemDef OID="I.DAY_1.AE_SEVERITY" Name="AE Severity" DataType="text" SDSVarName="AESEV">
+        <Question>
+          <TranslatedText>AE Severity</TranslatedText>
+        </Question>
+        <CodeListRef CodeListOID="CL.AE_SEVERITY" />
+      </ItemDef>
+      <ItemDef OID="I.WEEK_4.VISIT_DATE" Name="Visit date" DataType="date" SDSVarName="SVSTDTC">
+        <Question>
+          <TranslatedText>Visit date</TranslatedText>
+        </Question>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Name="Systolic Blood Pressure" DataType="integer" SDSVarName="SYSBP">
+        <Question>
+          <TranslatedText>Systolic Blood Pressure</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MMHG" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>60</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>250</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Name="Diastolic Blood Pressure" DataType="integer" SDSVarName="DIABP">
+        <Question>
+          <TranslatedText>Diastolic Blood Pressure</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MMHG" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>30</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>150</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_4.HEART_RATE" Name="Heart Rate" DataType="integer" SDSVarName="PULSE">
+        <Question>
+          <TranslatedText>Heart Rate</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.BEATS_PER_MIN" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>30</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>220</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_4.WEIGHT" Name="Weight" DataType="float" SDSVarName="WEIGHT">
+        <Question>
+          <TranslatedText>Weight</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.KG" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>2</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>300</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_4.POSITION" Name="Position" DataType="text" SDSVarName="VSPOS">
+        <Question>
+          <TranslatedText>Position</TranslatedText>
+        </Question>
+        <CodeListRef CodeListOID="CL.POSITION" />
+      </ItemDef>
+      <ItemDef OID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Name="Fasting Plasma Glucose" DataType="float" SDSVarName="GLUC">
+        <Question>
+          <TranslatedText>Fasting Plasma Glucose</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MMOL_PER_L" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>1.1</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>44.4</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_4.HBA1C" Name="HbA1c" DataType="float" SDSVarName="HBA1C">
+        <Question>
+          <TranslatedText>HbA1c</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.PCT" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>3</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>20</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_4.ADVERSE_EVENT_TERM" Name="Adverse Event Term" DataType="text" SDSVarName="AETERM">
+        <Question>
+          <TranslatedText>Adverse Event Term</TranslatedText>
+        </Question>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_4.AE_SEVERITY" Name="AE Severity" DataType="text" SDSVarName="AESEV">
+        <Question>
+          <TranslatedText>AE Severity</TranslatedText>
+        </Question>
+        <CodeListRef CodeListOID="CL.AE_SEVERITY" />
+      </ItemDef>
+      <ItemDef OID="I.WEEK_12.VISIT_DATE" Name="Visit date" DataType="date" SDSVarName="SVSTDTC">
+        <Question>
+          <TranslatedText>Visit date</TranslatedText>
+        </Question>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Name="Systolic Blood Pressure" DataType="integer" SDSVarName="SYSBP">
+        <Question>
+          <TranslatedText>Systolic Blood Pressure</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MMHG" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>60</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>250</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Name="Diastolic Blood Pressure" DataType="integer" SDSVarName="DIABP">
+        <Question>
+          <TranslatedText>Diastolic Blood Pressure</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MMHG" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>30</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>150</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_12.HEART_RATE" Name="Heart Rate" DataType="integer" SDSVarName="PULSE">
+        <Question>
+          <TranslatedText>Heart Rate</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.BEATS_PER_MIN" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>30</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>220</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_12.WEIGHT" Name="Weight" DataType="float" SDSVarName="WEIGHT">
+        <Question>
+          <TranslatedText>Weight</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.KG" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>2</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>300</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_12.POSITION" Name="Position" DataType="text" SDSVarName="VSPOS">
+        <Question>
+          <TranslatedText>Position</TranslatedText>
+        </Question>
+        <CodeListRef CodeListOID="CL.POSITION" />
+      </ItemDef>
+      <ItemDef OID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Name="Fasting Plasma Glucose" DataType="float" SDSVarName="GLUC">
+        <Question>
+          <TranslatedText>Fasting Plasma Glucose</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MMOL_PER_L" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>1.1</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>44.4</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_12.HBA1C" Name="HbA1c" DataType="float" SDSVarName="HBA1C">
+        <Question>
+          <TranslatedText>HbA1c</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.PCT" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>3</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>20</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_12.SERUM_CREATININE" Name="Serum Creatinine" DataType="float" SDSVarName="CREAT">
+        <Question>
+          <TranslatedText>Serum Creatinine</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MG_PER_DL" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>0.1</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>20</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_12.ECG_PERFORMED" Name="ECG Performed" DataType="boolean">
+        <Question>
+          <TranslatedText>ECG Performed</TranslatedText>
+        </Question>
+      </ItemDef>
+      <ItemDef OID="I.WEEK_12.ECG_RESULT" Name="ECG Result" DataType="text" SDSVarName="EGINTPR">
+        <Question>
+          <TranslatedText>ECG Result</TranslatedText>
+        </Question>
+        <CodeListRef CodeListOID="CL.ECG_RESULT" />
+      </ItemDef>
+      <ItemDef OID="I.WEEK_12.QTCF_INTERVAL" Name="QTcF Interval" DataType="integer" SDSVarName="QTCF">
+        <Question>
+          <TranslatedText>QTcF Interval</TranslatedText>
+        </Question>
+        <MeasurementUnitRef MeasurementUnitOID="MU.MS" />
+        <RangeCheck Comparator="GE" SoftHard="Soft">
+          <CheckValue>250</CheckValue>
+        </RangeCheck>
+        <RangeCheck Comparator="LE" SoftHard="Soft">
+          <CheckValue>700</CheckValue>
+        </RangeCheck>
+      </ItemDef>
+      <CodeList OID="CL.POSITION" Name="POSITION" DataType="text">
+        <CodeListItem CodedValue="Seated">
+          <Decode>
+            <TranslatedText>Seated</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="Supine">
+          <Decode>
+            <TranslatedText>Supine</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="Standing">
+          <Decode>
+            <TranslatedText>Standing</TranslatedText>
+          </Decode>
+        </CodeListItem>
+      </CodeList>
+      <CodeList OID="CL.ECG_RESULT" Name="ECG_RESULT" DataType="text">
+        <CodeListItem CodedValue="Normal">
+          <Decode>
+            <TranslatedText>Normal</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="Abnormal NCS">
+          <Decode>
+            <TranslatedText>Abnormal NCS</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="Abnormal CS">
+          <Decode>
+            <TranslatedText>Abnormal CS</TranslatedText>
+          </Decode>
+        </CodeListItem>
+      </CodeList>
+      <CodeList OID="CL.AE_SEVERITY" Name="AE_SEVERITY" DataType="text">
+        <CodeListItem CodedValue="Mild">
+          <Decode>
+            <TranslatedText>Mild</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="Moderate">
+          <Decode>
+            <TranslatedText>Moderate</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="Severe">
+          <Decode>
+            <TranslatedText>Severe</TranslatedText>
+          </Decode>
+        </CodeListItem>
+      </CodeList>
+    </MetaDataVersion>
+  </Study>
+  <ClinicalData StudyOID="S.SYN_0012" MetaDataVersionOID="MDV.3">
+    <SubjectData SubjectKey="BGH-001">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-13" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="128" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="54" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="66" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="5.5" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="28.8" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="51.9" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="304" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="122" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="62" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="121" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="96" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-16" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="80" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="90" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="53" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="28.8" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Seated" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="136" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="62" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="110" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="98" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-16" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="104" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="57" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="87" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="5.2" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="9.6" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="45.6" />
+            <ItemData ItemOID="I.WEEK_4.ADVERSE_EVENT_TERM" Value="Nausea" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="82" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="110" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="110" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="103" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-002">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-22" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="82" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="74" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="92" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="58.2" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="59" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="59.7" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="321" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="106" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="67" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="95" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="53" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-003">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-28" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="115" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="81" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="61" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="18.9" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="19" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="40.6" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="306" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="101" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="99" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="85" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="107" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-27" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="119" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="56" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="53" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="28" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.DAY_1.AE_SEVERITY" Value="Mild" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="88" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="106" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="137" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="65" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-14" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="137" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="62" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="60" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="7.6" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="5.8" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="41" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="128" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="102" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="140" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="79" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="115" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="50" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="94" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="6.6" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="39.1" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="15.3" />
+            <ItemData ItemOID="I.WEEK_12.SERUM_CREATININE" Value="55.5" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" IsNull="Yes" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="274" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="114" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="99" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="115" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="90" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-004">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-26" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="119" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="71" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="55" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="57.5" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="29.3" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="18.2" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="306" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="127" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="78" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="99" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="88" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-10" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="109" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="65" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="95" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="4.6" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.DAY_1.ADVERSE_EVENT_TERM" Value="Nausea" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="115" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="108" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="88" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="86" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-22" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="125" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="85" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="86" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="42.8" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="22" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="61.4" />
+            <ItemData ItemOID="I.WEEK_4.AE_SEVERITY" Value="Mild" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="123" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="90" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="126" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="61" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-005">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-24" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="128" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="75" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="104" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="14.1" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="57.1" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="19.8" />
+            <ItemData ItemOID="I.SCREENING.SERUM_CREATININE" Value="55.5" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="285" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="124" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="108" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="81" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="71" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-27" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="83" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="101" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="96" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="61.9" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.DAY_1.ADVERSE_EVENT_TERM" Value="Fatigue" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="123" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="82" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="123" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="91" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-12" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="127" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="105" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="76" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="44.4" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="21.2" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="60.5" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="119" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="67" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="108" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="105" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-21" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="98" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="103" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="80" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="22.4" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="28.7" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="15" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="285" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="130" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="87" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="95" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="54" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-006">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-17" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="123" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="103" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="76" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="12.9" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="49.8" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="38.8" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="321" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="127" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="70" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="102" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="104" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-13" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="128" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="107" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="70" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="5" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.DAY_1.ADVERSE_EVENT_TERM" Value="Dizziness" />
+            <ItemData ItemOID="I.DAY_1.AE_SEVERITY" Value="Severe" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="99" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="62" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="129" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="67" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-14" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="89" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="110" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="75" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="17.4" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="32.5" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="25.3" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="126" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="81" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="91" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="75" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-16" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="102" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="65" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="53" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="5.9" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="46.8" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="17" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="279" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="123" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="91" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="101" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="90" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-007">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="86" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="65" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="74" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="53.2" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="29.6" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="51.7" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="309" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="105" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="85" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="83" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="74" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-008">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-19" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="97" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="97" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="54" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="28.7" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="46" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="9.8" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="280" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="103" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="52" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="94" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="79" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-26" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="140" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="94" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="72" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="36.6" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Supine" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="119" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="73" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="131" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="79" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-13" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="84" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="78" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="93" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="46.4" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="15.8" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="49.7" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="109" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="63" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="115" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="79" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-16" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="114" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="92" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="63" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="10.5" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="44.7" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="42.9" />
+            <ItemData ItemOID="I.WEEK_12.SERUM_CREATININE" Value="32.9" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="288" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="139" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="74" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="109" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="96" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-009">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="86" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="93" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="57" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="47" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="53.2" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="14.7" />
+            <ItemData ItemOID="I.SCREENING.SERUM_CREATININE" Value="41.5" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="326" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="114" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="95" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="128" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="94" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-010">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-24" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="127" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="57" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="79" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="43.7" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="19.8" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="35.5" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="316" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="83" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="79" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="87" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="101" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-011">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-27" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="137" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="72" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="102" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="59.2" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="32.5" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="46.8" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="320" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="103" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="77" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="121" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="53" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-28" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="104" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="51" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="68" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="32.7" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.DAY_1.ADVERSE_EVENT_TERM" Value="Fatigue" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="105" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="109" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="122" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="80" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-17" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="96" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="84" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="64" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="59.4" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="38" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="19.9" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="80" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="55" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="93" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="67" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-23" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="112" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="93" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="92" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="32.5" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="34" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="34.1" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="283" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="104" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="99" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="87" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="90" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-012">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="82" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="79" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="55" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="42.1" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="6" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="13.2" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="288" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="113" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="71" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="86" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="107" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-14" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="91" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="65" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="100" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="39.6" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Supine" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="126" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="97" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="98" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="56" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-19" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="133" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="99" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="90" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="35.3" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="52.6" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="18.1" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="81" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="70" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="81" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="84" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-27" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="138" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="66" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="100" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="40.7" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="17.1" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="63" />
+            <ItemData ItemOID="I.WEEK_12.SERUM_CREATININE" Value="32.6" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="275" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="109" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="52" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="130" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="97" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-013">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="88" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="74" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="62" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="28.3" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="28.9" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="21.3" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="290" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="113" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="63" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="130" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="73" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-014">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="130" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="66" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="96" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="3.7" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="15.2" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="34.7" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="328" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="131" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="103" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="133" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="101" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="112" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="98" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="77" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="50.6" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.DAY_1.ADVERSE_EVENT_TERM" Value="Fatigue" />
+            <ItemData ItemOID="I.DAY_1.AE_SEVERITY" Value="Severe" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="126" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="57" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="140" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="95" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-20" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="92" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="85" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="103" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="35.2" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="30.1" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="59.5" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="93" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="54" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="127" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="82" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-16" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="107" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="55" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="50" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="43.5" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="22.2" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="15.3" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" IsNull="Yes" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="278" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="138" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="56" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="96" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="99" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-015">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="112" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="109" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="99" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="4.9" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="12.2" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="30.9" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="294" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="99" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="84" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="97" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="99" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-19" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="134" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="50" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="85" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="49.8" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.DAY_1.AE_SEVERITY" Value="Moderate" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="115" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="65" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="90" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="66" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-016">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-16" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="106" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="85" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="84" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="10.7" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="22.4" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="18.7" />
+            <ItemData ItemOID="I.SCREENING.SERUM_CREATININE" Value="23.4" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="298" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="97" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="52" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="85" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="54" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-15" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="82" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="91" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="75" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="35.9" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Standing" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="99" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="63" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="96" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="80" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-20" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="119" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="94" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="108" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="41.5" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="49.5" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="12.3" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="138" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="71" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="82" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="66" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-15" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="113" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="105" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="59" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="53.4" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="56.4" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="54" />
+            <ItemData ItemOID="I.WEEK_12.SERUM_CREATININE" Value="45.7" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="298" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="113" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="67" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="114" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="110" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-017">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-12" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="130" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="109" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="91" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="17.2" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="48.2" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="17.8" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="318" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="134" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="62" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="101" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="66" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-11" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="103" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="77" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="109" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="10.3" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Seated" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="96" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="88" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="92" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="66" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-19" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="102" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="98" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="62" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="34.7" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="54.6" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="14.3" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="128" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="81" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="120" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="71" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="BGH-018">
+      <SiteRef LocationOID="LOC.BGH" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-19" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="109" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="63" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="90" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="47.2" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="56.8" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="15.3" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="296" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="125" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="76" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="133" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="89" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-001">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="140" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="75" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="110" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="6" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="20.1" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="59" />
+            <ItemData ItemOID="I.SCREENING.SERUM_CREATININE" Value="18" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="318" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="128" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="83" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="107" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="87" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-13" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="101" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="55" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="103" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="38.8" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Seated" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="119" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="93" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="83" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="67" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-24" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="112" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="73" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="59" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="39.3" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="59.3" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="41" />
+            <ItemData ItemOID="I.WEEK_4.AE_SEVERITY" Value="Moderate" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="125" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="74" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="124" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="80" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="119" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="68" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="94" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="48.4" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="23.1" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="21.5" />
+            <ItemData ItemOID="I.WEEK_12.SERUM_CREATININE" Value="42.7" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="299" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="119" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="110" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="135" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="58" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-002">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-11" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="115" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="50" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="87" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="31.1" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="19.8" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="28.1" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="280" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="136" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="81" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="81" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="110" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="87" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="81" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="82" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="28" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.DAY_1.AE_SEVERITY" Value="Moderate" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="140" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="64" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="98" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="65" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-12" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="91" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="88" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="80" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="27.7" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="58.8" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="15.5" />
+            <ItemData ItemOID="I.WEEK_4.ADVERSE_EVENT_TERM" Value="Fatigue" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="86" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="110" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="115" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="100" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-26" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="98" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="85" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="61" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="13.7" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="36.2" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="50.4" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="294" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="107" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="89" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="93" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="65" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-003">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-26" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="93" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="76" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="97" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="51.3" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="56.2" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="38.3" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="322" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="92" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="72" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="139" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="54" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-20" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="101" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="54" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="64" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="60.3" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.DAY_1.ADVERSE_EVENT_TERM" Value="Headache" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="116" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="75" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="109" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="73" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-13" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="120" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="94" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="87" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="8.2" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="16.2" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="5.4" />
+            <ItemData ItemOID="I.WEEK_4.AE_SEVERITY" Value="Severe" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="112" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="57" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="95" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="76" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-25" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="137" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="85" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="74" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="21.7" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="60.9" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="42.5" />
+            <ItemData ItemOID="I.WEEK_12.SERUM_CREATININE" Value="27.8" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="287" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="86" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="110" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="81" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="91" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-004">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-28" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="104" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="102" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="50" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="42.7" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="50.6" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="8.3" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="274" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="123" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="60" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="115" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="53" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-11" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="91" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="50" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="107" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="19.6" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Supine" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="117" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="87" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="128" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="75" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-005">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-15" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="132" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="56" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="67" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="12.7" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="40.4" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="21.3" />
+            <ItemData ItemOID="I.SCREENING.SERUM_CREATININE" Value="22.9" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="275" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="121" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="53" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="112" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="107" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-25" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="129" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="89" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="66" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="44" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.DAY_1.AE_SEVERITY" Value="Moderate" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="98" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="74" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="90" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="61" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-006">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-14" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="102" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="94" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="88" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="8.4" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="57.7" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="30.8" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="318" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="104" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="108" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="94" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="94" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-007">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-18" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="135" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="75" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="88" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="18.2" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="5.1" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="5.3" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="273" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="129" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="59" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="118" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="103" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-21" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="80" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="82" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="88" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="47.4" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.DAY_1.ADVERSE_EVENT_TERM" Value="Nausea" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="106" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="51" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="127" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="60" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-23" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="92" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="61" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="104" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="9" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="53.1" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="39.7" />
+            <ItemData ItemOID="I.WEEK_4.ADVERSE_EVENT_TERM" Value="Fatigue" />
+            <ItemData ItemOID="I.WEEK_4.AE_SEVERITY" Value="Mild" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="92" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="110" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="84" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="102" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-13" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="123" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="83" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="83" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="37.2" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="2.8" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="22.4" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="319" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="103" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="98" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="99" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="97" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-008">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-25" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="121" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="82" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="98" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="56.9" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="15.6" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="57.5" />
+            <ItemData ItemOID="I.SCREENING.SERUM_CREATININE" Value="15.5" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="282" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="131" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="96" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="111" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="92" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-19" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="129" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="76" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="106" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="21.6" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Standing" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="90" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="103" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="86" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="72" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-17" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="95" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="50" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="79" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="36.3" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="9" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="8.4" />
+            <ItemData ItemOID="I.WEEK_4.ADVERSE_EVENT_TERM" Value="Fatigue" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="104" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="60" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="138" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="96" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-009">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-16" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="124" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="75" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="67" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="55.9" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="3.1" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="7.2" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="299" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="86" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="91" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="133" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="67" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-15" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="84" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="109" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="52" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="52.8" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.DAY_1.ADVERSE_EVENT_TERM" Value="Headache" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="99" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="54" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="80" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="72" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-010">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-25" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="96" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="105" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="54" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="56.5" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="10.3" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="16" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="270" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="85" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="86" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="137" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="73" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-25" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="113" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="74" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="98" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="6" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.DAY_1.AE_SEVERITY" Value="Mild" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="126" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="109" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="98" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="109" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-23" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="103" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="91" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="95" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="23.2" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="15.9" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="27" />
+            <ItemData ItemOID="I.WEEK_4.ADVERSE_EVENT_TERM" Value="Fatigue" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="97" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="57" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="116" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="61" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-10" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="86" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="88" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="53" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="28.8" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="29.6" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="40.8" />
+            <ItemData ItemOID="I.WEEK_12.SERUM_CREATININE" Value="28.6" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="289" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="85" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="65" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="93" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="80" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-011">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-18" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="129" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="103" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="84" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="26.8" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="37.7" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="21.5" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="328" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="138" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="99" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="127" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="75" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-20" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="121" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="59" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="64" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="46.4" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Seated" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="80" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="100" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="107" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="64" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-25" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="113" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="56" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="96" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="39.8" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="53.4" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="43.7" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="135" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="70" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="86" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="64" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-012">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-12" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="95" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="65" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="59" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="50.7" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="56.8" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="38.9" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="312" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="115" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="62" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="88" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="57" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-24" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="130" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="56" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="73" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="32.4" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Supine" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="126" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="97" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="106" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="86" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-013">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-20" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="87" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="75" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="95" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="31.2" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="4.1" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="11.9" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="302" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="113" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="69" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="132" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="110" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-13" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="118" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="59" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="58" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="42.5" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.DAY_1.AE_SEVERITY" Value="Moderate" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="128" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="61" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="111" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="53" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="113" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="73" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="65" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="61.3" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="7" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="34.4" />
+            <ItemData ItemOID="I.WEEK_4.ADVERSE_EVENT_TERM" Value="Fatigue" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="112" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="104" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="112" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="103" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-18" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="105" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="83" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="86" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="42" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="51.3" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="34.6" />
+            <ItemData ItemOID="I.WEEK_12.SERUM_CREATININE" Value="49.8" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="290" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="102" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="99" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="126" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="95" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-014">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-25" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="95" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="81" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="100" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="48.5" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="56.2" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="60.1" />
+            <ItemData ItemOID="I.SCREENING.SERUM_CREATININE" Value="17.3" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="300" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="91" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="88" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="121" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="90" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-015">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="86" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="70" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="67" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="30.1" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="58.8" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="29.4" />
+            <ItemData ItemOID="I.SCREENING.SERUM_CREATININE" Value="33" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal NCS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="294" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="103" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="58" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="92" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="78" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-20" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="105" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="74" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="98" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="30.5" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.DAY_1.ADVERSE_EVENT_TERM" Value="Dizziness" />
+            <ItemData ItemOID="I.DAY_1.AE_SEVERITY" Value="Severe" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="121" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="61" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="130" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="98" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-016">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="133" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="51" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="97" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="31.9" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="35.7" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="61" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="281" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="126" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="66" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="113" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="93" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-11" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="84" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="55" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="77" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="41.5" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Standing" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="109" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="59" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="137" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="109" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-27" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="129" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="53" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="90" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="52.8" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="30.5" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="46.4" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="134" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="78" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="84" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="53" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-017">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" Value="2026-01-27" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="134" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="69" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="109" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="21.5" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="35.6" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="52.1" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="314" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="128" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="100" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="123" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="71" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-27" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="113" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="75" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="87" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="35.3" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Standing" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="103" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="108" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="115" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="84" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" Value="2026-03-22" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="138" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="95" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="70" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="58.9" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="2.9" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="23.7" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="114" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="58" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="103" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="75" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" Value="2026-04-10" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="95" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="99" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="102" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="13.3" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="58.6" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="33.8" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="316" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="123" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="64" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="114" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="89" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="MRC-018">
+      <SiteRef LocationOID="LOC.MRC" />
+      <StudyEventData StudyEventOID="SE.SCREENING">
+        <FormData FormOID="F.SCREENING">
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.SCREENING.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="81" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="58" />
+            <ItemData ItemOID="I.SCREENING.HEART_RATE" Value="108" />
+            <ItemData ItemOID="I.SCREENING.WEIGHT" Value="29.7" />
+            <ItemData ItemOID="I.SCREENING.POSITION" Value="Supine" />
+            <ItemData ItemOID="I.SCREENING.FASTING_PLASMA_GLUCOSE" Value="37.2" />
+            <ItemData ItemOID="I.SCREENING.HBA1C" Value="15.8" />
+            <ItemData ItemOID="I.SCREENING.SERUM_CREATININE" Value="11.5" />
+            <ItemData ItemOID="I.SCREENING.ECG_PERFORMED" Value="Y" />
+            <ItemData ItemOID="I.SCREENING.ECG_RESULT" Value="Abnormal CS" />
+            <ItemData ItemOID="I.SCREENING.QTCF_INTERVAL" Value="275" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="85" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="94" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.SCREENING" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.SCREENING.SYSTOLIC_BLOOD_PRESSURE" Value="86" />
+            <ItemData ItemOID="I.SCREENING.DIASTOLIC_BLOOD_PRESSURE" Value="95" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.DAY_1">
+        <FormData FormOID="F.DAY_1">
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.DAY_1.VISIT_DATE" Value="2026-02-19" />
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="104" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="59" />
+            <ItemData ItemOID="I.DAY_1.HEART_RATE" Value="83" />
+            <ItemData ItemOID="I.DAY_1.WEIGHT" Value="59.1" />
+            <ItemData ItemOID="I.DAY_1.POSITION" Value="Standing" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="131" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="64" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.DAY_1" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.DAY_1.SYSTOLIC_BLOOD_PRESSURE" Value="120" />
+            <ItemData ItemOID="I.DAY_1.DIASTOLIC_BLOOD_PRESSURE" Value="104" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_4">
+        <FormData FormOID="F.WEEK_4">
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_4.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="113" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="94" />
+            <ItemData ItemOID="I.WEEK_4.HEART_RATE" Value="98" />
+            <ItemData ItemOID="I.WEEK_4.WEIGHT" Value="11.9" />
+            <ItemData ItemOID="I.WEEK_4.POSITION" Value="Seated" />
+            <ItemData ItemOID="I.WEEK_4.FASTING_PLASMA_GLUCOSE" Value="19.3" />
+            <ItemData ItemOID="I.WEEK_4.HBA1C" Value="57.9" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="112" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="68" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_4" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_4.SYSTOLIC_BLOOD_PRESSURE" Value="93" />
+            <ItemData ItemOID="I.WEEK_4.DIASTOLIC_BLOOD_PRESSURE" Value="83" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="SE.WEEK_12">
+        <FormData FormOID="F.WEEK_12">
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="I.WEEK_12.VISIT_DATE" IsNull="Yes" />
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="125" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="84" />
+            <ItemData ItemOID="I.WEEK_12.HEART_RATE" Value="66" />
+            <ItemData ItemOID="I.WEEK_12.WEIGHT" Value="57.5" />
+            <ItemData ItemOID="I.WEEK_12.POSITION" Value="Standing" />
+            <ItemData ItemOID="I.WEEK_12.FASTING_PLASMA_GLUCOSE" Value="4.7" />
+            <ItemData ItemOID="I.WEEK_12.HBA1C" Value="29.2" />
+            <ItemData ItemOID="I.WEEK_12.ECG_PERFORMED" Value="N" />
+            <ItemData ItemOID="I.WEEK_12.ECG_RESULT" Value="Normal" />
+            <ItemData ItemOID="I.WEEK_12.QTCF_INTERVAL" Value="284" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="2">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="105" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="56" />
+          </ItemGroupData>
+          <ItemGroupData ItemGroupOID="IG.WEEK_12" ItemGroupRepeatKey="3">
+            <ItemData ItemOID="I.WEEK_12.SYSTOLIC_BLOOD_PRESSURE" Value="102" />
+            <ItemData ItemOID="I.WEEK_12.DIASTOLIC_BLOOD_PRESSURE" Value="107" />
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+  </ClinicalData>
+</ODM>

@@ -1,0 +1,919 @@
+STUDYID,DOMAIN,USUBJID,SEQ,TESTCD,TEST,ORRES,ORRESU,STRESN,STAT,REASND,VISITNUM,VISIT,REPNUM
+S.SYN_0012,VS,S.SYN_0012-BGH-001,1,SYSBP,Systolic Blood Pressure,128,mmHg,128,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,2,SYSBP,Systolic Blood Pressure,122,mmHg,122,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-001,3,SYSBP,Systolic Blood Pressure,121,mmHg,121,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-001,4,DIABP,Diastolic Blood Pressure,54,mmHg,54,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,5,DIABP,Diastolic Blood Pressure,62,mmHg,62,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-001,6,DIABP,Diastolic Blood Pressure,96,mmHg,96,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-001,7,PULSE,Heart Rate,66,beats/min,66,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,8,WEIGHT,Weight,5.5,kg,5.5,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,9,VSPOS,Position,Supine,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,10,SYSBP,Systolic Blood Pressure,80,mmHg,80,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,11,SYSBP,Systolic Blood Pressure,136,mmHg,136,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-001,12,SYSBP,Systolic Blood Pressure,110,mmHg,110,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-001,13,DIABP,Diastolic Blood Pressure,90,mmHg,90,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,14,DIABP,Diastolic Blood Pressure,62,mmHg,62,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-001,15,DIABP,Diastolic Blood Pressure,98,mmHg,98,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-001,16,PULSE,Heart Rate,53,beats/min,53,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,17,WEIGHT,Weight,28.8,kg,28.8,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,18,VSPOS,Position,Seated,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,19,SYSBP,Systolic Blood Pressure,104,mmHg,104,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,20,SYSBP,Systolic Blood Pressure,82,mmHg,82,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-001,21,SYSBP,Systolic Blood Pressure,110,mmHg,110,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-001,22,DIABP,Diastolic Blood Pressure,57,mmHg,57,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,23,DIABP,Diastolic Blood Pressure,110,mmHg,110,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-001,24,DIABP,Diastolic Blood Pressure,103,mmHg,103,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-001,25,PULSE,Heart Rate,87,beats/min,87,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,26,WEIGHT,Weight,5.2,kg,5.2,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-001,27,VSPOS,Position,Standing,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-002,1,SYSBP,Systolic Blood Pressure,82,mmHg,82,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-002,2,SYSBP,Systolic Blood Pressure,106,mmHg,106,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-002,3,SYSBP,Systolic Blood Pressure,95,mmHg,95,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-002,4,DIABP,Diastolic Blood Pressure,74,mmHg,74,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-002,5,DIABP,Diastolic Blood Pressure,67,mmHg,67,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-002,6,DIABP,Diastolic Blood Pressure,53,mmHg,53,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-002,7,PULSE,Heart Rate,92,beats/min,92,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-002,8,WEIGHT,Weight,58.2,kg,58.2,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-002,9,VSPOS,Position,Supine,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,1,SYSBP,Systolic Blood Pressure,115,mmHg,115,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,2,SYSBP,Systolic Blood Pressure,101,mmHg,101,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-003,3,SYSBP,Systolic Blood Pressure,85,mmHg,85,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-003,4,DIABP,Diastolic Blood Pressure,81,mmHg,81,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,5,DIABP,Diastolic Blood Pressure,99,mmHg,99,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-003,6,DIABP,Diastolic Blood Pressure,107,mmHg,107,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-003,7,PULSE,Heart Rate,61,beats/min,61,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,8,WEIGHT,Weight,18.9,kg,18.9,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,9,VSPOS,Position,Seated,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,10,SYSBP,Systolic Blood Pressure,119,mmHg,119,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,11,SYSBP,Systolic Blood Pressure,88,mmHg,88,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-003,12,SYSBP,Systolic Blood Pressure,137,mmHg,137,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-003,13,DIABP,Diastolic Blood Pressure,56,mmHg,56,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,14,DIABP,Diastolic Blood Pressure,106,mmHg,106,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-003,15,DIABP,Diastolic Blood Pressure,65,mmHg,65,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-003,16,PULSE,Heart Rate,53,beats/min,53,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,17,WEIGHT,Weight,28,kg,28,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,18,VSPOS,Position,Standing,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,19,SYSBP,Systolic Blood Pressure,137,mmHg,137,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,20,SYSBP,Systolic Blood Pressure,128,mmHg,128,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-003,21,SYSBP,Systolic Blood Pressure,140,mmHg,140,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-003,22,DIABP,Diastolic Blood Pressure,62,mmHg,62,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,23,DIABP,Diastolic Blood Pressure,102,mmHg,102,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-003,24,DIABP,Diastolic Blood Pressure,79,mmHg,79,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-003,25,PULSE,Heart Rate,60,beats/min,60,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,26,WEIGHT,Weight,7.6,kg,7.6,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,27,VSPOS,Position,Seated,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,28,SYSBP,Systolic Blood Pressure,115,mmHg,115,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,29,SYSBP,Systolic Blood Pressure,114,mmHg,114,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-003,30,SYSBP,Systolic Blood Pressure,115,mmHg,115,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-003,31,DIABP,Diastolic Blood Pressure,50,mmHg,50,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,32,DIABP,Diastolic Blood Pressure,99,mmHg,99,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-003,33,DIABP,Diastolic Blood Pressure,90,mmHg,90,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-003,34,PULSE,Heart Rate,94,beats/min,94,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,35,WEIGHT,Weight,6.6,kg,6.6,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-003,36,VSPOS,Position,Standing,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,1,SYSBP,Systolic Blood Pressure,119,mmHg,119,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,2,SYSBP,Systolic Blood Pressure,127,mmHg,127,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-004,3,SYSBP,Systolic Blood Pressure,99,mmHg,99,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-004,4,DIABP,Diastolic Blood Pressure,71,mmHg,71,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,5,DIABP,Diastolic Blood Pressure,78,mmHg,78,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-004,6,DIABP,Diastolic Blood Pressure,88,mmHg,88,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-004,7,PULSE,Heart Rate,55,beats/min,55,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,8,WEIGHT,Weight,57.5,kg,57.5,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,9,VSPOS,Position,Supine,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,10,SYSBP,Systolic Blood Pressure,109,mmHg,109,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,11,SYSBP,Systolic Blood Pressure,115,mmHg,115,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-004,12,SYSBP,Systolic Blood Pressure,88,mmHg,88,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-004,13,DIABP,Diastolic Blood Pressure,65,mmHg,65,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,14,DIABP,Diastolic Blood Pressure,108,mmHg,108,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-004,15,DIABP,Diastolic Blood Pressure,86,mmHg,86,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-004,16,PULSE,Heart Rate,95,beats/min,95,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,17,WEIGHT,Weight,4.6,kg,4.6,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,18,VSPOS,Position,Standing,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,19,SYSBP,Systolic Blood Pressure,125,mmHg,125,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,20,SYSBP,Systolic Blood Pressure,123,mmHg,123,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-004,21,SYSBP,Systolic Blood Pressure,126,mmHg,126,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-004,22,DIABP,Diastolic Blood Pressure,85,mmHg,85,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,23,DIABP,Diastolic Blood Pressure,90,mmHg,90,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-004,24,DIABP,Diastolic Blood Pressure,61,mmHg,61,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-004,25,PULSE,Heart Rate,86,beats/min,86,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,26,WEIGHT,Weight,42.8,kg,42.8,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-004,27,VSPOS,Position,Standing,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,1,SYSBP,Systolic Blood Pressure,128,mmHg,128,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,2,SYSBP,Systolic Blood Pressure,124,mmHg,124,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-005,3,SYSBP,Systolic Blood Pressure,81,mmHg,81,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-005,4,DIABP,Diastolic Blood Pressure,75,mmHg,75,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,5,DIABP,Diastolic Blood Pressure,108,mmHg,108,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-005,6,DIABP,Diastolic Blood Pressure,71,mmHg,71,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-005,7,PULSE,Heart Rate,104,beats/min,104,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,8,WEIGHT,Weight,14.1,kg,14.1,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,10,SYSBP,Systolic Blood Pressure,83,mmHg,83,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,11,SYSBP,Systolic Blood Pressure,123,mmHg,123,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-005,12,SYSBP,Systolic Blood Pressure,123,mmHg,123,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-005,13,DIABP,Diastolic Blood Pressure,101,mmHg,101,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,14,DIABP,Diastolic Blood Pressure,82,mmHg,82,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-005,15,DIABP,Diastolic Blood Pressure,91,mmHg,91,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-005,16,PULSE,Heart Rate,96,beats/min,96,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,17,WEIGHT,Weight,61.9,kg,61.9,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,18,VSPOS,Position,Seated,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,19,SYSBP,Systolic Blood Pressure,127,mmHg,127,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,20,SYSBP,Systolic Blood Pressure,119,mmHg,119,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-005,21,SYSBP,Systolic Blood Pressure,108,mmHg,108,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-005,22,DIABP,Diastolic Blood Pressure,105,mmHg,105,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,23,DIABP,Diastolic Blood Pressure,67,mmHg,67,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-005,24,DIABP,Diastolic Blood Pressure,105,mmHg,105,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-005,25,PULSE,Heart Rate,76,beats/min,76,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,26,WEIGHT,Weight,44.4,kg,44.4,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,27,VSPOS,Position,Standing,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,28,SYSBP,Systolic Blood Pressure,98,mmHg,98,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,29,SYSBP,Systolic Blood Pressure,130,mmHg,130,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-005,30,SYSBP,Systolic Blood Pressure,95,mmHg,95,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-005,31,DIABP,Diastolic Blood Pressure,103,mmHg,103,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,32,DIABP,Diastolic Blood Pressure,87,mmHg,87,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-005,33,DIABP,Diastolic Blood Pressure,54,mmHg,54,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-005,34,PULSE,Heart Rate,80,beats/min,80,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,35,WEIGHT,Weight,22.4,kg,22.4,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-005,36,VSPOS,Position,Supine,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,1,SYSBP,Systolic Blood Pressure,123,mmHg,123,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,2,SYSBP,Systolic Blood Pressure,127,mmHg,127,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-006,3,SYSBP,Systolic Blood Pressure,102,mmHg,102,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-006,4,DIABP,Diastolic Blood Pressure,103,mmHg,103,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,5,DIABP,Diastolic Blood Pressure,70,mmHg,70,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-006,6,DIABP,Diastolic Blood Pressure,104,mmHg,104,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-006,7,PULSE,Heart Rate,76,beats/min,76,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,8,WEIGHT,Weight,12.9,kg,12.9,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,9,VSPOS,Position,Seated,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,10,SYSBP,Systolic Blood Pressure,128,mmHg,128,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,11,SYSBP,Systolic Blood Pressure,99,mmHg,99,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-006,12,SYSBP,Systolic Blood Pressure,129,mmHg,129,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-006,13,DIABP,Diastolic Blood Pressure,107,mmHg,107,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,14,DIABP,Diastolic Blood Pressure,62,mmHg,62,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-006,15,DIABP,Diastolic Blood Pressure,67,mmHg,67,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-006,16,PULSE,Heart Rate,70,beats/min,70,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,17,WEIGHT,Weight,5,kg,5,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,18,VSPOS,Position,Standing,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,19,SYSBP,Systolic Blood Pressure,89,mmHg,89,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,20,SYSBP,Systolic Blood Pressure,126,mmHg,126,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-006,21,SYSBP,Systolic Blood Pressure,91,mmHg,91,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-006,22,DIABP,Diastolic Blood Pressure,110,mmHg,110,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,23,DIABP,Diastolic Blood Pressure,81,mmHg,81,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-006,24,DIABP,Diastolic Blood Pressure,75,mmHg,75,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-006,25,PULSE,Heart Rate,75,beats/min,75,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,26,WEIGHT,Weight,17.4,kg,17.4,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,27,VSPOS,Position,Standing,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,28,SYSBP,Systolic Blood Pressure,102,mmHg,102,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,29,SYSBP,Systolic Blood Pressure,123,mmHg,123,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-006,30,SYSBP,Systolic Blood Pressure,101,mmHg,101,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-006,31,DIABP,Diastolic Blood Pressure,65,mmHg,65,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,32,DIABP,Diastolic Blood Pressure,91,mmHg,91,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-006,33,DIABP,Diastolic Blood Pressure,90,mmHg,90,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-006,34,PULSE,Heart Rate,53,beats/min,53,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,35,WEIGHT,Weight,5.9,kg,5.9,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-006,36,VSPOS,Position,Seated,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-007,1,SYSBP,Systolic Blood Pressure,86,mmHg,86,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-007,2,SYSBP,Systolic Blood Pressure,105,mmHg,105,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-007,3,SYSBP,Systolic Blood Pressure,83,mmHg,83,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-007,4,DIABP,Diastolic Blood Pressure,65,mmHg,65,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-007,5,DIABP,Diastolic Blood Pressure,85,mmHg,85,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-007,6,DIABP,Diastolic Blood Pressure,74,mmHg,74,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-007,7,PULSE,Heart Rate,74,beats/min,74,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-007,8,WEIGHT,Weight,53.2,kg,53.2,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-007,9,VSPOS,Position,Supine,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,1,SYSBP,Systolic Blood Pressure,97,mmHg,97,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,2,SYSBP,Systolic Blood Pressure,103,mmHg,103,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-008,3,SYSBP,Systolic Blood Pressure,94,mmHg,94,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-008,4,DIABP,Diastolic Blood Pressure,97,mmHg,97,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,5,DIABP,Diastolic Blood Pressure,52,mmHg,52,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-008,6,DIABP,Diastolic Blood Pressure,79,mmHg,79,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-008,7,PULSE,Heart Rate,54,beats/min,54,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,8,WEIGHT,Weight,28.7,kg,28.7,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,9,VSPOS,Position,Seated,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,10,SYSBP,Systolic Blood Pressure,140,mmHg,140,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,11,SYSBP,Systolic Blood Pressure,119,mmHg,119,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-008,12,SYSBP,Systolic Blood Pressure,131,mmHg,131,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-008,13,DIABP,Diastolic Blood Pressure,94,mmHg,94,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,14,DIABP,Diastolic Blood Pressure,73,mmHg,73,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-008,15,DIABP,Diastolic Blood Pressure,79,mmHg,79,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-008,16,PULSE,Heart Rate,72,beats/min,72,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,17,WEIGHT,Weight,36.6,kg,36.6,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,18,VSPOS,Position,Supine,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,19,SYSBP,Systolic Blood Pressure,84,mmHg,84,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,20,SYSBP,Systolic Blood Pressure,109,mmHg,109,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-008,21,SYSBP,Systolic Blood Pressure,115,mmHg,115,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-008,22,DIABP,Diastolic Blood Pressure,78,mmHg,78,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,23,DIABP,Diastolic Blood Pressure,63,mmHg,63,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-008,24,DIABP,Diastolic Blood Pressure,79,mmHg,79,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-008,25,PULSE,Heart Rate,93,beats/min,93,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,26,WEIGHT,Weight,46.4,kg,46.4,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,27,VSPOS,Position,Seated,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,28,SYSBP,Systolic Blood Pressure,114,mmHg,114,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,29,SYSBP,Systolic Blood Pressure,139,mmHg,139,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-008,30,SYSBP,Systolic Blood Pressure,109,mmHg,109,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-008,31,DIABP,Diastolic Blood Pressure,92,mmHg,92,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,32,DIABP,Diastolic Blood Pressure,74,mmHg,74,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-008,33,DIABP,Diastolic Blood Pressure,96,mmHg,96,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-008,34,PULSE,Heart Rate,63,beats/min,63,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,35,WEIGHT,Weight,10.5,kg,10.5,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-008,36,VSPOS,Position,Seated,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-009,1,SYSBP,Systolic Blood Pressure,86,mmHg,86,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-009,2,SYSBP,Systolic Blood Pressure,114,mmHg,114,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-009,3,SYSBP,Systolic Blood Pressure,128,mmHg,128,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-009,4,DIABP,Diastolic Blood Pressure,93,mmHg,93,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-009,5,DIABP,Diastolic Blood Pressure,95,mmHg,95,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-009,6,DIABP,Diastolic Blood Pressure,94,mmHg,94,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-009,7,PULSE,Heart Rate,57,beats/min,57,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-009,8,WEIGHT,Weight,47,kg,47,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-009,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-010,1,SYSBP,Systolic Blood Pressure,127,mmHg,127,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-010,2,SYSBP,Systolic Blood Pressure,83,mmHg,83,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-010,3,SYSBP,Systolic Blood Pressure,87,mmHg,87,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-010,4,DIABP,Diastolic Blood Pressure,57,mmHg,57,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-010,5,DIABP,Diastolic Blood Pressure,79,mmHg,79,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-010,6,DIABP,Diastolic Blood Pressure,101,mmHg,101,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-010,7,PULSE,Heart Rate,79,beats/min,79,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-010,8,WEIGHT,Weight,43.7,kg,43.7,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-010,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,1,SYSBP,Systolic Blood Pressure,137,mmHg,137,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,2,SYSBP,Systolic Blood Pressure,103,mmHg,103,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-011,3,SYSBP,Systolic Blood Pressure,121,mmHg,121,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-011,4,DIABP,Diastolic Blood Pressure,72,mmHg,72,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,5,DIABP,Diastolic Blood Pressure,77,mmHg,77,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-011,6,DIABP,Diastolic Blood Pressure,53,mmHg,53,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-011,7,PULSE,Heart Rate,102,beats/min,102,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,8,WEIGHT,Weight,59.2,kg,59.2,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,10,SYSBP,Systolic Blood Pressure,104,mmHg,104,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,11,SYSBP,Systolic Blood Pressure,105,mmHg,105,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-011,12,SYSBP,Systolic Blood Pressure,122,mmHg,122,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-011,13,DIABP,Diastolic Blood Pressure,51,mmHg,51,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,14,DIABP,Diastolic Blood Pressure,109,mmHg,109,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-011,15,DIABP,Diastolic Blood Pressure,80,mmHg,80,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-011,16,PULSE,Heart Rate,68,beats/min,68,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,17,WEIGHT,Weight,32.7,kg,32.7,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,18,VSPOS,Position,Seated,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,19,SYSBP,Systolic Blood Pressure,96,mmHg,96,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,20,SYSBP,Systolic Blood Pressure,80,mmHg,80,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-011,21,SYSBP,Systolic Blood Pressure,93,mmHg,93,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-011,22,DIABP,Diastolic Blood Pressure,84,mmHg,84,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,23,DIABP,Diastolic Blood Pressure,55,mmHg,55,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-011,24,DIABP,Diastolic Blood Pressure,67,mmHg,67,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-011,25,PULSE,Heart Rate,64,beats/min,64,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,26,WEIGHT,Weight,59.4,kg,59.4,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,27,VSPOS,Position,Seated,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,28,SYSBP,Systolic Blood Pressure,112,mmHg,112,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,29,SYSBP,Systolic Blood Pressure,104,mmHg,104,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-011,30,SYSBP,Systolic Blood Pressure,87,mmHg,87,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-011,31,DIABP,Diastolic Blood Pressure,93,mmHg,93,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,32,DIABP,Diastolic Blood Pressure,99,mmHg,99,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-011,33,DIABP,Diastolic Blood Pressure,90,mmHg,90,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-011,34,PULSE,Heart Rate,92,beats/min,92,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,35,WEIGHT,Weight,32.5,kg,32.5,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-011,36,VSPOS,Position,Standing,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,1,SYSBP,Systolic Blood Pressure,82,mmHg,82,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,2,SYSBP,Systolic Blood Pressure,113,mmHg,113,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-012,3,SYSBP,Systolic Blood Pressure,86,mmHg,86,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-012,4,DIABP,Diastolic Blood Pressure,79,mmHg,79,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,5,DIABP,Diastolic Blood Pressure,71,mmHg,71,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-012,6,DIABP,Diastolic Blood Pressure,107,mmHg,107,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-012,7,PULSE,Heart Rate,55,beats/min,55,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,8,WEIGHT,Weight,42.1,kg,42.1,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,10,SYSBP,Systolic Blood Pressure,91,mmHg,91,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,11,SYSBP,Systolic Blood Pressure,126,mmHg,126,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-012,12,SYSBP,Systolic Blood Pressure,98,mmHg,98,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-012,13,DIABP,Diastolic Blood Pressure,65,mmHg,65,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,14,DIABP,Diastolic Blood Pressure,97,mmHg,97,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-012,15,DIABP,Diastolic Blood Pressure,56,mmHg,56,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-012,16,PULSE,Heart Rate,100,beats/min,100,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,17,WEIGHT,Weight,39.6,kg,39.6,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,18,VSPOS,Position,Supine,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,19,SYSBP,Systolic Blood Pressure,133,mmHg,133,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,20,SYSBP,Systolic Blood Pressure,81,mmHg,81,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-012,21,SYSBP,Systolic Blood Pressure,81,mmHg,81,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-012,22,DIABP,Diastolic Blood Pressure,99,mmHg,99,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,23,DIABP,Diastolic Blood Pressure,70,mmHg,70,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-012,24,DIABP,Diastolic Blood Pressure,84,mmHg,84,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-012,25,PULSE,Heart Rate,90,beats/min,90,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,26,WEIGHT,Weight,35.3,kg,35.3,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,27,VSPOS,Position,Standing,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,28,SYSBP,Systolic Blood Pressure,138,mmHg,138,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,29,SYSBP,Systolic Blood Pressure,109,mmHg,109,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-012,30,SYSBP,Systolic Blood Pressure,130,mmHg,130,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-012,31,DIABP,Diastolic Blood Pressure,66,mmHg,66,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,32,DIABP,Diastolic Blood Pressure,52,mmHg,52,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-012,33,DIABP,Diastolic Blood Pressure,97,mmHg,97,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-012,34,PULSE,Heart Rate,100,beats/min,100,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,35,WEIGHT,Weight,40.7,kg,40.7,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-012,36,VSPOS,Position,Seated,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-013,1,SYSBP,Systolic Blood Pressure,88,mmHg,88,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-013,2,SYSBP,Systolic Blood Pressure,113,mmHg,113,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-013,3,SYSBP,Systolic Blood Pressure,130,mmHg,130,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-013,4,DIABP,Diastolic Blood Pressure,74,mmHg,74,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-013,5,DIABP,Diastolic Blood Pressure,63,mmHg,63,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-013,6,DIABP,Diastolic Blood Pressure,73,mmHg,73,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-013,7,PULSE,Heart Rate,62,beats/min,62,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-013,8,WEIGHT,Weight,28.3,kg,28.3,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-013,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,1,SYSBP,Systolic Blood Pressure,130,mmHg,130,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,2,SYSBP,Systolic Blood Pressure,131,mmHg,131,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-014,3,SYSBP,Systolic Blood Pressure,133,mmHg,133,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-014,4,DIABP,Diastolic Blood Pressure,66,mmHg,66,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,5,DIABP,Diastolic Blood Pressure,103,mmHg,103,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-014,6,DIABP,Diastolic Blood Pressure,101,mmHg,101,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-014,7,PULSE,Heart Rate,96,beats/min,96,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,8,WEIGHT,Weight,3.7,kg,3.7,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,9,VSPOS,Position,Supine,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,10,SYSBP,Systolic Blood Pressure,112,mmHg,112,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,11,SYSBP,Systolic Blood Pressure,126,mmHg,126,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-014,12,SYSBP,Systolic Blood Pressure,140,mmHg,140,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-014,13,DIABP,Diastolic Blood Pressure,98,mmHg,98,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,14,DIABP,Diastolic Blood Pressure,57,mmHg,57,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-014,15,DIABP,Diastolic Blood Pressure,95,mmHg,95,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-014,16,PULSE,Heart Rate,77,beats/min,77,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,17,WEIGHT,Weight,50.6,kg,50.6,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,18,VSPOS,Position,Supine,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,19,SYSBP,Systolic Blood Pressure,92,mmHg,92,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,20,SYSBP,Systolic Blood Pressure,93,mmHg,93,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-014,21,SYSBP,Systolic Blood Pressure,127,mmHg,127,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-014,22,DIABP,Diastolic Blood Pressure,85,mmHg,85,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,23,DIABP,Diastolic Blood Pressure,54,mmHg,54,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-014,24,DIABP,Diastolic Blood Pressure,82,mmHg,82,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-014,25,PULSE,Heart Rate,103,beats/min,103,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,26,WEIGHT,Weight,35.2,kg,35.2,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,27,VSPOS,Position,Standing,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,28,SYSBP,Systolic Blood Pressure,107,mmHg,107,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,29,SYSBP,Systolic Blood Pressure,138,mmHg,138,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-014,30,SYSBP,Systolic Blood Pressure,96,mmHg,96,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-014,31,DIABP,Diastolic Blood Pressure,55,mmHg,55,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,32,DIABP,Diastolic Blood Pressure,56,mmHg,56,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-014,33,DIABP,Diastolic Blood Pressure,99,mmHg,99,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-014,34,PULSE,Heart Rate,50,beats/min,50,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,35,WEIGHT,Weight,43.5,kg,43.5,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-014,36,VSPOS,Position,Standing,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-015,1,SYSBP,Systolic Blood Pressure,112,mmHg,112,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-015,2,SYSBP,Systolic Blood Pressure,99,mmHg,99,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-015,3,SYSBP,Systolic Blood Pressure,97,mmHg,97,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-015,4,DIABP,Diastolic Blood Pressure,109,mmHg,109,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-015,5,DIABP,Diastolic Blood Pressure,84,mmHg,84,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-015,6,DIABP,Diastolic Blood Pressure,99,mmHg,99,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-015,7,PULSE,Heart Rate,99,beats/min,99,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-015,8,WEIGHT,Weight,4.9,kg,4.9,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-015,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-015,10,SYSBP,Systolic Blood Pressure,134,mmHg,134,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-015,11,SYSBP,Systolic Blood Pressure,115,mmHg,115,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-015,12,SYSBP,Systolic Blood Pressure,90,mmHg,90,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-015,13,DIABP,Diastolic Blood Pressure,50,mmHg,50,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-015,14,DIABP,Diastolic Blood Pressure,65,mmHg,65,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-015,15,DIABP,Diastolic Blood Pressure,66,mmHg,66,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-015,16,PULSE,Heart Rate,85,beats/min,85,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-015,17,WEIGHT,Weight,49.8,kg,49.8,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-015,18,VSPOS,Position,Standing,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,1,SYSBP,Systolic Blood Pressure,106,mmHg,106,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,2,SYSBP,Systolic Blood Pressure,97,mmHg,97,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-016,3,SYSBP,Systolic Blood Pressure,85,mmHg,85,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-016,4,DIABP,Diastolic Blood Pressure,85,mmHg,85,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,5,DIABP,Diastolic Blood Pressure,52,mmHg,52,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-016,6,DIABP,Diastolic Blood Pressure,54,mmHg,54,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-016,7,PULSE,Heart Rate,84,beats/min,84,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,8,WEIGHT,Weight,10.7,kg,10.7,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,10,SYSBP,Systolic Blood Pressure,82,mmHg,82,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,11,SYSBP,Systolic Blood Pressure,99,mmHg,99,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-016,12,SYSBP,Systolic Blood Pressure,96,mmHg,96,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-016,13,DIABP,Diastolic Blood Pressure,91,mmHg,91,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,14,DIABP,Diastolic Blood Pressure,63,mmHg,63,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-016,15,DIABP,Diastolic Blood Pressure,80,mmHg,80,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-016,16,PULSE,Heart Rate,75,beats/min,75,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,17,WEIGHT,Weight,35.9,kg,35.9,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,18,VSPOS,Position,Standing,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,19,SYSBP,Systolic Blood Pressure,119,mmHg,119,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,20,SYSBP,Systolic Blood Pressure,138,mmHg,138,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-016,21,SYSBP,Systolic Blood Pressure,82,mmHg,82,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-016,22,DIABP,Diastolic Blood Pressure,94,mmHg,94,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,23,DIABP,Diastolic Blood Pressure,71,mmHg,71,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-016,24,DIABP,Diastolic Blood Pressure,66,mmHg,66,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-016,25,PULSE,Heart Rate,108,beats/min,108,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,26,WEIGHT,Weight,41.5,kg,41.5,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,27,VSPOS,Position,Supine,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,28,SYSBP,Systolic Blood Pressure,113,mmHg,113,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,29,SYSBP,Systolic Blood Pressure,113,mmHg,113,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-016,30,SYSBP,Systolic Blood Pressure,114,mmHg,114,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-016,31,DIABP,Diastolic Blood Pressure,105,mmHg,105,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,32,DIABP,Diastolic Blood Pressure,67,mmHg,67,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-BGH-016,33,DIABP,Diastolic Blood Pressure,110,mmHg,110,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-BGH-016,34,PULSE,Heart Rate,59,beats/min,59,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,35,WEIGHT,Weight,53.4,kg,53.4,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-016,36,VSPOS,Position,Supine,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,1,SYSBP,Systolic Blood Pressure,130,mmHg,130,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,2,SYSBP,Systolic Blood Pressure,134,mmHg,134,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-017,3,SYSBP,Systolic Blood Pressure,101,mmHg,101,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-017,4,DIABP,Diastolic Blood Pressure,109,mmHg,109,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,5,DIABP,Diastolic Blood Pressure,62,mmHg,62,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-017,6,DIABP,Diastolic Blood Pressure,66,mmHg,66,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-017,7,PULSE,Heart Rate,91,beats/min,91,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,8,WEIGHT,Weight,17.2,kg,17.2,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,10,SYSBP,Systolic Blood Pressure,103,mmHg,103,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,11,SYSBP,Systolic Blood Pressure,96,mmHg,96,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-017,12,SYSBP,Systolic Blood Pressure,92,mmHg,92,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-017,13,DIABP,Diastolic Blood Pressure,77,mmHg,77,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,14,DIABP,Diastolic Blood Pressure,88,mmHg,88,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-BGH-017,15,DIABP,Diastolic Blood Pressure,66,mmHg,66,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-BGH-017,16,PULSE,Heart Rate,109,beats/min,109,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,17,WEIGHT,Weight,10.3,kg,10.3,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,18,VSPOS,Position,Seated,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,19,SYSBP,Systolic Blood Pressure,102,mmHg,102,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,20,SYSBP,Systolic Blood Pressure,128,mmHg,128,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-017,21,SYSBP,Systolic Blood Pressure,120,mmHg,120,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-017,22,DIABP,Diastolic Blood Pressure,98,mmHg,98,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,23,DIABP,Diastolic Blood Pressure,81,mmHg,81,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-BGH-017,24,DIABP,Diastolic Blood Pressure,71,mmHg,71,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-BGH-017,25,PULSE,Heart Rate,62,beats/min,62,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,26,WEIGHT,Weight,34.7,kg,34.7,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-017,27,VSPOS,Position,Standing,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-BGH-018,1,SYSBP,Systolic Blood Pressure,109,mmHg,109,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-018,2,SYSBP,Systolic Blood Pressure,125,mmHg,125,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-018,3,SYSBP,Systolic Blood Pressure,133,mmHg,133,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-018,4,DIABP,Diastolic Blood Pressure,63,mmHg,63,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-018,5,DIABP,Diastolic Blood Pressure,76,mmHg,76,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-BGH-018,6,DIABP,Diastolic Blood Pressure,89,mmHg,89,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-BGH-018,7,PULSE,Heart Rate,90,beats/min,90,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-018,8,WEIGHT,Weight,47.2,kg,47.2,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-BGH-018,9,VSPOS,Position,Supine,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,1,SYSBP,Systolic Blood Pressure,140,mmHg,140,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,2,SYSBP,Systolic Blood Pressure,128,mmHg,128,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-001,3,SYSBP,Systolic Blood Pressure,107,mmHg,107,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-001,4,DIABP,Diastolic Blood Pressure,75,mmHg,75,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,5,DIABP,Diastolic Blood Pressure,83,mmHg,83,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-001,6,DIABP,Diastolic Blood Pressure,87,mmHg,87,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-001,7,PULSE,Heart Rate,110,beats/min,110,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,8,WEIGHT,Weight,6,kg,6,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,9,VSPOS,Position,Supine,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,10,SYSBP,Systolic Blood Pressure,101,mmHg,101,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,11,SYSBP,Systolic Blood Pressure,119,mmHg,119,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-001,12,SYSBP,Systolic Blood Pressure,83,mmHg,83,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-001,13,DIABP,Diastolic Blood Pressure,55,mmHg,55,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,14,DIABP,Diastolic Blood Pressure,93,mmHg,93,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-001,15,DIABP,Diastolic Blood Pressure,67,mmHg,67,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-001,16,PULSE,Heart Rate,103,beats/min,103,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,17,WEIGHT,Weight,38.8,kg,38.8,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,18,VSPOS,Position,Seated,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,19,SYSBP,Systolic Blood Pressure,112,mmHg,112,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,20,SYSBP,Systolic Blood Pressure,125,mmHg,125,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-001,21,SYSBP,Systolic Blood Pressure,124,mmHg,124,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-001,22,DIABP,Diastolic Blood Pressure,73,mmHg,73,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,23,DIABP,Diastolic Blood Pressure,74,mmHg,74,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-001,24,DIABP,Diastolic Blood Pressure,80,mmHg,80,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-001,25,PULSE,Heart Rate,59,beats/min,59,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,26,WEIGHT,Weight,39.3,kg,39.3,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,27,VSPOS,Position,Supine,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,28,SYSBP,Systolic Blood Pressure,119,mmHg,119,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,29,SYSBP,Systolic Blood Pressure,119,mmHg,119,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-001,30,SYSBP,Systolic Blood Pressure,135,mmHg,135,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-001,31,DIABP,Diastolic Blood Pressure,68,mmHg,68,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,32,DIABP,Diastolic Blood Pressure,110,mmHg,110,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-001,33,DIABP,Diastolic Blood Pressure,58,mmHg,58,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-001,34,PULSE,Heart Rate,94,beats/min,94,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,35,WEIGHT,Weight,48.4,kg,48.4,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-001,36,VSPOS,Position,Supine,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,1,SYSBP,Systolic Blood Pressure,115,mmHg,115,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,2,SYSBP,Systolic Blood Pressure,136,mmHg,136,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-002,3,SYSBP,Systolic Blood Pressure,81,mmHg,81,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-002,4,DIABP,Diastolic Blood Pressure,50,mmHg,50,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,5,DIABP,Diastolic Blood Pressure,81,mmHg,81,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-002,6,DIABP,Diastolic Blood Pressure,110,mmHg,110,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-002,7,PULSE,Heart Rate,87,beats/min,87,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,8,WEIGHT,Weight,31.1,kg,31.1,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,9,VSPOS,Position,Seated,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,10,SYSBP,Systolic Blood Pressure,87,mmHg,87,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,11,SYSBP,Systolic Blood Pressure,140,mmHg,140,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-002,12,SYSBP,Systolic Blood Pressure,98,mmHg,98,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-002,13,DIABP,Diastolic Blood Pressure,81,mmHg,81,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,14,DIABP,Diastolic Blood Pressure,64,mmHg,64,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-002,15,DIABP,Diastolic Blood Pressure,65,mmHg,65,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-002,16,PULSE,Heart Rate,82,beats/min,82,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,17,WEIGHT,Weight,28,kg,28,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,18,VSPOS,Position,Standing,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,19,SYSBP,Systolic Blood Pressure,91,mmHg,91,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,20,SYSBP,Systolic Blood Pressure,86,mmHg,86,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-002,21,SYSBP,Systolic Blood Pressure,115,mmHg,115,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-002,22,DIABP,Diastolic Blood Pressure,88,mmHg,88,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,23,DIABP,Diastolic Blood Pressure,110,mmHg,110,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-002,24,DIABP,Diastolic Blood Pressure,100,mmHg,100,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-002,25,PULSE,Heart Rate,80,beats/min,80,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,26,WEIGHT,Weight,27.7,kg,27.7,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,27,VSPOS,Position,Supine,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,28,SYSBP,Systolic Blood Pressure,98,mmHg,98,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,29,SYSBP,Systolic Blood Pressure,107,mmHg,107,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-002,30,SYSBP,Systolic Blood Pressure,93,mmHg,93,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-002,31,DIABP,Diastolic Blood Pressure,85,mmHg,85,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,32,DIABP,Diastolic Blood Pressure,89,mmHg,89,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-002,33,DIABP,Diastolic Blood Pressure,65,mmHg,65,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-002,34,PULSE,Heart Rate,61,beats/min,61,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,35,WEIGHT,Weight,13.7,kg,13.7,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-002,36,VSPOS,Position,Standing,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,1,SYSBP,Systolic Blood Pressure,93,mmHg,93,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,2,SYSBP,Systolic Blood Pressure,92,mmHg,92,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-003,3,SYSBP,Systolic Blood Pressure,139,mmHg,139,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-003,4,DIABP,Diastolic Blood Pressure,76,mmHg,76,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,5,DIABP,Diastolic Blood Pressure,72,mmHg,72,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-003,6,DIABP,Diastolic Blood Pressure,54,mmHg,54,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-003,7,PULSE,Heart Rate,97,beats/min,97,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,8,WEIGHT,Weight,51.3,kg,51.3,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,10,SYSBP,Systolic Blood Pressure,101,mmHg,101,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,11,SYSBP,Systolic Blood Pressure,116,mmHg,116,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-003,12,SYSBP,Systolic Blood Pressure,109,mmHg,109,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-003,13,DIABP,Diastolic Blood Pressure,54,mmHg,54,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,14,DIABP,Diastolic Blood Pressure,75,mmHg,75,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-003,15,DIABP,Diastolic Blood Pressure,73,mmHg,73,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-003,16,PULSE,Heart Rate,64,beats/min,64,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,17,WEIGHT,Weight,60.3,kg,60.3,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,18,VSPOS,Position,Standing,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,19,SYSBP,Systolic Blood Pressure,120,mmHg,120,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,20,SYSBP,Systolic Blood Pressure,112,mmHg,112,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-003,21,SYSBP,Systolic Blood Pressure,95,mmHg,95,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-003,22,DIABP,Diastolic Blood Pressure,94,mmHg,94,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,23,DIABP,Diastolic Blood Pressure,57,mmHg,57,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-003,24,DIABP,Diastolic Blood Pressure,76,mmHg,76,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-003,25,PULSE,Heart Rate,87,beats/min,87,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,26,WEIGHT,Weight,8.2,kg,8.2,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,27,VSPOS,Position,Supine,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,28,SYSBP,Systolic Blood Pressure,137,mmHg,137,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,29,SYSBP,Systolic Blood Pressure,86,mmHg,86,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-003,30,SYSBP,Systolic Blood Pressure,81,mmHg,81,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-003,31,DIABP,Diastolic Blood Pressure,85,mmHg,85,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,32,DIABP,Diastolic Blood Pressure,110,mmHg,110,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-003,33,DIABP,Diastolic Blood Pressure,91,mmHg,91,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-003,34,PULSE,Heart Rate,74,beats/min,74,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,35,WEIGHT,Weight,21.7,kg,21.7,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-003,36,VSPOS,Position,Standing,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-004,1,SYSBP,Systolic Blood Pressure,104,mmHg,104,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-004,2,SYSBP,Systolic Blood Pressure,123,mmHg,123,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-004,3,SYSBP,Systolic Blood Pressure,115,mmHg,115,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-004,4,DIABP,Diastolic Blood Pressure,102,mmHg,102,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-004,5,DIABP,Diastolic Blood Pressure,60,mmHg,60,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-004,6,DIABP,Diastolic Blood Pressure,53,mmHg,53,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-004,7,PULSE,Heart Rate,50,beats/min,50,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-004,8,WEIGHT,Weight,42.7,kg,42.7,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-004,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-004,10,SYSBP,Systolic Blood Pressure,91,mmHg,91,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-004,11,SYSBP,Systolic Blood Pressure,117,mmHg,117,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-004,12,SYSBP,Systolic Blood Pressure,128,mmHg,128,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-004,13,DIABP,Diastolic Blood Pressure,50,mmHg,50,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-004,14,DIABP,Diastolic Blood Pressure,87,mmHg,87,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-004,15,DIABP,Diastolic Blood Pressure,75,mmHg,75,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-004,16,PULSE,Heart Rate,107,beats/min,107,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-004,17,WEIGHT,Weight,19.6,kg,19.6,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-004,18,VSPOS,Position,Supine,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-005,1,SYSBP,Systolic Blood Pressure,132,mmHg,132,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-005,2,SYSBP,Systolic Blood Pressure,121,mmHg,121,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-005,3,SYSBP,Systolic Blood Pressure,112,mmHg,112,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-005,4,DIABP,Diastolic Blood Pressure,56,mmHg,56,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-005,5,DIABP,Diastolic Blood Pressure,53,mmHg,53,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-005,6,DIABP,Diastolic Blood Pressure,107,mmHg,107,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-005,7,PULSE,Heart Rate,67,beats/min,67,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-005,8,WEIGHT,Weight,12.7,kg,12.7,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-005,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-005,10,SYSBP,Systolic Blood Pressure,129,mmHg,129,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-005,11,SYSBP,Systolic Blood Pressure,98,mmHg,98,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-005,12,SYSBP,Systolic Blood Pressure,90,mmHg,90,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-005,13,DIABP,Diastolic Blood Pressure,89,mmHg,89,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-005,14,DIABP,Diastolic Blood Pressure,74,mmHg,74,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-005,15,DIABP,Diastolic Blood Pressure,61,mmHg,61,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-005,16,PULSE,Heart Rate,66,beats/min,66,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-005,17,WEIGHT,Weight,44,kg,44,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-005,18,VSPOS,Position,Seated,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-006,1,SYSBP,Systolic Blood Pressure,102,mmHg,102,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-006,2,SYSBP,Systolic Blood Pressure,104,mmHg,104,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-006,3,SYSBP,Systolic Blood Pressure,94,mmHg,94,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-006,4,DIABP,Diastolic Blood Pressure,94,mmHg,94,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-006,5,DIABP,Diastolic Blood Pressure,108,mmHg,108,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-006,6,DIABP,Diastolic Blood Pressure,94,mmHg,94,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-006,7,PULSE,Heart Rate,88,beats/min,88,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-006,8,WEIGHT,Weight,8.4,kg,8.4,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-006,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,1,SYSBP,Systolic Blood Pressure,135,mmHg,135,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,2,SYSBP,Systolic Blood Pressure,129,mmHg,129,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-007,3,SYSBP,Systolic Blood Pressure,118,mmHg,118,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-007,4,DIABP,Diastolic Blood Pressure,75,mmHg,75,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,5,DIABP,Diastolic Blood Pressure,59,mmHg,59,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-007,6,DIABP,Diastolic Blood Pressure,103,mmHg,103,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-007,7,PULSE,Heart Rate,88,beats/min,88,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,8,WEIGHT,Weight,18.2,kg,18.2,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,9,VSPOS,Position,Supine,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,10,SYSBP,Systolic Blood Pressure,80,mmHg,80,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,11,SYSBP,Systolic Blood Pressure,106,mmHg,106,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-007,12,SYSBP,Systolic Blood Pressure,127,mmHg,127,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-007,13,DIABP,Diastolic Blood Pressure,82,mmHg,82,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,14,DIABP,Diastolic Blood Pressure,51,mmHg,51,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-007,15,DIABP,Diastolic Blood Pressure,60,mmHg,60,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-007,16,PULSE,Heart Rate,88,beats/min,88,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,17,WEIGHT,Weight,47.4,kg,47.4,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,18,VSPOS,Position,Seated,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,19,SYSBP,Systolic Blood Pressure,92,mmHg,92,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,20,SYSBP,Systolic Blood Pressure,92,mmHg,92,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-007,21,SYSBP,Systolic Blood Pressure,84,mmHg,84,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-007,22,DIABP,Diastolic Blood Pressure,61,mmHg,61,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,23,DIABP,Diastolic Blood Pressure,110,mmHg,110,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-007,24,DIABP,Diastolic Blood Pressure,102,mmHg,102,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-007,25,PULSE,Heart Rate,104,beats/min,104,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,26,WEIGHT,Weight,9,kg,9,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,27,VSPOS,Position,Standing,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,28,SYSBP,Systolic Blood Pressure,123,mmHg,123,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,29,SYSBP,Systolic Blood Pressure,103,mmHg,103,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-007,30,SYSBP,Systolic Blood Pressure,99,mmHg,99,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-007,31,DIABP,Diastolic Blood Pressure,83,mmHg,83,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,32,DIABP,Diastolic Blood Pressure,98,mmHg,98,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-007,33,DIABP,Diastolic Blood Pressure,97,mmHg,97,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-007,34,PULSE,Heart Rate,83,beats/min,83,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,35,WEIGHT,Weight,37.2,kg,37.2,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-007,36,VSPOS,Position,Standing,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,1,SYSBP,Systolic Blood Pressure,121,mmHg,121,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,2,SYSBP,Systolic Blood Pressure,131,mmHg,131,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-008,3,SYSBP,Systolic Blood Pressure,111,mmHg,111,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-008,4,DIABP,Diastolic Blood Pressure,82,mmHg,82,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,5,DIABP,Diastolic Blood Pressure,96,mmHg,96,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-008,6,DIABP,Diastolic Blood Pressure,92,mmHg,92,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-008,7,PULSE,Heart Rate,98,beats/min,98,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,8,WEIGHT,Weight,56.9,kg,56.9,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,9,VSPOS,Position,Seated,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,10,SYSBP,Systolic Blood Pressure,129,mmHg,129,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,11,SYSBP,Systolic Blood Pressure,90,mmHg,90,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-008,12,SYSBP,Systolic Blood Pressure,86,mmHg,86,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-008,13,DIABP,Diastolic Blood Pressure,76,mmHg,76,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,14,DIABP,Diastolic Blood Pressure,103,mmHg,103,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-008,15,DIABP,Diastolic Blood Pressure,72,mmHg,72,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-008,16,PULSE,Heart Rate,106,beats/min,106,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,17,WEIGHT,Weight,21.6,kg,21.6,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,18,VSPOS,Position,Standing,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,19,SYSBP,Systolic Blood Pressure,95,mmHg,95,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,20,SYSBP,Systolic Blood Pressure,104,mmHg,104,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-008,21,SYSBP,Systolic Blood Pressure,138,mmHg,138,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-008,22,DIABP,Diastolic Blood Pressure,50,mmHg,50,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,23,DIABP,Diastolic Blood Pressure,60,mmHg,60,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-008,24,DIABP,Diastolic Blood Pressure,96,mmHg,96,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-008,25,PULSE,Heart Rate,79,beats/min,79,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,26,WEIGHT,Weight,36.3,kg,36.3,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-008,27,VSPOS,Position,Seated,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-009,1,SYSBP,Systolic Blood Pressure,124,mmHg,124,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-009,2,SYSBP,Systolic Blood Pressure,86,mmHg,86,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-009,3,SYSBP,Systolic Blood Pressure,133,mmHg,133,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-009,4,DIABP,Diastolic Blood Pressure,75,mmHg,75,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-009,5,DIABP,Diastolic Blood Pressure,91,mmHg,91,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-009,6,DIABP,Diastolic Blood Pressure,67,mmHg,67,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-009,7,PULSE,Heart Rate,67,beats/min,67,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-009,8,WEIGHT,Weight,55.9,kg,55.9,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-009,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-009,10,SYSBP,Systolic Blood Pressure,84,mmHg,84,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-009,11,SYSBP,Systolic Blood Pressure,99,mmHg,99,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-009,12,SYSBP,Systolic Blood Pressure,80,mmHg,80,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-009,13,DIABP,Diastolic Blood Pressure,109,mmHg,109,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-009,14,DIABP,Diastolic Blood Pressure,54,mmHg,54,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-009,15,DIABP,Diastolic Blood Pressure,72,mmHg,72,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-009,16,PULSE,Heart Rate,52,beats/min,52,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-009,17,WEIGHT,Weight,52.8,kg,52.8,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-009,18,VSPOS,Position,Supine,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,1,SYSBP,Systolic Blood Pressure,96,mmHg,96,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,2,SYSBP,Systolic Blood Pressure,85,mmHg,85,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-010,3,SYSBP,Systolic Blood Pressure,137,mmHg,137,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-010,4,DIABP,Diastolic Blood Pressure,105,mmHg,105,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,5,DIABP,Diastolic Blood Pressure,86,mmHg,86,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-010,6,DIABP,Diastolic Blood Pressure,73,mmHg,73,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-010,7,PULSE,Heart Rate,54,beats/min,54,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,8,WEIGHT,Weight,56.5,kg,56.5,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,9,VSPOS,Position,Supine,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,10,SYSBP,Systolic Blood Pressure,113,mmHg,113,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,11,SYSBP,Systolic Blood Pressure,126,mmHg,126,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-010,12,SYSBP,Systolic Blood Pressure,98,mmHg,98,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-010,13,DIABP,Diastolic Blood Pressure,74,mmHg,74,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,14,DIABP,Diastolic Blood Pressure,109,mmHg,109,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-010,15,DIABP,Diastolic Blood Pressure,109,mmHg,109,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-010,16,PULSE,Heart Rate,98,beats/min,98,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,17,WEIGHT,Weight,6,kg,6,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,18,VSPOS,Position,Supine,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,19,SYSBP,Systolic Blood Pressure,103,mmHg,103,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,20,SYSBP,Systolic Blood Pressure,97,mmHg,97,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-010,21,SYSBP,Systolic Blood Pressure,116,mmHg,116,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-010,22,DIABP,Diastolic Blood Pressure,91,mmHg,91,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,23,DIABP,Diastolic Blood Pressure,57,mmHg,57,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-010,24,DIABP,Diastolic Blood Pressure,61,mmHg,61,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-010,25,PULSE,Heart Rate,95,beats/min,95,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,26,WEIGHT,Weight,23.2,kg,23.2,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,27,VSPOS,Position,Supine,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,28,SYSBP,Systolic Blood Pressure,86,mmHg,86,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,29,SYSBP,Systolic Blood Pressure,85,mmHg,85,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-010,30,SYSBP,Systolic Blood Pressure,93,mmHg,93,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-010,31,DIABP,Diastolic Blood Pressure,88,mmHg,88,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,32,DIABP,Diastolic Blood Pressure,65,mmHg,65,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-010,33,DIABP,Diastolic Blood Pressure,80,mmHg,80,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-010,34,PULSE,Heart Rate,53,beats/min,53,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,35,WEIGHT,Weight,28.8,kg,28.8,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-010,36,VSPOS,Position,Seated,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,1,SYSBP,Systolic Blood Pressure,129,mmHg,129,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,2,SYSBP,Systolic Blood Pressure,138,mmHg,138,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-011,3,SYSBP,Systolic Blood Pressure,127,mmHg,127,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-011,4,DIABP,Diastolic Blood Pressure,103,mmHg,103,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,5,DIABP,Diastolic Blood Pressure,99,mmHg,99,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-011,6,DIABP,Diastolic Blood Pressure,75,mmHg,75,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-011,7,PULSE,Heart Rate,84,beats/min,84,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,8,WEIGHT,Weight,26.8,kg,26.8,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,9,VSPOS,Position,Seated,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,10,SYSBP,Systolic Blood Pressure,121,mmHg,121,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,11,SYSBP,Systolic Blood Pressure,80,mmHg,80,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-011,12,SYSBP,Systolic Blood Pressure,107,mmHg,107,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-011,13,DIABP,Diastolic Blood Pressure,59,mmHg,59,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,14,DIABP,Diastolic Blood Pressure,100,mmHg,100,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-011,15,DIABP,Diastolic Blood Pressure,64,mmHg,64,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-011,16,PULSE,Heart Rate,64,beats/min,64,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,17,WEIGHT,Weight,46.4,kg,46.4,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,18,VSPOS,Position,Seated,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,19,SYSBP,Systolic Blood Pressure,113,mmHg,113,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,20,SYSBP,Systolic Blood Pressure,135,mmHg,135,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-011,21,SYSBP,Systolic Blood Pressure,86,mmHg,86,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-011,22,DIABP,Diastolic Blood Pressure,56,mmHg,56,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,23,DIABP,Diastolic Blood Pressure,70,mmHg,70,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-011,24,DIABP,Diastolic Blood Pressure,64,mmHg,64,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-011,25,PULSE,Heart Rate,96,beats/min,96,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,26,WEIGHT,Weight,39.8,kg,39.8,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-011,27,VSPOS,Position,Supine,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-012,1,SYSBP,Systolic Blood Pressure,95,mmHg,95,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-012,2,SYSBP,Systolic Blood Pressure,115,mmHg,115,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-012,3,SYSBP,Systolic Blood Pressure,88,mmHg,88,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-012,4,DIABP,Diastolic Blood Pressure,65,mmHg,65,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-012,5,DIABP,Diastolic Blood Pressure,62,mmHg,62,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-012,6,DIABP,Diastolic Blood Pressure,57,mmHg,57,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-012,7,PULSE,Heart Rate,59,beats/min,59,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-012,8,WEIGHT,Weight,50.7,kg,50.7,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-012,9,VSPOS,Position,Seated,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-012,10,SYSBP,Systolic Blood Pressure,130,mmHg,130,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-012,11,SYSBP,Systolic Blood Pressure,126,mmHg,126,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-012,12,SYSBP,Systolic Blood Pressure,106,mmHg,106,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-012,13,DIABP,Diastolic Blood Pressure,56,mmHg,56,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-012,14,DIABP,Diastolic Blood Pressure,97,mmHg,97,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-012,15,DIABP,Diastolic Blood Pressure,86,mmHg,86,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-012,16,PULSE,Heart Rate,73,beats/min,73,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-012,17,WEIGHT,Weight,32.4,kg,32.4,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-012,18,VSPOS,Position,Supine,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,1,SYSBP,Systolic Blood Pressure,87,mmHg,87,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,2,SYSBP,Systolic Blood Pressure,113,mmHg,113,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-013,3,SYSBP,Systolic Blood Pressure,132,mmHg,132,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-013,4,DIABP,Diastolic Blood Pressure,75,mmHg,75,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,5,DIABP,Diastolic Blood Pressure,69,mmHg,69,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-013,6,DIABP,Diastolic Blood Pressure,110,mmHg,110,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-013,7,PULSE,Heart Rate,95,beats/min,95,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,8,WEIGHT,Weight,31.2,kg,31.2,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,9,VSPOS,Position,Seated,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,10,SYSBP,Systolic Blood Pressure,118,mmHg,118,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,11,SYSBP,Systolic Blood Pressure,128,mmHg,128,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-013,12,SYSBP,Systolic Blood Pressure,111,mmHg,111,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-013,13,DIABP,Diastolic Blood Pressure,59,mmHg,59,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,14,DIABP,Diastolic Blood Pressure,61,mmHg,61,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-013,15,DIABP,Diastolic Blood Pressure,53,mmHg,53,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-013,16,PULSE,Heart Rate,58,beats/min,58,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,17,WEIGHT,Weight,42.5,kg,42.5,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,18,VSPOS,Position,Supine,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,19,SYSBP,Systolic Blood Pressure,113,mmHg,113,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,20,SYSBP,Systolic Blood Pressure,112,mmHg,112,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-013,21,SYSBP,Systolic Blood Pressure,112,mmHg,112,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-013,22,DIABP,Diastolic Blood Pressure,73,mmHg,73,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,23,DIABP,Diastolic Blood Pressure,104,mmHg,104,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-013,24,DIABP,Diastolic Blood Pressure,103,mmHg,103,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-013,25,PULSE,Heart Rate,65,beats/min,65,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,26,WEIGHT,Weight,61.3,kg,61.3,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,27,VSPOS,Position,Supine,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,28,SYSBP,Systolic Blood Pressure,105,mmHg,105,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,29,SYSBP,Systolic Blood Pressure,102,mmHg,102,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-013,30,SYSBP,Systolic Blood Pressure,126,mmHg,126,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-013,31,DIABP,Diastolic Blood Pressure,83,mmHg,83,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,32,DIABP,Diastolic Blood Pressure,99,mmHg,99,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-013,33,DIABP,Diastolic Blood Pressure,95,mmHg,95,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-013,34,PULSE,Heart Rate,86,beats/min,86,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,35,WEIGHT,Weight,42,kg,42,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-013,36,VSPOS,Position,Supine,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-014,1,SYSBP,Systolic Blood Pressure,95,mmHg,95,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-014,2,SYSBP,Systolic Blood Pressure,91,mmHg,91,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-014,3,SYSBP,Systolic Blood Pressure,121,mmHg,121,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-014,4,DIABP,Diastolic Blood Pressure,81,mmHg,81,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-014,5,DIABP,Diastolic Blood Pressure,88,mmHg,88,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-014,6,DIABP,Diastolic Blood Pressure,90,mmHg,90,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-014,7,PULSE,Heart Rate,100,beats/min,100,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-014,8,WEIGHT,Weight,48.5,kg,48.5,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-014,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-015,1,SYSBP,Systolic Blood Pressure,86,mmHg,86,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-015,2,SYSBP,Systolic Blood Pressure,103,mmHg,103,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-015,3,SYSBP,Systolic Blood Pressure,92,mmHg,92,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-015,4,DIABP,Diastolic Blood Pressure,70,mmHg,70,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-015,5,DIABP,Diastolic Blood Pressure,58,mmHg,58,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-015,6,DIABP,Diastolic Blood Pressure,78,mmHg,78,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-015,7,PULSE,Heart Rate,67,beats/min,67,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-015,8,WEIGHT,Weight,30.1,kg,30.1,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-015,9,VSPOS,Position,Seated,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-015,10,SYSBP,Systolic Blood Pressure,105,mmHg,105,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-015,11,SYSBP,Systolic Blood Pressure,121,mmHg,121,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-015,12,SYSBP,Systolic Blood Pressure,130,mmHg,130,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-015,13,DIABP,Diastolic Blood Pressure,74,mmHg,74,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-015,14,DIABP,Diastolic Blood Pressure,61,mmHg,61,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-015,15,DIABP,Diastolic Blood Pressure,98,mmHg,98,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-015,16,PULSE,Heart Rate,98,beats/min,98,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-015,17,WEIGHT,Weight,30.5,kg,30.5,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-015,18,VSPOS,Position,Supine,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,1,SYSBP,Systolic Blood Pressure,133,mmHg,133,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,2,SYSBP,Systolic Blood Pressure,126,mmHg,126,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-016,3,SYSBP,Systolic Blood Pressure,113,mmHg,113,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-016,4,DIABP,Diastolic Blood Pressure,51,mmHg,51,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,5,DIABP,Diastolic Blood Pressure,66,mmHg,66,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-016,6,DIABP,Diastolic Blood Pressure,93,mmHg,93,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-016,7,PULSE,Heart Rate,97,beats/min,97,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,8,WEIGHT,Weight,31.9,kg,31.9,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,9,VSPOS,Position,Standing,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,10,SYSBP,Systolic Blood Pressure,84,mmHg,84,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,11,SYSBP,Systolic Blood Pressure,109,mmHg,109,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-016,12,SYSBP,Systolic Blood Pressure,137,mmHg,137,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-016,13,DIABP,Diastolic Blood Pressure,55,mmHg,55,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,14,DIABP,Diastolic Blood Pressure,59,mmHg,59,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-016,15,DIABP,Diastolic Blood Pressure,109,mmHg,109,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-016,16,PULSE,Heart Rate,77,beats/min,77,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,17,WEIGHT,Weight,41.5,kg,41.5,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,18,VSPOS,Position,Standing,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,19,SYSBP,Systolic Blood Pressure,129,mmHg,129,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,20,SYSBP,Systolic Blood Pressure,134,mmHg,134,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-016,21,SYSBP,Systolic Blood Pressure,84,mmHg,84,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-016,22,DIABP,Diastolic Blood Pressure,53,mmHg,53,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,23,DIABP,Diastolic Blood Pressure,78,mmHg,78,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-016,24,DIABP,Diastolic Blood Pressure,53,mmHg,53,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-016,25,PULSE,Heart Rate,90,beats/min,90,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,26,WEIGHT,Weight,52.8,kg,52.8,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-016,27,VSPOS,Position,Standing,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,1,SYSBP,Systolic Blood Pressure,134,mmHg,134,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,2,SYSBP,Systolic Blood Pressure,128,mmHg,128,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-017,3,SYSBP,Systolic Blood Pressure,123,mmHg,123,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-017,4,DIABP,Diastolic Blood Pressure,69,mmHg,69,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,5,DIABP,Diastolic Blood Pressure,100,mmHg,100,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-017,6,DIABP,Diastolic Blood Pressure,71,mmHg,71,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-017,7,PULSE,Heart Rate,109,beats/min,109,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,8,WEIGHT,Weight,21.5,kg,21.5,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,9,VSPOS,Position,Seated,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,10,SYSBP,Systolic Blood Pressure,113,mmHg,113,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,11,SYSBP,Systolic Blood Pressure,103,mmHg,103,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-017,12,SYSBP,Systolic Blood Pressure,115,mmHg,115,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-017,13,DIABP,Diastolic Blood Pressure,75,mmHg,75,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,14,DIABP,Diastolic Blood Pressure,108,mmHg,108,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-017,15,DIABP,Diastolic Blood Pressure,84,mmHg,84,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-017,16,PULSE,Heart Rate,87,beats/min,87,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,17,WEIGHT,Weight,35.3,kg,35.3,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,18,VSPOS,Position,Standing,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,19,SYSBP,Systolic Blood Pressure,138,mmHg,138,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,20,SYSBP,Systolic Blood Pressure,114,mmHg,114,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-017,21,SYSBP,Systolic Blood Pressure,103,mmHg,103,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-017,22,DIABP,Diastolic Blood Pressure,95,mmHg,95,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,23,DIABP,Diastolic Blood Pressure,58,mmHg,58,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-017,24,DIABP,Diastolic Blood Pressure,75,mmHg,75,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-017,25,PULSE,Heart Rate,70,beats/min,70,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,26,WEIGHT,Weight,58.9,kg,58.9,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,27,VSPOS,Position,Seated,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,28,SYSBP,Systolic Blood Pressure,95,mmHg,95,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,29,SYSBP,Systolic Blood Pressure,123,mmHg,123,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-017,30,SYSBP,Systolic Blood Pressure,114,mmHg,114,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-017,31,DIABP,Diastolic Blood Pressure,99,mmHg,99,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,32,DIABP,Diastolic Blood Pressure,64,mmHg,64,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-017,33,DIABP,Diastolic Blood Pressure,89,mmHg,89,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-017,34,PULSE,Heart Rate,102,beats/min,102,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,35,WEIGHT,Weight,13.3,kg,13.3,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-017,36,VSPOS,Position,Supine,,,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,1,SYSBP,Systolic Blood Pressure,81,mmHg,81,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,2,SYSBP,Systolic Blood Pressure,85,mmHg,85,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-018,3,SYSBP,Systolic Blood Pressure,86,mmHg,86,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-018,4,DIABP,Diastolic Blood Pressure,58,mmHg,58,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,5,DIABP,Diastolic Blood Pressure,94,mmHg,94,,,1,Screening,2
+S.SYN_0012,VS,S.SYN_0012-MRC-018,6,DIABP,Diastolic Blood Pressure,95,mmHg,95,,,1,Screening,3
+S.SYN_0012,VS,S.SYN_0012-MRC-018,7,PULSE,Heart Rate,108,beats/min,108,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,8,WEIGHT,Weight,29.7,kg,29.7,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,9,VSPOS,Position,Supine,,,,,1,Screening,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,10,SYSBP,Systolic Blood Pressure,104,mmHg,104,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,11,SYSBP,Systolic Blood Pressure,131,mmHg,131,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-018,12,SYSBP,Systolic Blood Pressure,120,mmHg,120,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-018,13,DIABP,Diastolic Blood Pressure,59,mmHg,59,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,14,DIABP,Diastolic Blood Pressure,64,mmHg,64,,,2,Day 1,2
+S.SYN_0012,VS,S.SYN_0012-MRC-018,15,DIABP,Diastolic Blood Pressure,104,mmHg,104,,,2,Day 1,3
+S.SYN_0012,VS,S.SYN_0012-MRC-018,16,PULSE,Heart Rate,83,beats/min,83,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,17,WEIGHT,Weight,59.1,kg,59.1,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,18,VSPOS,Position,Standing,,,,,2,Day 1,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,19,SYSBP,Systolic Blood Pressure,113,mmHg,113,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,20,SYSBP,Systolic Blood Pressure,112,mmHg,112,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-018,21,SYSBP,Systolic Blood Pressure,93,mmHg,93,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-018,22,DIABP,Diastolic Blood Pressure,94,mmHg,94,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,23,DIABP,Diastolic Blood Pressure,68,mmHg,68,,,3,Week 4,2
+S.SYN_0012,VS,S.SYN_0012-MRC-018,24,DIABP,Diastolic Blood Pressure,83,mmHg,83,,,3,Week 4,3
+S.SYN_0012,VS,S.SYN_0012-MRC-018,25,PULSE,Heart Rate,98,beats/min,98,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,26,WEIGHT,Weight,11.9,kg,11.9,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,27,VSPOS,Position,Seated,,,,,3,Week 4,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,28,SYSBP,Systolic Blood Pressure,125,mmHg,125,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,29,SYSBP,Systolic Blood Pressure,105,mmHg,105,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-018,30,SYSBP,Systolic Blood Pressure,102,mmHg,102,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-018,31,DIABP,Diastolic Blood Pressure,84,mmHg,84,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,32,DIABP,Diastolic Blood Pressure,56,mmHg,56,,,4,Week 12,2
+S.SYN_0012,VS,S.SYN_0012-MRC-018,33,DIABP,Diastolic Blood Pressure,107,mmHg,107,,,4,Week 12,3
+S.SYN_0012,VS,S.SYN_0012-MRC-018,34,PULSE,Heart Rate,66,beats/min,66,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,35,WEIGHT,Weight,57.5,kg,57.5,,,4,Week 12,1
+S.SYN_0012,VS,S.SYN_0012-MRC-018,36,VSPOS,Position,Standing,,,,,4,Week 12,1
