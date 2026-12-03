@@ -1,0 +1,1072 @@
+{"exact": true, "kind": "verbatim", "quote": "Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "BLOOD PRESSURE WILL BE MEASURED IN TRIPLICATE AFTER THE PARTICIPANT HAS RESTED FOR FIVE MINUTES.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "Blood  pressure  will  be  measured  in  triplicate  after  the  participant  has  rested  for  five  minutes.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "Blood\npressure\nwill\nbe measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": " pressure will be measured in triplicate", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.0] Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "Blooi pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 99.0, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "Blood pressuie will be measuued in triplicate after the participant has rested for fise minutes.", "score_at_least": 96.9, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "BODY WEIGHT WILL BE RECORDED IN KILOGRAMS TO ONE DECIMAL PLACE AT EVERY SCHEDULED VISIT.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  weight  will  be  recorded  in  kilograms  to  one  decimal  place  at  every  scheduled  visit.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "Body\nweight\nwill\nbe recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": "weight will be recorded in kilograms to ", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.1] Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "Body weight will be recorded in kilograms to one decimal place at every schedulnd visit.", "score_at_least": 98.9, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "Body weight will be recotded in kilograms to one decimal place dt every sjheduled visit.", "score_at_least": 96.6, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "HEIGHT WILL BE MEASURED IN CENTIMETRES AT SCREENING ONLY, WITHOUT SHOES.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "Height  will  be  measured  in  centimetres  at  Screening  only,  without  shoes.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "Height\nwill\nbe\nmeasured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": "t will be measured in centimetres at Scr", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.2] Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "Height will be measured in centimetres st Screening only, without shoes.", "score_at_least": 98.6, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "Hexght will be measured in centimetres at Screenind only, wuthout shoes.", "score_at_least": 95.8, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "A 12-LEAD ELECTROCARDIOGRAM WILL BE OBTAINED IN THE SUPINE POSITION BEFORE DOSING.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "A  12-lead  electrocardiogram  will  be  obtained  in  the  supine  position  before  dosing.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "A\n12-lead\nelectrocardiogram\nwill be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": "lead electrocardiogram will be obtained ", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.3] A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "A 12-lead electrocardiogram will be obtained in the supine posetion before dosing.", "score_at_least": 98.8, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "o 12-lead electrocardiogram will be obtained iw the supine position before douing.", "score_at_least": 96.3, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "FASTING PLASMA GLUCOSE WILL BE DRAWN AFTER AN OVERNIGHT FAST OF AT LEAST EIGHT HOURS.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "Fasting  plasma  glucose  will  be  drawn  after  an  overnight  fast  of  at  least  eight  hours.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "Fasting\nplasma\nglucose\nwill be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": "ng plasma glucose will be drawn after an", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.4] Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "Fasting plasma glucose will be drawn aftex an overnight fast of at least eight hours.", "score_at_least": 98.8, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "Fastlng plasma glucose will be dfaen after an overnight fast of at least eight hours.", "score_at_least": 96.5, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "HBA1C WILL BE ANALYSED BY THE CENTRAL LABORATORY AT SCREENING AND AT WEEK 12.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "HbA1c  will  be  analysed  by  the  central  laboratory  at  Screening  and  at  Week  12.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "HbA1c\nwill\nbe\nanalysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": " will be analysed by the central laborat", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.5] HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "HbA1c will be anatysed by the central laboratory at Screening and at Week 12.", "score_at_least": 98.7, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "HbA1c wixl be analysed xy the central laboratory at Screenini and at Week 12.", "score_at_least": 96.1, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "ADVERSE EVENTS WILL BE COLLECTED FROM THE TIME OF INFORMED CONSENT UNTIL THE FINAL VISIT.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "Adverse  events  will  be  collected  from  the  time  of  informed  consent  until  the  final  visit.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "Adverse\nevents\nwill\nbe collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": "se events will be collected from the tim", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.6] Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "Adverse events will be collected from the time of informed consent until the finvl visit.", "score_at_least": 98.9, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "Adverse events will be collected froi yhe time of informed consent until the finbl visit.", "score_at_least": 96.6, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "CONCOMITANT MEDICATIONS TAKEN WITHIN THIRTY DAYS BEFORE SCREENING WILL BE RECORDED.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "Concomitant  medications  taken  within  thirty  days  before  Screening  will  be  recorded.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "Concomitant\nmedications\ntaken\nwithin thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": "mitant medications taken within thirty d", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.7] Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "Concomitant medications taken within thxrty days before Screening will be recorded.", "score_at_least": 98.8, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "Concomitaft medicvtions taken within thirty days beqore Screening will be recorded.", "score_at_least": 96.4, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "SERUM CREATININE WILL BE USED TO ESTIMATE THE GLOMERULAR FILTRATION RATE.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "Serum  creatinine  will  be  used  to  estimate  the  glomerular  filtration  rate.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "Serum\ncreatinine\nwill\nbe used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": " creatinine will be used to estimate the", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.8] Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "Serum creatinine wisl be used to estimate the glomerular filtration rate.", "score_at_least": 98.6, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "Serum crvwtinine will be used to estimate the glomerular filtratiyn rate.", "score_at_least": 95.9, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "PARTICIPANTS WHO DISCONTINUE EARLY WILL COMPLETE THE EARLY TERMINATION ASSESSMENTS.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "Participants  who  discontinue  early  will  complete  the  Early  Termination  assessments.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "Participants\nwho\ndiscontinue\nearly will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": "cipants who discontinue early will compl", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.9] Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "Participants who discontqnue early will complete the Early Termination assessments.", "score_at_least": 98.8, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "Participantb who discontikue early will complete the Eatly Termination assessments.", "score_at_least": 96.4, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "THE INVESTIGATOR WILL ASSESS THE SEVERITY OF EACH ADVERSE EVENT AS MILD, MODERATE OR SEVERE.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "The  investigator  will  assess  the  severity  of  each  adverse  event  as  mild,  moderate  or  severe.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "The\ninvestigator\nwill\nassess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": "nvestigator will assess the severity of ", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.10] The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "The investigator will assess the seferity of each adverse event as mild, moderate or severe.", "score_at_least": 98.9, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "ehe investdgator will assess the severity of each adverse event ak mild, moderate or severe.", "score_at_least": 96.7, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "HEART RATE WILL BE RECORDED IN BEATS PER MINUTE AFTER THE BLOOD PRESSURE READINGS.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "Heart  rate  will  be  recorded  in  beats  per  minute  after  the  blood  pressure  readings.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "Heart\nrate\nwill\nbe recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": " rate will be recorded in beats per minu", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.11] Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "Heart rate will be recordjd in beats per minute after the blood pressure readings.", "score_at_least": 98.8, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "Heaat rate will be recorded iv beats per minute after the blood pressure readiigs.", "score_at_least": 96.3, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "OXYGEN SATURATION WILL BE MEASURED BY PULSE OXIMETRY WHILE BREATHING ROOM AIR.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "Oxygen  saturation  will  be  measured  by  pulse  oximetry  while  breathing  room  air.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "Oxygen\nsaturation\nwill\nbe measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": "n saturation will be measured by pulse o", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.12] Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "Oxycen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 98.7, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "Oxygen saturation will be megsured by xulse oximetry while breathing room awr.", "score_at_least": 96.2, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "BODY TEMPERATURE WILL BE TAKEN ORALLY AND RECORDED IN DEGREES CELSIUS.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  temperature  will  be  taken  orally  and  recorded  in  degrees  Celsius.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "Body\ntemperature\nwill\nbe taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": "temperature will be taken orally and rec", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.13] Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "Body temperature will be takbn orally and recorded in degrees Celsius.", "score_at_least": 98.6, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "Body tempevature will be taken oralls gnd recorded in degrees Celsius.", "score_at_least": 95.7, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "A URINE PREGNANCY TEST WILL BE PERFORMED FOR WOMEN OF CHILDBEARING POTENTIAL.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "A  urine  pregnancy  test  will  be  performed  for  women  of  childbearing  potential.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "A\nurine\npregnancy\ntest will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": "ne pregnancy test will be performed for ", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.14] A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "A urine prcgnancy test will be performed for women of childbearing potential.", "score_at_least": 98.7, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "A urine pregnancy test oill be performed for women of childbeaqing potentgal.", "score_at_least": 96.1, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "upper", "quote": "THE QT INTERVAL WILL BE CORRECTED FOR HEART RATE USING THE FRIDERICIA FORMULA.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "extra_spaces", "quote": "The  QT  interval  will  be  corrected  for  heart  rate  using  the  Fridericia  formula.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "line_breaks", "quote": "The\nQT\ninterval\nwill be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "fragment", "quote": "T interval will be corrected for heart r", "score_at_least": 100.0, "seed": 0}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.15] The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 0}
+{"exact": false, "kind": "typo_1", "quote": "The QT interval will be corrected for heart rate usinr the Fridericia formula.", "score_at_least": 98.7, "seed": 0}
+{"exact": false, "kind": "typo_3", "quote": "The Qo interval will be corrected for heart rate usiwg the Fridepicia formula.", "score_at_least": 96.2, "seed": 0}
+{"exact": false, "kind": "fabricated", "quote": "Bone marrow biopsies are mandatory at each monthly follow-up appointment.", "score_at_least": 0.0, "seed": 0}
+{"exact": false, "kind": "fabricated", "quote": "Participants must wear the telemetry vest continuously for ninety days.", "score_at_least": 0.0, "seed": 0}
+{"exact": false, "kind": "fabricated", "quote": "Cerebrospinal fluid will be sampled twice weekly by lumbar puncture.", "score_at_least": 0.0, "seed": 0}
+{"exact": false, "kind": "fabricated", "quote": "Grip strength is measured with a calibrated hydraulic dynamometer.", "score_at_least": 0.0, "seed": 0}
+{"exact": false, "kind": "fabricated", "quote": "Retinal photographs are graded by two masked ophthalmologists.", "score_at_least": 0.0, "seed": 0}
+{"exact": false, "kind": "fabricated", "quote": "Stool samples are frozen within one hour of collection for sequencing.", "score_at_least": 0.0, "seed": 0}
+{"exact": true, "kind": "verbatim", "quote": "Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "BLOOD PRESSURE WILL BE MEASURED IN TRIPLICATE AFTER THE PARTICIPANT HAS RESTED FOR FIVE MINUTES.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "Blood  pressure  will  be  measured  in  triplicate  after  the  participant  has  rested  for  five  minutes.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "Blood\npressure\nwill\nbe measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": " pressure will be measured in triplicate", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.0] Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "Blood pressure will be measured in triplicate after the particapant has rested for five minutes.", "score_at_least": 99.0, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "Blood pressure will be measured in triplicace after the pargicipant has rested oor five minutes.", "score_at_least": 96.9, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "BODY WEIGHT WILL BE RECORDED IN KILOGRAMS TO ONE DECIMAL PLACE AT EVERY SCHEDULED VISIT.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  weight  will  be  recorded  in  kilograms  to  one  decimal  place  at  every  scheduled  visit.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "Body\nweight\nwill\nbe recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": "weight will be recorded in kilograms to ", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.1] Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "Body weight will be recorded in kilograms to one decimal place at everq scheduled visit.", "score_at_least": 98.9, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "Body weight will be recosded in kilograms to one qecimal place at every scheduled vssit.", "score_at_least": 96.6, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "HEIGHT WILL BE MEASURED IN CENTIMETRES AT SCREENING ONLY, WITHOUT SHOES.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "Height  will  be  measured  in  centimetres  at  Screening  only,  without  shoes.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "Height\nwill\nbe\nmeasured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": "t will be measured in centimetres at Scr", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.2] Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "Height will be measured in centimetres at Screecing only, without shoes.", "score_at_least": 98.6, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "Height will be measered in centimetres at Screenine only, withkut shoes.", "score_at_least": 95.8, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "A 12-LEAD ELECTROCARDIOGRAM WILL BE OBTAINED IN THE SUPINE POSITION BEFORE DOSING.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "A  12-lead  electrocardiogram  will  be  obtained  in  the  supine  position  before  dosing.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "A\n12-lead\nelectrocardiogram\nwill be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": "lead electrocardiogram will be obtained ", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.3] A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "A 12-lead electrocardiogram will be obtainvd in the supine position before dosing.", "score_at_least": 98.8, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "A 12-lead electrocardiogram will be obiained in the sopinb position before dosing.", "score_at_least": 96.3, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "FASTING PLASMA GLUCOSE WILL BE DRAWN AFTER AN OVERNIGHT FAST OF AT LEAST EIGHT HOURS.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "Fasting  plasma  glucose  will  be  drawn  after  an  overnight  fast  of  at  least  eight  hours.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "Fasting\nplasma\nglucose\nwill be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": "ng plasma glucose will be drawn after an", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.4] Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "Fasting plasma glucose will be drawn aiter an overnight fast of at least eight hours.", "score_at_least": 98.8, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "Fasting plasma glucose will be drawn after sn overeight fast of at least eight wours.", "score_at_least": 96.5, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "HBA1C WILL BE ANALYSED BY THE CENTRAL LABORATORY AT SCREENING AND AT WEEK 12.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "HbA1c  will  be  analysed  by  the  central  laboratory  at  Screening  and  at  Week  12.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "HbA1c\nwill\nbe\nanalysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": " will be analysed by the central laborat", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.5] HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "HbA1c will be analysed by ihe central laboratory at Screening and at Week 12.", "score_at_least": 98.7, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "HbA1c will be analysed by the ceatral laboeatory at Screening and at Weak 12.", "score_at_least": 96.1, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "ADVERSE EVENTS WILL BE COLLECTED FROM THE TIME OF INFORMED CONSENT UNTIL THE FINAL VISIT.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "Adverse  events  will  be  collected  from  the  time  of  informed  consent  until  the  final  visit.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "Adverse\nevents\nwill\nbe collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": "se events will be collected from the tim", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.6] Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "Adverse eveits will be collected from the time of informed consent until the final visit.", "score_at_least": 98.9, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "Advhrse events will be collected from thn time of informed consbnt until the final visit.", "score_at_least": 96.6, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "CONCOMITANT MEDICATIONS TAKEN WITHIN THIRTY DAYS BEFORE SCREENING WILL BE RECORDED.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "Concomitant  medications  taken  within  thirty  days  before  Screening  will  be  recorded.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "Concomitant\nmedications\ntaken\nwithin thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": "mitant medications taken within thirty d", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.7] Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "Concomitant medications taken within thirtf days before Screening will be recorded.", "score_at_least": 98.8, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "Concomitant medications daken within tnirty days before Screening will be relorded.", "score_at_least": 96.4, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "SERUM CREATININE WILL BE USED TO ESTIMATE THE GLOMERULAR FILTRATION RATE.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "Serum  creatinine  will  be  used  to  estimate  the  glomerular  filtration  rate.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "Serum\ncreatinine\nwill\nbe used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": " creatinine will be used to estimate the", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.8] Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "Serum creatwnine will be used to estimate the glomerular filtration rate.", "score_at_least": 98.6, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "Serum creatinine will be used to estjmate the glomerurav filtration rate.", "score_at_least": 95.9, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "PARTICIPANTS WHO DISCONTINUE EARLY WILL COMPLETE THE EARLY TERMINATION ASSESSMENTS.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "Participants  who  discontinue  early  will  complete  the  Early  Termination  assessments.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "Participants\nwho\ndiscontinue\nearly will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": "cipants who discontinue early will compl", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.9] Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "Participants who discontinue early will complete the yarly Termination assessments.", "score_at_least": 98.8, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "Participants who discontsnue early will complete zhe Early Terfination assessments.", "score_at_least": 96.4, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "THE INVESTIGATOR WILL ASSESS THE SEVERITY OF EACH ADVERSE EVENT AS MILD, MODERATE OR SEVERE.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "The  investigator  will  assess  the  severity  of  each  adverse  event  as  mild,  moderate  or  severe.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "The\ninvestigator\nwill\nassess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": "nvestigator will assess the severity of ", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.10] The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "The investigator will assess the severity of each adverse event as mild, moderate or sevore.", "score_at_least": 98.9, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "Thq invlsthgator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 96.7, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "HEART RATE WILL BE RECORDED IN BEATS PER MINUTE AFTER THE BLOOD PRESSURE READINGS.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "Heart  rate  will  be  recorded  in  beats  per  minute  after  the  blood  pressure  readings.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "Heart\nrate\nwill\nbe recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": " rate will be recorded in beats per minu", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.11] Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "Heart rate will be recorded in beats per minute after the bzood pressure readings.", "score_at_least": 98.8, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "Heart rate zill be recorded in beaos per minute after the blood pressjre readings.", "score_at_least": 96.3, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "OXYGEN SATURATION WILL BE MEASURED BY PULSE OXIMETRY WHILE BREATHING ROOM AIR.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "Oxygen  saturation  will  be  measured  by  pulse  oximetry  while  breathing  room  air.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "Oxygen\nsaturation\nwill\nbe measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": "n saturation will be measured by pulse o", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.12] Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "Oxygen saturation will be measured by pulse oeimetry while breathing room air.", "score_at_least": 98.7, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "Oxygen saturation will be measured by pulse oximetry while rreathinw eoom air.", "score_at_least": 96.2, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "BODY TEMPERATURE WILL BE TAKEN ORALLY AND RECORDED IN DEGREES CELSIUS.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  temperature  will  be  taken  orally  and  recorded  in  degrees  Celsius.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "Body\ntemperature\nwill\nbe taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": "temperature will be taken orally and rec", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.13] Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "Body tempexature will be taken orally and recorded in degrees Celsius.", "score_at_least": 98.6, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "Body temperature will be taken orally axd recorded in degheas Celsius.", "score_at_least": 95.7, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "A URINE PREGNANCY TEST WILL BE PERFORMED FOR WOMEN OF CHILDBEARING POTENTIAL.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "A  urine  pregnancy  test  will  be  performed  for  women  of  childbearing  potential.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "A\nurine\npregnancy\ntest will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": "ne pregnancy test will be performed for ", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.14] A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "A urine pregnaqcy test will be performed for women of childbearing potential.", "score_at_least": 98.7, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "A urine pregnancs test wilm be performed for women of childbearing powential.", "score_at_least": 96.1, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "upper", "quote": "THE QT INTERVAL WILL BE CORRECTED FOR HEART RATE USING THE FRIDERICIA FORMULA.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "extra_spaces", "quote": "The  QT  interval  will  be  corrected  for  heart  rate  using  the  Fridericia  formula.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "line_breaks", "quote": "The\nQT\ninterval\nwill be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "fragment", "quote": "T interval will be corrected for heart r", "score_at_least": 100.0, "seed": 1}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.15] The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 1}
+{"exact": false, "kind": "typo_1", "quote": "The QT interval will be corrected for heart rate using the Fridekicia formula.", "score_at_least": 98.7, "seed": 1}
+{"exact": false, "kind": "typo_3", "quote": "ihe QT inteoval wiel be corrected for heart rate using the Fridericia formula.", "score_at_least": 96.2, "seed": 1}
+{"exact": false, "kind": "fabricated", "quote": "Bone marrow biopsies are mandatory at each monthly follow-up appointment.", "score_at_least": 0.0, "seed": 1}
+{"exact": false, "kind": "fabricated", "quote": "Participants must wear the telemetry vest continuously for ninety days.", "score_at_least": 0.0, "seed": 1}
+{"exact": false, "kind": "fabricated", "quote": "Cerebrospinal fluid will be sampled twice weekly by lumbar puncture.", "score_at_least": 0.0, "seed": 1}
+{"exact": false, "kind": "fabricated", "quote": "Grip strength is measured with a calibrated hydraulic dynamometer.", "score_at_least": 0.0, "seed": 1}
+{"exact": false, "kind": "fabricated", "quote": "Retinal photographs are graded by two masked ophthalmologists.", "score_at_least": 0.0, "seed": 1}
+{"exact": false, "kind": "fabricated", "quote": "Stool samples are frozen within one hour of collection for sequencing.", "score_at_least": 0.0, "seed": 1}
+{"exact": true, "kind": "verbatim", "quote": "Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "BLOOD PRESSURE WILL BE MEASURED IN TRIPLICATE AFTER THE PARTICIPANT HAS RESTED FOR FIVE MINUTES.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "Blood  pressure  will  be  measured  in  triplicate  after  the  participant  has  rested  for  five  minutes.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "Blood\npressure\nwill\nbe measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": " pressure will be measured in triplicate", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.0] Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "Blood pressmre will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 99.0, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "Blood pressure will be measured in triplicate awter the paraicipant has rested for five minuteq.", "score_at_least": 96.9, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "BODY WEIGHT WILL BE RECORDED IN KILOGRAMS TO ONE DECIMAL PLACE AT EVERY SCHEDULED VISIT.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  weight  will  be  recorded  in  kilograms  to  one  decimal  place  at  every  scheduled  visit.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "Body\nweight\nwill\nbe recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": "weight will be recorded in kilograms to ", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.1] Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "Body weight will be recorded in kilograhs to one decimal place at every scheduled visit.", "score_at_least": 98.9, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "Body weight will be recorded in kilograms to one decumal place at evevy schcduled visit.", "score_at_least": 96.6, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "HEIGHT WILL BE MEASURED IN CENTIMETRES AT SCREENING ONLY, WITHOUT SHOES.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "Height  will  be  measured  in  centimetres  at  Screening  only,  without  shoes.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "Height\nwill\nbe\nmeasured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": "t will be measured in centimetres at Scr", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.2] Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "Height will be measured in centimetres at Screening onay, without shoes.", "score_at_least": 98.6, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "Heigdt will be measured in centimetres at Screening only, witheut sloes.", "score_at_least": 95.8, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "A 12-LEAD ELECTROCARDIOGRAM WILL BE OBTAINED IN THE SUPINE POSITION BEFORE DOSING.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "A  12-lead  electrocardiogram  will  be  obtained  in  the  supine  position  before  dosing.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "A\n12-lead\nelectrocardiogram\nwill be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": "lead electrocardiogram will be obtained ", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.3] A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "A 12-lead electrocatdiogram will be obtained in the supine position before dosing.", "score_at_least": 98.8, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "A 12-lead electrocardiodram will jc obtained in the supine position before dosing.", "score_at_least": 96.3, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "FASTING PLASMA GLUCOSE WILL BE DRAWN AFTER AN OVERNIGHT FAST OF AT LEAST EIGHT HOURS.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "Fasting  plasma  glucose  will  be  drawn  after  an  overnight  fast  of  at  least  eight  hours.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "Fasting\nplasma\nglucose\nwill be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": "ng plasma glucose will be drawn after an", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.4] Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "Fasting plasma glucose will be drawn aftur an overnight fast of at least eight hours.", "score_at_least": 98.8, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "Fasting plasma glucose wilq be drawn after an ogernight fast of al least eight hours.", "score_at_least": 96.5, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "HBA1C WILL BE ANALYSED BY THE CENTRAL LABORATORY AT SCREENING AND AT WEEK 12.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "HbA1c  will  be  analysed  by  the  central  laboratory  at  Screening  and  at  Week  12.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "HbA1c\nwill\nbe\nanalysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": " will be analysed by the central laborat", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.5] HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "HbA1c will be analysed by the czntral laboratory at Screening and at Week 12.", "score_at_least": 98.7, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "HbA1c will be analysed by the central laboratory pt Screening and nt Wfek 12.", "score_at_least": 96.1, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "ADVERSE EVENTS WILL BE COLLECTED FROM THE TIME OF INFORMED CONSENT UNTIL THE FINAL VISIT.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "Adverse  events  will  be  collected  from  the  time  of  informed  consent  until  the  final  visit.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "Adverse\nevents\nwill\nbe collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": "se events will be collected from the tim", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.6] Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "Adverse events will be collected from the time of inforued consent until the final visit.", "score_at_least": 98.9, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "Adverse events will be collekted from the time of mnfoymed consent until the final visit.", "score_at_least": 96.6, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "CONCOMITANT MEDICATIONS TAKEN WITHIN THIRTY DAYS BEFORE SCREENING WILL BE RECORDED.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "Concomitant  medications  taken  within  thirty  days  before  Screening  will  be  recorded.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "Concomitant\nmedications\ntaken\nwithin thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": "mitant medications taken within thirty d", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.7] Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "Concomitant medications taken within thirty days before Screening fill be recorded.", "score_at_least": 98.8, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "Concomitant medications taken vithin thirty days befmre Screening will be rmcorded.", "score_at_least": 96.4, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "SERUM CREATININE WILL BE USED TO ESTIMATE THE GLOMERULAR FILTRATION RATE.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "Serum  creatinine  will  be  used  to  estimate  the  glomerular  filtration  rate.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "Serum\ncreatinine\nwill\nbe used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": " creatinine will be used to estimate the", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.8] Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "Serum creatinine will be used to estimate tke glomerular filtration rate.", "score_at_least": 98.6, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "Seium creatinine will be uued to estimate the glomerular filtration rste.", "score_at_least": 95.9, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "PARTICIPANTS WHO DISCONTINUE EARLY WILL COMPLETE THE EARLY TERMINATION ASSESSMENTS.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "Participants  who  discontinue  early  will  complete  the  Early  Termination  assessments.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "Participants\nwho\ndiscontinue\nearly will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": "cipants who discontinue early will compl", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.9] Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "Participants who discontinue early will complete the Earlu Termination assessments.", "score_at_least": 98.8, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "Paeticipants who dqscontinue early will complete the Early Tezmination assessments.", "score_at_least": 96.4, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "THE INVESTIGATOR WILL ASSESS THE SEVERITY OF EACH ADVERSE EVENT AS MILD, MODERATE OR SEVERE.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "The  investigator  will  assess  the  severity  of  each  adverse  event  as  mild,  moderate  or  severe.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "The\ninvestigator\nwill\nassess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": "nvestigator will assess the severity of ", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.10] The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "The investigator will assess the severity of each adverse event as mild, modervte or severe.", "score_at_least": 98.9, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "The idvestigator will assess tqe severity of each zdverse event as mild, moderate or severe.", "score_at_least": 96.7, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "HEART RATE WILL BE RECORDED IN BEATS PER MINUTE AFTER THE BLOOD PRESSURE READINGS.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "Heart  rate  will  be  recorded  in  beats  per  minute  after  the  blood  pressure  readings.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "Heart\nrate\nwill\nbe recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": " rate will be recorded in beats per minu", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.11] Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "Heart rate will be recorded in beats per minute after the blood prfssure readings.", "score_at_least": 98.8, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "Heart ratw wiul be recorded in beats per minute gfter the blood pressure readings.", "score_at_least": 96.3, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "OXYGEN SATURATION WILL BE MEASURED BY PULSE OXIMETRY WHILE BREATHING ROOM AIR.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "Oxygen  saturation  will  be  measured  by  pulse  oximetry  while  breathing  room  air.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "Oxygen\nsaturation\nwill\nbe measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": "n saturation will be measured by pulse o", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.12] Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "Oxygen saturation will be measured by pulse oximetry while breathing room aib.", "score_at_least": 98.7, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "Oxygen saturation will be measmrzd by pulse oximetrj while breathing room air.", "score_at_least": 96.2, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "BODY TEMPERATURE WILL BE TAKEN ORALLY AND RECORDED IN DEGREES CELSIUS.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  temperature  will  be  taken  orally  and  recorded  in  degrees  Celsius.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "Body\ntemperature\nwill\nbe taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": "temperature will be taken orally and rec", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.13] Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "Body tefperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 98.6, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "Body temperature will be taken oralcy knd recurded in degrees Celsius.", "score_at_least": 95.7, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "A URINE PREGNANCY TEST WILL BE PERFORMED FOR WOMEN OF CHILDBEARING POTENTIAL.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "A  urine  pregnancy  test  will  be  performed  for  women  of  childbearing  potential.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "A\nurine\npregnancy\ntest will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": "ne pregnancy test will be performed for ", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.14] A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "A urine pregnancy test wilt be performed for women of childbearing potential.", "score_at_least": 98.7, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "A urine pregnancy test will be pemformed lor women of childbearing pobential.", "score_at_least": 96.1, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "upper", "quote": "THE QT INTERVAL WILL BE CORRECTED FOR HEART RATE USING THE FRIDERICIA FORMULA.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "extra_spaces", "quote": "The  QT  interval  will  be  corrected  for  heart  rate  using  the  Fridericia  formula.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "line_breaks", "quote": "The\nQT\ninterval\nwill be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "fragment", "quote": "T interval will be corrected for heart r", "score_at_least": 100.0, "seed": 2}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.15] The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 2}
+{"exact": false, "kind": "typo_1", "quote": "The QT ipterval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 98.7, "seed": 2}
+{"exact": false, "kind": "typo_3", "quote": "The QT interval will be borrected for hejrt rgte using the Fridericia formula.", "score_at_least": 96.2, "seed": 2}
+{"exact": false, "kind": "fabricated", "quote": "Bone marrow biopsies are mandatory at each monthly follow-up appointment.", "score_at_least": 0.0, "seed": 2}
+{"exact": false, "kind": "fabricated", "quote": "Participants must wear the telemetry vest continuously for ninety days.", "score_at_least": 0.0, "seed": 2}
+{"exact": false, "kind": "fabricated", "quote": "Cerebrospinal fluid will be sampled twice weekly by lumbar puncture.", "score_at_least": 0.0, "seed": 2}
+{"exact": false, "kind": "fabricated", "quote": "Grip strength is measured with a calibrated hydraulic dynamometer.", "score_at_least": 0.0, "seed": 2}
+{"exact": false, "kind": "fabricated", "quote": "Retinal photographs are graded by two masked ophthalmologists.", "score_at_least": 0.0, "seed": 2}
+{"exact": false, "kind": "fabricated", "quote": "Stool samples are frozen within one hour of collection for sequencing.", "score_at_least": 0.0, "seed": 2}
+{"exact": true, "kind": "verbatim", "quote": "Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "BLOOD PRESSURE WILL BE MEASURED IN TRIPLICATE AFTER THE PARTICIPANT HAS RESTED FOR FIVE MINUTES.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "Blood  pressure  will  be  measured  in  triplicate  after  the  participant  has  rested  for  five  minutes.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "Blood\npressure\nwill\nbe measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": " pressure will be measured in triplicate", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.0] Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "Blood pressure will be measured in triplicate after the participant has rested for fyve minutes.", "score_at_least": 99.0, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "vlood pressure will be measured in triplicate after the participlnt has restbd for five minutes.", "score_at_least": 96.9, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "BODY WEIGHT WILL BE RECORDED IN KILOGRAMS TO ONE DECIMAL PLACE AT EVERY SCHEDULED VISIT.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  weight  will  be  recorded  in  kilograms  to  one  decimal  place  at  every  scheduled  visit.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "Body\nweight\nwill\nbe recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": "weight will be recorded in kilograms to ", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.1] Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "Body weight will be recorded in kilograms to one decimal place ao every scheduled visit.", "score_at_least": 98.9, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "Baey weighw will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 96.6, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "HEIGHT WILL BE MEASURED IN CENTIMETRES AT SCREENING ONLY, WITHOUT SHOES.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "Height  will  be  measured  in  centimetres  at  Screening  only,  without  shoes.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "Height\nwill\nbe\nmeasured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": "t will be measured in centimetres at Scr", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.2] Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "Height will be measured in centimetres at Screening only, pithout shoes.", "score_at_least": 98.6, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "Hsighn will be measgred in centimetres at Screening only, without shoes.", "score_at_least": 95.8, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "A 12-LEAD ELECTROCARDIOGRAM WILL BE OBTAINED IN THE SUPINE POSITION BEFORE DOSING.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "A  12-lead  electrocardiogram  will  be  obtained  in  the  supine  position  before  dosing.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "A\n12-lead\nelectrocardiogram\nwill be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": "lead electrocardiogram will be obtained ", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.3] A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "A 12-lead electrocardiogram will be obtained in the supine position begore dosing.", "score_at_least": 98.8, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "A 12-lead electrocardiogram will le obtained in the supine poiition before doshng.", "score_at_least": 96.3, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "FASTING PLASMA GLUCOSE WILL BE DRAWN AFTER AN OVERNIGHT FAST OF AT LEAST EIGHT HOURS.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "Fasting  plasma  glucose  will  be  drawn  after  an  overnight  fast  of  at  least  eight  hours.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "Fasting\nplasma\nglucose\nwill be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": "ng plasma glucose will be drawn after an", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.4] Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "Fasting plasma glucose will be dlawn after an overnight fast of at least eight hours.", "score_at_least": 98.8, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "Fasting plasma glucose will be drmwn after an overnight fast of yt least eight houks.", "score_at_least": 96.5, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "HBA1C WILL BE ANALYSED BY THE CENTRAL LABORATORY AT SCREENING AND AT WEEK 12.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "HbA1c  will  be  analysed  by  the  central  laboratory  at  Screening  and  at  Week  12.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "HbA1c\nwill\nbe\nanalysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": " will be analysed by the central laborat", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.5] HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "HbA1c will be analysed by the central laboratory at Screening and at Waek 12.", "score_at_least": 98.7, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "HbA1c will be analysed by the ceytral laboratory at Screening and ap Wgek 12.", "score_at_least": 96.1, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "ADVERSE EVENTS WILL BE COLLECTED FROM THE TIME OF INFORMED CONSENT UNTIL THE FINAL VISIT.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "Adverse  events  will  be  collected  from  the  time  of  informed  consent  until  the  final  visit.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "Adverse\nevents\nwill\nbe collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": "se events will be collected from the tim", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.6] Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "Adverse kvents will be collected from the time of informed consent until the final visit.", "score_at_least": 98.9, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "Adverse events will be collected from the time of informjk consent until the finxl visit.", "score_at_least": 96.6, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "CONCOMITANT MEDICATIONS TAKEN WITHIN THIRTY DAYS BEFORE SCREENING WILL BE RECORDED.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "Concomitant  medications  taken  within  thirty  days  before  Screening  will  be  recorded.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "Concomitant\nmedications\ntaken\nwithin thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": "mitant medications taken within thirty d", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.7] Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "moncomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 98.8, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "soncomitant tedications taken within thirty days before Screening wxll be recorded.", "score_at_least": 96.4, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "SERUM CREATININE WILL BE USED TO ESTIMATE THE GLOMERULAR FILTRATION RATE.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "Serum  creatinine  will  be  used  to  estimate  the  glomerular  filtration  rate.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "Serum\ncreatinine\nwill\nbe used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": " creatinine will be used to estimate the", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.8] Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "Serum sreatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 98.6, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "Serum creatinine will be esed to estimate the glomerslar filtratiyn rate.", "score_at_least": 95.9, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "PARTICIPANTS WHO DISCONTINUE EARLY WILL COMPLETE THE EARLY TERMINATION ASSESSMENTS.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "Participants  who  discontinue  early  will  complete  the  Early  Termination  assessments.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "Participants\nwho\ndiscontinue\nearly will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": "cipants who discontinue early will compl", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.9] Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "Participants who discontinue early wiol complete the Early Termination assessments.", "score_at_least": 98.8, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "Participants who discontinue early will complete the Early Termination asshssgentp.", "score_at_least": 96.4, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "THE INVESTIGATOR WILL ASSESS THE SEVERITY OF EACH ADVERSE EVENT AS MILD, MODERATE OR SEVERE.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "The  investigator  will  assess  the  severity  of  each  adverse  event  as  mild,  moderate  or  severe.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "The\ninvestigator\nwill\nassess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": "nvestigator will assess the severity of ", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.10] The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "The investigator will assess the severity of each adverse event as mild, modejate or severe.", "score_at_least": 98.9, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "lhe investigator will assess the severity of each adverse event as mild, loderaye or severe.", "score_at_least": 96.7, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "HEART RATE WILL BE RECORDED IN BEATS PER MINUTE AFTER THE BLOOD PRESSURE READINGS.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "Heart  rate  will  be  recorded  in  beats  per  minute  after  the  blood  pressure  readings.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "Heart\nrate\nwill\nbe recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": " rate will be recorded in beats per minu", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.11] Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "Heart rate will be recordwd in beats per minute after the blood pressure readings.", "score_at_least": 98.8, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "Heart rate wibl be recorded in beats per minule aftjr the blood pressure readings.", "score_at_least": 96.3, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "OXYGEN SATURATION WILL BE MEASURED BY PULSE OXIMETRY WHILE BREATHING ROOM AIR.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "Oxygen  saturation  will  be  measured  by  pulse  oximetry  while  breathing  room  air.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "Oxygen\nsaturation\nwill\nbe measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": "n saturation will be measured by pulse o", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.12] Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "Oxygen saturasion will be measured by pulse oximetry while breathing room air.", "score_at_least": 98.7, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "Oxygen saturatixn will be measured by pucse oximetry while breathiug room air.", "score_at_least": 96.2, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "BODY TEMPERATURE WILL BE TAKEN ORALLY AND RECORDED IN DEGREES CELSIUS.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  temperature  will  be  taken  orally  and  recorded  in  degrees  Celsius.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "Body\ntemperature\nwill\nbe taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": "temperature will be taken orally and rec", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.13] Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "Body temperature will be taken orally and recorded in degrees Cersius.", "score_at_least": 98.6, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "Body temperature eill be aaken orally and recorded in degreez Celsius.", "score_at_least": 95.7, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "A URINE PREGNANCY TEST WILL BE PERFORMED FOR WOMEN OF CHILDBEARING POTENTIAL.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "A  urine  pregnancy  test  will  be  performed  for  women  of  childbearing  potential.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "A\nurine\npregnancy\ntest will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": "ne pregnancy test will be performed for ", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.14] A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "A vrine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 98.7, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "A urine pregnyncy test will be performed foj women of childbearing poteneial.", "score_at_least": 96.1, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "upper", "quote": "THE QT INTERVAL WILL BE CORRECTED FOR HEART RATE USING THE FRIDERICIA FORMULA.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "extra_spaces", "quote": "The  QT  interval  will  be  corrected  for  heart  rate  using  the  Fridericia  formula.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "line_breaks", "quote": "The\nQT\ninterval\nwill be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "fragment", "quote": "T interval will be corrected for heart r", "score_at_least": 100.0, "seed": 3}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.15] The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 3}
+{"exact": false, "kind": "typo_1", "quote": "The QT interval will be corrected for heart rate using the Ffidericia formula.", "score_at_least": 98.7, "seed": 3}
+{"exact": false, "kind": "typo_3", "quote": "The QT interval wfll be corrected for heart ratd using the Fridericia mormula.", "score_at_least": 96.2, "seed": 3}
+{"exact": false, "kind": "fabricated", "quote": "Bone marrow biopsies are mandatory at each monthly follow-up appointment.", "score_at_least": 0.0, "seed": 3}
+{"exact": false, "kind": "fabricated", "quote": "Participants must wear the telemetry vest continuously for ninety days.", "score_at_least": 0.0, "seed": 3}
+{"exact": false, "kind": "fabricated", "quote": "Cerebrospinal fluid will be sampled twice weekly by lumbar puncture.", "score_at_least": 0.0, "seed": 3}
+{"exact": false, "kind": "fabricated", "quote": "Grip strength is measured with a calibrated hydraulic dynamometer.", "score_at_least": 0.0, "seed": 3}
+{"exact": false, "kind": "fabricated", "quote": "Retinal photographs are graded by two masked ophthalmologists.", "score_at_least": 0.0, "seed": 3}
+{"exact": false, "kind": "fabricated", "quote": "Stool samples are frozen within one hour of collection for sequencing.", "score_at_least": 0.0, "seed": 3}
+{"exact": true, "kind": "verbatim", "quote": "Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "BLOOD PRESSURE WILL BE MEASURED IN TRIPLICATE AFTER THE PARTICIPANT HAS RESTED FOR FIVE MINUTES.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "Blood  pressure  will  be  measured  in  triplicate  after  the  participant  has  rested  for  five  minutes.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "Blood\npressure\nwill\nbe measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": " pressure will be measured in triplicate", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.0] Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "Blood pressure will be measured in triplicate after the participant has rested por five minutes.", "score_at_least": 99.0, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "Blood pressupe gill be measbred in triplicate after the participant has rested for five minutes.", "score_at_least": 96.9, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "BODY WEIGHT WILL BE RECORDED IN KILOGRAMS TO ONE DECIMAL PLACE AT EVERY SCHEDULED VISIT.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  weight  will  be  recorded  in  kilograms  to  one  decimal  place  at  every  scheduled  visit.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "Body\nweight\nwill\nbe recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": "weight will be recorded in kilograms to ", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.1] Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "oody weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 98.9, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "Body weight will be recorded in kilograms to one dkcimal place at every scheduoed vilit.", "score_at_least": 96.6, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "HEIGHT WILL BE MEASURED IN CENTIMETRES AT SCREENING ONLY, WITHOUT SHOES.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "Height  will  be  measured  in  centimetres  at  Screening  only,  without  shoes.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "Height\nwill\nbe\nmeasured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": "t will be measured in centimetres at Scr", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.2] Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "Height will be measured in centimetres at Screening only, wxthout shoes.", "score_at_least": 98.6, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "Height will be measured in centimetres at Scrfenjng only, wikhout shoes.", "score_at_least": 95.8, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "A 12-LEAD ELECTROCARDIOGRAM WILL BE OBTAINED IN THE SUPINE POSITION BEFORE DOSING.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "A  12-lead  electrocardiogram  will  be  obtained  in  the  supine  position  before  dosing.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "A\n12-lead\nelectrocardiogram\nwill be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": "lead electrocardiogram will be obtained ", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.3] A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "A 12-lead electqocardiogram will be obtained in the supine position before dosing.", "score_at_least": 98.8, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "A 12-lead electrocasdiogram will be obtained in yhe supine position beyore dosing.", "score_at_least": 96.3, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "FASTING PLASMA GLUCOSE WILL BE DRAWN AFTER AN OVERNIGHT FAST OF AT LEAST EIGHT HOURS.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "Fasting  plasma  glucose  will  be  drawn  after  an  overnight  fast  of  at  least  eight  hours.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "Fasting\nplasma\nglucose\nwill be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": "ng plasma glucose will be drawn after an", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.4] Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "Fasting plasaa glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 98.8, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "Fasting plasma glucose will be drawe vtter an overnight fast of at least eight hours.", "score_at_least": 96.5, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "HBA1C WILL BE ANALYSED BY THE CENTRAL LABORATORY AT SCREENING AND AT WEEK 12.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "HbA1c  will  be  analysed  by  the  central  laboratory  at  Screening  and  at  Week  12.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "HbA1c\nwill\nbe\nanalysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": " will be analysed by the central laborat", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.5] HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "HbA1c will be analysed by the central laboratory at Smreening and at Week 12.", "score_at_least": 98.7, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "HbA1c will be analysed by the centrac laboratory at Screeninu ank at Week 12.", "score_at_least": 96.1, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "ADVERSE EVENTS WILL BE COLLECTED FROM THE TIME OF INFORMED CONSENT UNTIL THE FINAL VISIT.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "Adverse  events  will  be  collected  from  the  time  of  informed  consent  until  the  final  visit.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "Adverse\nevents\nwill\nbe collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": "se events will be collected from the tim", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.6] Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "Adverse events will be collicted from the time of informed consent until the final visit.", "score_at_least": 98.9, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "Adverse events will be colmected from the time of informed consent yntil the finau visit.", "score_at_least": 96.6, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "CONCOMITANT MEDICATIONS TAKEN WITHIN THIRTY DAYS BEFORE SCREENING WILL BE RECORDED.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "Concomitant  medications  taken  within  thirty  days  before  Screening  will  be  recorded.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "Concomitant\nmedications\ntaken\nwithin thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": "mitant medications taken within thirty d", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.7] Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "Concomitant medications takwn within thirty days before Screening will be recorded.", "score_at_least": 98.8, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "Concoiitant medications taken within thirty days befoye Screening will be recfrded.", "score_at_least": 96.4, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "SERUM CREATININE WILL BE USED TO ESTIMATE THE GLOMERULAR FILTRATION RATE.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "Serum  creatinine  will  be  used  to  estimate  the  glomerular  filtration  rate.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "Serum\ncreatinine\nwill\nbe used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": " creatinine will be used to estimate the", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.8] Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "Serum creatinine will be used to estimate the glomerular filtwation rate.", "score_at_least": 98.6, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "Serum creatinine witl be used to estimate the glhmeruoar filtration rate.", "score_at_least": 95.9, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "PARTICIPANTS WHO DISCONTINUE EARLY WILL COMPLETE THE EARLY TERMINATION ASSESSMENTS.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "Participants  who  discontinue  early  will  complete  the  Early  Termination  assessments.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "Participants\nwho\ndiscontinue\nearly will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": "cipants who discontinue early will compl", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.9] Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "Participants who discontinue early will complete tye Early Termination assessments.", "score_at_least": 98.8, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "warticipants who discontinue earry will complete the Early Terminatioa assessments.", "score_at_least": 96.4, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "THE INVESTIGATOR WILL ASSESS THE SEVERITY OF EACH ADVERSE EVENT AS MILD, MODERATE OR SEVERE.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "The  investigator  will  assess  the  severity  of  each  adverse  event  as  mild,  moderate  or  severe.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "The\ninvestigator\nwill\nassess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": "nvestigator will assess the severity of ", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.10] The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "The investigator will assess the severiyy of each adverse event as mild, moderate or severe.", "score_at_least": 98.9, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "The investigator wilm assess the severity of each adversn event ks mild, moderate or severe.", "score_at_least": 96.7, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "HEART RATE WILL BE RECORDED IN BEATS PER MINUTE AFTER THE BLOOD PRESSURE READINGS.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "Heart  rate  will  be  recorded  in  beats  per  minute  after  the  blood  pressure  readings.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "Heart\nrate\nwill\nbe recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": " rate will be recorded in beats per minu", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.11] Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "Hears rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 98.8, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "Heart rate will be recorded gn beats her minute after the blood pressurf readings.", "score_at_least": 96.3, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "OXYGEN SATURATION WILL BE MEASURED BY PULSE OXIMETRY WHILE BREATHING ROOM AIR.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "Oxygen  saturation  will  be  measured  by  pulse  oximetry  while  breathing  room  air.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "Oxygen\nsaturation\nwill\nbe measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": "n saturation will be measured by pulse o", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.12] Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "Oxygen saturation will be measured bk pulse oximetry while breathing room air.", "score_at_least": 98.7, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "Oxygen saturation will le measured by pulse oximetry while breathing rofm aiz.", "score_at_least": 96.2, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "BODY TEMPERATURE WILL BE TAKEN ORALLY AND RECORDED IN DEGREES CELSIUS.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  temperature  will  be  taken  orally  and  recorded  in  degrees  Celsius.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "Body\ntemperature\nwill\nbe taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": "temperature will be taken orally and rec", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.13] Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "Body temperaturp will be taken orally and recorded in degrees Celsius.", "score_at_least": 98.6, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "Body temeeratgre will be taken orally and recfrded in degrees Celsius.", "score_at_least": 95.7, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "A URINE PREGNANCY TEST WILL BE PERFORMED FOR WOMEN OF CHILDBEARING POTENTIAL.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "A  urine  pregnancy  test  will  be  performed  for  women  of  childbearing  potential.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "A\nurine\npregnancy\ntest will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": "ne pregnancy test will be performed for ", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.14] A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "A urine pregnancy test will be performed for women of childbearing potenfial.", "score_at_least": 98.7, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "A urine pregnancy tgst will be performed for womkn of childbearing xotential.", "score_at_least": 96.1, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "upper", "quote": "THE QT INTERVAL WILL BE CORRECTED FOR HEART RATE USING THE FRIDERICIA FORMULA.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "extra_spaces", "quote": "The  QT  interval  will  be  corrected  for  heart  rate  using  the  Fridericia  formula.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "line_breaks", "quote": "The\nQT\ninterval\nwill be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "fragment", "quote": "T interval will be corrected for heart r", "score_at_least": 100.0, "seed": 4}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.15] The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 4}
+{"exact": false, "kind": "typo_1", "quote": "The QT interval will be corrected for heart rate usiog the Fridericia formula.", "score_at_least": 98.7, "seed": 4}
+{"exact": false, "kind": "typo_3", "quote": "The QT interval will be corrwcted for heart rgte using the Fridericia formuha.", "score_at_least": 96.2, "seed": 4}
+{"exact": false, "kind": "fabricated", "quote": "Bone marrow biopsies are mandatory at each monthly follow-up appointment.", "score_at_least": 0.0, "seed": 4}
+{"exact": false, "kind": "fabricated", "quote": "Participants must wear the telemetry vest continuously for ninety days.", "score_at_least": 0.0, "seed": 4}
+{"exact": false, "kind": "fabricated", "quote": "Cerebrospinal fluid will be sampled twice weekly by lumbar puncture.", "score_at_least": 0.0, "seed": 4}
+{"exact": false, "kind": "fabricated", "quote": "Grip strength is measured with a calibrated hydraulic dynamometer.", "score_at_least": 0.0, "seed": 4}
+{"exact": false, "kind": "fabricated", "quote": "Retinal photographs are graded by two masked ophthalmologists.", "score_at_least": 0.0, "seed": 4}
+{"exact": false, "kind": "fabricated", "quote": "Stool samples are frozen within one hour of collection for sequencing.", "score_at_least": 0.0, "seed": 4}
+{"exact": true, "kind": "verbatim", "quote": "Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "BLOOD PRESSURE WILL BE MEASURED IN TRIPLICATE AFTER THE PARTICIPANT HAS RESTED FOR FIVE MINUTES.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "Blood  pressure  will  be  measured  in  triplicate  after  the  participant  has  rested  for  five  minutes.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "Blood\npressure\nwill\nbe measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": " pressure will be measured in triplicate", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.0] Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "Blood pressure will be measured in triplicate aftar the participant has rested for five minutes.", "score_at_least": 99.0, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "Blood presszre will be measureh in triplicate afher the participant has rested for five minutes.", "score_at_least": 96.9, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "BODY WEIGHT WILL BE RECORDED IN KILOGRAMS TO ONE DECIMAL PLACE AT EVERY SCHEDULED VISIT.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  weight  will  be  recorded  in  kilograms  to  one  decimal  place  at  every  scheduled  visit.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "Body\nweight\nwill\nbe recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": "weight will be recorded in kilograms to ", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.1] Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "Body weight will be recjrded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 98.9, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "Body weight will be recorded in kilograms to one dwcimal place ag every schpduled visit.", "score_at_least": 96.6, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "HEIGHT WILL BE MEASURED IN CENTIMETRES AT SCREENING ONLY, WITHOUT SHOES.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "Height  will  be  measured  in  centimetres  at  Screening  only,  without  shoes.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "Height\nwill\nbe\nmeasured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": "t will be measured in centimetres at Scr", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.2] Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "Height will be measured in mentimetres at Screening only, without shoes.", "score_at_least": 98.6, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "seight wjll be measured in centimetres at Screeniig only, without shoes.", "score_at_least": 95.8, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "A 12-LEAD ELECTROCARDIOGRAM WILL BE OBTAINED IN THE SUPINE POSITION BEFORE DOSING.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "A  12-lead  electrocardiogram  will  be  obtained  in  the  supine  position  before  dosing.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "A\n12-lead\nelectrocardiogram\nwill be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": "lead electrocardiogram will be obtained ", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.3] A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "A 12-lead elecvrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 98.8, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "A 12-lead electrocardiogram will be obtained iw the supine pdsition befole dosing.", "score_at_least": 96.3, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "FASTING PLASMA GLUCOSE WILL BE DRAWN AFTER AN OVERNIGHT FAST OF AT LEAST EIGHT HOURS.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "Fasting  plasma  glucose  will  be  drawn  after  an  overnight  fast  of  at  least  eight  hours.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "Fasting\nplasma\nglucose\nwill be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": "ng plasma glucose will be drawn after an", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.4] Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "Fasting plasma glucose wilh be drawn after an overnight fast of at least eight hours.", "score_at_least": 98.8, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "Fasting plasmn glucole will be drawn after an overnight fast of at leait eight hours.", "score_at_least": 96.5, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "HBA1C WILL BE ANALYSED BY THE CENTRAL LABORATORY AT SCREENING AND AT WEEK 12.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "HbA1c  will  be  analysed  by  the  central  laboratory  at  Screening  and  at  Week  12.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "HbA1c\nwill\nbe\nanalysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": " will be analysed by the central laborat", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.5] HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "HbA1c will be analused by the central laboratory at Screening and at Week 12.", "score_at_least": 98.7, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "HbA1c will be analysed by ths central laboratory at jcrxening and at Week 12.", "score_at_least": 96.1, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "ADVERSE EVENTS WILL BE COLLECTED FROM THE TIME OF INFORMED CONSENT UNTIL THE FINAL VISIT.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "Adverse  events  will  be  collected  from  the  time  of  informed  consent  until  the  final  visit.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "Adverse\nevents\nwill\nbe collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": "se events will be collected from the tim", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.6] Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "Adverse events will be collected from che time of informed consent until the final visit.", "score_at_least": 98.9, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "Adverse ivents wilx be collected from the time of informed consenx until the final visit.", "score_at_least": 96.6, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "CONCOMITANT MEDICATIONS TAKEN WITHIN THIRTY DAYS BEFORE SCREENING WILL BE RECORDED.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "Concomitant  medications  taken  within  thirty  days  before  Screening  will  be  recorded.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "Concomitant\nmedications\ntaken\nwithin thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": "mitant medications taken within thirty d", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.7] Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "Concomitxnt medications taken within thirty days before Screening will be recorded.", "score_at_least": 98.8, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "Concomitant meiicationh taken within thirty days beforj Screening will be recorded.", "score_at_least": 96.4, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "SERUM CREATININE WILL BE USED TO ESTIMATE THE GLOMERULAR FILTRATION RATE.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "Serum  creatinine  will  be  used  to  estimate  the  glomerular  filtration  rate.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "Serum\ncreatinine\nwill\nbe used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": " creatinine will be used to estimate the", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.8] Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "Serum creatinine will be used to estimate the glomerular filtratinn rate.", "score_at_least": 98.6, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "Sxrum creadinine will be used to estimate the glomerular filtration ratg.", "score_at_least": 95.9, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "PARTICIPANTS WHO DISCONTINUE EARLY WILL COMPLETE THE EARLY TERMINATION ASSESSMENTS.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "Participants  who  discontinue  early  will  complete  the  Early  Termination  assessments.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "Participants\nwho\ndiscontinue\nearly will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": "cipants who discontinue early will compl", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.9] Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "Participants who discontinue egrly will complete the Early Termination assessments.", "score_at_least": 98.8, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "Participants who discontinue zirly will complete the Early Tedmination assessments.", "score_at_least": 96.4, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "THE INVESTIGATOR WILL ASSESS THE SEVERITY OF EACH ADVERSE EVENT AS MILD, MODERATE OR SEVERE.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "The  investigator  will  assess  the  severity  of  each  adverse  event  as  mild,  moderate  or  severe.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "The\ninvestigator\nwill\nassess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": "nvestigator will assess the severity of ", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.10] The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "The investigator will assess the severity of each adverse event as mild, moderate or semere.", "score_at_least": 98.9, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "The investigador will assess the severity of eauh adverse evgnt as mild, moderate or severe.", "score_at_least": 96.7, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "HEART RATE WILL BE RECORDED IN BEATS PER MINUTE AFTER THE BLOOD PRESSURE READINGS.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "Heart  rate  will  be  recorded  in  beats  per  minute  after  the  blood  pressure  readings.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "Heart\nrate\nwill\nbe recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": " rate will be recorded in beats per minu", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.11] Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "Heart rate will be recorded in beats per minute after tha blood pressure readings.", "score_at_least": 98.8, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "Heart rate will be recorded on beats per zinute afteu the blood pressure readings.", "score_at_least": 96.3, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "OXYGEN SATURATION WILL BE MEASURED BY PULSE OXIMETRY WHILE BREATHING ROOM AIR.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "Oxygen  saturation  will  be  measured  by  pulse  oximetry  while  breathing  room  air.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "Oxygen\nsaturation\nwill\nbe measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": "n saturation will be measured by pulse o", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.12] Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "Oxygqn saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 98.7, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "Oxyben saturation lill be measured by pulse oximetry while brsathing room air.", "score_at_least": 96.2, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "BODY TEMPERATURE WILL BE TAKEN ORALLY AND RECORDED IN DEGREES CELSIUS.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  temperature  will  be  taken  orally  and  recorded  in  degrees  Celsius.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "Body\ntemperature\nwill\nbe taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": "temperature will be taken orally and rec", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.13] Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "Body temperature will be taken orally and recorded in degrees Cglsius.", "score_at_least": 98.6, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "Bojy temperature will be raken orally and recorded in degrees gelsius.", "score_at_least": 95.7, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "A URINE PREGNANCY TEST WILL BE PERFORMED FOR WOMEN OF CHILDBEARING POTENTIAL.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "A  urine  pregnancy  test  will  be  performed  for  women  of  childbearing  potential.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "A\nurine\npregnancy\ntest will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": "ne pregnancy test will be performed for ", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.14] A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "A urine pregnancy test will be performed for womee of childbearing potential.", "score_at_least": 98.7, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "A urine pregnjncy test will be performed for women of childbzaring potentian.", "score_at_least": 96.1, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "upper", "quote": "THE QT INTERVAL WILL BE CORRECTED FOR HEART RATE USING THE FRIDERICIA FORMULA.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "extra_spaces", "quote": "The  QT  interval  will  be  corrected  for  heart  rate  using  the  Fridericia  formula.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "line_breaks", "quote": "The\nQT\ninterval\nwill be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "fragment", "quote": "T interval will be corrected for heart r", "score_at_least": 100.0, "seed": 5}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.15] The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 5}
+{"exact": false, "kind": "typo_1", "quote": "The QT interval will be corrected for heart rate using the Frideoicia formula.", "score_at_least": 98.7, "seed": 5}
+{"exact": false, "kind": "typo_3", "quote": "The QT interval will be corrected for heart rate using phe Frideriyia formusa.", "score_at_least": 96.2, "seed": 5}
+{"exact": false, "kind": "fabricated", "quote": "Bone marrow biopsies are mandatory at each monthly follow-up appointment.", "score_at_least": 0.0, "seed": 5}
+{"exact": false, "kind": "fabricated", "quote": "Participants must wear the telemetry vest continuously for ninety days.", "score_at_least": 0.0, "seed": 5}
+{"exact": false, "kind": "fabricated", "quote": "Cerebrospinal fluid will be sampled twice weekly by lumbar puncture.", "score_at_least": 0.0, "seed": 5}
+{"exact": false, "kind": "fabricated", "quote": "Grip strength is measured with a calibrated hydraulic dynamometer.", "score_at_least": 0.0, "seed": 5}
+{"exact": false, "kind": "fabricated", "quote": "Retinal photographs are graded by two masked ophthalmologists.", "score_at_least": 0.0, "seed": 5}
+{"exact": false, "kind": "fabricated", "quote": "Stool samples are frozen within one hour of collection for sequencing.", "score_at_least": 0.0, "seed": 5}
+{"exact": true, "kind": "verbatim", "quote": "Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "BLOOD PRESSURE WILL BE MEASURED IN TRIPLICATE AFTER THE PARTICIPANT HAS RESTED FOR FIVE MINUTES.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "Blood  pressure  will  be  measured  in  triplicate  after  the  participant  has  rested  for  five  minutes.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "Blood\npressure\nwill\nbe measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": " pressure will be measured in triplicate", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.0] Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "Blood pressure will be measired in triplicate after the participant has rested for five minutes.", "score_at_least": 99.0, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "Blood pressure will be measured in triplicate aftur the participant has restnd for five mhnutes.", "score_at_least": 96.9, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "BODY WEIGHT WILL BE RECORDED IN KILOGRAMS TO ONE DECIMAL PLACE AT EVERY SCHEDULED VISIT.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  weight  will  be  recorded  in  kilograms  to  one  decimal  place  at  every  scheduled  visit.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "Body\nweight\nwill\nbe recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": "weight will be recorded in kilograms to ", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.1] Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "Body weight will be recorded in kilograms to one decimal place at every scheduled virit.", "score_at_least": 98.9, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "Body weigit will be recorded is kilograms to one decimal place at every schedpled visit.", "score_at_least": 96.6, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "HEIGHT WILL BE MEASURED IN CENTIMETRES AT SCREENING ONLY, WITHOUT SHOES.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "Height  will  be  measured  in  centimetres  at  Screening  only,  without  shoes.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "Height\nwill\nbe\nmeasured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": "t will be measured in centimetres at Scr", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.2] Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "Height will be measured in centimetres at Screezing only, without shoes.", "score_at_least": 98.6, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "yeight will be measured in centimetres at Screcning only, without hhoes.", "score_at_least": 95.8, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "A 12-LEAD ELECTROCARDIOGRAM WILL BE OBTAINED IN THE SUPINE POSITION BEFORE DOSING.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "A  12-lead  electrocardiogram  will  be  obtained  in  the  supine  position  before  dosing.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "A\n12-lead\nelectrocardiogram\nwill be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": "lead electrocardiogram will be obtained ", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.3] A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "A 12-lead elrctrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 98.8, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "A 12-lead enectroqardiogram will be obtaibed in the supine position before dosing.", "score_at_least": 96.3, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "FASTING PLASMA GLUCOSE WILL BE DRAWN AFTER AN OVERNIGHT FAST OF AT LEAST EIGHT HOURS.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "Fasting  plasma  glucose  will  be  drawn  after  an  overnight  fast  of  at  least  eight  hours.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "Fasting\nplasma\nglucose\nwill be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": "ng plasma glucose will be drawn after an", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.4] Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "Fasuing plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 98.8, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "Fasping plasma glucose will be dfawn after an ovhrnight fast of at least eight hours.", "score_at_least": 96.5, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "HBA1C WILL BE ANALYSED BY THE CENTRAL LABORATORY AT SCREENING AND AT WEEK 12.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "HbA1c  will  be  analysed  by  the  central  laboratory  at  Screening  and  at  Week  12.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "HbA1c\nwill\nbe\nanalysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": " will be analysed by the central laborat", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.5] HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "HbA1c will be analysed by the cenvral laboratory at Screening and at Week 12.", "score_at_least": 98.7, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "HbA1c will be analysed by the centcal laboratory at Screening ajd at Weeh 12.", "score_at_least": 96.1, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "ADVERSE EVENTS WILL BE COLLECTED FROM THE TIME OF INFORMED CONSENT UNTIL THE FINAL VISIT.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "Adverse  events  will  be  collected  from  the  time  of  informed  consent  until  the  final  visit.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "Adverse\nevents\nwill\nbe collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": "se events will be collected from the tim", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.6] Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "Adverse events will be collected frok the time of informed consent until the final visit.", "score_at_least": 98.9, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "Adverse events will be collected from the tbme of informed nonsent fntil the final visit.", "score_at_least": 96.6, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "CONCOMITANT MEDICATIONS TAKEN WITHIN THIRTY DAYS BEFORE SCREENING WILL BE RECORDED.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "Concomitant  medications  taken  within  thirty  days  before  Screening  will  be  recorded.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "Concomitant\nmedications\ntaken\nwithin thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": "mitant medications taken within thirty d", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.7] Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "Concomitant medications taken within thirty days before Screening wirl be recorded.", "score_at_least": 98.8, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "Concomitant medications taken within xhirty days bepore Screening will be hecorded.", "score_at_least": 96.4, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "SERUM CREATININE WILL BE USED TO ESTIMATE THE GLOMERULAR FILTRATION RATE.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "Serum  creatinine  will  be  used  to  estimate  the  glomerular  filtration  rate.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "Serum\ncreatinine\nwill\nbe used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": " creatinine will be used to estimate the", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.8] Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "Serum cfeatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 98.6, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "Serum creatinine mill be used to ustimate the glomerular filtrazion rate.", "score_at_least": 95.9, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "PARTICIPANTS WHO DISCONTINUE EARLY WILL COMPLETE THE EARLY TERMINATION ASSESSMENTS.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "Participants  who  discontinue  early  will  complete  the  Early  Termination  assessments.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "Participants\nwho\ndiscontinue\nearly will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": "cipants who discontinue early will compl", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.9] Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "Participants who discontinue early will complete the Early Termination assessmenvs.", "score_at_least": 98.8, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "Particigantw who discontinue evrly will complete the Early Termination assessments.", "score_at_least": 96.4, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "THE INVESTIGATOR WILL ASSESS THE SEVERITY OF EACH ADVERSE EVENT AS MILD, MODERATE OR SEVERE.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "The  investigator  will  assess  the  severity  of  each  adverse  event  as  mild,  moderate  or  severe.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "The\ninvestigator\nwill\nassess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": "nvestigator will assess the severity of ", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.10] The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "The investigator will assess the severity of each adverce event as mild, moderate or severe.", "score_at_least": 98.9, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "The investigvtor will assess the severlty of each ldverse event as mild, moderate or severe.", "score_at_least": 96.7, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "HEART RATE WILL BE RECORDED IN BEATS PER MINUTE AFTER THE BLOOD PRESSURE READINGS.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "Heart  rate  will  be  recorded  in  beats  per  minute  after  the  blood  pressure  readings.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "Heart\nrate\nwill\nbe recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": " rate will be recorded in beats per minu", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.11] Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "Heart kate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 98.8, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "Heart rate will fe recorder pn beats per minute after the blood pressure readings.", "score_at_least": 96.3, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "OXYGEN SATURATION WILL BE MEASURED BY PULSE OXIMETRY WHILE BREATHING ROOM AIR.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "Oxygen  saturation  will  be  measured  by  pulse  oximetry  while  breathing  room  air.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "Oxygen\nsaturation\nwill\nbe measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": "n saturation will be measured by pulse o", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.12] Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "Oxygen saturation will be measured by pulse oximetry while breathhng room air.", "score_at_least": 98.7, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "Oxygen saturation eill be measured by pulse oximetry vhile breathigg room air.", "score_at_least": 96.2, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "BODY TEMPERATURE WILL BE TAKEN ORALLY AND RECORDED IN DEGREES CELSIUS.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  temperature  will  be  taken  orally  and  recorded  in  degrees  Celsius.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "Body\ntemperature\nwill\nbe taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": "temperature will be taken orally and rec", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.13] Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "Body temperatuie will be taken orally and recorded in degrees Celsius.", "score_at_least": 98.6, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "Body tempebature will be taken orally and recorded in defrees Celsiks.", "score_at_least": 95.7, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "A URINE PREGNANCY TEST WILL BE PERFORMED FOR WOMEN OF CHILDBEARING POTENTIAL.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "A  urine  pregnancy  test  will  be  performed  for  women  of  childbearing  potential.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "A\nurine\npregnancy\ntest will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": "ne pregnancy test will be performed for ", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.14] A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "A urine pregnancy test will be performed for women of childbeacing potential.", "score_at_least": 98.7, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "A uqinc pregnancy test will be perkormed for women of childbearing potential.", "score_at_least": 96.1, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "upper", "quote": "THE QT INTERVAL WILL BE CORRECTED FOR HEART RATE USING THE FRIDERICIA FORMULA.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "extra_spaces", "quote": "The  QT  interval  will  be  corrected  for  heart  rate  using  the  Fridericia  formula.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "line_breaks", "quote": "The\nQT\ninterval\nwill be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "fragment", "quote": "T interval will be corrected for heart r", "score_at_least": 100.0, "seed": 6}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.15] The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 6}
+{"exact": false, "kind": "typo_1", "quote": "The QT interval will be corrected for heart rate uting the Fridericia formula.", "score_at_least": 98.7, "seed": 6}
+{"exact": false, "kind": "typo_3", "quote": "The QT enterval will be corrected for heart rate usinm the sridericia formula.", "score_at_least": 96.2, "seed": 6}
+{"exact": false, "kind": "fabricated", "quote": "Bone marrow biopsies are mandatory at each monthly follow-up appointment.", "score_at_least": 0.0, "seed": 6}
+{"exact": false, "kind": "fabricated", "quote": "Participants must wear the telemetry vest continuously for ninety days.", "score_at_least": 0.0, "seed": 6}
+{"exact": false, "kind": "fabricated", "quote": "Cerebrospinal fluid will be sampled twice weekly by lumbar puncture.", "score_at_least": 0.0, "seed": 6}
+{"exact": false, "kind": "fabricated", "quote": "Grip strength is measured with a calibrated hydraulic dynamometer.", "score_at_least": 0.0, "seed": 6}
+{"exact": false, "kind": "fabricated", "quote": "Retinal photographs are graded by two masked ophthalmologists.", "score_at_least": 0.0, "seed": 6}
+{"exact": false, "kind": "fabricated", "quote": "Stool samples are frozen within one hour of collection for sequencing.", "score_at_least": 0.0, "seed": 6}
+{"exact": true, "kind": "verbatim", "quote": "Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "BLOOD PRESSURE WILL BE MEASURED IN TRIPLICATE AFTER THE PARTICIPANT HAS RESTED FOR FIVE MINUTES.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "Blood  pressure  will  be  measured  in  triplicate  after  the  participant  has  rested  for  five  minutes.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "Blood\npressure\nwill\nbe measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": " pressure will be measured in triplicate", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.0] Blood pressure will be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "Blood pressure wilm be measured in triplicate after the participant has rested for five minutes.", "score_at_least": 99.0, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "Bloou pressure will be measured in triplicate after the participant has rested gor five mingtes.", "score_at_least": 96.9, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "BODY WEIGHT WILL BE RECORDED IN KILOGRAMS TO ONE DECIMAL PLACE AT EVERY SCHEDULED VISIT.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  weight  will  be  recorded  in  kilograms  to  one  decimal  place  at  every  scheduled  visit.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "Body\nweight\nwill\nbe recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": "weight will be recorded in kilograms to ", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.1] Body weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "Bidy weight will be recorded in kilograms to one decimal place at every scheduled visit.", "score_at_least": 98.9, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "Bodh weight will be recorsed in kilograms to ond decimal place at every scheduled visit.", "score_at_least": 96.6, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "HEIGHT WILL BE MEASURED IN CENTIMETRES AT SCREENING ONLY, WITHOUT SHOES.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "Height  will  be  measured  in  centimetres  at  Screening  only,  without  shoes.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "Height\nwill\nbe\nmeasured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": "t will be measured in centimetres at Scr", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.2] Height will be measured in centimetres at Screening only, without shoes.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "Height will be measured in centimetres at Screening ynly, without shoes.", "score_at_least": 98.6, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "Height will be measured in ventimetres at Screening onzy, without shaes.", "score_at_least": 95.8, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "A 12-LEAD ELECTROCARDIOGRAM WILL BE OBTAINED IN THE SUPINE POSITION BEFORE DOSING.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "A  12-lead  electrocardiogram  will  be  obtained  in  the  supine  position  before  dosing.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "A\n12-lead\nelectrocardiogram\nwill be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": "lead electrocardiogram will be obtained ", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.3] A 12-lead electrocardiogram will be obtained in the supine position before dosing.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "A 12-lead electrofardiogram will be obtained in the supine position before dosing.", "score_at_least": 98.8, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "A 12-lead electrocardiogdam will be obtabned in the supine position oefore dosing.", "score_at_least": 96.3, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "FASTING PLASMA GLUCOSE WILL BE DRAWN AFTER AN OVERNIGHT FAST OF AT LEAST EIGHT HOURS.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "Fasting  plasma  glucose  will  be  drawn  after  an  overnight  fast  of  at  least  eight  hours.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "Fasting\nplasma\nglucose\nwill be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": "ng plasma glucose will be drawn after an", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.4] Fasting plasma glucose will be drawn after an overnight fast of at least eight hours.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "Fasting plasma glucose will be drawn after an overnight fast of at leasf eight hours.", "score_at_least": 98.8, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "Fasting plasma glucwse will be drawn after an overnight fast of aj leist eight hours.", "score_at_least": 96.5, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "HBA1C WILL BE ANALYSED BY THE CENTRAL LABORATORY AT SCREENING AND AT WEEK 12.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "HbA1c  will  be  analysed  by  the  central  laboratory  at  Screening  and  at  Week  12.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "HbA1c\nwill\nbe\nanalysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": " will be analysed by the central laborat", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.5] HbA1c will be analysed by the central laboratory at Screening and at Week 12.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "HbA1c will be analysed by toe central laboratory at Screening and at Week 12.", "score_at_least": 98.7, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "HbA1c will be analysed by the central laboratory at Screerinz and at ieek 12.", "score_at_least": 96.1, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "ADVERSE EVENTS WILL BE COLLECTED FROM THE TIME OF INFORMED CONSENT UNTIL THE FINAL VISIT.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "Adverse  events  will  be  collected  from  the  time  of  informed  consent  until  the  final  visit.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "Adverse\nevents\nwill\nbe collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": "se events will be collected from the tim", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.6] Adverse events will be collected from the time of informed consent until the final visit.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "Adveqse events will be collected from the time of informed consent until the final visit.", "score_at_least": 98.9, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "Adverse events will be collected fkom thx time of ynformed consent until the final visit.", "score_at_least": 96.6, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "CONCOMITANT MEDICATIONS TAKEN WITHIN THIRTY DAYS BEFORE SCREENING WILL BE RECORDED.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "Concomitant  medications  taken  within  thirty  days  before  Screening  will  be  recorded.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "Concomitant\nmedications\ntaken\nwithin thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": "mitant medications taken within thirty d", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.7] Concomitant medications taken within thirty days before Screening will be recorded.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "Concomitant medications taken within thirty days before Screening will be recowded.", "score_at_least": 98.8, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "Concoiitant medications taken witgin thirty days before Screening will be recwrded.", "score_at_least": 96.4, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "SERUM CREATININE WILL BE USED TO ESTIMATE THE GLOMERULAR FILTRATION RATE.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "Serum  creatinine  will  be  used  to  estimate  the  glomerular  filtration  rate.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "Serum\ncreatinine\nwill\nbe used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": " creatinine will be used to estimate the", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.8] Serum creatinine will be used to estimate the glomerular filtration rate.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "Serum creacinine will be used to estimate the glomerular filtration rate.", "score_at_least": 98.6, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "Serum creaxinine will be uxed te estimate the glomerular filtration rate.", "score_at_least": 95.9, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "PARTICIPANTS WHO DISCONTINUE EARLY WILL COMPLETE THE EARLY TERMINATION ASSESSMENTS.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "Participants  who  discontinue  early  will  complete  the  Early  Termination  assessments.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "Participants\nwho\ndiscontinue\nearly will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": "cipants who discontinue early will compl", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.9] Participants who discontinue early will complete the Early Termination assessments.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "Participants who disckntinue early will complete the Early Termination assessments.", "score_at_least": 98.8, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "Participants who discontinue early wibl comelete the Early Termwnation assessments.", "score_at_least": 96.4, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "THE INVESTIGATOR WILL ASSESS THE SEVERITY OF EACH ADVERSE EVENT AS MILD, MODERATE OR SEVERE.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "The  investigator  will  assess  the  severity  of  each  adverse  event  as  mild,  moderate  or  severe.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "The\ninvestigator\nwill\nassess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": "nvestigator will assess the severity of ", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.10] The investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "whe investigator will assess the severity of each adverse event as mild, moderate or severe.", "score_at_least": 98.9, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "The ijvestigator will assesw the severity of each adverse event ap mild, moderate or severe.", "score_at_least": 96.7, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "HEART RATE WILL BE RECORDED IN BEATS PER MINUTE AFTER THE BLOOD PRESSURE READINGS.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "Heart  rate  will  be  recorded  in  beats  per  minute  after  the  blood  pressure  readings.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "Heart\nrate\nwill\nbe recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": " rate will be recorded in beats per minu", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.11] Heart rate will be recorded in beats per minute after the blood pressure readings.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "Heart rate will be recorded in beats per minbte after the blood pressure readings.", "score_at_least": 98.8, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "Heart rate will ve recorded in beets per minute after the bxood pressure readings.", "score_at_least": 96.3, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "OXYGEN SATURATION WILL BE MEASURED BY PULSE OXIMETRY WHILE BREATHING ROOM AIR.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "Oxygen  saturation  will  be  measured  by  pulse  oximetry  while  breathing  room  air.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "Oxygen\nsaturation\nwill\nbe measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": "n saturation will be measured by pulse o", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.12] Oxygen saturation will be measured by pulse oximetry while breathing room air.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "Oxygen saturatiin will be measured by pulse oximetry while breathing room air.", "score_at_least": 98.7, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "Oxygen saturntion wixl be measured by pulse oximetey while breathing room air.", "score_at_least": 96.2, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "BODY TEMPERATURE WILL BE TAKEN ORALLY AND RECORDED IN DEGREES CELSIUS.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "Body  temperature  will  be  taken  orally  and  recorded  in  degrees  Celsius.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "Body\ntemperature\nwill\nbe taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": "temperature will be taken orally and rec", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.13] Body temperature will be taken orally and recorded in degrees Celsius.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "Body temperature will be taken orally and recorded iy degrees Celsius.", "score_at_least": 98.6, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "Body temperature will be taren orally anw recorded in degrees Celsiup.", "score_at_least": 95.7, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "A URINE PREGNANCY TEST WILL BE PERFORMED FOR WOMEN OF CHILDBEARING POTENTIAL.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "A  urine  pregnancy  test  will  be  performed  for  women  of  childbearing  potential.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "A\nurine\npregnancy\ntest will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": "ne pregnancy test will be performed for ", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.14] A urine pregnancy test will be performed for women of childbearing potential.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "A urine pregnancm test will be performed for women of childbearing potential.", "score_at_least": 98.7, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "A urine pregnancy test will be performed for women jf chtldbearing potontial.", "score_at_least": 96.1, "seed": 7}
+{"exact": true, "kind": "verbatim", "quote": "The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "upper", "quote": "THE QT INTERVAL WILL BE CORRECTED FOR HEART RATE USING THE FRIDERICIA FORMULA.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "extra_spaces", "quote": "The  QT  interval  will  be  corrected  for  heart  rate  using  the  Fridericia  formula.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "line_breaks", "quote": "The\nQT\ninterval\nwill be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "fragment", "quote": "T interval will be corrected for heart r", "score_at_least": 100.0, "seed": 7}
+{"exact": true, "kind": "labelled", "quote": "[Section 7.15] The QT interval will be corrected for heart rate using the Fridericia formula.", "score_at_least": 100.0, "seed": 7}
+{"exact": false, "kind": "typo_1", "quote": "The QT interval will be correctbd for heart rate using the Fridericia formula.", "score_at_least": 98.7, "seed": 7}
+{"exact": false, "kind": "typo_3", "quote": "The QT inxerval will ye corrected for heart rate using yhe Fridericia formula.", "score_at_least": 96.2, "seed": 7}
+{"exact": false, "kind": "fabricated", "quote": "Bone marrow biopsies are mandatory at each monthly follow-up appointment.", "score_at_least": 0.0, "seed": 7}
+{"exact": false, "kind": "fabricated", "quote": "Participants must wear the telemetry vest continuously for ninety days.", "score_at_least": 0.0, "seed": 7}
+{"exact": false, "kind": "fabricated", "quote": "Cerebrospinal fluid will be sampled twice weekly by lumbar puncture.", "score_at_least": 0.0, "seed": 7}
+{"exact": false, "kind": "fabricated", "quote": "Grip strength is measured with a calibrated hydraulic dynamometer.", "score_at_least": 0.0, "seed": 7}
+{"exact": false, "kind": "fabricated", "quote": "Retinal photographs are graded by two masked ophthalmologists.", "score_at_least": 0.0, "seed": 7}
+{"exact": false, "kind": "fabricated", "quote": "Stool samples are frozen within one hour of collection for sequencing.", "score_at_least": 0.0, "seed": 7}

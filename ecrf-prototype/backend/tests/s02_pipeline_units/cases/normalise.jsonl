@@ -1,0 +1,297 @@
+{"expected": "plain text", "input": "plain text"}
+{"expected": "leading and trailing", "input": "  leading and trailing  "}
+{"expected": "two spaces", "input": "two  spaces"}
+{"expected": "tab separated", "input": "tab\tseparated"}
+{"expected": "line\nbreak", "input": "line \n break"}
+{"expected": "hyphenated word", "input": "hyphen-\nated word"}
+{"expected": "not hyphen -\nated", "input": "not hyphen -\n ated"}
+{"expected": "a\n\nb", "input": "a\n\n\n\nb"}
+{"expected": "\"quoted\"", "input": "“quoted”"}
+{"expected": "it's", "input": "it’s"}
+{"expected": "5-10 mg", "input": "5–10 mg"}
+{"expected": "minus - 5", "input": "minus − 5"}
+{"expected": "non breaking", "input": "non breaking"}
+{"expected": "- bullet", "input": "• bullet"}
+{"expected": "final flow", "input": "ﬁnal ﬂow"}
+{"expected": "", "input": ""}
+{"expected": "", "input": "   "}
+{"expected": "", "input": "\n\n"}
+{"expected": "end-", "input": "end-\n"}
+{"expected": "-\nstart", "input": "-\nstart"}
+{"expected": "cooperatefully", "input": "co-\noperate-\nfully"}
+{"expected": "x -\ny", "input": "x - \ny"}
+{"expected": "a b", "input": "a \t b"}
+{"expected": "ratio 12", "input": "ratio 1-\n2"}
+{"expected": "A-B-C", "input": "A—B–C"}
+{"expected": "trailing\nleading", "input": "trailing  \n  leading"}
+{"expected": "one\ntwo\n\nthree\n\nfour", "input": "one\ntwo\n\nthree\n\n\nfour"}
+{"expected": "mmHg- 5 kgmmHgpressure51010pressure", "input": "mmHg- 5\t\tkgmmHgpressure51010pressure "}
+{"expected": "- ---", "input": "\t– -•- "}
+{"expected": "mmHg'\n\n5", "input": "mmHg’ \n\n\n5"}
+{"expected": ",..kgpressure -\"10", "input": ",..kgpressure –“10"}
+{"expected": "\"pressure -\npressuremmHg\"", "input": " “pressure  -\npressuremmHg“"}
+{"expected": "", "input": "  \t"}
+{"expected": "-.", "input": "\n \n\n\n–."}
+{"expected": "- 5-\"- \"\"'10-", "input": "-\t5–”- \t””’10– "}
+{"expected": "pressure- mmHgmmHg five 5 -week", "input": "pressure•\tmmHgmmHg ﬁve  5  –week "}
+{"expected": "five'bloodkg", "input": "\n\tﬁve’blood-\nkg"}
+{"expected": "mmHgfive'\n\", \"-kg", "input": "mmHgﬁve’\n”,  “•kg"}
+{"expected": ".\"--\n\nweek kgweek", "input": ".”--\n\n\nweek  kgweek"}
+{"expected": "10pressureblood ,-10", "input": "\n\n\n10pressureblood   ,-10"}
+{"expected": ",-\n\nblood\nfive", "input": ",•\n\n\nblood \n\tﬁve  "}
+{"expected": "bloodpressure--\nmmHgblood kgkg", "input": "bloodpressure--\n mmHgblood \t kgkg"}
+{"expected": "-\n510pressureweek\"5 ---kg", "input": "-\n\t510pressureweek“5 –-–kg "}
+{"expected": "-\n-10 ---\nweek blood", "input": "  -\n–10 •–-\nweek\tblood"}
+{"expected": "5pressure", "input": "5pressure"}
+{"expected": "' -.- -mmHgmmHgfive", "input": "’ -.• -mmHgmmHgﬁve  "}
+{"expected": "-\n-week", "input": "\n\n\n–\t\n•week"}
+{"expected": ",week10 mmHgweekweek\n\"-", "input": ",week10 mmHgweekweek\n“–"}
+{"expected": "\"kg week\n-.\"- -5", "input": "”kg week\n•.“– •5"}
+{"expected": "10\n\npressurefiveweek ''-,", "input": "10\n\n\npressureﬁveweek\t ’’–,"}
+{"expected": "five --\nkg\"- \"", "input": "ﬁve\t–-\n kg“-\t\t”"}
+{"expected": "10blood.pressure", "input": "  10blood.pressure"}
+{"expected": "'\"'\n\n,mmHgbloodbloodpressure\".", "input": "’”’\t\n\n\n\n\n\n,mmHgbloodbloodpressure”."}
+{"expected": "'\n\nfivemmHgpressurekgfive", "input": "’\n\n\nﬁve-\nmmHgpressurekgﬁve"}
+{"expected": "kg\n\n\"\"week5'", "input": " kg\n\n\n”“week5’  "}
+{"expected": "\"kgkg 5kg. 10-,-", "input": "\t“kgkg\t5kg. 10-,–"}
+{"expected": "blood- 10.", "input": "\tblood- 10."}
+{"expected": "weekblood '", "input": "\tweekblood ’"}
+{"expected": "-\nkg.--'\" -\"", "input": "\t-\n kg.•–’”\t •”"}
+{"expected": "10fivemmHg", "input": "10ﬁvemmHg "}
+{"expected": "mmHgfive\"weekweek -\n,", "input": "mmHgﬁve“weekweek\t-\n,"}
+{"expected": "-.", "input": " –."}
+{"expected": ".-kg. .pressure,-5five\" -", "input": ".–kg.  .pressure,–5ﬁve“ –"}
+{"expected": "-\n-", "input": "-\n-\n"}
+{"expected": "-\npressure.'mmHg' \"", "input": "-\npressure.’mmHg’ ”\t"}
+{"expected": "blood, .,-", "input": "blood, .,–"}
+{"expected": "'", "input": "\t’"}
+{"expected": "5 '\n\n--", "input": "5 \t ’\n\n\n\t --"}
+{"expected": "blood\n\nblood\n\n--5", "input": "blood \n\n\nblood\n\n\n\n•–5"}
+{"expected": "week--\"kg \"kg", "input": "week••“kg ”kg "}
+{"expected": "blood' five", "input": "\n\n\nblood’ ﬁve\t"}
+{"expected": "pressure10pressure five", "input": " pressure10pressure ﬁve "}
+{"expected": "--\n\nmmHg\"", "input": "  \n\n\n-–\n\n\nmmHg“"}
+{"expected": "pressure-", "input": "  pressure•"}
+{"expected": "\"5kg", "input": "“5kg"}
+{"expected": "", "input": "     "}
+{"expected": ",.\n-", "input": " ,.\n-\n"}
+{"expected": "weekblood-\n-\nweek\"-", "input": "weekblood-\n-\nweek“-"}
+{"expected": ".\"5 five5", "input": ".”5 \tﬁve-\n5"}
+{"expected": "\"bloodbloodweek5-mmHg--\n-\n\nblood", "input": "”bloodbloodweek5–mmHg–-\n•\n\n\nblood"}
+{"expected": "'5 pressure'mmHgweek--five", "input": "’5  pressure’mmHgweek-–ﬁve"}
+{"expected": "\" ,blood\n\n\"", "input": "”   ,blood\n\n\n“"}
+{"expected": "five -.five-mmHg", "input": "\n\tﬁve -.ﬁve•mmHg\t"}
+{"expected": "\"kg", "input": "“kg\n\n\n"}
+{"expected": "-\n10weekmmHg10pressure10week\",-kgpressure", "input": "-\n10weekmmHg10pressure10week”,–kgpressure "}
+{"expected": "bloodbloodpressure-mmHg-\n\n\" \"\"-", "input": "bloodbloodpressure•mmHg•\n\n\n” ””•"}
+{"expected": "5-week\npressure5", "input": "5•week\n  pressure5\n"}
+{"expected": "\" mmHg", "input": "“   mmHg"}
+{"expected": "mmHg'five ,kg,5", "input": "mmHg’ﬁve   ,kg,5"}
+{"expected": "'.", "input": "’."}
+{"expected": "5,five\n-five-\n\"five -", "input": "  5,ﬁve\n-ﬁve-\n”ﬁve –"}
+{"expected": "pressure-", "input": "pressure-"}
+{"expected": "mmHgfive--", "input": " mmHgﬁve-–"}
+{"expected": "kgmmHg\nfive\"- - .-five", "input": "kgmmHg\n    ﬁve”– •  .•ﬁve"}
+{"expected": "5\n\n5 mmHg ,pressure", "input": "5\n\n\n 5 mmHg\t,pressure"}
+{"expected": "kgweek blood", "input": " kgweek blood "}
+{"expected": ".mmHgmmHg\"-\n,mmHg..bloodkg", "input": ".mmHgmmHg”-\n,mmHg..bloodkg"}
+{"expected": "-week-", "input": "•week-"}
+{"expected": ",5-five blood , five10", "input": ",5•ﬁve  blood , ﬁve10"}
+{"expected": "10..", "input": "10..\n"}
+{"expected": "5pressure-10\"week-'-'", "input": " \n5pressure–10”week•’-’"}
+{"expected": "-\"- \" 55 -", "input": "–“•\t“\t\t   55  -"}
+{"expected": "- -", "input": "•  •"}
+{"expected": "-\n5 -mmHg", "input": "-\n5 –mmHg\n\n "}
+{"expected": "'\" kg--.,\"-", "input": "’”   \t  kg--.,”•"}
+{"expected": "--\"pressure' .blood week", "input": "–•“pressure’   .blood\tweek"}
+{"expected": "5blood\"5-\n,5week weekpressurepressuremmHgweek", "input": "5blood”5-\n,5week weekpressurepressuremmHgweek"}
+{"expected": "-five -10\"", "input": "•ﬁve  •10“"}
+{"expected": "pressure-,\"weekkg\"", "input": "pressure•,”weekkg”"}
+{"expected": "' , kgweekbloodpressure\n-", "input": "\t ’\t, kgweekbloodpressure\n-\n"}
+{"expected": "kg\n-bloodfive \" ,.\"-", "input": "kg\n•bloodﬁve “\t,.“–"}
+{"expected": "-\n,\n-,---", "input": "-\n,\n–,–-–"}
+{"expected": "10, week blood\nmmHgfive-", "input": "10,\tweek   blood \n\t\tmmHgﬁve–"}
+{"expected": "\"\n.pressure-", "input": "“\n.pressure-\n"}
+{"expected": "week\nmmHgmmHgmmHg", "input": "week\n mmHgmmHgmmHg\n\n\n"}
+{"expected": "- week \"pressure ' -", "input": "– week “pressure ’ -\n"}
+{"expected": "pressure", "input": "\n\n\npressure"}
+{"expected": "5,\n\"-pressure mmHgpressure", "input": " 5,\n”•pressure mmHgpressure"}
+{"expected": "kgblood\n-kgblood5", "input": "kgblood\n–kgblood–\n5"}
+{"expected": "\" \"-,", "input": "”  “-,"}
+{"expected": "510week\n5five", "input": "510week\n5ﬁve"}
+{"expected": ", 5510-\n\n'", "input": ", 5510•\n\n\n’\n"}
+{"expected": "' five, '\n\n''", "input": "’  ﬁve, ’\n\n’’"}
+{"expected": "-\n\nfivefive-\"-\n10\"pressure\"", "input": "• \n\n\nﬁveﬁve•“-\n10“pressure”"}
+{"expected": "-kg \"week-pressurebloodkgkg", "input": "\t•kg ”week•pressurebloodkgkg\n"}
+{"expected": "-fiveweek-\n\n-\"-\nfive", "input": "\t-ﬁveweek-\n\n\n–”-\nﬁve"}
+{"expected": "1010week,kg-bloodweek", "input": "1010week,kg-bloodweek"}
+{"expected": "\"kg\",", "input": "“kg”,"}
+{"expected": "'", "input": " ’"}
+{"expected": "pressure' 10\n\n10'\n\nkg'", "input": "pressure’  10\n\n\n10’\n\n\nkg’"}
+{"expected": ".blood-\"five105--mmHg", "input": "\n\t.blood•“ﬁve105-–mmHg"}
+{"expected": ", \"-five\"\n\n,',-", "input": ", ”•ﬁve” \n\n\n,’,-"}
+{"expected": ".\"", "input": ".”"}
+{"expected": "-week\n\"10", "input": "–week\n”10"}
+{"expected": "-pressurekgmmHgfivemmHg55-week", "input": "\n–pressurekgmmHgﬁvemmHg55–week"}
+{"expected": "mmHg.\n\n5week", "input": "mmHg.\n\n\n5week"}
+{"expected": "mmHg .", "input": " mmHg  .\n\n\n"}
+{"expected": "-.blood", "input": "-.blood"}
+{"expected": "'5 mmHgfivefive .-", "input": "’5 mmHg-\nﬁveﬁve   .-\n"}
+{"expected": "-\"\"blood5\n\nweek\"blood5", "input": "•““blood5\n\n\nweek“blood5"}
+{"expected": "-' pressure, ,", "input": "\n\n\n–’  pressure, ,"}
+{"expected": "'", "input": "\n\n\n’ "}
+{"expected": "mmHgweekweek\n\n.-\"-", "input": "mmHgweekweek \n\n\n  .•”–\n\n\n"}
+{"expected": "-\nkgblood kg", "input": " -\nkgblood kg"}
+{"expected": "510week-mmHg", "input": "510-\nweek–mmHg\n"}
+{"expected": "blood ' week.-", "input": "    blood\t’\t week.-\n"}
+{"expected": "5,\"weekweek\"- \"-", "input": "5,“weekweek“–   “–"}
+{"expected": ".kg10five\"", "input": "\t.kg10ﬁve“ \n\n\n"}
+{"expected": ".blood", "input": ".blood"}
+{"expected": "5", "input": "   \n5"}
+{"expected": "\"5.", "input": " ”5.\n\n\n\n\n\n "}
+{"expected": "-\n\n10blood-5\n10'", "input": "\n-\n \n10blood–5\n   10’"}
+{"expected": "\"\n\n5'", "input": "“\t\n\n\n5’"}
+{"expected": "- \",", "input": "• “, "}
+{"expected": "kg, \"", "input": "kg, ”"}
+{"expected": "\"kg mmHg -\n10\"mmHgblood", "input": "\n“kg    mmHg -\n10“mmHgblood"}
+{"expected": "kg\n-pressure", "input": "kg\n–pressure"}
+{"expected": "-5", "input": "•5"}
+{"expected": "mmHgfive\"weekkgfive\"", "input": "mmHgﬁve”weekkgﬁve”"}
+{"expected": "-\n\n-\"week five-\"-", "input": "-\n\n\n•”week  ﬁve–“–"}
+{"expected": "\"10", "input": " “10"}
+{"expected": "' -' pressure", "input": "’  -’  pressure"}
+{"expected": "\"pressure\"\" five,10", "input": "”pressure“”     ﬁve,10"}
+{"expected": "\"-blood\"-\"-pressure1010", "input": "“-blood”-“•pressure1010"}
+{"expected": "-\nkg,510\n-", "input": "-\nkg,510\n•"}
+{"expected": "'mmHg", "input": "’mmHg"}
+{"expected": "5 \".mmHgbloodmmHgweekfiveblood", "input": "5  “.mmHgbloodmmHgweekﬁveblood"}
+{"expected": "10weekweekpressuremmHgfive\n\"--", "input": "  \n\n\n10weekweekpressuremmHgﬁve\n “-• "}
+{"expected": "", "input": "    "}
+{"expected": "-\"- -\n.mmHg510", "input": "   -”•  -\n.mmHg510"}
+{"expected": ".", "input": ". \n "}
+{"expected": "five", "input": "ﬁve\n"}
+{"expected": "5 mmHg .", "input": " 5 mmHg  ."}
+{"expected": "\"'mmHg.\"week-' \"", "input": "  ”’mmHg.”week-’\t“\n\n\n"}
+{"expected": "blood\n\npressureblood-5\npressure blood mmHg", "input": "blood \n\n\npressureblood-5\npressure  blood mmHg"}
+{"expected": "\"pressure\n\npressure-\n5-", "input": "“pressure\n\n\npressure-\n 5•"}
+{"expected": "'\"bloodblood", "input": "’“bloodblood\n"}
+{"expected": "week-blood10-\nweekkg- five'", "input": "week-blood10-\n \tweekkg•\tﬁve’"}
+{"expected": "bloodfive10pressure\"-fivepressure10mmHg kg", "input": "bloodﬁve10pressure“-ﬁvepressure10mmHg kg"}
+{"expected": "-", "input": "- "}
+{"expected": ".", "input": "\n .   \n\n\n"}
+{"expected": "blood10mmHg\n\n-\nblood-\n- -", "input": "blood10mmHg\n\n\n -\nblood-\n–\t-\n"}
+{"expected": "-\n,week.blood-", "input": "-\n ,week.blood-  "}
+{"expected": "10-\n-\n-mmHg", "input": "10-\n -\n-mmHg"}
+{"expected": "", "input": "    "}
+{"expected": "5-five\nkgpressure5blood-\n--", "input": "5•ﬁve\nkgpressure5blood-\n––"}
+{"expected": "bloodfive.-", "input": " bloodﬁve.–"}
+{"expected": "5-blood' ' .", "input": "5•blood’\t ’ ."}
+{"expected": "five-\n\n'\" 510five10five.", "input": "ﬁve-\n\n\n\n’“ 510ﬁve10ﬁve."}
+{"expected": "kg5weekbloodweekfivepressure-", "input": " kg5weekbloodweekﬁvepressure– "}
+{"expected": "week,-\n\n10\".", "input": "week,–\n\n\n10“."}
+{"expected": ".pressure\n,10 blood\n\n10'--", "input": ".pressure\n,10 blood\t\n\n\n10’•-\n"}
+{"expected": "blood - -\n.-pressure\"", "input": "blood - -\n.•pressure“"}
+{"expected": ".-\n'", "input": ".-\n’  "}
+{"expected": ".- 10blood", "input": "\n\n\n.–\t10blood "}
+{"expected": "5'10\n\"-", "input": "5’10  \n“-\t"}
+{"expected": ". 5 '", "input": ".    5\t’  "}
+{"expected": "kg--\n-\"", "input": "kg••\n•”\n"}
+{"expected": "-mmHg-5", "input": "–mmHg-5 "}
+{"expected": "\" -\n.kg week'-", "input": "\t“ -\n.kg  week’-"}
+{"expected": "5\"- -',five\n\n\"blood", "input": "5“–\t–’,ﬁve\n\n\n“blood"}
+{"expected": "-\n\".'", "input": "-\n“.’"}
+{"expected": "10\".\"week", "input": " \n\n\n\t10“.“week"}
+{"expected": "\"5' -\n-", "input": "“5’   -\n-"}
+{"expected": "\"blood10 bloodblood\"weekkgweekweek", "input": "“blood10 bloodblood”weekkgweekweek "}
+{"expected": "-.-\"week- blood' -week", "input": "-.•”week-\t  blood’ •week"}
+{"expected": "-\nblood\"five5", "input": "-\nblood“ﬁve5"}
+{"expected": "--week5.", "input": "–-week5. \n\n"}
+{"expected": "'\n\n- pressure,pressure \"\". 10", "input": "’\n\n\n•  pressure,pressure ””.  10 "}
+{"expected": "' five", "input": "’ ﬁve\t \t"}
+{"expected": "'\"", "input": "’“\t"}
+{"expected": "\"kg\"'", "input": "“kg“’  "}
+{"expected": "fivekg- -\n,' 10pressure\"", "input": "ﬁvekg–  -\n,’ 10pressure“\n\n\n"}
+{"expected": "-", "input": "–  "}
+{"expected": "\"10\n\npressurekgblood\n\n\".blood", "input": "”10 \n\n\npressurekgblood\n\n\n“.blood"}
+{"expected": "5week-\n,", "input": "5week-\n,"}
+{"expected": "week blood", "input": " week blood"}
+{"expected": "10\n\n'-", "input": "  \n10\n\n\n’–"}
+{"expected": "\" five5' -mmHg',", "input": "  “ ﬁve5’ –mmHg’, "}
+{"expected": "\"5 mmHg -\"-", "input": "”5 mmHg\t –“-"}
+{"expected": ",kg", "input": " ,kg\n\n\n"}
+{"expected": "blood-", "input": "blood-  "}
+{"expected": "5blood\"week,mmHg, bloodmmHg", "input": "5blood”week,mmHg, bloodmmHg\n"}
+{"expected": "week five-", "input": "week ﬁve•"}
+{"expected": "week-blood-\"'", "input": "week-blood–“’"}
+{"expected": ".kg'5 kg10 '-", "input": ".kg’5  kg10  ’–"}
+{"expected": "-- 5-five \"blood", "input": " \n\n\n•– 5-ﬁve ”blood "}
+{"expected": "-\n\n, --,", "input": "  -\n\n\n\n,  –-, "}
+{"expected": "\" mmHg'", "input": "”\tmmHg’"}
+{"expected": "- bloodmmHg--week week", "input": "– bloodmmHg--week\tweek"}
+{"expected": "5blood", "input": "5blood"}
+{"expected": "-10\"\nmmHg\"five", "input": "-10“\nmmHg“ﬁve"}
+{"expected": "bloodkg --", "input": " bloodkg  --\n\n"}
+{"expected": "\"\n\n,.-\n'510week bloodweekpressure", "input": "“\n\n\n,.-\n  ’510week  bloodweekpressure"}
+{"expected": "'kg'\nweekweekweek,", "input": "’kg’\nweekweekweek, "}
+{"expected": "pressure-\"- - blood", "input": "pressure-”–  – blood"}
+{"expected": ", --\nmmHg\"blood,-10", "input": ",\t•-\nmmHg“blood,–10"}
+{"expected": "-\nblood,", "input": "-\nblood,"}
+{"expected": "kgfive", "input": "kgﬁve"}
+{"expected": "1010.5 bloodweek,.", "input": "\n1010.5 bloodweek,.\n"}
+{"expected": "kg\"", "input": "kg“"}
+{"expected": ".kg blood", "input": "\n\n\n .kg\tblood "}
+{"expected": "'' '\"mmHg", "input": "\n\n\n      ’’\t’“mmHg\t\n"}
+{"expected": "'pressurepressure-5- \"'", "input": "\t’pressurepressure-5–\t”’"}
+{"expected": "kg' .mmHgmmHg -10", "input": "kg’  .mmHgmmHg  •10"}
+{"expected": "10 -kgmmHg-", "input": "10\t•kgmmHg•"}
+{"expected": "10\n-'mmHg\" .-pressurekg", "input": "10\n-’mmHg” .•pressurekg"}
+{"expected": "-'5", "input": "-’5"}
+{"expected": "mmHg ' kg5\"-\n-", "input": "mmHg  \t’ kg5“-\n-"}
+{"expected": "-\n\"\"\"", "input": "  -\n“““ "}
+{"expected": "'five.kg5", "input": " ’ﬁve.kg5"}
+{"expected": "10 5'five'-\n\n5", "input": "  10 5’ﬁve’–\n\n\n5\n\n\n"}
+{"expected": "10-\n,-five-'\"\n\nfive\"\"-", "input": "10-\n,-ﬁve–’”\n\n\nﬁve“”-\n"}
+{"expected": "-mmHg", "input": " –mmHg"}
+{"expected": "pressurekg\n\n- mmHg", "input": "pressurekg\n\n\n  – mmHg"}
+{"expected": "-\n,.',.weekweek\n--", "input": "\t  -\n,.’,.weekweek\n•-"}
+{"expected": "' five. -", "input": "’ ﬁve. –"}
+{"expected": "\"5 week.\n\nkg", "input": "“5\tweek.\n\n\nkg"}
+{"expected": "mmHg--\"\nkg-", "input": " mmHg–-”\nkg–\n\n\n"}
+{"expected": "five10 \"", "input": "ﬁve10  ”"}
+{"expected": "-\n-", "input": "-\n-\n "}
+{"expected": "kg\n---\n\n5week kg week10", "input": "kg \n-–•\n\n\n5week\tkg\tweek10"}
+{"expected": ".10\n\n,mmHg,", "input": "\t  .10\n\n\n,mmHg,"}
+{"expected": "\",-'-", "input": "”,•’-"}
+{"expected": "'10-", "input": "’10–"}
+{"expected": "5five - -\n-blood'", "input": "  5ﬁve •\t-\n  •blood’"}
+{"expected": "pressure 5", "input": " pressure 5"}
+{"expected": "mmHg'\n\n-\n\"-", "input": "mmHg’\n\n\n-\n  ”–"}
+{"expected": "5-week", "input": "5–week"}
+{"expected": "pressureweek- kgkg\"-\n\"\"'", "input": "pressure-\nweek- kgkg“–\n““’ "}
+{"expected": "- week, fivemmHg '-.pressure", "input": "\t• week,\tﬁvemmHg\t’•.pressure"}
+{"expected": "five5", "input": "ﬁve5"}
+{"expected": ".pressuremmHg'5kg\"", "input": " .pressuremmHg’5kg“"}
+{"expected": "\"week5", "input": "“week5 "}
+{"expected": "-\n-510", "input": "•\n•510"}
+{"expected": "blood10fivemmHg 5 \" kgweekblood", "input": "  blood10ﬁvemmHg 5\t”  kgweekblood"}
+{"expected": "kg-' \"-week", "input": " kg•’ \t”–week"}
+{"expected": "kg five\"blood5 five.pressure\"", "input": "kg   ﬁve“blood5 ﬁve.pressure“"}
+{"expected": "pressurefive", "input": "pressureﬁve  "}
+{"expected": "bloodweekfivemmHg-\n-five-", "input": "   \n  bloodweekﬁvemmHg-\n-ﬁve•"}
+{"expected": "blood.bloodweek -\n-\nkgpressure-,", "input": "blood.bloodweek -\n-\nkgpressure-,"}
+{"expected": "kg,", "input": "kg,"}
+{"expected": "10 10", "input": "10  10 "}
+{"expected": ",five, -kg", "input": ",ﬁve,\t-kg"}
+{"expected": "mmHg-\n, 10'\" -\"", "input": "mmHg-\n\t, 10’” –”\t"}
+{"expected": "10-\n-, --,kgweek", "input": "10-\n•,\t––,kgweek"}
+{"expected": ".kg .fivemmHg-", "input": "\t.kg  .ﬁvemmHg-\n\n\n\n"}
+{"expected": "5\n\nblood pressure\"week5pressure-5", "input": "5\n\n\nblood pressure”week-\n5pressure•5  "}
+{"expected": "pressure", "input": "pressure "}
+{"expected": "\".-fivepressure'1010-", "input": "”.-ﬁvepressure’1010-"}
+{"expected": "-'10 pressuremmHgblood-mmHg", "input": "-’10 pressuremmHgblood-mmHg"}
+{"expected": "-\n.,", "input": "-\n.,  "}
+{"expected": "-pressure, 10\"week\"kg-\n-mmHg1010", "input": "-pressure, 10“week”kg-\n–mmHg1010"}
+{"expected": "five\n\n\"", "input": "\n\n\nﬁve\n\n\n ”"}
+{"expected": "\"'mmHgmmHg weekmmHg' kg'-", "input": "”’mmHg-\nmmHg weekmmHg’  kg’•"}
+{"expected": "-five.---\n\n.10", "input": "–ﬁve.•–-\n  \n\n\n.10"}
+{"expected": ",,pressure mmHg", "input": ",,pressure  mmHg"}
