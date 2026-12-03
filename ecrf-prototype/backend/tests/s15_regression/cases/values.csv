@@ -1,0 +1,732 @@
+site,subject,visit,field,repeat,value,status,completion_status
+BGH,BGH-001,Screening,Diastolic Blood Pressure,1,88,approved,value
+BGH,BGH-001,Screening,Diastolic Blood Pressure,2,89,approved,value
+BGH,BGH-001,Screening,Diastolic Blood Pressure,3,90,approved,value
+BGH,BGH-001,Screening,Fasting Plasma Glucose,1,5.2,approved,value
+BGH,BGH-001,Screening,HbA1c,1,6.4,approved,value
+BGH,BGH-001,Screening,Height,1,170.9,approved,value
+BGH,BGH-001,Screening,Position,1,Seated,approved,value
+BGH,BGH-001,Screening,Sex,1,Female,approved,value
+BGH,BGH-001,Screening,Systolic Blood Pressure,1,156,approved,value
+BGH,BGH-001,Screening,Systolic Blood Pressure,2,160,approved,value
+BGH,BGH-001,Screening,Systolic Blood Pressure,3,155,approved,value
+BGH,BGH-001,Screening,Weight,1,76.7,approved,value
+BGH,BGH-001,Day 1,Diastolic Blood Pressure,1,90,approved,value
+BGH,BGH-001,Day 1,Diastolic Blood Pressure,2,89,approved,value
+BGH,BGH-001,Day 1,Diastolic Blood Pressure,3,87,approved,value
+BGH,BGH-001,Day 1,Position,1,Seated,approved,value
+BGH,BGH-001,Day 1,Systolic Blood Pressure,1,155,approved,value
+BGH,BGH-001,Day 1,Systolic Blood Pressure,2,159,approved,value
+BGH,BGH-001,Day 1,Systolic Blood Pressure,3,158,approved,value
+BGH,BGH-001,Day 1,Weight,1,75.7,approved,value
+BGH,BGH-001,Week 4,Diastolic Blood Pressure,1,83,approved,value
+BGH,BGH-001,Week 4,Diastolic Blood Pressure,2,86,approved,value
+BGH,BGH-001,Week 4,Diastolic Blood Pressure,3,86,approved,value
+BGH,BGH-001,Week 4,Fasting Plasma Glucose,1,6,approved,value
+BGH,BGH-001,Week 4,HbA1c,1,5.6,approved,value
+BGH,BGH-001,Week 4,Position,1,Seated,approved,value
+BGH,BGH-001,Week 4,Systolic Blood Pressure,1,144,approved,value
+BGH,BGH-001,Week 4,Systolic Blood Pressure,2,149,approved,value
+BGH,BGH-001,Week 4,Systolic Blood Pressure,3,146,approved,value
+BGH,BGH-001,Week 12,Diastolic Blood Pressure,1,80,approved,value
+BGH,BGH-001,Week 12,Diastolic Blood Pressure,2,80,approved,value
+BGH,BGH-001,Week 12,Diastolic Blood Pressure,3,79,approved,value
+BGH,BGH-001,Week 12,Fasting Plasma Glucose,1,6.6,approved,value
+BGH,BGH-001,Week 12,HbA1c,1,5.6,approved,value
+BGH,BGH-001,Week 12,Position,1,Seated,approved,value
+BGH,BGH-001,Week 12,Systolic Blood Pressure,1,135,approved,value
+BGH,BGH-001,Week 12,Systolic Blood Pressure,2,135,approved,value
+BGH,BGH-001,Week 12,Systolic Blood Pressure,3,135,approved,value
+BGH,BGH-001,Week 12,Weight,1,76.4,approved,value
+BGH,BGH-002,Screening,Diastolic Blood Pressure,1,95,approved,value
+BGH,BGH-002,Screening,Diastolic Blood Pressure,2,94,approved,value
+BGH,BGH-002,Screening,Diastolic Blood Pressure,3,95,approved,value
+BGH,BGH-002,Screening,Fasting Plasma Glucose,1,6.3,approved,value
+BGH,BGH-002,Screening,HbA1c,1,6.4,approved,value
+BGH,BGH-002,Screening,Height,1,165.6,approved,value
+BGH,BGH-002,Screening,Position,1,Seated,approved,value
+BGH,BGH-002,Screening,Sex,1,Male,approved,value
+BGH,BGH-002,Screening,Systolic Blood Pressure,1,151,approved,value
+BGH,BGH-002,Screening,Systolic Blood Pressure,2,151,approved,value
+BGH,BGH-002,Screening,Systolic Blood Pressure,3,151,approved,value
+BGH,BGH-002,Screening,Weight,1,69.5,approved,value
+BGH,BGH-002,Day 1,Diastolic Blood Pressure,1,98,approved,value
+BGH,BGH-002,Day 1,Diastolic Blood Pressure,2,96,approved,value
+BGH,BGH-002,Day 1,Diastolic Blood Pressure,3,94,approved,value
+BGH,BGH-002,Day 1,Position,1,Seated,approved,value
+BGH,BGH-002,Day 1,Systolic Blood Pressure,1,148,approved,value
+BGH,BGH-002,Day 1,Systolic Blood Pressure,2,150,approved,value
+BGH,BGH-002,Day 1,Systolic Blood Pressure,3,149,approved,value
+BGH,BGH-002,Day 1,Weight,1,69.5,approved,value
+BGH,BGH-002,Week 4,Diastolic Blood Pressure,1,91,approved,value
+BGH,BGH-002,Week 4,Diastolic Blood Pressure,2,92,approved,value
+BGH,BGH-002,Week 4,Diastolic Blood Pressure,3,92,approved,value
+BGH,BGH-002,Week 4,Fasting Plasma Glucose,1,6.1,approved,value
+BGH,BGH-002,Week 4,HbA1c,1,5.5,approved,value
+BGH,BGH-002,Week 4,Position,1,Seated,approved,value
+BGH,BGH-002,Week 4,Systolic Blood Pressure,1,146,approved,value
+BGH,BGH-002,Week 4,Systolic Blood Pressure,2,141,approved,value
+BGH,BGH-002,Week 4,Systolic Blood Pressure,3,143,approved,value
+BGH,BGH-002,Week 12,Diastolic Blood Pressure,1,89,approved,value
+BGH,BGH-002,Week 12,Diastolic Blood Pressure,2,89,approved,value
+BGH,BGH-002,Week 12,Diastolic Blood Pressure,3,89,approved,value
+BGH,BGH-002,Week 12,Fasting Plasma Glucose,1,5.8,approved,value
+BGH,BGH-002,Week 12,HbA1c,1,6.1,approved,value
+BGH,BGH-002,Week 12,Position,1,Seated,approved,value
+BGH,BGH-002,Week 12,Systolic Blood Pressure,1,134,approved,value
+BGH,BGH-002,Week 12,Systolic Blood Pressure,2,138,approved,value
+BGH,BGH-002,Week 12,Systolic Blood Pressure,3,138,approved,value
+BGH,BGH-002,Week 12,Weight,1,68.7,approved,value
+BGH,BGH-003,Screening,Diastolic Blood Pressure,1,92,approved,value
+BGH,BGH-003,Screening,Diastolic Blood Pressure,2,92,approved,value
+BGH,BGH-003,Screening,Diastolic Blood Pressure,3,92,approved,value
+BGH,BGH-003,Screening,Fasting Plasma Glucose,1,5.6,approved,value
+BGH,BGH-003,Screening,HbA1c,1,5.9,approved,value
+BGH,BGH-003,Screening,Height,1,155.4,approved,value
+BGH,BGH-003,Screening,Position,1,Seated,approved,value
+BGH,BGH-003,Screening,Sex,1,Female,approved,value
+BGH,BGH-003,Screening,Systolic Blood Pressure,1,156,approved,value
+BGH,BGH-003,Screening,Systolic Blood Pressure,2,155,approved,value
+BGH,BGH-003,Screening,Systolic Blood Pressure,3,158,approved,value
+BGH,BGH-003,Screening,Weight,1,90.7,approved,value
+BGH,BGH-003,Day 1,Diastolic Blood Pressure,1,93,approved,value
+BGH,BGH-003,Day 1,Diastolic Blood Pressure,2,94,approved,value
+BGH,BGH-003,Day 1,Diastolic Blood Pressure,3,92,approved,value
+BGH,BGH-003,Day 1,Position,1,Seated,approved,value
+BGH,BGH-003,Day 1,Systolic Blood Pressure,1,155,approved,value
+BGH,BGH-003,Day 1,Systolic Blood Pressure,2,161,approved,value
+BGH,BGH-003,Day 1,Systolic Blood Pressure,3,157,approved,value
+BGH,BGH-003,Day 1,Weight,1,89.8,approved,value
+BGH,BGH-003,Week 4,Diastolic Blood Pressure,1,88,approved,value
+BGH,BGH-003,Week 4,Diastolic Blood Pressure,2,85,approved,value
+BGH,BGH-003,Week 4,Diastolic Blood Pressure,3,88,approved,value
+BGH,BGH-003,Week 4,Fasting Plasma Glucose,1,6.7,approved,value
+BGH,BGH-003,Week 4,HbA1c,1,6.2,approved,value
+BGH,BGH-003,Week 4,Position,1,Seated,approved,value
+BGH,BGH-003,Week 4,Systolic Blood Pressure,1,149,approved,value
+BGH,BGH-003,Week 4,Systolic Blood Pressure,2,144,approved,value
+BGH,BGH-003,Week 4,Systolic Blood Pressure,3,149,approved,value
+BGH,BGH-003,Week 12,Diastolic Blood Pressure,1,84,approved,value
+BGH,BGH-003,Week 12,Diastolic Blood Pressure,2,84,approved,value
+BGH,BGH-003,Week 12,Diastolic Blood Pressure,3,81,approved,value
+BGH,BGH-003,Week 12,Fasting Plasma Glucose,1,5,approved,value
+BGH,BGH-003,Week 12,HbA1c,1,5.4,approved,value
+BGH,BGH-003,Week 12,Position,1,Seated,approved,value
+BGH,BGH-003,Week 12,Systolic Blood Pressure,1,138,approved,value
+BGH,BGH-003,Week 12,Systolic Blood Pressure,2,134,approved,value
+BGH,BGH-003,Week 12,Systolic Blood Pressure,3,139,approved,value
+BGH,BGH-003,Week 12,Weight,1,90,approved,value
+BGH,BGH-004,Screening,Diastolic Blood Pressure,1,94,approved,value
+BGH,BGH-004,Screening,Diastolic Blood Pressure,2,92,approved,value
+BGH,BGH-004,Screening,Diastolic Blood Pressure,3,92,approved,value
+BGH,BGH-004,Screening,Fasting Plasma Glucose,1,5.8,approved,value
+BGH,BGH-004,Screening,HbA1c,1,5.4,approved,value
+BGH,BGH-004,Screening,Height,1,168.1,approved,value
+BGH,BGH-004,Screening,Position,1,Seated,approved,value
+BGH,BGH-004,Screening,Sex,1,Male,approved,value
+BGH,BGH-004,Screening,Systolic Blood Pressure,1,148,approved,value
+BGH,BGH-004,Screening,Systolic Blood Pressure,2,148,approved,value
+BGH,BGH-004,Screening,Systolic Blood Pressure,3,149,approved,value
+BGH,BGH-004,Screening,Weight,1,70.5,approved,value
+BGH,BGH-004,Day 1,Diastolic Blood Pressure,1,93,approved,value
+BGH,BGH-004,Day 1,Diastolic Blood Pressure,2,91,approved,value
+BGH,BGH-004,Day 1,Diastolic Blood Pressure,3,92,approved,value
+BGH,BGH-004,Day 1,Position,1,Seated,approved,value
+BGH,BGH-004,Day 1,Systolic Blood Pressure,1,148,approved,value
+BGH,BGH-004,Day 1,Systolic Blood Pressure,2,153,approved,value
+BGH,BGH-004,Day 1,Systolic Blood Pressure,3,150,approved,value
+BGH,BGH-004,Day 1,Weight,1,70.8,approved,value
+BGH,BGH-004,Week 4,Diastolic Blood Pressure,1,86,approved,value
+BGH,BGH-004,Week 4,Diastolic Blood Pressure,2,90,approved,value
+BGH,BGH-004,Week 4,Diastolic Blood Pressure,3,86,approved,value
+BGH,BGH-004,Week 4,Fasting Plasma Glucose,1,6.3,approved,value
+BGH,BGH-004,Week 4,HbA1c,1,5.6,approved,value
+BGH,BGH-004,Week 4,Position,1,Seated,approved,value
+BGH,BGH-004,Week 4,Systolic Blood Pressure,1,143,approved,value
+BGH,BGH-004,Week 4,Systolic Blood Pressure,2,139,approved,value
+BGH,BGH-004,Week 4,Systolic Blood Pressure,3,143,approved,value
+BGH,BGH-005,Screening,Diastolic Blood Pressure,1,96,approved,value
+BGH,BGH-005,Screening,Diastolic Blood Pressure,2,96,approved,value
+BGH,BGH-005,Screening,Diastolic Blood Pressure,3,98,approved,value
+BGH,BGH-005,Screening,Fasting Plasma Glucose,1,6.5,approved,value
+BGH,BGH-005,Screening,HbA1c,1,6.3,approved,value
+BGH,BGH-005,Screening,Height,1,178.4,approved,value
+BGH,BGH-005,Screening,Position,1,Seated,approved,value
+BGH,BGH-005,Screening,Sex,1,Male,approved,value
+BGH,BGH-005,Screening,Systolic Blood Pressure,1,156,approved,value
+BGH,BGH-005,Screening,Systolic Blood Pressure,2,160,approved,value
+BGH,BGH-005,Screening,Systolic Blood Pressure,3,156,approved,value
+BGH,BGH-005,Screening,Weight,1,87.8,approved,value
+BGH,BGH-005,Day 1,Diastolic Blood Pressure,1,98,approved,value
+BGH,BGH-005,Day 1,Diastolic Blood Pressure,2,97,approved,value
+BGH,BGH-005,Day 1,Diastolic Blood Pressure,3,97,approved,value
+BGH,BGH-005,Day 1,Position,1,Seated,approved,value
+BGH,BGH-005,Day 1,Systolic Blood Pressure,1,158,approved,value
+BGH,BGH-005,Day 1,Systolic Blood Pressure,2,157,approved,value
+BGH,BGH-005,Day 1,Systolic Blood Pressure,3,159,approved,value
+BGH,BGH-005,Day 1,Weight,1,88.4,approved,value
+BGH,BGH-005,Week 4,Diastolic Blood Pressure,1,94,approved,value
+BGH,BGH-005,Week 4,Diastolic Blood Pressure,2,95,approved,value
+BGH,BGH-005,Week 4,Diastolic Blood Pressure,3,92,approved,value
+BGH,BGH-005,Week 4,Fasting Plasma Glucose,1,5,approved,value
+BGH,BGH-005,Week 4,HbA1c,1,5.4,approved,value
+BGH,BGH-005,Week 4,Position,1,Seated,approved,value
+BGH,BGH-005,Week 4,Systolic Blood Pressure,1,148,approved,value
+BGH,BGH-005,Week 4,Systolic Blood Pressure,2,146,approved,value
+BGH,BGH-005,Week 4,Systolic Blood Pressure,3,146,approved,value
+BGH,BGH-005,Week 12,Diastolic Blood Pressure,1,91,approved,value
+BGH,BGH-005,Week 12,Diastolic Blood Pressure,2,89,approved,value
+BGH,BGH-005,Week 12,Diastolic Blood Pressure,3,92,approved,value
+BGH,BGH-005,Week 12,Fasting Plasma Glucose,1,6.7,approved,value
+BGH,BGH-005,Week 12,HbA1c,1,6.1,approved,value
+BGH,BGH-005,Week 12,Position,1,Seated,approved,value
+BGH,BGH-005,Week 12,Systolic Blood Pressure,1,141,approved,value
+BGH,BGH-005,Week 12,Systolic Blood Pressure,2,138,approved,value
+BGH,BGH-005,Week 12,Systolic Blood Pressure,3,139,approved,value
+BGH,BGH-005,Week 12,Weight,1,88.2,approved,value
+BGH,BGH-006,Screening,Diastolic Blood Pressure,1,97,approved,value
+BGH,BGH-006,Screening,Diastolic Blood Pressure,2,96,approved,value
+BGH,BGH-006,Screening,Diastolic Blood Pressure,3,96,approved,value
+BGH,BGH-006,Screening,Fasting Plasma Glucose,1,4.7,approved,value
+BGH,BGH-006,Screening,HbA1c,1,5.9,approved,value
+BGH,BGH-006,Screening,Height,1,165.3,approved,value
+BGH,BGH-006,Screening,Position,1,Seated,approved,value
+BGH,BGH-006,Screening,Sex,1,Female,approved,value
+BGH,BGH-006,Screening,Systolic Blood Pressure,1,147,approved,value
+BGH,BGH-006,Screening,Systolic Blood Pressure,2,146,approved,value
+BGH,BGH-006,Screening,Systolic Blood Pressure,3,143,approved,value
+BGH,BGH-006,Screening,Weight,1,76.7,approved,value
+BGH,BGH-006,Day 1,Diastolic Blood Pressure,1,95,approved,value
+BGH,BGH-006,Day 1,Diastolic Blood Pressure,2,96,approved,value
+BGH,BGH-006,Day 1,Diastolic Blood Pressure,3,97,approved,value
+BGH,BGH-006,Day 1,Position,1,Seated,approved,value
+BGH,BGH-006,Day 1,Systolic Blood Pressure,1,144,approved,value
+BGH,BGH-006,Day 1,Systolic Blood Pressure,2,146,approved,value
+BGH,BGH-006,Day 1,Systolic Blood Pressure,3,146,approved,value
+BGH,BGH-006,Day 1,Weight,1,76.9,approved,value
+BGH,BGH-006,Week 4,Diastolic Blood Pressure,1,92,approved,value
+BGH,BGH-006,Week 4,Diastolic Blood Pressure,2,90,approved,value
+BGH,BGH-006,Week 4,Diastolic Blood Pressure,3,91,approved,value
+BGH,BGH-006,Week 4,Fasting Plasma Glucose,1,5.8,approved,value
+BGH,BGH-006,Week 4,HbA1c,1,6.2,approved,value
+BGH,BGH-006,Week 4,Position,1,Seated,approved,value
+BGH,BGH-006,Week 4,Systolic Blood Pressure,1,133,approved,value
+BGH,BGH-006,Week 4,Systolic Blood Pressure,2,136,approved,value
+BGH,BGH-006,Week 4,Systolic Blood Pressure,3,132,approved,value
+BGH,BGH-006,Week 12,Diastolic Blood Pressure,1,89,approved,value
+BGH,BGH-006,Week 12,Diastolic Blood Pressure,2,87,approved,value
+BGH,BGH-006,Week 12,Diastolic Blood Pressure,3,87,approved,value
+BGH,BGH-006,Week 12,Fasting Plasma Glucose,1,6.2,approved,value
+BGH,BGH-006,Week 12,HbA1c,1,5.9,approved,value
+BGH,BGH-006,Week 12,Position,1,Seated,approved,value
+BGH,BGH-006,Week 12,Systolic Blood Pressure,1,126,approved,value
+BGH,BGH-006,Week 12,Systolic Blood Pressure,2,125,approved,value
+BGH,BGH-006,Week 12,Systolic Blood Pressure,3,127,approved,value
+BGH,BGH-006,Week 12,Weight,1,76.2,approved,value
+BGH,BGH-007,Screening,Diastolic Blood Pressure,1,87,approved,value
+BGH,BGH-007,Screening,Diastolic Blood Pressure,2,86,approved,value
+BGH,BGH-007,Screening,Diastolic Blood Pressure,3,88,approved,value
+BGH,BGH-007,Screening,Fasting Plasma Glucose,1,6.4,approved,value
+BGH,BGH-007,Screening,HbA1c,1,6,approved,value
+BGH,BGH-007,Screening,Height,1,180.5,approved,value
+BGH,BGH-007,Screening,Position,1,Seated,approved,value
+BGH,BGH-007,Screening,Sex,1,Female,approved,value
+BGH,BGH-007,Screening,Systolic Blood Pressure,1,143,approved,value
+BGH,BGH-007,Screening,Systolic Blood Pressure,2,142,approved,value
+BGH,BGH-007,Screening,Systolic Blood Pressure,3,142,approved,value
+BGH,BGH-007,Screening,Weight,1,75.2,approved,value
+BGH,BGH-007,Day 1,Diastolic Blood Pressure,1,89,approved,value
+BGH,BGH-007,Day 1,Diastolic Blood Pressure,2,88,approved,value
+BGH,BGH-007,Day 1,Diastolic Blood Pressure,3,87,approved,value
+BGH,BGH-007,Day 1,Position,1,Seated,approved,value
+BGH,BGH-007,Day 1,Systolic Blood Pressure,1,143,approved,value
+BGH,BGH-007,Day 1,Systolic Blood Pressure,2,142,approved,value
+BGH,BGH-007,Day 1,Systolic Blood Pressure,3,144,approved,value
+BGH,BGH-007,Day 1,Weight,1,74.6,approved,value
+BGH,BGH-007,Week 4,Diastolic Blood Pressure,1,84,approved,value
+BGH,BGH-007,Week 4,Diastolic Blood Pressure,2,82,approved,value
+BGH,BGH-007,Week 4,Diastolic Blood Pressure,3,85,approved,value
+BGH,BGH-007,Week 4,Fasting Plasma Glucose,1,5,approved,value
+BGH,BGH-007,Week 4,HbA1c,1,5.2,approved,value
+BGH,BGH-007,Week 4,Position,1,Seated,approved,value
+BGH,BGH-007,Week 4,Systolic Blood Pressure,1,134,approved,value
+BGH,BGH-007,Week 4,Systolic Blood Pressure,2,132,approved,value
+BGH,BGH-007,Week 4,Systolic Blood Pressure,3,131,approved,value
+BGH,BGH-008,Screening,Diastolic Blood Pressure,1,99,approved,value
+BGH,BGH-008,Screening,Diastolic Blood Pressure,2,97,approved,value
+BGH,BGH-008,Screening,Diastolic Blood Pressure,3,98,approved,value
+BGH,BGH-008,Screening,Fasting Plasma Glucose,1,6.7,approved,value
+BGH,BGH-008,Screening,HbA1c,1,6.2,approved,value
+BGH,BGH-008,Screening,Height,1,185.4,approved,value
+BGH,BGH-008,Screening,Position,1,Seated,approved,value
+BGH,BGH-008,Screening,Sex,1,Male,approved,value
+BGH,BGH-008,Screening,Systolic Blood Pressure,1,147,approved,value
+BGH,BGH-008,Screening,Systolic Blood Pressure,2,150,approved,value
+BGH,BGH-008,Screening,Systolic Blood Pressure,3,151,approved,value
+BGH,BGH-008,Screening,Weight,1,94,approved,value
+BGH,BGH-008,Day 1,Diastolic Blood Pressure,1,97,approved,value
+BGH,BGH-008,Day 1,Diastolic Blood Pressure,2,98,approved,value
+BGH,BGH-008,Day 1,Diastolic Blood Pressure,3,99,approved,value
+BGH,BGH-008,Day 1,Position,1,Seated,approved,value
+BGH,BGH-008,Day 1,Systolic Blood Pressure,1,152,approved,value
+BGH,BGH-008,Day 1,Systolic Blood Pressure,2,150,approved,value
+BGH,BGH-008,Day 1,Systolic Blood Pressure,3,152,approved,value
+BGH,BGH-008,Day 1,Weight,1,94.3,approved,value
+BGH,BGH-008,Week 4,Diastolic Blood Pressure,1,96,approved,value
+BGH,BGH-008,Week 4,Diastolic Blood Pressure,2,96,approved,value
+BGH,BGH-008,Week 4,Diastolic Blood Pressure,3,96,approved,value
+BGH,BGH-008,Week 4,Fasting Plasma Glucose,1,6.7,approved,value
+BGH,BGH-008,Week 4,HbA1c,1,5.8,approved,value
+BGH,BGH-008,Week 4,Position,1,Seated,approved,value
+BGH,BGH-008,Week 4,Systolic Blood Pressure,1,143,approved,value
+BGH,BGH-008,Week 4,Systolic Blood Pressure,2,143,approved,value
+BGH,BGH-008,Week 4,Systolic Blood Pressure,3,145,approved,value
+BGH,BGH-008,Week 12,Diastolic Blood Pressure,1,91,approved,value
+BGH,BGH-008,Week 12,Diastolic Blood Pressure,2,91,approved,value
+BGH,BGH-008,Week 12,Diastolic Blood Pressure,3,93,approved,value
+BGH,BGH-008,Week 12,Fasting Plasma Glucose,1,6.1,approved,value
+BGH,BGH-008,Week 12,HbA1c,1,6.3,approved,value
+BGH,BGH-008,Week 12,Position,1,Seated,approved,value
+BGH,BGH-008,Week 12,Systolic Blood Pressure,1,137,approved,value
+BGH,BGH-008,Week 12,Systolic Blood Pressure,2,139,approved,value
+BGH,BGH-008,Week 12,Systolic Blood Pressure,3,138,approved,value
+BGH,BGH-008,Week 12,Weight,1,94.4,approved,value
+BGH,BGH-009,Screening,Diastolic Blood Pressure,1,92,approved,value
+BGH,BGH-009,Screening,Diastolic Blood Pressure,2,89,approved,value
+BGH,BGH-009,Screening,Diastolic Blood Pressure,3,92,approved,value
+BGH,BGH-009,Screening,Fasting Plasma Glucose,1,5.9,approved,value
+BGH,BGH-009,Screening,HbA1c,1,5.4,approved,value
+BGH,BGH-009,Screening,Height,1,159,approved,value
+BGH,BGH-009,Screening,Position,1,Seated,approved,value
+BGH,BGH-009,Screening,Sex,1,Male,approved,value
+BGH,BGH-009,Screening,Systolic Blood Pressure,1,143,approved,value
+BGH,BGH-009,Screening,Systolic Blood Pressure,2,144,approved,value
+BGH,BGH-009,Screening,Systolic Blood Pressure,3,142,approved,value
+BGH,BGH-009,Screening,Weight,1,64,approved,value
+BGH,BGH-009,Day 1,Diastolic Blood Pressure,1,92,approved,value
+BGH,BGH-009,Day 1,Diastolic Blood Pressure,2,91,approved,value
+BGH,BGH-009,Day 1,Diastolic Blood Pressure,3,91,approved,value
+BGH,BGH-009,Day 1,Position,1,Seated,approved,value
+BGH,BGH-009,Day 1,Systolic Blood Pressure,1,145,approved,value
+BGH,BGH-009,Day 1,Systolic Blood Pressure,2,145,approved,value
+BGH,BGH-009,Day 1,Systolic Blood Pressure,3,145,approved,value
+BGH,BGH-009,Day 1,Weight,1,65.1,approved,value
+BGH,BGH-009,Week 4,Diastolic Blood Pressure,1,90,approved,value
+BGH,BGH-009,Week 4,Diastolic Blood Pressure,2,87,approved,value
+BGH,BGH-009,Week 4,Diastolic Blood Pressure,3,88,approved,value
+BGH,BGH-009,Week 4,Fasting Plasma Glucose,1,5.7,approved,value
+BGH,BGH-009,Week 4,HbA1c,1,5.6,approved,value
+BGH,BGH-009,Week 4,Position,1,Seated,approved,value
+BGH,BGH-009,Week 4,Systolic Blood Pressure,1,136,approved,value
+BGH,BGH-009,Week 4,Systolic Blood Pressure,2,138,approved,value
+BGH,BGH-009,Week 4,Systolic Blood Pressure,3,134,approved,value
+BGH,BGH-009,Week 12,Diastolic Blood Pressure,1,84,approved,value
+BGH,BGH-009,Week 12,Diastolic Blood Pressure,2,86,approved,value
+BGH,BGH-009,Week 12,Diastolic Blood Pressure,3,87,approved,value
+BGH,BGH-009,Week 12,Fasting Plasma Glucose,1,6.7,approved,value
+BGH,BGH-009,Week 12,HbA1c,1,5.6,approved,value
+BGH,BGH-009,Week 12,Position,1,Seated,approved,value
+BGH,BGH-009,Week 12,Systolic Blood Pressure,1,134,approved,value
+BGH,BGH-009,Week 12,Systolic Blood Pressure,2,131,approved,value
+BGH,BGH-009,Week 12,Systolic Blood Pressure,3,132,approved,value
+BGH,BGH-009,Week 12,Weight,1,64.5,approved,value
+BGH,BGH-010,Screening,Diastolic Blood Pressure,1,90,approved,value
+BGH,BGH-010,Screening,Diastolic Blood Pressure,2,89,approved,value
+BGH,BGH-010,Screening,Diastolic Blood Pressure,3,90,approved,value
+BGH,BGH-010,Screening,Fasting Plasma Glucose,1,6.3,approved,value
+BGH,BGH-010,Screening,HbA1c,1,5.8,approved,value
+BGH,BGH-010,Screening,Height,1,179.2,approved,value
+BGH,BGH-010,Screening,Position,1,Seated,approved,value
+BGH,BGH-010,Screening,Sex,1,Male,approved,value
+BGH,BGH-010,Screening,Systolic Blood Pressure,1,141,approved,value
+BGH,BGH-010,Screening,Systolic Blood Pressure,2,142,approved,value
+BGH,BGH-010,Screening,Systolic Blood Pressure,3,142,approved,value
+BGH,BGH-010,Screening,Weight,1,68.4,approved,value
+BGH,BGH-010,Day 1,Diastolic Blood Pressure,1,90,approved,value
+BGH,BGH-010,Day 1,Diastolic Blood Pressure,2,91,approved,value
+BGH,BGH-010,Day 1,Diastolic Blood Pressure,3,91,approved,value
+BGH,BGH-010,Day 1,Position,1,Seated,approved,value
+BGH,BGH-010,Day 1,Systolic Blood Pressure,1,141,approved,value
+BGH,BGH-010,Day 1,Systolic Blood Pressure,2,140,approved,value
+BGH,BGH-010,Day 1,Systolic Blood Pressure,3,143,approved,value
+BGH,BGH-010,Day 1,Weight,1,68.1,approved,value
+BGH,BGH-010,Week 4,Diastolic Blood Pressure,1,91,approved,value
+BGH,BGH-010,Week 4,Diastolic Blood Pressure,2,88,approved,value
+BGH,BGH-010,Week 4,Diastolic Blood Pressure,3,90,approved,value
+BGH,BGH-010,Week 4,Fasting Plasma Glucose,1,6.5,approved,value
+BGH,BGH-010,Week 4,HbA1c,1,5.3,approved,value
+BGH,BGH-010,Week 4,Position,1,Seated,approved,value
+BGH,BGH-010,Week 4,Systolic Blood Pressure,1,135,approved,value
+BGH,BGH-010,Week 4,Systolic Blood Pressure,2,135,approved,value
+BGH,BGH-010,Week 4,Systolic Blood Pressure,3,139,approved,value
+BGH,BGH-010,Week 12,Diastolic Blood Pressure,1,85,approved,value
+BGH,BGH-010,Week 12,Diastolic Blood Pressure,2,87,approved,value
+BGH,BGH-010,Week 12,Diastolic Blood Pressure,3,86,approved,value
+BGH,BGH-010,Week 12,Fasting Plasma Glucose,1,4.9,approved,value
+BGH,BGH-010,Week 12,HbA1c,1,5.2,approved,value
+BGH,BGH-010,Week 12,Position,1,Seated,approved,value
+BGH,BGH-010,Week 12,Systolic Blood Pressure,1,133,approved,value
+BGH,BGH-010,Week 12,Systolic Blood Pressure,2,130,approved,value
+BGH,BGH-010,Week 12,Systolic Blood Pressure,3,134,approved,value
+BGH,BGH-010,Week 12,Weight,1,68.4,approved,value
+MRC,MRC-001,Screening,Diastolic Blood Pressure,1,95,approved,value
+MRC,MRC-001,Screening,Diastolic Blood Pressure,2,97,approved,value
+MRC,MRC-001,Screening,Diastolic Blood Pressure,3,96,approved,value
+MRC,MRC-001,Screening,Fasting Plasma Glucose,1,6.8,approved,value
+MRC,MRC-001,Screening,HbA1c,1,6,approved,value
+MRC,MRC-001,Screening,Height,1,181.6,approved,value
+MRC,MRC-001,Screening,Position,1,Seated,approved,value
+MRC,MRC-001,Screening,Sex,1,Female,approved,value
+MRC,MRC-001,Screening,Systolic Blood Pressure,1,150,approved,value
+MRC,MRC-001,Screening,Systolic Blood Pressure,2,152,approved,value
+MRC,MRC-001,Screening,Systolic Blood Pressure,3,148,approved,value
+MRC,MRC-001,Screening,Weight,1,86.2,approved,value
+MRC,MRC-001,Day 1,Diastolic Blood Pressure,1,96,approved,value
+MRC,MRC-001,Day 1,Diastolic Blood Pressure,2,95,approved,value
+MRC,MRC-001,Day 1,Diastolic Blood Pressure,3,96,approved,value
+MRC,MRC-001,Day 1,Position,1,Seated,approved,value
+MRC,MRC-001,Day 1,Systolic Blood Pressure,1,149,approved,value
+MRC,MRC-001,Day 1,Systolic Blood Pressure,2,154,approved,value
+MRC,MRC-001,Day 1,Systolic Blood Pressure,3,148,approved,value
+MRC,MRC-001,Day 1,Weight,1,87.2,approved,value
+MRC,MRC-001,Week 4,Diastolic Blood Pressure,1,92,approved,value
+MRC,MRC-001,Week 4,Diastolic Blood Pressure,2,91,approved,value
+MRC,MRC-001,Week 4,Diastolic Blood Pressure,3,90,approved,value
+MRC,MRC-001,Week 4,Fasting Plasma Glucose,1,5.9,approved,value
+MRC,MRC-001,Week 4,HbA1c,1,5.3,approved,value
+MRC,MRC-001,Week 4,Position,1,Seated,approved,value
+MRC,MRC-001,Week 4,Systolic Blood Pressure,1,141,approved,value
+MRC,MRC-001,Week 4,Systolic Blood Pressure,2,139,approved,value
+MRC,MRC-001,Week 4,Systolic Blood Pressure,3,142,approved,value
+MRC,MRC-001,Week 12,Diastolic Blood Pressure,1,88,approved,value
+MRC,MRC-001,Week 12,Diastolic Blood Pressure,2,87,approved,value
+MRC,MRC-001,Week 12,Diastolic Blood Pressure,3,88,approved,value
+MRC,MRC-001,Week 12,Fasting Plasma Glucose,1,4.7,approved,value
+MRC,MRC-001,Week 12,HbA1c,1,5.2,approved,value
+MRC,MRC-001,Week 12,Position,1,Seated,approved,value
+MRC,MRC-001,Week 12,Systolic Blood Pressure,1,129,approved,value
+MRC,MRC-001,Week 12,Systolic Blood Pressure,2,133,approved,value
+MRC,MRC-001,Week 12,Systolic Blood Pressure,3,132,approved,value
+MRC,MRC-001,Week 12,Weight,1,86.2,approved,value
+MRC,MRC-002,Screening,Diastolic Blood Pressure,1,89,approved,value
+MRC,MRC-002,Screening,Diastolic Blood Pressure,2,87,approved,value
+MRC,MRC-002,Screening,Diastolic Blood Pressure,3,90,approved,value
+MRC,MRC-002,Screening,Fasting Plasma Glucose,1,5.2,approved,value
+MRC,MRC-002,Screening,HbA1c,1,5.7,approved,value
+MRC,MRC-002,Screening,Height,1,186.8,approved,value
+MRC,MRC-002,Screening,Position,1,Seated,approved,value
+MRC,MRC-002,Screening,Sex,1,Male,approved,value
+MRC,MRC-002,Screening,Systolic Blood Pressure,1,148,approved,value
+MRC,MRC-002,Screening,Systolic Blood Pressure,2,148,approved,value
+MRC,MRC-002,Screening,Systolic Blood Pressure,3,148,approved,value
+MRC,MRC-002,Screening,Weight,1,65.8,approved,value
+MRC,MRC-002,Day 1,Diastolic Blood Pressure,1,90,approved,value
+MRC,MRC-002,Day 1,Diastolic Blood Pressure,2,87,approved,value
+MRC,MRC-002,Day 1,Diastolic Blood Pressure,3,89,approved,value
+MRC,MRC-002,Day 1,Position,1,Seated,approved,value
+MRC,MRC-002,Day 1,Systolic Blood Pressure,1,150,approved,value
+MRC,MRC-002,Day 1,Systolic Blood Pressure,2,148,approved,value
+MRC,MRC-002,Day 1,Systolic Blood Pressure,3,148,approved,value
+MRC,MRC-002,Day 1,Weight,1,64.6,approved,value
+MRC,MRC-003,Screening,Diastolic Blood Pressure,1,94,approved,value
+MRC,MRC-003,Screening,Diastolic Blood Pressure,2,96,approved,value
+MRC,MRC-003,Screening,Diastolic Blood Pressure,3,94,approved,value
+MRC,MRC-003,Screening,Fasting Plasma Glucose,1,5.1,approved,value
+MRC,MRC-003,Screening,HbA1c,1,6.1,approved,value
+MRC,MRC-003,Screening,Height,1,173,approved,value
+MRC,MRC-003,Screening,Position,1,Seated,approved,value
+MRC,MRC-003,Screening,Sex,1,Female,approved,value
+MRC,MRC-003,Screening,Systolic Blood Pressure,1,154,approved,value
+MRC,MRC-003,Screening,Systolic Blood Pressure,2,158,approved,value
+MRC,MRC-003,Screening,Systolic Blood Pressure,3,160,approved,value
+MRC,MRC-003,Screening,Weight,1,80.4,approved,value
+MRC,MRC-003,Day 1,Diastolic Blood Pressure,1,92,approved,value
+MRC,MRC-003,Day 1,Diastolic Blood Pressure,2,92,approved,value
+MRC,MRC-003,Day 1,Diastolic Blood Pressure,3,95,approved,value
+MRC,MRC-003,Day 1,Position,1,Seated,approved,value
+MRC,MRC-003,Day 1,Systolic Blood Pressure,1,155,approved,value
+MRC,MRC-003,Day 1,Systolic Blood Pressure,2,158,approved,value
+MRC,MRC-003,Day 1,Systolic Blood Pressure,3,155,approved,value
+MRC,MRC-003,Day 1,Weight,1,79.9,approved,value
+MRC,MRC-003,Week 4,Diastolic Blood Pressure,1,87,approved,value
+MRC,MRC-003,Week 4,Diastolic Blood Pressure,2,90,approved,value
+MRC,MRC-003,Week 4,Diastolic Blood Pressure,3,88,approved,value
+MRC,MRC-003,Week 4,Fasting Plasma Glucose,1,6.7,approved,value
+MRC,MRC-003,Week 4,HbA1c,1,5.5,approved,value
+MRC,MRC-003,Week 4,Position,1,Seated,approved,value
+MRC,MRC-003,Week 4,Systolic Blood Pressure,1,146,approved,value
+MRC,MRC-003,Week 4,Systolic Blood Pressure,2,146,approved,value
+MRC,MRC-003,Week 4,Systolic Blood Pressure,3,149,approved,value
+MRC,MRC-003,Week 12,Diastolic Blood Pressure,1,86,approved,value
+MRC,MRC-003,Week 12,Diastolic Blood Pressure,2,85,approved,value
+MRC,MRC-003,Week 12,Diastolic Blood Pressure,3,84,approved,value
+MRC,MRC-003,Week 12,Fasting Plasma Glucose,1,5.1,approved,value
+MRC,MRC-003,Week 12,HbA1c,1,6.1,approved,value
+MRC,MRC-003,Week 12,Position,1,Seated,approved,value
+MRC,MRC-003,Week 12,Systolic Blood Pressure,1,135,approved,value
+MRC,MRC-003,Week 12,Systolic Blood Pressure,2,138,approved,value
+MRC,MRC-003,Week 12,Systolic Blood Pressure,3,135,approved,value
+MRC,MRC-003,Week 12,Weight,1,80,approved,value
+MRC,MRC-004,Screening,Diastolic Blood Pressure,1,94,approved,value
+MRC,MRC-004,Screening,Diastolic Blood Pressure,2,93,approved,value
+MRC,MRC-004,Screening,Diastolic Blood Pressure,3,94,approved,value
+MRC,MRC-004,Screening,Fasting Plasma Glucose,1,6.6,approved,value
+MRC,MRC-004,Screening,HbA1c,1,5.5,approved,value
+MRC,MRC-004,Screening,Height,1,174.3,approved,value
+MRC,MRC-004,Screening,Position,1,Seated,approved,value
+MRC,MRC-004,Screening,Sex,1,Female,approved,value
+MRC,MRC-004,Screening,Systolic Blood Pressure,1,144,approved,value
+MRC,MRC-004,Screening,Systolic Blood Pressure,2,144,approved,value
+MRC,MRC-004,Screening,Systolic Blood Pressure,3,143,approved,value
+MRC,MRC-004,Screening,Weight,1,72.8,approved,value
+MRC,MRC-004,Day 1,Diastolic Blood Pressure,1,94,approved,value
+MRC,MRC-004,Day 1,Diastolic Blood Pressure,2,92,approved,value
+MRC,MRC-004,Day 1,Diastolic Blood Pressure,3,93,approved,value
+MRC,MRC-004,Day 1,Position,1,Seated,approved,value
+MRC,MRC-004,Day 1,Systolic Blood Pressure,1,142,approved,value
+MRC,MRC-004,Day 1,Systolic Blood Pressure,2,142,approved,value
+MRC,MRC-004,Day 1,Systolic Blood Pressure,3,144,approved,value
+MRC,MRC-004,Day 1,Weight,1,71.9,approved,value
+MRC,MRC-004,Week 4,Diastolic Blood Pressure,1,88,approved,value
+MRC,MRC-004,Week 4,Diastolic Blood Pressure,2,89,approved,value
+MRC,MRC-004,Week 4,Diastolic Blood Pressure,3,87,approved,value
+MRC,MRC-004,Week 4,Fasting Plasma Glucose,1,6.8,approved,value
+MRC,MRC-004,Week 4,HbA1c,1,5.9,approved,value
+MRC,MRC-004,Week 4,Position,1,Seated,approved,value
+MRC,MRC-004,Week 4,Systolic Blood Pressure,1,132,approved,value
+MRC,MRC-004,Week 4,Systolic Blood Pressure,2,129,approved,value
+MRC,MRC-004,Week 4,Systolic Blood Pressure,3,128,approved,value
+MRC,MRC-004,Week 12,Diastolic Blood Pressure,1,84,approved,value
+MRC,MRC-004,Week 12,Diastolic Blood Pressure,2,82,approved,value
+MRC,MRC-004,Week 12,Diastolic Blood Pressure,3,83,approved,value
+MRC,MRC-004,Week 12,Fasting Plasma Glucose,1,6.5,approved,value
+MRC,MRC-004,Week 12,HbA1c,1,6,approved,value
+MRC,MRC-004,Week 12,Position,1,Seated,approved,value
+MRC,MRC-004,Week 12,Systolic Blood Pressure,1,121,approved,value
+MRC,MRC-004,Week 12,Systolic Blood Pressure,2,124,approved,value
+MRC,MRC-004,Week 12,Systolic Blood Pressure,3,123,approved,value
+MRC,MRC-004,Week 12,Weight,1,72.3,approved,value
+MRC,MRC-005,Screening,Diastolic Blood Pressure,1,89,approved,value
+MRC,MRC-005,Screening,Diastolic Blood Pressure,2,88,approved,value
+MRC,MRC-005,Screening,Diastolic Blood Pressure,3,91,approved,value
+MRC,MRC-005,Screening,Fasting Plasma Glucose,1,4.7,approved,value
+MRC,MRC-005,Screening,HbA1c,1,6,approved,value
+MRC,MRC-005,Screening,Height,1,157.8,approved,value
+MRC,MRC-005,Screening,Position,1,Seated,approved,value
+MRC,MRC-005,Screening,Sex,1,Female,approved,value
+MRC,MRC-005,Screening,Systolic Blood Pressure,1,153,approved,value
+MRC,MRC-005,Screening,Systolic Blood Pressure,2,149,approved,value
+MRC,MRC-005,Screening,Systolic Blood Pressure,3,150,approved,value
+MRC,MRC-005,Screening,Weight,1,81.4,approved,value
+MRC,MRC-005,Day 1,Diastolic Blood Pressure,1,90,approved,value
+MRC,MRC-005,Day 1,Diastolic Blood Pressure,2,89,approved,value
+MRC,MRC-005,Day 1,Diastolic Blood Pressure,3,89,approved,value
+MRC,MRC-005,Day 1,Position,1,Seated,approved,value
+MRC,MRC-005,Day 1,Systolic Blood Pressure,1,151,approved,value
+MRC,MRC-005,Day 1,Systolic Blood Pressure,2,152,approved,value
+MRC,MRC-005,Day 1,Systolic Blood Pressure,3,150,approved,value
+MRC,MRC-005,Day 1,Weight,1,82.4,approved,value
+MRC,MRC-005,Week 4,Diastolic Blood Pressure,1,84,approved,value
+MRC,MRC-005,Week 4,Diastolic Blood Pressure,2,86,approved,value
+MRC,MRC-005,Week 4,Diastolic Blood Pressure,3,87,approved,value
+MRC,MRC-005,Week 4,Fasting Plasma Glucose,1,5.7,approved,value
+MRC,MRC-005,Week 4,HbA1c,1,6.1,approved,value
+MRC,MRC-005,Week 4,Position,1,Seated,approved,value
+MRC,MRC-005,Week 4,Systolic Blood Pressure,1,140,approved,value
+MRC,MRC-005,Week 4,Systolic Blood Pressure,2,140,approved,value
+MRC,MRC-005,Week 4,Systolic Blood Pressure,3,140,approved,value
+MRC,MRC-005,Week 12,Diastolic Blood Pressure,1,78,approved,value
+MRC,MRC-005,Week 12,Diastolic Blood Pressure,2,79,approved,value
+MRC,MRC-005,Week 12,Diastolic Blood Pressure,3,81,approved,value
+MRC,MRC-005,Week 12,Fasting Plasma Glucose,1,5,approved,value
+MRC,MRC-005,Week 12,HbA1c,1,5.5,approved,value
+MRC,MRC-005,Week 12,Position,1,Seated,approved,value
+MRC,MRC-005,Week 12,Systolic Blood Pressure,1,132,approved,value
+MRC,MRC-005,Week 12,Systolic Blood Pressure,2,132,approved,value
+MRC,MRC-005,Week 12,Systolic Blood Pressure,3,132,approved,value
+MRC,MRC-005,Week 12,Weight,1,81.9,approved,value
+MRC,MRC-006,Screening,Diastolic Blood Pressure,1,88,approved,value
+MRC,MRC-006,Screening,Diastolic Blood Pressure,2,89,approved,value
+MRC,MRC-006,Screening,Diastolic Blood Pressure,3,87,approved,value
+MRC,MRC-006,Screening,Fasting Plasma Glucose,1,6.1,approved,value
+MRC,MRC-006,Screening,HbA1c,1,5.7,approved,value
+MRC,MRC-006,Screening,Height,1,165,approved,value
+MRC,MRC-006,Screening,Position,1,Seated,approved,value
+MRC,MRC-006,Screening,Sex,1,Female,approved,value
+MRC,MRC-006,Screening,Systolic Blood Pressure,1,144,approved,value
+MRC,MRC-006,Screening,Systolic Blood Pressure,2,142,approved,value
+MRC,MRC-006,Screening,Systolic Blood Pressure,3,145,approved,value
+MRC,MRC-006,Screening,Weight,1,74.6,approved,value
+MRC,MRC-006,Day 1,Diastolic Blood Pressure,1,88,approved,value
+MRC,MRC-006,Day 1,Diastolic Blood Pressure,2,86,approved,value
+MRC,MRC-006,Day 1,Diastolic Blood Pressure,3,86,approved,value
+MRC,MRC-006,Day 1,Position,1,Seated,approved,value
+MRC,MRC-006,Day 1,Systolic Blood Pressure,1,141,approved,value
+MRC,MRC-006,Day 1,Systolic Blood Pressure,2,140,approved,value
+MRC,MRC-006,Day 1,Systolic Blood Pressure,3,140,approved,value
+MRC,MRC-006,Day 1,Weight,1,75.1,approved,value
+MRC,MRC-006,Week 4,Diastolic Blood Pressure,1,81,approved,value
+MRC,MRC-006,Week 4,Diastolic Blood Pressure,2,82,approved,value
+MRC,MRC-006,Week 4,Diastolic Blood Pressure,3,84,approved,value
+MRC,MRC-006,Week 4,Fasting Plasma Glucose,1,5.7,approved,value
+MRC,MRC-006,Week 4,HbA1c,1,5.6,approved,value
+MRC,MRC-006,Week 4,Position,1,Seated,approved,value
+MRC,MRC-006,Week 4,Systolic Blood Pressure,1,133,approved,value
+MRC,MRC-006,Week 4,Systolic Blood Pressure,2,134,approved,value
+MRC,MRC-006,Week 4,Systolic Blood Pressure,3,132,approved,value
+MRC,MRC-006,Week 12,Diastolic Blood Pressure,1,80,approved,value
+MRC,MRC-006,Week 12,Diastolic Blood Pressure,2,80,approved,value
+MRC,MRC-006,Week 12,Diastolic Blood Pressure,3,78,approved,value
+MRC,MRC-006,Week 12,Fasting Plasma Glucose,1,5.5,approved,value
+MRC,MRC-006,Week 12,HbA1c,1,6.3,approved,value
+MRC,MRC-006,Week 12,Position,1,Seated,approved,value
+MRC,MRC-006,Week 12,Systolic Blood Pressure,1,125,approved,value
+MRC,MRC-006,Week 12,Systolic Blood Pressure,2,121,approved,value
+MRC,MRC-006,Week 12,Systolic Blood Pressure,3,123,approved,value
+MRC,MRC-006,Week 12,Weight,1,74,approved,value
+MRC,MRC-007,Screening,Diastolic Blood Pressure,1,90,approved,value
+MRC,MRC-007,Screening,Diastolic Blood Pressure,2,90,approved,value
+MRC,MRC-007,Screening,Diastolic Blood Pressure,3,89,approved,value
+MRC,MRC-007,Screening,Fasting Plasma Glucose,1,4.6,approved,value
+MRC,MRC-007,Screening,HbA1c,1,5.5,approved,value
+MRC,MRC-007,Screening,Height,1,156.7,approved,value
+MRC,MRC-007,Screening,Position,1,Seated,approved,value
+MRC,MRC-007,Screening,Sex,1,Male,approved,value
+MRC,MRC-007,Screening,Systolic Blood Pressure,1,158,approved,value
+MRC,MRC-007,Screening,Systolic Blood Pressure,2,158,approved,value
+MRC,MRC-007,Screening,Systolic Blood Pressure,3,155,approved,value
+MRC,MRC-007,Screening,Weight,1,85.7,approved,value
+MRC,MRC-007,Day 1,Diastolic Blood Pressure,1,89,approved,value
+MRC,MRC-007,Day 1,Diastolic Blood Pressure,2,90,approved,value
+MRC,MRC-007,Day 1,Diastolic Blood Pressure,3,90,approved,value
+MRC,MRC-007,Day 1,Position,1,Seated,approved,value
+MRC,MRC-007,Day 1,Systolic Blood Pressure,1,156,approved,value
+MRC,MRC-007,Day 1,Systolic Blood Pressure,2,156,approved,value
+MRC,MRC-007,Day 1,Systolic Blood Pressure,3,157,approved,value
+MRC,MRC-007,Day 1,Weight,1,86.1,approved,value
+MRC,MRC-007,Week 4,Diastolic Blood Pressure,1,88,approved,value
+MRC,MRC-007,Week 4,Diastolic Blood Pressure,2,87,approved,value
+MRC,MRC-007,Week 4,Diastolic Blood Pressure,3,87,approved,value
+MRC,MRC-007,Week 4,Fasting Plasma Glucose,1,4.8,approved,value
+MRC,MRC-007,Week 4,HbA1c,1,5.5,approved,value
+MRC,MRC-007,Week 4,Position,1,Seated,approved,value
+MRC,MRC-007,Week 4,Systolic Blood Pressure,1,147,approved,value
+MRC,MRC-007,Week 4,Systolic Blood Pressure,2,151,approved,value
+MRC,MRC-007,Week 4,Systolic Blood Pressure,3,147,approved,value
+MRC,MRC-007,Week 12,Diastolic Blood Pressure,1,83,approved,value
+MRC,MRC-007,Week 12,Diastolic Blood Pressure,2,83,approved,value
+MRC,MRC-007,Week 12,Diastolic Blood Pressure,3,86,approved,value
+MRC,MRC-007,Week 12,Fasting Plasma Glucose,1,4.9,approved,value
+MRC,MRC-007,Week 12,HbA1c,1,5.9,approved,value
+MRC,MRC-007,Week 12,Position,1,Seated,approved,value
+MRC,MRC-007,Week 12,Systolic Blood Pressure,1,146,approved,value
+MRC,MRC-007,Week 12,Systolic Blood Pressure,2,142,approved,value
+MRC,MRC-007,Week 12,Systolic Blood Pressure,3,141,approved,value
+MRC,MRC-007,Week 12,Weight,1,85.4,approved,value
+MRC,MRC-008,Screening,Diastolic Blood Pressure,1,98,approved,value
+MRC,MRC-008,Screening,Diastolic Blood Pressure,2,96,approved,value
+MRC,MRC-008,Screening,Diastolic Blood Pressure,3,97,approved,value
+MRC,MRC-008,Screening,Fasting Plasma Glucose,1,6.6,approved,value
+MRC,MRC-008,Screening,HbA1c,1,5.9,approved,value
+MRC,MRC-008,Screening,Height,1,164.7,approved,value
+MRC,MRC-008,Screening,Position,1,Seated,approved,value
+MRC,MRC-008,Screening,Sex,1,Male,approved,value
+MRC,MRC-008,Screening,Systolic Blood Pressure,1,158,approved,value
+MRC,MRC-008,Screening,Systolic Blood Pressure,2,156,approved,value
+MRC,MRC-008,Screening,Systolic Blood Pressure,3,159,approved,value
+MRC,MRC-008,Screening,Weight,1,76.1,approved,value
+MRC,MRC-008,Day 1,Diastolic Blood Pressure,1,96,approved,value
+MRC,MRC-008,Day 1,Diastolic Blood Pressure,2,97,approved,value
+MRC,MRC-008,Day 1,Diastolic Blood Pressure,3,98,approved,value
+MRC,MRC-008,Day 1,Position,1,Seated,approved,value
+MRC,MRC-008,Day 1,Systolic Blood Pressure,1,155,approved,value
+MRC,MRC-008,Day 1,Systolic Blood Pressure,2,159,approved,value
+MRC,MRC-008,Day 1,Systolic Blood Pressure,3,157,approved,value
+MRC,MRC-008,Day 1,Weight,1,76.2,approved,value
+MRC,MRC-008,Week 4,Diastolic Blood Pressure,1,93,approved,value
+MRC,MRC-008,Week 4,Diastolic Blood Pressure,2,93,approved,value
+MRC,MRC-008,Week 4,Diastolic Blood Pressure,3,94,approved,value
+MRC,MRC-008,Week 4,Fasting Plasma Glucose,1,4.9,approved,value
+MRC,MRC-008,Week 4,HbA1c,1,5.8,approved,value
+MRC,MRC-008,Week 4,Position,1,Seated,approved,value
+MRC,MRC-008,Week 4,Systolic Blood Pressure,1,143,approved,value
+MRC,MRC-008,Week 4,Systolic Blood Pressure,2,147,approved,value
+MRC,MRC-008,Week 4,Systolic Blood Pressure,3,145,approved,value
+MRC,MRC-008,Week 12,Diastolic Blood Pressure,1,89,approved,value
+MRC,MRC-008,Week 12,Diastolic Blood Pressure,2,89,approved,value
+MRC,MRC-008,Week 12,Diastolic Blood Pressure,3,87,approved,value
+MRC,MRC-008,Week 12,Fasting Plasma Glucose,1,6.4,approved,value
+MRC,MRC-008,Week 12,HbA1c,1,6.1,approved,value
+MRC,MRC-008,Week 12,Position,1,Seated,approved,value
+MRC,MRC-008,Week 12,Systolic Blood Pressure,1,134,approved,value
+MRC,MRC-008,Week 12,Systolic Blood Pressure,2,136,approved,value
+MRC,MRC-008,Week 12,Systolic Blood Pressure,3,134,approved,value
+MRC,MRC-008,Week 12,Weight,1,75.6,approved,value
+MRC,MRC-009,Screening,Diastolic Blood Pressure,1,93,approved,value
+MRC,MRC-009,Screening,Diastolic Blood Pressure,2,93,approved,value
+MRC,MRC-009,Screening,Diastolic Blood Pressure,3,94,approved,value
+MRC,MRC-009,Screening,Fasting Plasma Glucose,1,4.8,approved,value
+MRC,MRC-009,Screening,HbA1c,1,6.4,approved,value
+MRC,MRC-009,Screening,Height,1,163.6,approved,value
+MRC,MRC-009,Screening,Position,1,Seated,approved,value
+MRC,MRC-009,Screening,Sex,1,Male,approved,value
+MRC,MRC-009,Screening,Systolic Blood Pressure,1,146,approved,value
+MRC,MRC-009,Screening,Systolic Blood Pressure,2,149,approved,value
+MRC,MRC-009,Screening,Systolic Blood Pressure,3,150,approved,value
+MRC,MRC-009,Screening,Weight,1,83.8,approved,value
+MRC,MRC-009,Day 1,Diastolic Blood Pressure,1,94,approved,value
+MRC,MRC-009,Day 1,Diastolic Blood Pressure,2,93,approved,value
+MRC,MRC-009,Day 1,Diastolic Blood Pressure,3,93,approved,value
+MRC,MRC-009,Day 1,Position,1,Seated,approved,value
+MRC,MRC-009,Day 1,Systolic Blood Pressure,1,148,approved,value
+MRC,MRC-009,Day 1,Systolic Blood Pressure,2,148,approved,value
+MRC,MRC-009,Day 1,Systolic Blood Pressure,3,149,approved,value
+MRC,MRC-009,Day 1,Weight,1,83.4,approved,value
+MRC,MRC-009,Week 4,Diastolic Blood Pressure,1,91,approved,value
+MRC,MRC-009,Week 4,Diastolic Blood Pressure,2,93,approved,value
+MRC,MRC-009,Week 4,Diastolic Blood Pressure,3,91,approved,value
+MRC,MRC-009,Week 4,Fasting Plasma Glucose,1,6.6,approved,value
+MRC,MRC-009,Week 4,HbA1c,1,6.3,approved,value
+MRC,MRC-009,Week 4,Position,1,Seated,approved,value
+MRC,MRC-009,Week 4,Systolic Blood Pressure,1,140,approved,value
+MRC,MRC-009,Week 4,Systolic Blood Pressure,2,145,approved,value
+MRC,MRC-009,Week 4,Systolic Blood Pressure,3,144,approved,value
+MRC,MRC-010,Screening,Diastolic Blood Pressure,1,91,approved,value
+MRC,MRC-010,Screening,Diastolic Blood Pressure,2,87,approved,value
+MRC,MRC-010,Screening,Diastolic Blood Pressure,3,90,approved,value
+MRC,MRC-010,Screening,Fasting Plasma Glucose,1,6.5,approved,value
+MRC,MRC-010,Screening,HbA1c,1,5.2,approved,value
+MRC,MRC-010,Screening,Height,1,155.4,approved,value
+MRC,MRC-010,Screening,Position,1,Seated,approved,value
+MRC,MRC-010,Screening,Sex,1,Female,approved,value
+MRC,MRC-010,Screening,Systolic Blood Pressure,1,155,approved,value
+MRC,MRC-010,Screening,Systolic Blood Pressure,2,157,approved,value
+MRC,MRC-010,Screening,Systolic Blood Pressure,3,153,approved,value
+MRC,MRC-010,Screening,Weight,1,87.1,approved,value
+MRC,MRC-010,Day 1,Diastolic Blood Pressure,1,91,approved,value
+MRC,MRC-010,Day 1,Diastolic Blood Pressure,2,88,approved,value
+MRC,MRC-010,Day 1,Diastolic Blood Pressure,3,87,approved,value
+MRC,MRC-010,Day 1,Position,1,Seated,approved,value
+MRC,MRC-010,Day 1,Systolic Blood Pressure,1,158,approved,value
+MRC,MRC-010,Day 1,Systolic Blood Pressure,2,155,approved,value
+MRC,MRC-010,Day 1,Systolic Blood Pressure,3,159,approved,value
+MRC,MRC-010,Day 1,Weight,1,87.3,approved,value
+MRC,MRC-010,Week 4,Diastolic Blood Pressure,1,85,approved,value
+MRC,MRC-010,Week 4,Diastolic Blood Pressure,2,85,approved,value
+MRC,MRC-010,Week 4,Diastolic Blood Pressure,3,86,approved,value
+MRC,MRC-010,Week 4,Fasting Plasma Glucose,1,5.9,approved,value
+MRC,MRC-010,Week 4,HbA1c,1,5.8,approved,value
+MRC,MRC-010,Week 4,Position,1,Seated,approved,value
+MRC,MRC-010,Week 4,Systolic Blood Pressure,1,147,approved,value
+MRC,MRC-010,Week 4,Systolic Blood Pressure,2,149,approved,value
+MRC,MRC-010,Week 4,Systolic Blood Pressure,3,147,approved,value
+MRC,MRC-010,Week 12,Diastolic Blood Pressure,1,84,approved,value
+MRC,MRC-010,Week 12,Diastolic Blood Pressure,2,84,approved,value
+MRC,MRC-010,Week 12,Diastolic Blood Pressure,3,82,approved,value
+MRC,MRC-010,Week 12,Fasting Plasma Glucose,1,5.1,approved,value
+MRC,MRC-010,Week 12,HbA1c,1,5.3,approved,value
+MRC,MRC-010,Week 12,Position,1,Seated,approved,value
+MRC,MRC-010,Week 12,Systolic Blood Pressure,1,141,approved,value
+MRC,MRC-010,Week 12,Systolic Blood Pressure,2,139,approved,value
+MRC,MRC-010,Week 12,Systolic Blood Pressure,3,138,approved,value
+MRC,MRC-010,Week 12,Weight,1,87.4,approved,value

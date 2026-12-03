@@ -1,0 +1,69 @@
+PHX-401-201 (synthetic sample) · BGH-003 · BGH
+Casebook: BGH-003
+PHX-401-201 (synthetic sample), form version 2. Site BGH. Generated <date>. Synthetic data only.
+Foundation
+Nothing entered.
+Investigator sign-off: not signed.
+Screening
+Field Rep Value Unit Status Answer Edits Open
+.
+Diastolic Blood Pressure 1 92 mmHg approved value 0 0
+Diastolic Blood Pressure 2 92 mmHg approved value 0 0
+Diastolic Blood Pressure 3 92 mmHg approved value 0 0
+Fasting Plasma Glucose 1 5.6 mmol/L approved value 0 0
+HbA1c 1 5.9 % approved value 0 0
+Height 1 155.4 cm approved value 0 0
+Position 1 Seated approved value 0 0
+Sex 1 Female approved value 0 0
+Systolic Blood Pressure 1 156 mmHg approved value 0 0
+Systolic Blood Pressure 2 155 mmHg approved value 0 0
+Systolic Blood Pressure 3 158 mmHg approved value 0 0
+Weight 1 90.7 kg approved value 0 0
+Investigator sign-off: not signed.
+Day 1
+Field Rep Value Unit Status Answer Edits Open
+.
+Diastolic Blood Pressure 1 93 mmHg approved value 0 0
+Diastolic Blood Pressure 2 94 mmHg approved value 0 0
+Diastolic Blood Pressure 3 92 mmHg approved value 0 0
+Position 1 Seated approved value 0 0
+Systolic Blood Pressure 1 155 mmHg approved value 0 0
+Systolic Blood Pressure 2 161 mmHg approved value 0 0
+Systolic Blood Pressure 3 157 mmHg approved value 0 0
+Weight 1 89.8 kg approved value 0 0
+Investigator sign-off: not signed.
+Week 4
+Field Rep Value Unit Status Answer Edits Open
+.
+Diastolic Blood Pressure 1 88 mmHg approved value 0 0
+Diastolic Blood Pressure 2 85 mmHg approved value 0 0
+Diastolic Blood Pressure 3 88 mmHg approved value 0 0
+Fasting Plasma Glucose 1 6.7 mmol/L approved value 0 0
+HbA1c 1 6.2 % approved value 0 0
+Page 1
+PHX-401-201 (synthetic sample) · BGH-003 · BGH
+Field Rep Value Unit Status Answer Edits Open
+.
+Position 1 Seated approved value 0 0
+Systolic Blood Pressure 1 149 mmHg approved value 0 0
+Systolic Blood Pressure 2 144 mmHg approved value 0 0
+Systolic Blood Pressure 3 149 mmHg approved value 0 0
+Investigator sign-off: not signed.
+Week 12
+Field Rep Value Unit Status Answer Edits Open
+.
+Diastolic Blood Pressure 1 84 mmHg approved value 0 0
+Diastolic Blood Pressure 2 84 mmHg approved value 0 0
+Diastolic Blood Pressure 3 81 mmHg approved value 0 0
+Fasting Plasma Glucose 1 5 mmol/L approved value 0 0
+HbA1c 1 5.4 % approved value 0 0
+Position 1 Seated approved value 0 0
+Systolic Blood Pressure 1 138 mmHg approved value 0 0
+Systolic Blood Pressure 2 134 mmHg approved value 0 0
+Systolic Blood Pressure 3 139 mmHg approved value 0 0
+Weight 1 90 kg approved value 0 0
+Investigator sign-off: not signed.
+Early Termination
+Nothing entered.
+Investigator sign-off: not signed.
+Page 2

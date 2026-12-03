@@ -1,0 +1,58 @@
+PHX-401-201 (synthetic sample) · MRC-009 · MRC
+Casebook: MRC-009
+PHX-401-201 (synthetic sample), form version 2. Site MRC. Generated <date>. Synthetic data only.
+Foundation
+Nothing entered.
+Investigator sign-off: not signed.
+Screening
+Field Rep Value Unit Status Answer Edits Open
+.
+Diastolic Blood Pressure 1 93 mmHg approved value 0 0
+Diastolic Blood Pressure 2 93 mmHg approved value 0 0
+Diastolic Blood Pressure 3 94 mmHg approved value 0 0
+Fasting Plasma Glucose 1 4.8 mmol/L approved value 0 0
+HbA1c 1 6.4 % approved value 0 0
+Height 1 163.6 cm approved value 0 0
+Position 1 Seated approved value 0 0
+Sex 1 Male approved value 0 0
+Systolic Blood Pressure 1 146 mmHg approved value 0 0
+Systolic Blood Pressure 2 149 mmHg approved value 0 0
+Systolic Blood Pressure 3 150 mmHg approved value 0 0
+Weight 1 83.8 kg approved value 0 0
+Investigator sign-off: not signed.
+Day 1
+Field Rep Value Unit Status Answer Edits Open
+.
+Diastolic Blood Pressure 1 94 mmHg approved value 0 0
+Diastolic Blood Pressure 2 93 mmHg approved value 0 0
+Diastolic Blood Pressure 3 93 mmHg approved value 0 0
+Position 1 Seated approved value 0 0
+Systolic Blood Pressure 1 148 mmHg approved value 0 0
+Systolic Blood Pressure 2 148 mmHg approved value 0 0
+Systolic Blood Pressure 3 149 mmHg approved value 0 0
+Weight 1 83.4 kg approved value 0 0
+Investigator sign-off: not signed.
+Week 4
+Field Rep Value Unit Status Answer Edits Open
+.
+Diastolic Blood Pressure 1 91 mmHg approved value 0 0
+Diastolic Blood Pressure 2 93 mmHg approved value 0 0
+Diastolic Blood Pressure 3 91 mmHg approved value 0 0
+Fasting Plasma Glucose 1 6.6 mmol/L approved value 0 0
+HbA1c 1 6.3 % approved value 0 0
+Page 1
+PHX-401-201 (synthetic sample) · MRC-009 · MRC
+Field Rep Value Unit Status Answer Edits Open
+.
+Position 1 Seated approved value 0 0
+Systolic Blood Pressure 1 140 mmHg approved value 0 0
+Systolic Blood Pressure 2 145 mmHg approved value 0 0
+Systolic Blood Pressure 3 144 mmHg approved value 0 0
+Investigator sign-off: not signed.
+Week 12
+Nothing entered.
+Investigator sign-off: not signed.
+Early Termination
+Nothing entered.
+Investigator sign-off: not signed.
+Page 2
