@@ -60,6 +60,9 @@ class User(Base):
     role: Mapped[str] = mapped_column(String(30))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     must_change_password: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    # Investigators only: an admin has delegated data entry to this person, so
+    # they may enter and submit values as well as sign off. See permissions.build.
+    data_entry_delegated: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     created_by: Mapped[str | None] = mapped_column(String(100), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
@@ -81,7 +84,8 @@ class MonitorSite(Base):
 class UserAccessEvent(Base):
     """The record of who was granted what, which the client's roles document
     asks for: created, role_changed, deactivated, reactivated, password_reset,
-    password_changed, site_assigned, chain_configured. Append only."""
+    password_changed, site_assigned, chain_configured, data_entry_delegated,
+    data_entry_withdrawn. Append only."""
 
     __tablename__ = "user_access_event"
 

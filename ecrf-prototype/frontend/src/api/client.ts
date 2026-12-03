@@ -99,7 +99,7 @@ export const api = {
   },
   adminCreateUser: (body: { email: string; name: string; org_id: number; role: Role; monitor_site_ids: number[] }) =>
     req<{ user: AdminUser; temporary_password: string }>("/api/admin/users", post(body)),
-  adminEditUser: (id: number, body: { role?: Role; org_id?: number; monitor_site_ids?: number[] }) =>
+  adminEditUser: (id: number, body: { role?: Role; org_id?: number; monitor_site_ids?: number[]; data_entry_delegated?: boolean }) =>
     req<AdminUser>(`/api/admin/users/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
   adminDeactivate: (id: number) => req<AdminUser>(`/api/admin/users/${id}/deactivate`, { method: "POST" }),
   adminReactivate: (id: number) => req<AdminUser>(`/api/admin/users/${id}/reactivate`, { method: "POST" }),
