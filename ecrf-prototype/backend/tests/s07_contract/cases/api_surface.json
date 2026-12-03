@@ -1,0 +1,1463 @@
+{
+ "models": {
+  "AnswerRequest": {
+   "fields": {
+    "new_value": "boolean | integer | null | number | string",
+    "text": "string"
+   },
+   "required": [
+    "text"
+   ]
+  },
+  "ApproveRequest": {
+   "fields": {
+    "observation_ids": "array of integer",
+    "seen": "object"
+   },
+   "required": [
+    "observation_ids"
+   ]
+  },
+  "Body_upload_api_protocols_upload_post": {
+   "fields": {
+    "file": "string"
+   },
+   "required": [
+    "file"
+   ]
+  },
+  "CancelRequest": {
+   "fields": {
+    "reason": "string"
+   },
+   "required": [
+    "reason"
+   ]
+  },
+  "ChainEdit": {
+   "fields": {
+    "investigator_signature_required": "boolean | null",
+    "monitor_review_required": "boolean | null"
+   },
+   "required": []
+  },
+  "ChangePassword": {
+   "fields": {
+    "current_password": "string",
+    "new_password": "string"
+   },
+   "required": [
+    "current_password",
+    "new_password"
+   ]
+  },
+  "CheckEdit": {
+   "fields": {
+    "enabled": "boolean | null",
+    "message": "null | string",
+    "reason": "null | string"
+   },
+   "required": []
+  },
+  "CheckIn": {
+   "fields": {
+    "field_ids": "array of string",
+    "form": "null | string",
+    "logic": "object",
+    "message": "string",
+    "severity": "string",
+    "type": "string"
+   },
+   "required": [
+    "field_ids",
+    "message",
+    "type"
+   ]
+  },
+  "CheckTest": {
+   "fields": {
+    "field_ids": "array of string",
+    "logic": "object",
+    "sample": "object",
+    "type": "string"
+   },
+   "required": [
+    "field_ids",
+    "type"
+   ]
+  },
+  "CloseRequest": {
+   "fields": {
+    "reason": "null | string"
+   },
+   "required": []
+  },
+  "CommentCreate": {
+   "fields": {
+    "body": "string",
+    "field_id": "string"
+   },
+   "required": [
+    "body",
+    "field_id"
+   ]
+  },
+  "EntryRequest": {
+   "fields": {
+    "protocol_id": "integer",
+    "readings": "array of Reading",
+    "reason": "null | string",
+    "subject_id": "string",
+    "visit": "string"
+   },
+   "required": [
+    "protocol_id",
+    "readings",
+    "subject_id",
+    "visit"
+   ]
+  },
+  "FieldChange": {
+   "fields": {
+    "allow_not_applicable": "boolean | null",
+    "allow_not_done": "boolean | null",
+    "allow_unknown": "boolean | null",
+    "cdash": "null | string",
+    "choices": "array of string | null",
+    "collected": "boolean | null",
+    "max": "null | number",
+    "min": "null | number",
+    "name": "string",
+    "new_name": "null | string",
+    "repeats": "integer | null",
+    "required": "boolean | null",
+    "reviewer_note": "null | string",
+    "status": "null | string",
+    "type": "null | string",
+    "unit": "null | string",
+    "visit": "string"
+   },
+   "required": [
+    "name",
+    "visit"
+   ]
+  },
+  "HTTPValidationError": {
+   "fields": {
+    "detail": "array of ValidationError"
+   },
+   "required": []
+  },
+  "LoginRequest": {
+   "fields": {
+    "email": "string",
+    "password": "string"
+   },
+   "required": [
+    "email",
+    "password"
+   ]
+  },
+  "NewQueryRequest": {
+   "fields": {
+    "observation_id": "integer | null",
+    "protocol_id": "integer",
+    "site_org_id": "integer | null",
+    "subject_code": "null | string",
+    "text": "string",
+    "visit": "null | string"
+   },
+   "required": [
+    "protocol_id",
+    "text"
+   ]
+  },
+  "RaiseRequest": {
+   "fields": {
+    "text": "string"
+   },
+   "required": [
+    "text"
+   ]
+  },
+  "Reading": {
+   "fields": {
+    "completion_reason": "null | string",
+    "completion_status": "string",
+    "field_name": "string",
+    "repeat_num": "integer",
+    "value": "boolean | integer | null | number | string"
+   },
+   "required": [
+    "field_name"
+   ]
+  },
+  "ReviewRequest": {
+   "fields": {
+    "action": "string",
+    "changes": "array of FieldChange",
+    "include_guesses": "boolean",
+    "note": "null | string"
+   },
+   "required": [
+    "changes"
+   ]
+  },
+  "SapIn": {
+   "fields": {
+    "analysis_visit_id": "null | string",
+    "baseline_visit_id": "null | string",
+    "calculation": "null | string",
+    "endpoint_concept": "null | string",
+    "field_id": "string",
+    "kind": "null | string",
+    "label": "null | string",
+    "method": "null | string",
+    "responder_rule": "null | object",
+    "unit": "null | string"
+   },
+   "required": [
+    "field_id"
+   ]
+  },
+  "SignRequest": {
+   "fields": {
+    "password": "string",
+    "subject_id": "string",
+    "visit": "string"
+   },
+   "required": [
+    "password",
+    "subject_id",
+    "visit"
+   ]
+  },
+  "SiteRef": {
+   "fields": {
+    "site_org_id": "integer"
+   },
+   "required": [
+    "site_org_id"
+   ]
+  },
+  "SubjectCreate": {
+   "fields": {
+    "birth_year": "integer | null",
+    "enrolled_on": "null | string",
+    "note": "null | string",
+    "sex": "null | string"
+   },
+   "required": []
+  },
+  "SubmitRequest": {
+   "fields": {
+    "protocol_id": "integer",
+    "subject_id": "string",
+    "visit": "string"
+   },
+   "required": [
+    "protocol_id",
+    "subject_id",
+    "visit"
+   ]
+  },
+  "UserCreate": {
+   "fields": {
+    "email": "string",
+    "monitor_site_ids": "array of integer",
+    "name": "string",
+    "org_id": "integer",
+    "role": "string"
+   },
+   "required": [
+    "email",
+    "name",
+    "org_id",
+    "role"
+   ]
+  },
+  "UserEdit": {
+   "fields": {
+    "data_entry_delegated": "boolean | null",
+    "monitor_site_ids": "array of integer | null",
+    "org_id": "integer | null",
+    "role": "null | string"
+   },
+   "required": []
+  },
+  "ValidationError": {
+   "fields": {
+    "ctx": "object",
+    "input": "any",
+    "loc": "array of integer | string",
+    "msg": "string",
+    "type": "string"
+   },
+   "required": [
+    "loc",
+    "msg",
+    "type"
+   ]
+  },
+  "VisitRef": {
+   "fields": {
+    "subject_id": "string",
+    "visit": "string"
+   },
+   "required": [
+    "subject_id",
+    "visit"
+   ]
+  },
+  "VisitsRequest": {
+   "fields": {
+    "renamed": "object",
+    "visits": "array of string"
+   },
+   "required": [
+    "visits"
+   ]
+  }
+ },
+ "routes": {
+  "DELETE /api/protocols/{protocol_id}/sap/{item_id}": {
+   "body": {},
+   "parameters": [
+    "path:item_id:required:integer",
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "results"
+   ]
+  },
+  "DELETE /api/protocols/{protocol_id}/sites/{site_org_id}": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer",
+    "path:site_org_id:required:integer",
+    "query:force:optional:boolean"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "sites"
+   ]
+  },
+  "GET /api/admin/access-log": {
+   "body": {},
+   "parameters": [
+    "query:user_id:optional:integer | null"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "admin"
+   ]
+  },
+  "GET /api/admin/chain": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": [
+    "admin"
+   ]
+  },
+  "GET /api/admin/orgs": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": [
+    "admin"
+   ]
+  },
+  "GET /api/admin/users": {
+   "body": {},
+   "parameters": [
+    "query:active:optional:boolean | null",
+    "query:org_id:optional:integer | null",
+    "query:role:optional:null | string"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "admin"
+   ]
+  },
+  "GET /api/auth/me": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": [
+    "auth"
+   ]
+  },
+  "GET /api/dashboard/calculations": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": [
+    "dashboard"
+   ]
+  },
+  "GET /api/dashboard/{protocol_id}": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "dashboard"
+   ]
+  },
+  "GET /api/dashboard/{protocol_id}/page-status": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "dashboard"
+   ]
+  },
+  "GET /api/dashboard/{protocol_id}/queries": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer",
+    "query:raised_by:optional:null | string",
+    "query:site:optional:null | string"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "dashboard"
+   ]
+  },
+  "GET /api/data/{protocol_id}/subjects": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "data"
+   ]
+  },
+  "GET /api/health": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": []
+  },
+  "GET /api/jobs/{job_id}": {
+   "body": {},
+   "parameters": [
+    "path:job_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "jobs"
+   ]
+  },
+  "GET /api/listing/{protocol_id}": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "reports"
+   ]
+  },
+  "GET /api/listing/{protocol_id}/{form}": {
+   "body": {},
+   "parameters": [
+    "path:form:required:string",
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "reports"
+   ]
+  },
+  "GET /api/listing/{protocol_id}/{form}/export": {
+   "body": {},
+   "parameters": [
+    "path:form:required:string",
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "reports"
+   ]
+  },
+  "GET /api/notifications": {
+   "body": {},
+   "parameters": [
+    "query:kind:optional:null | string",
+    "query:protocol_id:optional:integer | null"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "approval chain"
+   ]
+  },
+  "GET /api/notifications/unread-count": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": [
+    "approval chain"
+   ]
+  },
+  "GET /api/protocols": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "GET /api/protocols/library/cdash": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "GET /api/protocols/library/lab-ranges": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/checks": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "edit checks"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/comments": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/data": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer",
+    "query:site:optional:null | string",
+    "query:status:optional:null | string",
+    "query:visit:optional:null | string"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "data review"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/data/{observation_id}/history": {
+   "body": {},
+   "parameters": [
+    "path:observation_id:required:integer",
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "data review"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/draft": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/form-history": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer",
+    "query:field_id:optional:null | string"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/jobs": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer",
+    "query:limit:optional:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/pdf/blank": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "reports"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/pdf/traceability": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "reports"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/sap": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "results"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/section/{number}": {
+   "body": {},
+   "parameters": [
+    "path:number:required:string",
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/signoffs": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer",
+    "query:subject_id:optional:null | string"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "approval chain"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/sites": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "sites"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/study-lock": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "approval chain"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/traceability": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "results"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/versions": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/visits": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "GET /api/queries": {
+   "body": {},
+   "parameters": [
+    "query:status:optional:null | string"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "queries"
+   ]
+  },
+  "GET /api/studies": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": [
+    "studies"
+   ]
+  },
+  "GET /api/studies/{protocol_id}/subjects": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer",
+    "query:needs_signoff:optional:boolean",
+    "query:open_queries:optional:boolean",
+    "query:status:optional:null | string",
+    "query:visit:optional:null | string"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "studies"
+   ]
+  },
+  "GET /api/subjects/{subject_ref}/pdf": {
+   "body": {},
+   "parameters": [
+    "path:subject_ref:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "reports"
+   ]
+  },
+  "PATCH /api/admin/users/{user_id}": {
+   "body": {
+    "application/json": "UserEdit"
+   },
+   "parameters": [
+    "path:user_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "admin"
+   ]
+  },
+  "PATCH /api/protocols/{protocol_id}/checks/{check_id}": {
+   "body": {
+    "application/json": "CheckEdit"
+   },
+   "parameters": [
+    "path:check_id:required:integer",
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "edit checks"
+   ]
+  },
+  "POST /api/admin/users": {
+   "body": {
+    "application/json": "UserCreate"
+   },
+   "parameters": [],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "admin"
+   ]
+  },
+  "POST /api/admin/users/{user_id}/deactivate": {
+   "body": {},
+   "parameters": [
+    "path:user_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "admin"
+   ]
+  },
+  "POST /api/admin/users/{user_id}/reactivate": {
+   "body": {},
+   "parameters": [
+    "path:user_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "admin"
+   ]
+  },
+  "POST /api/admin/users/{user_id}/reset-password": {
+   "body": {},
+   "parameters": [
+    "path:user_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "admin"
+   ]
+  },
+  "POST /api/auth/change-password": {
+   "body": {
+    "application/json": "ChangePassword"
+   },
+   "parameters": [],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "auth"
+   ]
+  },
+  "POST /api/auth/login": {
+   "body": {
+    "application/json": "LoginRequest"
+   },
+   "parameters": [],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "auth"
+   ]
+  },
+  "POST /api/auth/logout": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": [
+    "auth"
+   ]
+  },
+  "POST /api/dashboard/{protocol_id}/unsupported": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer",
+    "query:name:required:string"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "dashboard"
+   ]
+  },
+  "POST /api/data/enter": {
+   "body": {
+    "application/json": "EntryRequest"
+   },
+   "parameters": [],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "data"
+   ]
+  },
+  "POST /api/data/seed/{protocol_id}": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "data"
+   ]
+  },
+  "POST /api/data/submit": {
+   "body": {
+    "application/json": "SubmitRequest"
+   },
+   "parameters": [],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "data"
+   ]
+  },
+  "POST /api/data/validate": {
+   "body": {
+    "application/json": "EntryRequest"
+   },
+   "parameters": [],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "data"
+   ]
+  },
+  "POST /api/data/{observation_id}/queries": {
+   "body": {
+    "application/json": "RaiseRequest"
+   },
+   "parameters": [
+    "path:observation_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "queries"
+   ]
+  },
+  "POST /api/notifications/read-all": {
+   "body": {},
+   "parameters": [
+    "query:protocol_id:optional:integer | null"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "approval chain"
+   ]
+  },
+  "POST /api/notifications/{notification_id}/read": {
+   "body": {},
+   "parameters": [
+    "path:notification_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "approval chain"
+   ]
+  },
+  "POST /api/protocols/sample": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "POST /api/protocols/upload": {
+   "body": {
+    "multipart/form-data": "Body_upload_api_protocols_upload_post"
+   },
+   "parameters": [],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/checks": {
+   "body": {
+    "application/json": "CheckIn"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "edit checks"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/checks/test": {
+   "body": {
+    "application/json": "CheckTest"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "edit checks"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/comments": {
+   "body": {
+    "application/json": "CommentCreate"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/comments/{comment_id}/resolve": {
+   "body": {},
+   "parameters": [
+    "path:comment_id:required:integer",
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/data/approve": {
+   "body": {
+    "application/json": "ApproveRequest"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "data review"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/extract": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer",
+    "query:backend:optional:null | string",
+    "query:force:optional:boolean",
+    "query:refresh:optional:boolean"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/extract/fields": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer",
+    "query:backend:optional:null | string",
+    "query:force:optional:boolean"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/extract/visits": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer",
+    "query:backend:optional:null | string",
+    "query:force:optional:boolean"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/lock": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/monitor-review": {
+   "body": {
+    "application/json": "VisitRef"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "approval chain"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/review": {
+   "body": {
+    "application/json": "ReviewRequest"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/sap": {
+   "body": {
+    "application/json": "SapIn"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "results"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/signoff": {
+   "body": {
+    "application/json": "SignRequest"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "approval chain"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/sites": {
+   "body": {
+    "application/json": "SiteRef"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "sites"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/study-lock": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "approval chain"
+   ]
+  },
+  "POST /api/queries": {
+   "body": {
+    "application/json": "NewQueryRequest"
+   },
+   "parameters": [],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "queries"
+   ]
+  },
+  "POST /api/queries/{query_id}/answer": {
+   "body": {
+    "application/json": "AnswerRequest"
+   },
+   "parameters": [
+    "path:query_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "queries"
+   ]
+  },
+  "POST /api/queries/{query_id}/cancel": {
+   "body": {
+    "application/json": "CancelRequest"
+   },
+   "parameters": [
+    "path:query_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "queries"
+   ]
+  },
+  "POST /api/queries/{query_id}/close": {
+   "body": {
+    "application/json": "CloseRequest | null"
+   },
+   "parameters": [
+    "path:query_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "queries"
+   ]
+  },
+  "POST /api/studies/{protocol_id}/subjects": {
+   "body": {
+    "application/json": "SubjectCreate | null"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "studies"
+   ]
+  },
+  "PUT /api/admin/chain/{protocol_id}": {
+   "body": {
+    "application/json": "ChainEdit"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "admin"
+   ]
+  },
+  "PUT /api/protocols/{protocol_id}/sap/{item_id}": {
+   "body": {
+    "application/json": "SapIn"
+   },
+   "parameters": [
+    "path:item_id:required:integer",
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "results"
+   ]
+  },
+  "PUT /api/protocols/{protocol_id}/visits": {
+   "body": {
+    "application/json": "VisitsRequest"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  }
+ },
+ "title": "eCRF Pipeline"
+}

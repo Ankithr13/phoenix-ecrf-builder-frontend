@@ -1,0 +1,2507 @@
+{
+ "/api/admin/access-log": {
+  "asked_as": "admin",
+  "schema": {
+   "items": {},
+   "type": "array"
+  }
+ },
+ "/api/admin/chain": {
+  "asked_as": "admin",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "investigator_signature_required": {
+      "type": "boolean"
+     },
+     "monitor_review_required": {
+      "type": "boolean"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "investigator_signature_required",
+     "monitor_review_required",
+     "name"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/admin/orgs": {
+  "asked_as": "admin",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "id": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "roles": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "type": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "id",
+     "name",
+     "roles",
+     "type"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/admin/users": {
+  "asked_as": "admin",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "created_at": {
+      "type": "string"
+     },
+     "created_by": {
+      "type": "null"
+     },
+     "data_entry_delegated": {
+      "type": "boolean"
+     },
+     "email": {
+      "type": "string"
+     },
+     "id": {
+      "type": "integer"
+     },
+     "is_active": {
+      "type": "boolean"
+     },
+     "last_login_at": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "monitor_site_ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "must_change_password": {
+      "type": "boolean"
+     },
+     "name": {
+      "type": "string"
+     },
+     "org": {
+      "additionalProperties": false,
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "id": {
+        "type": "integer"
+       },
+       "name": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "code",
+       "id",
+       "name",
+       "type"
+      ],
+      "type": "object"
+     },
+     "role": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "created_at",
+     "created_by",
+     "data_entry_delegated",
+     "email",
+     "id",
+     "is_active",
+     "last_login_at",
+     "monitor_site_ids",
+     "must_change_password",
+     "name",
+     "org",
+     "role"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/auth/me": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "must_change_password": {
+     "type": "boolean"
+    },
+    "org": {
+     "additionalProperties": false,
+     "properties": {
+      "code": {
+       "type": "string"
+      },
+      "id": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "type": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "code",
+      "id",
+      "name",
+      "type"
+     ],
+     "type": "object"
+    },
+    "permissions": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "role": {
+     "type": "string"
+    },
+    "user": {
+     "additionalProperties": false,
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "id": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "email",
+      "id",
+      "name"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "must_change_password",
+    "org",
+    "permissions",
+    "role",
+    "user"
+   ],
+   "type": "object"
+  }
+ },
+ "/api/dashboard/calculations": {
+  "asked_as": "data_manager",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "kinds": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "label": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "kinds",
+     "label",
+     "name"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/dashboard/{pid}": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "data": {
+     "additionalProperties": false,
+     "properties": {
+      "entered_total": {
+       "type": "integer"
+      },
+      "readings": {
+       "type": "integer"
+      },
+      "subjects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "entered_total",
+      "readings",
+      "subjects"
+     ],
+     "type": "object"
+    },
+    "extraction": {
+     "additionalProperties": false,
+     "properties": {
+      "backend": {
+       "type": "string"
+      },
+      "model": {
+       "type": "string"
+      },
+      "per_visit": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "approved": {
+          "type": "integer"
+         },
+         "fields": {
+          "type": "integer"
+         },
+         "flagged": {
+          "type": "integer"
+         },
+         "visit": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "approved",
+         "fields",
+         "flagged",
+         "visit"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "rejections": {
+       "type": "integer"
+      },
+      "summary": {
+       "additionalProperties": false,
+       "properties": {
+        "approximate": {
+         "type": "integer"
+        },
+        "cache": {
+         "type": "string"
+        },
+        "cached_input_tokens": {
+         "type": "integer"
+        },
+        "est_cost_usd": {
+         "type": "null"
+        },
+        "exact": {
+         "type": "integer"
+        },
+        "fields_generated": {
+         "type": "integer"
+        },
+        "fields_kept": {
+         "type": "integer"
+        },
+        "flagged": {
+         "type": "integer"
+        },
+        "forms": {
+         "type": "integer"
+        },
+        "foundation_fields": {
+         "type": "integer"
+        },
+        "input_tokens": {
+         "type": "integer"
+        },
+        "llm_calls_from_cache": {
+         "type": "integer"
+        },
+        "llm_calls_made": {
+         "type": "integer"
+        },
+        "output_tokens": {
+         "type": "integer"
+        },
+        "reasoning_tokens": {
+         "type": "integer"
+        },
+        "rejected": {
+         "type": "integer"
+        },
+        "seconds": {
+         "type": "number"
+        },
+        "strategy": {
+         "type": "string"
+        },
+        "threshold": {
+         "type": "integer"
+        },
+        "visits": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "approximate",
+        "cache",
+        "cached_input_tokens",
+        "est_cost_usd",
+        "exact",
+        "fields_generated",
+        "fields_kept",
+        "flagged",
+        "forms",
+        "foundation_fields",
+        "input_tokens",
+        "llm_calls_from_cache",
+        "llm_calls_made",
+        "output_tokens",
+        "reasoning_tokens",
+        "rejected",
+        "seconds",
+        "strategy",
+        "threshold",
+        "visits"
+       ],
+       "type": "object"
+      },
+      "version": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "backend",
+      "model",
+      "per_visit",
+      "rejections",
+      "summary",
+      "version"
+     ],
+     "type": "object"
+    },
+    "protocol": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "name"
+     ],
+     "type": "object"
+    },
+    "stats": {
+     "items": {},
+     "type": "array"
+    }
+   },
+   "required": [
+    "data",
+    "extraction",
+    "protocol",
+    "stats"
+   ],
+   "type": "object"
+  }
+ },
+ "/api/dashboard/{pid}/page-status": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "locked": {
+     "type": "boolean"
+    },
+    "sites": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "approved": {
+        "type": "integer"
+       },
+       "draft": {
+        "type": "integer"
+       },
+       "expected": {
+        "type": "integer"
+       },
+       "monitor_reviewed": {
+        "type": "integer"
+       },
+       "needs_approval": {
+        "type": "integer"
+       },
+       "needs_review": {
+        "type": "integer"
+       },
+       "needs_signoff": {
+        "type": "integer"
+       },
+       "not_started": {
+        "type": "integer"
+       },
+       "open_queries": {
+        "type": "integer"
+       },
+       "signed": {
+        "type": "integer"
+       },
+       "site": {
+        "type": "string"
+       },
+       "site_name": {
+        "type": "string"
+       },
+       "subjects": {
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "approved": {
+           "type": "integer"
+          },
+          "code": {
+           "type": "string"
+          },
+          "draft": {
+           "type": "integer"
+          },
+          "expected": {
+           "type": "integer"
+          },
+          "id": {
+           "type": "integer"
+          },
+          "monitor_reviewed": {
+           "type": "integer"
+          },
+          "needs_approval": {
+           "type": "integer"
+          },
+          "needs_review": {
+           "type": "integer"
+          },
+          "needs_signoff": {
+           "type": "integer"
+          },
+          "not_started": {
+           "type": "integer"
+          },
+          "open_queries": {
+           "type": "integer"
+          },
+          "signed": {
+           "type": "integer"
+          },
+          "submitted": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "approved",
+          "code",
+          "draft",
+          "expected",
+          "id",
+          "monitor_reviewed",
+          "needs_approval",
+          "needs_review",
+          "needs_signoff",
+          "not_started",
+          "open_queries",
+          "signed",
+          "submitted"
+         ],
+         "type": "object"
+        },
+        "type": "array"
+       },
+       "submitted": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "approved",
+       "draft",
+       "expected",
+       "monitor_reviewed",
+       "needs_approval",
+       "needs_review",
+       "needs_signoff",
+       "not_started",
+       "open_queries",
+       "signed",
+       "site",
+       "site_name",
+       "subjects",
+       "submitted"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "visits": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "locked",
+    "sites",
+    "visits"
+   ],
+   "type": "object"
+  }
+ },
+ "/api/dashboard/{pid}/queries": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "by_site": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "answered": {
+        "type": "integer"
+       },
+       "cancelled": {
+        "type": "integer"
+       },
+       "closed": {
+        "type": "integer"
+       },
+       "open": {
+        "type": "integer"
+       },
+       "site": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "answered",
+       "cancelled",
+       "closed",
+       "open",
+       "site"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "counts": {
+     "additionalProperties": false,
+     "properties": {
+      "answered": {
+       "type": "integer"
+      },
+      "cancelled": {
+       "type": "integer"
+      },
+      "closed": {
+       "type": "integer"
+      },
+      "open": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "answered",
+      "cancelled",
+      "closed",
+      "open"
+     ],
+     "type": "object"
+    },
+    "sites": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "weeks": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "answered": {
+        "type": "integer"
+       },
+       "closed": {
+        "type": "integer"
+       },
+       "open": {
+        "type": "integer"
+       },
+       "week": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "answered",
+       "closed",
+       "open",
+       "week"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "by_site",
+    "counts",
+    "sites",
+    "weeks"
+   ],
+   "type": "object"
+  }
+ },
+ "/api/data/{pid}/subjects": {
+  "asked_as": "data_manager",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "subject_id": {
+      "type": "string"
+     },
+     "visits": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "subject_id",
+     "visits"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/health": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "backend": {
+     "type": "string"
+    },
+    "context_mode": {
+     "type": "string"
+    },
+    "database": {
+     "type": "string"
+    },
+    "database_ok": {
+     "type": "boolean"
+    },
+    "extract_mode": {
+     "type": "string"
+    },
+    "model": {
+     "type": "string"
+    },
+    "ok": {
+     "type": "boolean"
+    },
+    "quote_match_threshold": {
+     "type": "integer"
+    },
+    "version": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "backend",
+    "context_mode",
+    "database",
+    "database_ok",
+    "extract_mode",
+    "model",
+    "ok",
+    "quote_match_threshold",
+    "version"
+   ],
+   "type": "object"
+  }
+ },
+ "/api/listing/{pid}": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "forms": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "forms"
+   ],
+   "type": "object"
+  }
+ },
+ "/api/listing/{pid}/Screening Assessments": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "columns": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "form": {
+     "type": "string"
+    },
+    "rows": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "repeat": {
+        "type": "integer"
+       },
+       "site": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "values": {
+        "additionalProperties": false,
+        "properties": {
+         "Diastolic Blood Pressure": {
+          "type": "string"
+         },
+         "Fasting Plasma Glucose": {
+          "type": "string"
+         },
+         "HbA1c": {
+          "type": "string"
+         },
+         "Height": {
+          "type": "string"
+         },
+         "Position": {
+          "type": "string"
+         },
+         "Sex": {
+          "type": "string"
+         },
+         "Systolic Blood Pressure": {
+          "type": "string"
+         },
+         "Weight": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "Diastolic Blood Pressure",
+         "Systolic Blood Pressure"
+        ],
+        "type": "object"
+       },
+       "visit": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "repeat",
+       "site",
+       "status",
+       "subject",
+       "values",
+       "visit"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "columns",
+    "form",
+    "rows"
+   ],
+   "type": "object"
+  }
+ },
+ "/api/notifications": {
+  "asked_as": "data_manager",
+  "schema": {
+   "items": {},
+   "type": "array"
+  }
+ },
+ "/api/notifications/unread-count": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "unread": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "unread"
+   ],
+   "type": "object"
+  }
+ },
+ "/api/protocols": {
+  "asked_as": "data_manager",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "filename": {
+      "type": "string"
+     },
+     "id": {
+      "type": "integer"
+     },
+     "investigator_signature_required": {
+      "type": "boolean"
+     },
+     "job": {
+      "type": "null"
+     },
+     "latest_version": {
+      "type": "integer"
+     },
+     "monitor_review_required": {
+      "type": "boolean"
+     },
+     "name": {
+      "type": "string"
+     },
+     "pages": {
+      "type": "integer"
+     },
+     "plan": {
+      "type": "null"
+     },
+     "state": {
+      "type": "string"
+     },
+     "study_locked_at": {
+      "type": "null"
+     },
+     "summary": {
+      "additionalProperties": false,
+      "properties": {
+       "approximate": {
+        "type": "integer"
+       },
+       "cache": {
+        "type": "string"
+       },
+       "cached_input_tokens": {
+        "type": "integer"
+       },
+       "est_cost_usd": {
+        "type": "null"
+       },
+       "exact": {
+        "type": "integer"
+       },
+       "fields_generated": {
+        "type": "integer"
+       },
+       "fields_kept": {
+        "type": "integer"
+       },
+       "flagged": {
+        "type": "integer"
+       },
+       "forms": {
+        "type": "integer"
+       },
+       "foundation_fields": {
+        "type": "integer"
+       },
+       "input_tokens": {
+        "type": "integer"
+       },
+       "llm_calls_from_cache": {
+        "type": "integer"
+       },
+       "llm_calls_made": {
+        "type": "integer"
+       },
+       "output_tokens": {
+        "type": "integer"
+       },
+       "reasoning_tokens": {
+        "type": "integer"
+       },
+       "rejected": {
+        "type": "integer"
+       },
+       "seconds": {
+        "type": "number"
+       },
+       "strategy": {
+        "type": "string"
+       },
+       "threshold": {
+        "type": "integer"
+       },
+       "visits": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "approximate",
+       "cache",
+       "cached_input_tokens",
+       "est_cost_usd",
+       "exact",
+       "fields_generated",
+       "fields_kept",
+       "flagged",
+       "forms",
+       "foundation_fields",
+       "input_tokens",
+       "llm_calls_from_cache",
+       "llm_calls_made",
+       "output_tokens",
+       "reasoning_tokens",
+       "rejected",
+       "seconds",
+       "strategy",
+       "threshold",
+       "visits"
+      ],
+      "type": "object"
+     },
+     "tokens_estimate": {
+      "type": "integer"
+     },
+     "uploaded_at": {
+      "type": "string"
+     },
+     "uploaded_by": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "filename",
+     "id",
+     "investigator_signature_required",
+     "job",
+     "latest_version",
+     "monitor_review_required",
+     "name",
+     "pages",
+     "plan",
+     "state",
+     "study_locked_at",
+     "summary",
+     "tokens_estimate",
+     "uploaded_at",
+     "uploaded_by"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/protocols/{pid}/checks": {
+  "asked_as": "data_manager",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "enabled": {
+      "type": "boolean"
+     },
+     "field_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "form": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "form_version": {
+      "type": "integer"
+     },
+     "id": {
+      "type": "integer"
+     },
+     "logic": {
+      "additionalProperties": false,
+      "properties": {
+       "a": {
+        "type": "string"
+       },
+       "b": {
+        "type": "string"
+       },
+       "equals": {
+        "type": "string"
+       },
+       "granularity": {
+        "type": "string"
+       },
+       "if_field": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "max": {
+        "type": [
+         "null",
+         "number"
+        ]
+       },
+       "min": {
+        "type": "number"
+       },
+       "op": {
+        "type": "string"
+       },
+       "then_no_later_data": {
+        "type": "boolean"
+       }
+      },
+      "required": [],
+      "type": "object"
+     },
+     "message": {
+      "type": "string"
+     },
+     "origin": {
+      "type": "string"
+     },
+     "owner": {
+      "type": "string"
+     },
+     "severity": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "enabled",
+     "field_ids",
+     "form",
+     "form_version",
+     "id",
+     "logic",
+     "message",
+     "origin",
+     "owner",
+     "severity",
+     "type"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/protocols/{pid}/comments": {
+  "asked_as": "data_manager",
+  "schema": {
+   "items": {},
+   "type": "array"
+  }
+ },
+ "/api/protocols/{pid}/data": {
+  "asked_as": "data_manager",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "approved_by": {
+      "type": "null"
+     },
+     "completion_reason": {
+      "type": "null"
+     },
+     "completion_status": {
+      "type": "string"
+     },
+     "entered_at": {
+      "type": "string"
+     },
+     "entered_by": {
+      "type": "string"
+     },
+     "field": {
+      "type": "string"
+     },
+     "id": {
+      "type": "integer"
+     },
+     "open_query_count": {
+      "type": "integer"
+     },
+     "repeat": {
+      "type": "integer"
+     },
+     "site": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "subject": {
+      "type": "string"
+     },
+     "updated_at": {
+      "type": "null"
+     },
+     "value": {
+      "type": "string"
+     },
+     "visit": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "approved_by",
+     "completion_reason",
+     "completion_status",
+     "entered_at",
+     "entered_by",
+     "field",
+     "id",
+     "open_query_count",
+     "repeat",
+     "site",
+     "status",
+     "subject",
+     "updated_at",
+     "value",
+     "visit"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/protocols/{pid}/draft": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "created_at": {
+     "type": "string"
+    },
+    "created_by": {
+     "type": "string"
+    },
+    "draft": {
+     "additionalProperties": false,
+     "properties": {
+      "backend": {
+       "type": "string"
+      },
+      "forms": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "fields": {
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "allow_not_applicable": {
+             "type": "boolean"
+            },
+            "allow_not_done": {
+             "type": "boolean"
+            },
+            "allow_unknown": {
+             "type": "boolean"
+            },
+            "cdash": {
+             "type": [
+              "null",
+              "string"
+             ]
+            },
+            "choices": {
+             "type": [
+              "array",
+              "null"
+             ]
+            },
+            "collected": {
+             "type": "boolean"
+            },
+            "domain": {
+             "type": [
+              "null",
+              "string"
+             ]
+            },
+            "field_id": {
+             "type": "string"
+            },
+            "issue": {
+             "type": "string"
+            },
+            "issue_note": {
+             "type": [
+              "null",
+              "string"
+             ]
+            },
+            "match_score": {
+             "type": [
+              "null",
+              "number"
+             ]
+            },
+            "max": {
+             "type": [
+              "null",
+              "number"
+             ]
+            },
+            "min": {
+             "type": [
+              "null",
+              "number"
+             ]
+            },
+            "name": {
+             "type": "string"
+            },
+            "origin": {
+             "type": "string"
+            },
+            "repeats": {
+             "type": "integer"
+            },
+            "required": {
+             "type": "boolean"
+            },
+            "source": {
+             "additionalProperties": false,
+             "properties": {
+              "quote": {
+               "type": "string"
+              },
+              "section": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "quote",
+              "section"
+             ],
+             "type": "object"
+            },
+            "status": {
+             "type": "string"
+            },
+            "suggested": {
+             "items": {
+              "type": "string"
+             },
+             "type": "array"
+            },
+            "suggested_from": {
+             "type": [
+              "null",
+              "string"
+             ]
+            },
+            "type": {
+             "type": "string"
+            },
+            "unit": {
+             "type": [
+              "null",
+              "string"
+             ]
+            },
+            "verdict": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "allow_not_applicable",
+            "allow_not_done",
+            "allow_unknown",
+            "cdash",
+            "choices",
+            "collected",
+            "domain",
+            "field_id",
+            "issue",
+            "issue_note",
+            "match_score",
+            "max",
+            "min",
+            "name",
+            "origin",
+            "repeats",
+            "required",
+            "source",
+            "status",
+            "suggested",
+            "suggested_from",
+            "type",
+            "unit",
+            "verdict"
+           ],
+           "type": "object"
+          },
+          "type": "array"
+         },
+         "form": {
+          "type": "string"
+         },
+         "visit": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "fields",
+         "form",
+         "visit"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "model": {
+       "type": "string"
+      },
+      "protocol_hash": {
+       "type": "string"
+      },
+      "protocol_id": {
+       "type": "integer"
+      },
+      "rejections": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "quote": {
+          "type": "string"
+         },
+         "reason": {
+          "type": "string"
+         },
+         "score": {
+          "type": "number"
+         },
+         "section": {
+          "type": "string"
+         },
+         "visit": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "name",
+         "quote",
+         "reason",
+         "score",
+         "section",
+         "visit"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "summary": {
+       "additionalProperties": false,
+       "properties": {
+        "approximate": {
+         "type": "integer"
+        },
+        "cache": {
+         "type": "string"
+        },
+        "cached_input_tokens": {
+         "type": "integer"
+        },
+        "est_cost_usd": {
+         "type": "null"
+        },
+        "exact": {
+         "type": "integer"
+        },
+        "fields_generated": {
+         "type": "integer"
+        },
+        "fields_kept": {
+         "type": "integer"
+        },
+        "flagged": {
+         "type": "integer"
+        },
+        "forms": {
+         "type": "integer"
+        },
+        "foundation_fields": {
+         "type": "integer"
+        },
+        "input_tokens": {
+         "type": "integer"
+        },
+        "llm_calls_from_cache": {
+         "type": "integer"
+        },
+        "llm_calls_made": {
+         "type": "integer"
+        },
+        "output_tokens": {
+         "type": "integer"
+        },
+        "reasoning_tokens": {
+         "type": "integer"
+        },
+        "rejected": {
+         "type": "integer"
+        },
+        "seconds": {
+         "type": "number"
+        },
+        "strategy": {
+         "type": "string"
+        },
+        "threshold": {
+         "type": "integer"
+        },
+        "visits": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "approximate",
+        "cache",
+        "cached_input_tokens",
+        "est_cost_usd",
+        "exact",
+        "fields_generated",
+        "fields_kept",
+        "flagged",
+        "forms",
+        "foundation_fields",
+        "input_tokens",
+        "llm_calls_from_cache",
+        "llm_calls_made",
+        "output_tokens",
+        "reasoning_tokens",
+        "rejected",
+        "seconds",
+        "strategy",
+        "threshold",
+        "visits"
+       ],
+       "type": "object"
+      },
+      "version": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "backend",
+      "forms",
+      "model",
+      "protocol_hash",
+      "protocol_id",
+      "rejections",
+      "summary",
+      "version"
+     ],
+     "type": "object"
+    },
+    "investigator_signature_required": {
+     "type": "boolean"
+    },
+    "library_suggestions": {
+     "additionalProperties": false,
+     "properties": {
+      "Day 1": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "cdash": {
+          "type": "string"
+         },
+         "domain": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "type": {
+          "type": "string"
+         },
+         "unit": {
+          "type": [
+           "null",
+           "string"
+          ]
+         }
+        },
+        "required": [
+         "cdash",
+         "domain",
+         "name",
+         "type",
+         "unit"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "Early Termination": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "cdash": {
+          "type": "string"
+         },
+         "domain": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "type": {
+          "type": "string"
+         },
+         "unit": {
+          "type": [
+           "null",
+           "string"
+          ]
+         }
+        },
+        "required": [
+         "cdash",
+         "domain",
+         "name",
+         "type",
+         "unit"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "Foundation": {
+       "items": {},
+       "type": "array"
+      },
+      "Screening": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "cdash": {
+          "type": "string"
+         },
+         "domain": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "type": {
+          "type": "string"
+         },
+         "unit": {
+          "type": [
+           "null",
+           "string"
+          ]
+         }
+        },
+        "required": [
+         "cdash",
+         "domain",
+         "name",
+         "type",
+         "unit"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "Week 12": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "cdash": {
+          "type": "string"
+         },
+         "domain": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "type": {
+          "type": "string"
+         },
+         "unit": {
+          "type": [
+           "null",
+           "string"
+          ]
+         }
+        },
+        "required": [
+         "cdash",
+         "domain",
+         "name",
+         "type",
+         "unit"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "Week 4": {
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "cdash": {
+          "type": "string"
+         },
+         "domain": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "type": {
+          "type": "string"
+         },
+         "unit": {
+          "type": [
+           "null",
+           "string"
+          ]
+         }
+        },
+        "required": [
+         "cdash",
+         "domain",
+         "name",
+         "type",
+         "unit"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      }
+     },
+     "required": [
+      "Day 1",
+      "Early Termination",
+      "Foundation",
+      "Screening",
+      "Week 12",
+      "Week 4"
+     ],
+     "type": "object"
+    },
+    "lock_blockers": {
+     "additionalProperties": false,
+     "properties": {
+      "draft": {
+       "type": "integer"
+      },
+      "flagged": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "draft",
+      "flagged"
+     ],
+     "type": "object"
+    },
+    "lock_warnings": {
+     "items": {},
+     "type": "array"
+    },
+    "locked_at": {
+     "type": "string"
+    },
+    "locked_by": {
+     "type": "string"
+    },
+    "monitor_review_required": {
+     "type": "boolean"
+    },
+    "note": {
+     "type": "string"
+    },
+    "protocol": {
+     "additionalProperties": false,
+     "properties": {
+      "hash": {
+       "type": "string"
+      },
+      "id": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "pages": {
+       "type": "integer"
+      },
+      "tokens_estimate": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "hash",
+      "id",
+      "name",
+      "pages",
+      "tokens_estimate"
+     ],
+     "type": "object"
+    },
+    "state": {
+     "type": "string"
+    },
+    "study_locked_at": {
+     "type": "null"
+    },
+    "version": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "created_at",
+    "created_by",
+    "draft",
+    "investigator_signature_required",
+    "library_suggestions",
+    "lock_blockers",
+    "lock_warnings",
+    "locked_at",
+    "locked_by",
+    "monitor_review_required",
+    "note",
+    "protocol",
+    "state",
+    "study_locked_at",
+    "version"
+   ],
+   "type": "object"
+  }
+ },
+ "/api/protocols/{pid}/form-history": {
+  "asked_as": "data_manager",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "at": {
+      "type": "string"
+     },
+     "attribute": {
+      "type": "string"
+     },
+     "by": {
+      "type": "string"
+     },
+     "field_id": {
+      "type": [
+       "null",
+       "string"
+      ]
+     },
+     "id": {
+      "type": "integer"
+     },
+     "new_value": {
+      "type": "string"
+     },
+     "old_value": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "null"
+     },
+     "version": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "at",
+     "attribute",
+     "by",
+     "field_id",
+     "id",
+     "new_value",
+     "old_value",
+     "reason",
+     "version"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/protocols/{pid}/sap": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "calculations": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "formula": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "types": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       }
+      },
+      "required": [
+       "formula",
+       "label",
+       "name",
+       "types"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "fields": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "field_id": {
+        "type": "string"
+       },
+       "form": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string"
+       },
+       "unit": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "visit": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "field_id",
+       "form",
+       "name",
+       "type",
+       "unit",
+       "visit"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "items": {
+     "items": {},
+     "type": "array"
+    },
+    "kinds": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "operators": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "visits": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "calculations",
+    "fields",
+    "items",
+    "kinds",
+    "operators",
+    "visits"
+   ],
+   "type": "object"
+  }
+ },
+ "/api/protocols/{pid}/signoffs": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "meaning": {
+     "type": "string"
+    },
+    "rows": {
+     "items": {},
+     "type": "array"
+    }
+   },
+   "required": [
+    "meaning",
+    "rows"
+   ],
+   "type": "object"
+  }
+ },
+ "/api/protocols/{pid}/sites": {
+  "asked_as": "data_manager",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "assigned": {
+      "type": "boolean"
+     },
+     "code": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "org_id": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "assigned",
+     "code",
+     "name",
+     "org_id"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/protocols/{pid}/study-lock": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "blockers": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "locked": {
+     "type": "boolean"
+    },
+    "locked_at": {
+     "type": "null"
+    },
+    "locked_by": {
+     "type": "null"
+    }
+   },
+   "required": [
+    "blockers",
+    "locked",
+    "locked_at",
+    "locked_by"
+   ],
+   "type": "object"
+  }
+ },
+ "/api/protocols/{pid}/versions": {
+  "asked_as": "data_manager",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "created_at": {
+      "type": "string"
+     },
+     "created_by": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "summary": {
+      "additionalProperties": false,
+      "properties": {
+       "approximate": {
+        "type": "integer"
+       },
+       "cache": {
+        "type": "string"
+       },
+       "cached_input_tokens": {
+        "type": "integer"
+       },
+       "est_cost_usd": {
+        "type": "null"
+       },
+       "exact": {
+        "type": "integer"
+       },
+       "fields_generated": {
+        "type": "integer"
+       },
+       "fields_kept": {
+        "type": "integer"
+       },
+       "flagged": {
+        "type": "integer"
+       },
+       "forms": {
+        "type": "integer"
+       },
+       "foundation_fields": {
+        "type": "integer"
+       },
+       "input_tokens": {
+        "type": "integer"
+       },
+       "llm_calls_from_cache": {
+        "type": "integer"
+       },
+       "llm_calls_made": {
+        "type": "integer"
+       },
+       "output_tokens": {
+        "type": "integer"
+       },
+       "reasoning_tokens": {
+        "type": "integer"
+       },
+       "rejected": {
+        "type": "integer"
+       },
+       "seconds": {
+        "type": "number"
+       },
+       "strategy": {
+        "type": "string"
+       },
+       "threshold": {
+        "type": "integer"
+       },
+       "visits": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "approximate",
+       "cache",
+       "cached_input_tokens",
+       "est_cost_usd",
+       "exact",
+       "fields_generated",
+       "fields_kept",
+       "flagged",
+       "forms",
+       "foundation_fields",
+       "input_tokens",
+       "llm_calls_from_cache",
+       "llm_calls_made",
+       "output_tokens",
+       "reasoning_tokens",
+       "rejected",
+       "seconds",
+       "strategy",
+       "threshold",
+       "visits"
+      ],
+      "type": "object"
+     },
+     "version": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "created_at",
+     "created_by",
+     "note",
+     "summary",
+     "version"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/queries": {
+  "asked_as": "data_manager",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "about": {
+      "type": "string"
+     },
+     "answer_text": {
+      "type": "null"
+     },
+     "answered_at": {
+      "type": "null"
+     },
+     "answered_by": {
+      "type": "null"
+     },
+     "answers": {
+      "items": {},
+      "type": "array"
+     },
+     "can_answer": {
+      "type": "boolean"
+     },
+     "can_cancel": {
+      "type": "boolean"
+     },
+     "can_close": {
+      "type": "boolean"
+     },
+     "cancel_reason": {
+      "type": "null"
+     },
+     "cancelled_at": {
+      "type": "null"
+     },
+     "check_code": {
+      "type": "null"
+     },
+     "close_reason": {
+      "type": "null"
+     },
+     "closed_at": {
+      "type": "null"
+     },
+     "closed_by": {
+      "type": "null"
+     },
+     "field": {
+      "type": "string"
+     },
+     "for_me": {
+      "type": "boolean"
+     },
+     "id": {
+      "type": "integer"
+     },
+     "needs_close_reason": {
+      "type": "boolean"
+     },
+     "observation_id": {
+      "type": "integer"
+     },
+     "observation_status": {
+      "type": "string"
+     },
+     "open_query_count": {
+      "type": "integer"
+     },
+     "protocol_id": {
+      "type": "integer"
+     },
+     "protocol_name": {
+      "type": "string"
+     },
+     "raised_at": {
+      "type": "string"
+     },
+     "raised_by": {
+      "type": "string"
+     },
+     "raised_by_org": {
+      "type": "string"
+     },
+     "raised_by_role": {
+      "type": "string"
+     },
+     "repeat": {
+      "type": "integer"
+     },
+     "site": {
+      "type": "string"
+     },
+     "site_name": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "subject": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     },
+     "visit": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "about",
+     "answer_text",
+     "answered_at",
+     "answered_by",
+     "answers",
+     "can_answer",
+     "can_cancel",
+     "can_close",
+     "cancel_reason",
+     "cancelled_at",
+     "check_code",
+     "close_reason",
+     "closed_at",
+     "closed_by",
+     "field",
+     "for_me",
+     "id",
+     "needs_close_reason",
+     "observation_id",
+     "observation_status",
+     "open_query_count",
+     "protocol_id",
+     "protocol_name",
+     "raised_at",
+     "raised_by",
+     "raised_by_org",
+     "raised_by_role",
+     "repeat",
+     "site",
+     "site_name",
+     "status",
+     "subject",
+     "text",
+     "value",
+     "visit"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/studies": {
+  "asked_as": "site_coordinator",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "locked_at": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "pages": {
+      "type": "integer"
+     },
+     "subjects": {
+      "type": "integer"
+     },
+     "visits": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "locked_at",
+     "name",
+     "pages",
+     "subjects",
+     "visits"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "/api/studies/{pid}/subjects": {
+  "asked_as": "data_manager",
+  "schema": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "birth_year": {
+      "type": "null"
+     },
+     "code": {
+      "type": "string"
+     },
+     "created_at": {
+      "type": "string"
+     },
+     "created_by": {
+      "type": "string"
+     },
+     "enrolled_on": {
+      "type": "null"
+     },
+     "id": {
+      "type": "integer"
+     },
+     "needs_resign": {
+      "items": {},
+      "type": "array"
+     },
+     "needs_signoff": {
+      "type": "boolean"
+     },
+     "note": {
+      "type": "null"
+     },
+     "open_queries": {
+      "type": "integer"
+     },
+     "readings": {
+      "type": "integer"
+     },
+     "sex": {
+      "type": "null"
+     },
+     "site": {
+      "type": "string"
+     },
+     "site_name": {
+      "type": "string"
+     },
+     "statuses": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "birth_year",
+     "code",
+     "created_at",
+     "created_by",
+     "enrolled_on",
+     "id",
+     "needs_resign",
+     "needs_signoff",
+     "note",
+     "open_queries",
+     "readings",
+     "sex",
+     "site",
+     "site_name",
+     "statuses"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ }
+}
