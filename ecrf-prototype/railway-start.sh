@@ -10,10 +10,12 @@ cd "$(dirname "$0")"
 export ECRF_FRONTEND_DIST="$(pwd)/frontend/dist"
 cd backend
 python -m alembic upgrade head
+# Queue extractions by default in both layouts, so a request returns at once
+# instead of holding open for minutes: the worker below picks the job up, or,
+# with ECRF_WORKER=off, the separate worker service does. An EXTRACT_MODE set
+# on the service still wins.
+export EXTRACT_MODE="${EXTRACT_MODE:-queue}"
 if [ "${ECRF_WORKER:-on}" != "off" ]; then
-  # With a worker beside it, an extraction is queued and the request returns
-  # at once, instead of holding a request open for minutes.
-  export EXTRACT_MODE="${EXTRACT_MODE:-queue}"
   (
     while true; do
       python -m ecrf.worker || true

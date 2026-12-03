@@ -11,6 +11,7 @@
     }
   },
   "deploy": {
+    "aptPackages": ["...", "poppler-utils"],
     "startCommand": "sh railway-start.sh"
   }
 }

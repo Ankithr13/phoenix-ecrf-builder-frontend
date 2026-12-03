@@ -12,11 +12,17 @@ needs no cross-site settings.
 | Builder        | Railpack (`railpack.json`; no config file path needed) |
 | Health check   | `/api/health`          |
 
-`railpack.json` installs Python 3.12 and Node 22 and builds the frontend.
-`railway-start.sh` then applies the migrations, starts the extraction worker in
-the background (restarted if it stops) with `EXTRACT_MODE=queue`, and serves
-the API and the pages with uvicorn. Set `ECRF_WORKER=off` to leave extraction
-to a separate worker service instead.
+`railpack.json` installs Python 3.12, Node 22 and `poppler-utils`, and builds
+the frontend. `poppler-utils` provides `pdffonts`, which the upload check uses
+to look for text on every page; without it the check reads only the first
+three pages and turns away a protocol whose text starts later. The Dockerfile
+installs it too.
+
+`railway-start.sh` then applies the migrations, sets `EXTRACT_MODE=queue`
+unless the service sets it, starts the extraction worker in the background
+(restarted if it stops), and serves the API and the pages with uvicorn. Set
+`ECRF_WORKER=off` to leave extraction to a separate worker service instead;
+extractions are still queued, for that worker to pick up.
 
 Variables: `DATABASE_URL=${{Postgres.DATABASE_URL}}`, a private `SECRET_KEY`
 and `DEMO_PASSWORD`, `ECRF_ENV=prod`, and the model settings from
