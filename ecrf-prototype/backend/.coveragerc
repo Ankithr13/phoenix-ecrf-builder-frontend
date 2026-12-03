@@ -1,0 +1,24 @@
+# Coverage settings for the extended suites.
+#   pytest --cov=ecrf --cov=verification --cov-report=term-missing --cov-report=html
+[run]
+branch = True
+source =
+    ecrf
+    verification
+omit =
+    ecrf/storage/migrations/*
+    */__pycache__/*
+
+[report]
+show_missing = True
+skip_covered = False
+precision = 1
+exclude_lines =
+    pragma: no cover
+    raise NotImplementedError
+    if __name__ == .__main__.:
+    if TYPE_CHECKING:
+
+[html]
+directory = htmlcov
+title = eCRF backend coverage
