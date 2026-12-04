@@ -621,3 +621,42 @@ export interface NewQuery {
   visit?: string;
   observation_id?: number;
 }
+
+export interface GuidelineRow {
+  form: string;
+  needed: "always" | "if_protocol";
+  note: string;
+  status: "covered" | "present" | "partial" | "missing" | "not_in_form";
+  system?: string;
+  found: string[];
+  missing: string[];
+  where: string[];
+  visits_without?: string[];
+}
+
+export interface LibraryRow {
+  field: string;
+  visits: string[];
+  library_field: string | null;
+  domain: string | null;
+  result: "matches" | "differs" | "not_in_library";
+  differences: string[];
+}
+
+export interface StandardsReport {
+  version: number;
+  state: string;
+  summary: {
+    fields: number;
+    in_library: number;
+    library_matches: number;
+    library_differs: number;
+    library_match_percent: number | null;
+    guideline_items: number;
+    guideline_found: number;
+    guideline_percent: number | null;
+  };
+  guidelines: GuidelineRow[];
+  library: LibraryRow[];
+  references: { guidelines: string; library: string };
+}
