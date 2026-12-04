@@ -16,7 +16,9 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen import canvas as pdfcanvas
 from reportlab.platypus import (
+    Flowable,
     KeepTogether,
     PageBreak,
     Paragraph,
@@ -26,6 +28,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from ecrf import derive
 from ecrf.schema import DraftECRF, FieldDef
 
 FONT, BOLD = "Vera", "VeraBd"
@@ -42,13 +45,37 @@ H2 = ParagraphStyle("h2", fontName=BOLD, fontSize=10.5, leading=14, textColor=IN
 BODY = ParagraphStyle("body", fontName=FONT, fontSize=9, leading=12, textColor=INK)
 NAME = ParagraphStyle("name", fontName=BOLD, fontSize=9.5, leading=13, textColor=INK)
 META = ParagraphStyle("meta", fontName=FONT, fontSize=8, leading=11, textColor=MUTED)
-QUOTE = ParagraphStyle("quote", fontName=FONT, fontSize=6.5, leading=8, textColor=MUTED, spaceAfter=4)
 CELL = ParagraphStyle("cell", fontName=FONT, fontSize=7.5, leading=9.5, textColor=INK)
 CELL_HEAD = ParagraphStyle("cellhead", fontName=BOLD, fontSize=7.5, leading=9.5, textColor=INK)
 
 
 def _p(text, style=BODY) -> Paragraph:
     return Paragraph(escape(str(text)), style)
+
+
+class _PagedCanvas(pdfcanvas.Canvas):
+    """Holds every page until the end, so the footer can say "Page X of Y"."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._pages: list[dict] = []
+
+    def showPage(self):
+        self._pages.append(dict(self.__dict__))
+        self._startPage()
+
+    def save(self):
+        total = len(self._pages)
+        for state in self._pages:
+            self.__dict__.update(state)
+            self.saveState()
+            self.setFont(FONT, 7.5)
+            self.setFillColor(MUTED)
+            width = self._pagesize[0]
+            self.drawRightString(width - 0.75 * inch, 0.45 * inch, f"Page {self._pageNumber} of {total}")
+            self.restoreState()
+            super().showPage()
+        super().save()
 
 
 def _build(title: str, header: str, story: list, pagesize=letter) -> bytes:
@@ -60,60 +87,188 @@ def _build(title: str, header: str, story: list, pagesize=letter) -> bytes:
         canvas.drawString(0.75 * inch, height - 0.5 * inch, header[:125])
         canvas.setStrokeColor(LINE)
         canvas.line(0.75 * inch, height - 0.56 * inch, width - 0.75 * inch, height - 0.56 * inch)
-        canvas.drawRightString(width - 0.75 * inch, 0.45 * inch, f"Page {doc.page}")
         canvas.restoreState()
 
     out = BytesIO()
     doc = SimpleDocTemplate(out, pagesize=pagesize, title=title, author="Phoenix eCRF Builder",
                             leftMargin=0.75 * inch, rightMargin=0.75 * inch, topMargin=0.8 * inch, bottomMargin=0.7 * inch)
-    doc.build(story, onFirstPage=frame, onLaterPages=frame)
+    doc.build(story, onFirstPage=frame, onLaterPages=frame, canvasmaker=_PagedCanvas)
     return out.getvalue()
 
 
-def _field_block(f: FieldDef) -> KeepTogether:
-    facts = [f.type]
-    if f.repeats > 1:
-        facts.append(f"{f.repeats} readings")
-    if f.unit:
-        facts.append(f.unit)
-    if f.min is not None or f.max is not None:
-        low = "" if f.min is None else f"{f.min:g}"
-        high = "" if f.max is None else f"{f.max:g}"
-        facts.append(f"range {low} to {high}")
-    if f.cdash:
-        facts.append(f"CDASH {f.cdash}")
-    facts.append("required" if f.required else "optional")
-    parts = [_p(f.name, NAME), _p(" · ".join(facts), META)]
-    if f.choices:
-        parts.append(_p("Choices: " + " / ".join(f.choices), META))
-    answer = Table([[""]], colWidths=[3.2 * inch], rowHeights=[0.14 * inch])
-    answer.hAlign = "LEFT"
-    answer.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 0.5, LINE)]))
-    parts.append(answer)
-    if f.origin == "foundation":
-        source = "Standard field the system puts on every protocol. Not quoted from the protocol."
-    else:
-        source = f"Protocol {f.source.section}: \"{f.source.quote}\""
-    parts += [Spacer(1, 2), _p(source, QUOTE)]
-    return KeepTogether(parts)
+# ------------------------------------------------------------------ paper eCRF
+#
+# The blank eCRF is a form a site can print and fill in by hand. The protocol
+# quotes and CDASH codes are how a field was checked during the build; they
+# are kept in the system, not printed on the form.
+
+LABEL = ParagraphStyle("label", fontName=BOLD, fontSize=9, leading=11.5, textColor=INK)
+HINT = ParagraphStyle("hint", fontName=FONT, fontSize=7.5, leading=9.5, textColor=MUTED)
+OPTION = ParagraphStyle("option", fontName=FONT, fontSize=8.5, leading=10.5, textColor=INK)
+SMALL = ParagraphStyle("small", fontName=FONT, fontSize=7.5, leading=10, textColor=INK)
+ANSWER_W = 4.25 * inch
+LABEL_W = 2.75 * inch
+INSTRUCTIONS = (
+    "Write clearly in black ink. Use the patient code only, never a name or initials. "
+    "Tick one box unless told otherwise. Write dates as DD/MMM/YYYY, for example 05/MAR/2026. "
+    "Do not guess a value you do not have: tick Not done, Not applicable or Unknown where offered, and give the reason. "
+    "To correct an entry, strike it through once so it stays readable, write the new value beside it, "
+    "and add your initials, the date and the reason. * marks a required field."
+)
+
+
+class _Box(Flowable):
+    """An empty tick box."""
+
+    def __init__(self, size: float = 7.5):
+        super().__init__()
+        self.size = self.width = self.height = size
+
+    def draw(self):
+        self.canv.setStrokeColor(INK)
+        self.canv.setLineWidth(0.6)
+        self.canv.rect(0, 0, self.size, self.size)
+
+
+def _ticks(options: list[str], columns: int) -> Table:
+    """Tick boxes, laid out in a grid so long codelists still fit."""
+    cells = [[_Box(), _p(o, OPTION)] for o in options]
+    rows = []
+    for i in range(0, len(cells), columns):
+        row = []
+        for pair in cells[i:i + columns]:
+            row += pair
+        row += ["", ""] * (columns - len(cells[i:i + columns]))
+        rows.append(row)
+    width = ANSWER_W / columns
+    table = Table(rows, colWidths=[0.17 * inch, width - 0.17 * inch] * columns, hAlign="LEFT")
+    table.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                               ("RIGHTPADDING", (0, 0), (-1, -1), 2), ("TOPPADDING", (0, 0), (-1, -1), 1.5),
+                               ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5)]))
+    return table
+
+
+def _write_on(width: float, unit: str | None = None, label: str | None = None) -> Table:
+    """A line to write on, with the unit after it."""
+    cells = ([_p(label, SMALL)] if label else []) + ["", _p(unit or "", SMALL)]
+    widths = ([0.8 * inch] if label else []) + [width, 0.9 * inch]
+    table = Table([cells], colWidths=widths, rowHeights=[0.24 * inch], hAlign="LEFT")
+    line_col = 1 if label else 0
+    table.setStyle(TableStyle([("LINEBELOW", (line_col, 0), (line_col, 0), 0.6, INK), ("VALIGN", (0, 0), (-1, -1), "BOTTOM"),
+                               ("LEFTPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
+    return table
+
+
+def _date_boxes() -> list:
+    """DD / MMM / YYYY as boxes, one per character."""
+    box, slash = 0.19 * inch, 0.13 * inch
+    cells = ["", "", "/", "", "", "", "/", "", "", "", ""]
+    widths = [box, box, slash, box, box, box, slash, box, box, box, box]
+    table = Table([cells], colWidths=widths, rowHeights=[0.22 * inch], hAlign="LEFT")
+    style = [("ALIGN", (0, 0), (-1, -1), "CENTER"), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+             ("FONTNAME", (0, 0), (-1, -1), FONT), ("FONTSIZE", (0, 0), (-1, -1), 9)]
+    style += [("BOX", (i, 0), (i, 0), 0.6, INK) for i, c in enumerate(cells) if c != "/"]
+    table.setStyle(TableStyle(style))
+    return [table, _p("DD / MMM / YYYY", HINT)]
+
+
+def _answer(f: FieldDef) -> list:
+    if f.type in ("integer", "decimal"):
+        if f.repeats > 1:
+            return [_write_on(1.4 * inch, f.unit, f"Reading {n}") for n in range(1, f.repeats + 1)]
+        return [_write_on(1.4 * inch, f.unit)]
+    if f.type == "date":
+        if f.repeats > 1:
+            parts = []
+            for n in range(1, f.repeats + 1):
+                parts += [_p(f"Entry {n}", SMALL), *_date_boxes()]
+            return parts
+        return _date_boxes()
+    if f.type == "boolean":
+        return [_ticks(["Yes", "No"], 4)]
+    if f.type == "choice" and f.choices:
+        longest = max(len(c) for c in f.choices)
+        return [_ticks(f.choices, 1 if longest > 28 else 2 if longest > 12 else 3)]
+    lines = Table([[""], [""]], colWidths=[ANSWER_W - 0.1 * inch], rowHeights=[0.26 * inch] * 2, hAlign="LEFT")
+    lines.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 0.6, INK), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
+    return [lines]
+
+
+def _not_given(f: FieldDef) -> list:
+    """Not done, Not applicable and Unknown, only where the form allows them."""
+    options = [label for allowed, label in ((f.allow_not_done, "Not done"), (f.allow_not_applicable, "Not applicable"),
+                                            (f.allow_unknown, "Unknown")) if allowed]
+    if not options:
+        return []
+    # Tick boxes and the reason line share one row, to keep each visit on as few pages as possible.
+    tick_w = {"Not done": 0.62, "Not applicable": 0.9, "Unknown": 0.62}
+    cells, widths = [], []
+    for o in options:
+        cells += [_Box(), _p(o, OPTION)]
+        widths += [0.17 * inch, tick_w[o] * inch]
+    cells += [_p("Reason", SMALL), ""]
+    widths += [0.45 * inch, max(ANSWER_W - sum(widths) - 0.5 * inch, 1.0 * inch)]
+    row = Table([cells], colWidths=widths, rowHeights=[0.24 * inch], hAlign="LEFT")
+    row.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "BOTTOM"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                             ("RIGHTPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+                             ("LINEBELOW", (-1, 0), (-1, 0), 0.6, INK)]))
+    return [Spacer(1, 2), row]
+
+
+def _paper_field(f: FieldDef) -> Table:
+    label = [Paragraph(escape(f.name) + (' <font color="#b0413e">*</font>' if f.required else ""), LABEL)]
+    if derive.role_of(f, derive.DERIVED):
+        label.append(_p("Calculated from other answers on this form", HINT))
+    elif f.repeats > 1:
+        label.append(_p(f"Record {f.repeats} readings", HINT))
+    row = Table([[label, _answer(f) + _not_given(f)]], colWidths=[LABEL_W, ANSWER_W])
+    row.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                             ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                             ("LINEBELOW", (0, 0), (-1, -1), 0.3, LINE)]))
+    return row
+
+
+def _identification() -> Table:
+    cells = [[_p("Site", LABEL), "", _p("Patient code", LABEL), ""]]
+    table = Table(cells, colWidths=[0.6 * inch, 2.6 * inch, 1.1 * inch, 2.7 * inch], rowHeights=[0.32 * inch])
+    table.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.8, INK), ("BACKGROUND", (0, 0), (-1, -1), SHADE),
+                               ("BACKGROUND", (1, 0), (1, 0), colors.white), ("BACKGROUND", (3, 0), (3, 0), colors.white),
+                               ("BOX", (1, 0), (1, 0), 0.6, INK), ("BOX", (3, 0), (3, 0), 0.6, INK),
+                               ("VALIGN", (0, 0), (-1, -1), "MIDDLE")]))
+    return table
+
+
+def _signatures() -> list:
+    rows = [[_p("Completed by (name)", SMALL), "", _p("Date", SMALL), ""],
+            [_p("Investigator signature", SMALL), "", _p("Date", SMALL), ""]]
+    table = Table(rows, colWidths=[1.6 * inch, 2.9 * inch, 0.5 * inch, 2.0 * inch], rowHeights=[0.3 * inch] * 2)
+    table.setStyle(TableStyle([("LINEBELOW", (1, 0), (1, -1), 0.6, INK), ("LINEBELOW", (3, 0), (3, -1), 0.6, INK),
+                               ("VALIGN", (0, 0), (-1, -1), "BOTTOM"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
+    return [Spacer(1, 6), _p("I confirm the data on this visit's pages are accurate and complete.", HINT), table]
 
 
 def blank_ecrf(name: str, version: int, locked_at: str, draft: DraftECRF) -> bytes:
-    """The locked form. Each visit starts a new page. A visit with more fields
-    than fit carries on to the next."""
+    """The locked form as a paper eCRF to print and fill in by hand. Each visit
+    starts a new page with its own identification box and ends with the
+    completed-by and investigator signature lines."""
     visits: dict[str, list] = {}
     for form in draft.forms:
         visits.setdefault(form.visit, []).append(form)
-    story: list = []
+    story: list = [_p(f"{name}: case report form", H1),
+                   _p(f"Form version {version}, locked {locked_at}.", META), Spacer(1, 4),
+                   _p(INSTRUCTIONS, HINT), PageBreak()]
     for visit, forms in visits.items():
-        story.append(_p(visit, H1))
+        story += [_p(visit, H1), _identification(), Spacer(1, 6)]
         for form in forms:
             if form.form != visit:
                 story.append(_p(form.form, H2))
-            story += [_field_block(f) for f in form.fields if f.collected]
-        story.append(PageBreak())
+            story += [_paper_field(f) for f in form.fields if f.collected]
+        # The signature lines travel with the visit's last field, so a page never
+        # holds nothing but a signature block.
+        last = [story.pop()] if isinstance(story[-1], Table) else []
+        story += [KeepTogether(last + _signatures()), PageBreak()]
     story.pop()
-    return _build(f"Blank eCRF: {name}", f"{name} · version {version} · locked {locked_at}", story)
+    return _build(f"Blank eCRF: {name}", f"{name} · form version {version} · locked {locked_at} · case report form", story)
 
 
 def casebook(name: str, version: int | None, subject: str, site: str, generated: str, visits: list[dict]) -> bytes:

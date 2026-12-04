@@ -387,10 +387,21 @@ def test_blank_pdf_renders_and_contains_every_field(client, demo_accounts):
     assert len(pages) >= len(visits)
     for visit in visits:
         assert any(p.splitlines()[1:2] == [visit] for p in pages), visit
-    # A field's code and a protocol quote are both there, in small type.
+    # A paper form to fill in by hand: the quotes and codes that checked each
+    # field during the build are not printed on it.
     model_field = next(f for _, f in fields if f["origin"] == "model" and f["cdash"])
-    assert f"CDASH {model_field['cdash']}" in text
-    assert " ".join(model_field["source"]["quote"].split())[:30] in text
+    assert f"CDASH {model_field['cdash']}" not in text
+    assert " ".join(model_field["source"]["quote"].split())[:30] not in text
+    assert f"Page 1 of {len(pages)}" in pages[0]
+    for part in ("Patient code", "DD / MMM / YYYY", "Investigator signature", "Completed by", "never a name"):
+        assert part in text, part
+    assert text.count("Investigator signature") == len(visits), "one signature block per visit"
+    # The signature lines travel with the visit's last field: no page is just a signature block.
+    sig_lines = ("I confirm the data", "Completed by", "Investigator signature")
+    for n, page in enumerate(pages, 1):
+        if "Investigator signature" in page:
+            body = [ln for ln in page.splitlines()[1:-1] if not ln.startswith(sig_lines)]
+            assert body, f"page {n} holds only a signature block"
 
 
 def test_casebook_pdf_contains_signoff_block(client, demo_accounts):
