@@ -27,5 +27,6 @@ def list_checks(protocol_id: int, cu: CurrentUser = Depends(require("protocol.vi
                 s: Session = Depends(db.get_session)):
     scope.require_sponsor_side(cu)
     scope.protocol_or_404(s, cu, protocol_id)
-    rows = s.scalars(select(EditCheck).where(EditCheck.protocol_id == protocol_id).order_by(EditCheck.code, EditCheck.id))
+    rows = s.scalars(select(EditCheck).where(
+        EditCheck.protocol_id == protocol_id, EditCheck.origin == "builtin").order_by(EditCheck.code, EditCheck.id))
     return [_row(c) for c in rows]

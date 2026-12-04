@@ -51,41 +51,6 @@
     "new_password"
    ]
   },
-  "CheckEdit": {
-   "fields": {
-    "enabled": "boolean | null",
-    "message": "null | string",
-    "reason": "null | string"
-   },
-   "required": []
-  },
-  "CheckIn": {
-   "fields": {
-    "field_ids": "array of string",
-    "form": "null | string",
-    "logic": "object",
-    "message": "string",
-    "severity": "string",
-    "type": "string"
-   },
-   "required": [
-    "field_ids",
-    "message",
-    "type"
-   ]
-  },
-  "CheckTest": {
-   "fields": {
-    "field_ids": "array of string",
-    "logic": "object",
-    "sample": "object",
-    "type": "string"
-   },
-   "required": [
-    "field_ids",
-    "type"
-   ]
-  },
   "CloseRequest": {
    "fields": {
     "reason": "null | string"
@@ -884,22 +849,6 @@
     "admin"
    ]
   },
-  "PATCH /api/protocols/{protocol_id}/checks/{check_id}": {
-   "body": {
-    "application/json": "CheckEdit"
-   },
-   "parameters": [
-    "path:check_id:required:integer",
-    "path:protocol_id:required:integer"
-   ],
-   "responses": [
-    "200",
-    "422"
-   ],
-   "tags": [
-    "edit checks"
-   ]
-  },
   "POST /api/admin/users": {
    "body": {
     "application/json": "UserCreate"
@@ -1116,36 +1065,6 @@
    ],
    "tags": [
     "protocols"
-   ]
-  },
-  "POST /api/protocols/{protocol_id}/checks": {
-   "body": {
-    "application/json": "CheckIn"
-   },
-   "parameters": [
-    "path:protocol_id:required:integer"
-   ],
-   "responses": [
-    "200",
-    "422"
-   ],
-   "tags": [
-    "edit checks"
-   ]
-  },
-  "POST /api/protocols/{protocol_id}/checks/test": {
-   "body": {
-    "application/json": "CheckTest"
-   },
-   "parameters": [
-    "path:protocol_id:required:integer"
-   ],
-   "responses": [
-    "200",
-    "422"
-   ],
-   "tags": [
-    "edit checks"
    ]
   },
   "POST /api/protocols/{protocol_id}/comments": {

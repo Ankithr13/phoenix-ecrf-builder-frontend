@@ -63,7 +63,8 @@ form is simply not created.
 | REQ | `required` | DM | A required field not already covered above is blank. |
 | FMT | `format`, hard | DM | A date, integer or decimal field holds something else. |
 
-Every built-in check is on. There is no way to switch one off in this version.
+Every built-in check is on. Upgrading re-enables built-in checks that were
+previously switched off.
 
 Owners come from the client's Edit Check Specification. REQ and FMT are not in its table,
 so they go to data management. An owner says who is responsible for the check, and does not
@@ -96,6 +97,5 @@ applicable from those fields.
 Not offered in this version. The API has no route to add, edit, switch off or try
 out a check. `GET /api/protocols/{id}/checks` still lists the built-in checks, read only.
 
-The `edit_check` table is unchanged and keeps its `origin` column (`builtin` or
-`custom`), so custom checks could come back without a migration. Nothing creates a
-custom row now.
+Existing custom check records stay in the database for history. The check list
+and automatic validation use built-in checks only.

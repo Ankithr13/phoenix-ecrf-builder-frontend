@@ -98,7 +98,7 @@ SQLite and in-process extraction are still the defaults.
 
 - [instructions.md](instructions.md): running it and a walk through every role
 - [docs/roles-and-permissions.md](docs/roles-and-permissions.md): who can do what, and the approval chain
-- [docs/edit-checks.md](docs/edit-checks.md): the checks and how to add one
+- [Built-in edit checks](docs/edit-checks.md) and when they run
 - [docs/sap-mapping.md](docs/sap-mapping.md): the analysis plan page and exactly which statistics exist
 - [docs/ecrf-completion-guidelines.md](docs/ecrf-completion-guidelines.md): a draft guide for site staff
 - [docs/db-schema.md](docs/db-schema.md): every table and column

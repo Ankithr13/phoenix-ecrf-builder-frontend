@@ -38,9 +38,6 @@
 {"guard": "permission", "method": "POST", "path": "/api/protocols/sample", "permissions": ["protocol.upload"]}
 {"guard": "permission", "method": "POST", "path": "/api/protocols/upload", "permissions": ["protocol.upload"]}
 {"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/checks", "permissions": ["protocol.view"]}
-{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/checks", "permissions": ["form.edit", "protocol.lock"]}
-{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/checks/test", "permissions": ["form.edit", "protocol.lock"]}
-{"guard": "permission", "method": "PATCH", "path": "/api/protocols/{protocol_id}/checks/{check_id}", "permissions": ["form.edit", "protocol.lock"]}
 {"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/comments", "permissions": ["protocol.view"]}
 {"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/comments", "permissions": ["form.edit", "protocol.lock"]}
 {"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/comments/{comment_id}/resolve", "permissions": ["form.edit", "protocol.lock"]}

@@ -4,7 +4,10 @@ import os
 
 import pytest
 import yaml
+from alembic import command
 from conftest import BGH, BUILDER, login
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import Session
 from test_lock_sites_data import (
     SBP,
     entry,
@@ -19,6 +22,8 @@ from ecrf import foundation
 from ecrf.checks import builtin, engine, run
 from ecrf.config import config
 from ecrf.schema import DraftECRF, FieldDef, Source, VisitForm
+from ecrf.storage import db, migrate
+from ecrf.storage.models import EditCheck, Observation, Organisation, Protocol
 
 SRC = Source(section="1", quote="a quote that is long enough to pass")
 
@@ -76,8 +81,78 @@ def test_builtin_format_check_is_hard(client, demo_accounts):
     assert bgh.get(f"/api/protocols/{pid}/data").json() == []
     good = entry(pid, "BGH-001", "2026-01-15", visit="Foundation", field="Consent date")
     assert bgh.post("/api/data/enter", json=good).status_code == 200
+    version = entry(pid, "BGH-001", "V1.0", visit="Foundation", field="Consent version")
+    assert bgh.post("/api/data/enter", json=version).status_code == 200
+    # Simulate a draft saved before the invalid date was caught at entry.
+    with db.session() as s:
+        date = s.scalars(select(Observation).where(
+            Observation.protocol_id == pid, Observation.field_name == "Consent date")).one()
+        date.value_text = "not a date"
     body = {"protocol_id": pid, "subject_id": "BGH-001", "visit": "Foundation"}
-    assert bgh.post("/api/data/submit", json=body).status_code == 200
+    r = bgh.post("/api/data/submit", json=body)
+    assert r.status_code == 422
+    assert r.json()["detail"]["errors"] == {"Consent date#1": "Consent date must be a valid date."}
+    rows = bgh.get(f"/api/protocols/{pid}/data").json()
+    assert {row["field"]: (row["value"], row["status"]) for row in rows} == {
+        "Consent date": ("not a date", "draft"), "Consent version": ("V1.0", "draft"),
+    }
+    assert dm.get(f"/api/protocols/{pid}/data").json() == []
+    assert bgh.post("/api/data/enter", json=good).status_code == 200
+    r = bgh.post("/api/data/submit", json=body)
+    assert r.status_code == 200 and r.json()["submitted"] == 2
+
+
+def test_legacy_custom_format_check_is_hidden_and_does_not_block_entry(client, demo_accounts):
+    pid, dm, bgh = _site()
+    draft = dm.get(f"/api/protocols/{pid}/draft").json()
+    field = next(f for fm in draft["draft"]["forms"] if fm["visit"] == "Foundation"
+                 for f in fm["fields"] if f["name"] == "Consent version")
+    with db.session() as s:
+        s.add(EditCheck(
+            protocol_id=pid, code="CUSTOM-1", form="Foundation", field_ids=[field["field_id"]], type="format",
+            logic={"kind": "pattern", "pattern": "LEGACY"}, message="Expected the legacy format",
+            severity="hard", owner="DM", origin="custom", form_version=draft["version"],
+        ))
+
+    rows = dm.get(f"/api/protocols/{pid}/checks").json()
+    assert rows and all(row["origin"] == "builtin" for row in rows)
+    r = bgh.post("/api/data/enter", json=entry(pid, "BGH-001", "V1.0", visit="Foundation", field="Consent version"))
+    assert r.status_code == 200, r.text
+    assert submit(bgh, pid, "BGH-001", visit="Foundation")["submitted"] == 1
+
+
+def test_upgrade_reenables_disabled_builtin_checks_only(tmp_path):
+    url = f"sqlite:///{tmp_path / 'old-checks.db'}"
+    cfg = migrate.alembic_config()
+    cfg.set_main_option("sqlalchemy.url", url)
+    command.upgrade(cfg, "0023")
+    engine = create_engine(url)
+    try:
+        with Session(engine) as s, s.begin():
+            org = s.scalars(select(Organisation).where(Organisation.code == "PHX")).one()
+            protocol = Protocol(
+                name="Legacy study", filename="sample.pdf", text_hash="test", normalised="test",
+                sections=[], pages=1, tokens_estimate=1, uploaded_by="test", org_id=org.id,
+            )
+            s.add(protocol)
+            s.flush()
+            for code, origin, enabled in (
+                ("EC-006", "builtin", False),
+                ("FMT", "builtin", True),
+                ("CUSTOM-1", "custom", False),
+                ("CUSTOM-2", "custom", True),
+            ):
+                s.add(EditCheck(
+                    protocol_id=protocol.id, code=code, field_ids=[], type="range", logic={},
+                    message="Test check", severity="soft", owner="DM", enabled=enabled, origin=origin, form_version=1,
+                ))
+        command.upgrade(cfg, "head")
+        with Session(engine) as s:
+            assert dict(s.execute(select(EditCheck.code, EditCheck.enabled)).all()) == {
+                "EC-006": True, "FMT": True, "CUSTOM-1": False, "CUSTOM-2": True,
+            }
+    finally:
+        engine.dispose()
 
 
 def test_soft_check_raises_system_query_once(client, demo_accounts):
