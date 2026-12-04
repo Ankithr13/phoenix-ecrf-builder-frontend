@@ -18,11 +18,14 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas as pdfcanvas
 from reportlab.platypus import (
+    BaseDocTemplate,
     Flowable,
+    Frame,
     KeepTogether,
+    NextPageTemplate,
     PageBreak,
+    PageTemplate,
     Paragraph,
-    SimpleDocTemplate,
     Spacer,
     Table,
     TableStyle,
@@ -78,8 +81,15 @@ class _PagedCanvas(pdfcanvas.Canvas):
         super().save()
 
 
-def _build(title: str, header: str, story: list, pagesize=letter) -> bytes:
-    def frame(canvas, doc):
+def _build(
+    title: str,
+    header: str,
+    story: list,
+    pagesize=letter,
+    *,
+    visit_headers: dict[str, list[Flowable]] | None = None,
+) -> bytes:
+    def draw_header(canvas, doc):
         canvas.saveState()
         canvas.setFont(FONT, 7.5)
         canvas.setFillColor(MUTED)
@@ -90,9 +100,34 @@ def _build(title: str, header: str, story: list, pagesize=letter) -> bytes:
         canvas.restoreState()
 
     out = BytesIO()
-    doc = SimpleDocTemplate(out, pagesize=pagesize, title=title, author="Phoenix eCRF Builder",
-                            leftMargin=0.75 * inch, rightMargin=0.75 * inch, topMargin=0.8 * inch, bottomMargin=0.7 * inch)
-    doc.build(story, onFirstPage=frame, onLaterPages=frame, canvasmaker=_PagedCanvas)
+    doc = BaseDocTemplate(out, pagesize=pagesize, title=title, author="Phoenix eCRF Builder",
+                          leftMargin=0.75 * inch, rightMargin=0.75 * inch, topMargin=0.8 * inch, bottomMargin=0.7 * inch)
+
+    def page_template(name, heading):
+        # Use the frame's default 6-point padding to align the header with the body.
+        padding = 6
+        width = doc.width - 2 * padding
+        top = pagesize[1] - doc.topMargin - padding
+        y = top
+        positions = []
+        for item in heading:
+            item_width, height = item.wrap(width, doc.height)
+            y -= height
+            positions.append((item, y, width - item_width))
+            y -= item.getSpaceAfter()
+
+        def draw_page(canvas, doc):
+            draw_header(canvas, doc)
+            for item, baseline, extra_width in positions:
+                item.drawOn(canvas, doc.leftMargin + padding, baseline, _sW=extra_width)
+
+        frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height - (top - y))
+        return PageTemplate(id=name, frames=[frame], onPage=draw_page)
+
+    doc.addPageTemplates(page_template("default", []))
+    for name, heading in (visit_headers or {}).items():
+        doc.addPageTemplates(page_template(name, heading))
+    doc.build(story, canvasmaker=_PagedCanvas)
     return out.getvalue()
 
 
@@ -130,22 +165,23 @@ class _Box(Flowable):
         self.canv.rect(0, 0, self.size, self.size)
 
 
-def _ticks(options: list[str], columns: int) -> Table:
+def _tick_rows(options: list[str], columns: int) -> list[list[Flowable]]:
     """Tick boxes, laid out in a grid so long codelists still fit."""
     cells = [[_Box(), _p(o, OPTION)] for o in options]
+    width = ANSWER_W / columns
+    widths = [0.17 * inch, width - 0.17 * inch] * columns
+    style = TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                        ("RIGHTPADDING", (0, 0), (-1, -1), 2), ("TOPPADDING", (0, 0), (-1, -1), 1.5),
+                        ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5)])
     rows = []
     for i in range(0, len(cells), columns):
+        group = cells[i:i + columns]
         row = []
-        for pair in cells[i:i + columns]:
+        for pair in group:
             row += pair
-        row += ["", ""] * (columns - len(cells[i:i + columns]))
-        rows.append(row)
-    width = ANSWER_W / columns
-    table = Table(rows, colWidths=[0.17 * inch, width - 0.17 * inch] * columns, hAlign="LEFT")
-    table.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                               ("RIGHTPADDING", (0, 0), (-1, -1), 2), ("TOPPADDING", (0, 0), (-1, -1), 1.5),
-                               ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5)]))
-    return table
+        row += ["", ""] * (columns - len(group))
+        rows.append([Table([row], colWidths=widths, style=style, hAlign="LEFT")])
+    return rows
 
 
 def _write_on(width: float, unit: str | None = None, label: str | None = None) -> Table:
@@ -172,26 +208,23 @@ def _date_boxes() -> list:
     return [table, _p("DD / MMM / YYYY", HINT)]
 
 
-def _answer(f: FieldDef) -> list:
+def _answer_rows(f: FieldDef) -> list[list[Flowable]]:
     if f.type in ("integer", "decimal"):
         if f.repeats > 1:
-            return [_write_on(1.4 * inch, f.unit, f"Reading {n}") for n in range(1, f.repeats + 1)]
-        return [_write_on(1.4 * inch, f.unit)]
+            return [[_write_on(1.4 * inch, f.unit, f"Reading {n}")] for n in range(1, f.repeats + 1)]
+        return [[_write_on(1.4 * inch, f.unit)]]
     if f.type == "date":
         if f.repeats > 1:
-            parts = []
-            for n in range(1, f.repeats + 1):
-                parts += [_p(f"Entry {n}", SMALL), *_date_boxes()]
-            return parts
-        return _date_boxes()
+            return [[_p(f"Entry {n}", SMALL), *_date_boxes()] for n in range(1, f.repeats + 1)]
+        return [_date_boxes()]
     if f.type == "boolean":
-        return [_ticks(["Yes", "No"], 4)]
+        return _tick_rows(["Yes", "No"], 4)
     if f.type == "choice" and f.choices:
         longest = max(len(c) for c in f.choices)
-        return [_ticks(f.choices, 1 if longest > 28 else 2 if longest > 12 else 3)]
+        return _tick_rows(f.choices, 1 if longest > 28 else 2 if longest > 12 else 3)
     lines = Table([[""], [""]], colWidths=[ANSWER_W - 0.1 * inch], rowHeights=[0.26 * inch] * 2, hAlign="LEFT")
     lines.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 0.6, INK), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
-    return [lines]
+    return [[lines]]
 
 
 def _not_given(f: FieldDef) -> list:
@@ -215,17 +248,25 @@ def _not_given(f: FieldDef) -> list:
     return [Spacer(1, 2), row]
 
 
-def _paper_field(f: FieldDef) -> Table:
+def _paper_field(f: FieldDef, *, sign_visit: bool) -> Table:
     label = [Paragraph(escape(f.name) + (' <font color="#b0413e">*</font>' if f.required else ""), LABEL)]
     if derive.role_of(f, derive.DERIVED):
         label.append(_p("Calculated from other answers on this form", HINT))
     elif f.repeats > 1:
         label.append(_p(f"Record {f.repeats} readings", HINT))
-    row = Table([[label, _answer(f) + _not_given(f)]], colWidths=[LABEL_W, ANSWER_W])
-    row.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                             ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-                             ("LINEBELOW", (0, 0), (-1, -1), 0.3, LINE)]))
-    return row
+    answers = _answer_rows(f)
+    answers[-1].extend(_not_given(f))
+    rows = [[label, answers[0]], *[["", answer] for answer in answers[1:]]]
+    last_answer = len(rows) - 1
+    style = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+             ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+             ("TOPPADDING", (0, 0), (-1, 0), 5), ("BOTTOMPADDING", (0, last_answer), (-1, last_answer), 6),
+             ("LINEBELOW", (0, last_answer), (-1, last_answer), 0.3, LINE)]
+    if sign_visit:
+        rows.append([_signatures(), ""])
+        style += [("SPAN", (0, -1), (-1, -1)), ("RIGHTPADDING", (0, -1), (-1, -1), 0),
+                  ("NOSPLIT", (0, last_answer), (-1, -1))]
+    return Table(rows, colWidths=[LABEL_W, ANSWER_W], style=TableStyle(style))
 
 
 def _identification() -> Table:
@@ -249,26 +290,31 @@ def _signatures() -> list:
 
 def blank_ecrf(name: str, version: int, locked_at: str, draft: DraftECRF) -> bytes:
     """The locked form as a paper eCRF to print and fill in by hand. Each visit
-    starts a new page with its own identification box and ends with the
-    completed-by and investigator signature lines."""
+    starts on a new page, repeats its identification box on every page, and
+    ends with the completed-by and investigator signature lines."""
     visits: dict[str, list] = {}
     for form in draft.forms:
         visits.setdefault(form.visit, []).append(form)
     story: list = [_p(f"{name}: case report form", H1),
                    _p(f"Form version {version}, locked {locked_at}.", META), Spacer(1, 4),
-                   _p(INSTRUCTIONS, HINT), PageBreak()]
-    for visit, forms in visits.items():
-        story += [_p(visit, H1), _identification(), Spacer(1, 6)]
-        for form in forms:
-            if form.form != visit:
-                story.append(_p(form.form, H2))
-            story += [_paper_field(f) for f in form.fields if f.collected]
-        # The signature lines travel with the visit's last field, so a page never
-        # holds nothing but a signature block.
-        last = [story.pop()] if isinstance(story[-1], Table) else []
-        story += [KeepTogether(last + _signatures()), PageBreak()]
-    story.pop()
-    return _build(f"Blank eCRF: {name}", f"{name} · form version {version} · locked {locked_at} · case report form", story)
+                   _p(INSTRUCTIONS, HINT)]
+    visit_headers = {}
+    for index, (visit, forms) in enumerate(visits.items()):
+        template = f"visit-{index}"
+        visit_headers[template] = [_p(visit, H1), _identification(), Spacer(1, 6)]
+        story += [NextPageTemplate(template), PageBreak()]
+        sections = [(form.form, [f for f in form.fields if f.collected]) for form in forms]
+        sections = [(title, fields) for title, fields in sections if fields]
+        for section_index, (title, fields) in enumerate(sections):
+            if title != visit:
+                story.append(_p(title, H2))
+            for field_index, field in enumerate(fields):
+                sign_visit = section_index == len(sections) - 1 and field_index == len(fields) - 1
+                story.append(_paper_field(field, sign_visit=sign_visit))
+        if not sections:
+            story.append(KeepTogether(_signatures()))
+    return _build(f"Blank eCRF: {name}", f"{name} · form version {version} · locked {locked_at} · case report form",
+                  story, visit_headers=visit_headers)
 
 
 def casebook(name: str, version: int | None, subject: str, site: str, generated: str, visits: list[dict]) -> bytes:
