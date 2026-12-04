@@ -21,20 +21,22 @@ references, both from Phoenix:
 |---|---|
 | covered by the system | The app provides it itself. Subject identification is the patient code given at registration. |
 | present | Every item the guideline lists for that form is on the eCRF |
-| partly there | Some items are |
+| partly there | Some items are present, or an item required at every visit is present at some visits |
 | missing | None are, and the guideline expects this form in every study |
 | not on this form | None are, but the form is needed only if the protocol calls for it, such as medical history, concomitant medications or device/intervention |
 
-An item counts as found when a collected field has one of its CDASH codes, or a name
-containing one of its phrases, on the forms the item applies to. A visit date field never
-counts for anything except visit dates. "Visit date on every visit" checks each visit
-except Foundation.
+The check uses collected fields that have not been rejected. An unambiguous CDASH code
+identifies an item even when the form has a generic name. Name matching uses the item's
+labels and applies any form restrictions. The report checks both the visit date and its
+"Not done" option for every visit except Foundation. Medication start and stop dates
+are separate items.
 
 **Library result.** A field is matched to the library by CDASH code first, then by name
 through `cdash.match`. Types `integer` and `decimal` are the same for this check, and so
 are the spellings of one unit, such as ms and msec. Choices are compared on letters and
-digits only. Anything else that differs is listed in words, such as "highest value is
-250, library says 260". A field the library doesn't define is "not in library". That is
+digits only. The report compares each occurrence, lists the visit and form for its
+differences, and flags missing bounds or choices when the library defines them. A field
+the library doesn't define is "not in library". That is
 normal for study-specific fields and for Foundation fields such as Year of birth.
 
 **The two percentages.**

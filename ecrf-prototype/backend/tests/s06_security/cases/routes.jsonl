@@ -68,6 +68,7 @@
 {"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/sites", "permissions": ["protocol.view"]}
 {"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/sites", "permissions": ["sites.assign"]}
 {"guard": "permission", "method": "DELETE", "path": "/api/protocols/{protocol_id}/sites/{site_org_id}", "permissions": ["sites.assign"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/standards", "permissions": ["protocol.view"]}
 {"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/study-lock", "permissions": ["study.lock"]}
 {"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/study-lock", "permissions": ["study.lock"]}
 {"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/traceability", "permissions": ["dashboard.view"]}

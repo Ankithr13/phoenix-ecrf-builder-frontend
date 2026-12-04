@@ -632,6 +632,7 @@ export interface GuidelineRow {
   missing: string[];
   where: string[];
   visits_without?: string[];
+  missing_visits?: Record<string, string[]>;
 }
 
 export interface LibraryRow {

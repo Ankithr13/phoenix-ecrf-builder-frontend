@@ -439,7 +439,7 @@ export default function Review() {
         )}
       </div>
 
-      {draft && <StandardsPanel protocolId={id} />}
+      <StandardsPanel protocolId={id} version={resp.version} state={resp.state} />
 
       <details className="panel mt-4" onToggle={(e) => { if ((e.target as HTMLDetailsElement).open && !versions) loadVersions(); }}>
         <summary>Version history</summary>

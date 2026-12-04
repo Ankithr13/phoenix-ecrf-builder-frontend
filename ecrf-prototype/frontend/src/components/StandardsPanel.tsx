@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../api/client";
-import type { GuidelineRow, LibraryRow, StandardsReport } from "../api/types";
+import type { DraftResponse, GuidelineRow, LibraryRow, StandardsReport } from "../api/types";
 
 /* The form checked against Phoenix's own standards: the eCRF Completion
    Guidelines (form by form) and the CRF library. Read only; it never changes
@@ -20,22 +20,39 @@ const LIB_STATUS: Record<LibraryRow["result"], { cls: string; label: string }> =
   not_in_library: { cls: "badge-draft", label: "not in library" },
 };
 
-export default function StandardsPanel({ protocolId }: { protocolId: number }) {
-  const [report, setReport] = useState<StandardsReport | null>(null);
-  const [error, setError] = useState<string | null>(null);
+type ReportState = { key: string; report: StandardsReport } | { key: string; error: string };
+
+export default function StandardsPanel({ protocolId, version, state }: {
+  protocolId: number;
+  version: DraftResponse["version"];
+  state: DraftResponse["state"];
+}) {
+  const [open, setOpen] = useState(false);
+  const [loaded, setLoaded] = useState<ReportState | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const reportKey = JSON.stringify([protocolId, version, state]);
 
-  const load = async () => {
-    setError(null);
-    try { setReport(await api.standards(protocolId)); }
-    catch (e) { setError(e instanceof Error ? e.message : String(e)); }
-  };
+  useEffect(() => {
+    if (!open) return;
+    let active = true;
+    api.standards(protocolId).then(
+      (report) => { if (active) setLoaded({ key: reportKey, report }); },
+      (error) => { if (active) setLoaded({ key: reportKey, error: error instanceof Error ? error.message : String(error) }); },
+    );
+    return () => { active = false; };
+  }, [open, protocolId, reportKey]);
 
+  const current = loaded?.key === reportKey ? loaded : null;
+  const report = current && "report" in current ? current.report : null;
+  const error = current && "error" in current ? current.error : null;
   const s = report?.summary;
   const libRows = report ? report.library.filter((r) => showAll || r.result !== "matches") : [];
 
   return (
-    <details className="panel mt-4" onToggle={(e) => { if ((e.target as HTMLDetailsElement).open && !report) load(); }}>
+    <details className="panel mt-4" onToggle={(e) => {
+      setOpen(e.currentTarget.open);
+      if (!e.currentTarget.open) setLoaded(null);
+    }}>
       <summary>Check against Phoenix's standards</summary>
       <div className="panel-body">
         {!report && !error && <p className="muted small">Checking…</p>}
@@ -76,8 +93,13 @@ export default function StandardsPanel({ protocolId }: { protocolId: number }) {
                     </td>
                     <td className="small">{g.found.join(", ") || "—"}</td>
                     <td className="small">
-                      {g.missing.join(", ") || "—"}
-                      {g.visits_without && g.visits_without.length > 0 && (
+                      {g.missing.length === 0 ? "—" : g.missing.map((item) => (
+                        <div key={item}>
+                          {item}
+                          {g.missing_visits?.[item] && <div className="muted">{g.missing_visits[item].join(", ")}</div>}
+                        </div>
+                      ))}
+                      {!g.missing_visits && g.visits_without && g.visits_without.length > 0 && (
                         <div className="muted">No visit date on: {g.visits_without.join(", ")}</div>
                       )}
                     </td>
@@ -97,7 +119,7 @@ export default function StandardsPanel({ protocolId }: { protocolId: number }) {
               <thead><tr><th>Field</th><th>Visits</th><th>Library field</th><th>Result</th></tr></thead>
               <tbody>
                 {libRows.map((r) => (
-                  <tr key={r.field}>
+                  <tr key={JSON.stringify([r.field, r.domain, r.library_field])}>
                     <td className="strong">{r.field}</td>
                     <td className="small muted">{r.visits.join(", ")}</td>
                     <td className="small">{r.library_field ? <>{r.library_field}<div className="muted">{r.domain}</div></> : "—"}</td>

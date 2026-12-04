@@ -4,9 +4,9 @@
 # eCRF Completion Guidelines (Denise, Clinical Data Management). The client
 # document is not part of this repository. Each `expects` line is an item the
 # guideline names; `cdash` and `names` are how ecrf/standards.py recognises it
-# on a form: a field with one of the CDASH codes, or a name containing one of
-# the phrases (case-insensitive). `forms` limits the search to forms or
-# visits whose name contains one of those words.
+# on a form. Unambiguous CDASH codes take precedence. For name matching,
+# `names` contains phrases, `exact_names` contains entire labels, and
+# `forms` limits the search to matching forms or visits.
 #
 # `needed`:
 #   always       every interventional study collects it
@@ -90,7 +90,8 @@ forms:
     expects:
       - item: Medication name
         cdash: [CMTRT]
-        names: [medication name, concomitant medication, medication]
+        names: [medication name, name of medication, drug name]
+        exact_names: [medication, concomitant medication]
       - item: Indication
         cdash: [CMINDC]
         names: [indication]
@@ -105,9 +106,12 @@ forms:
         cdash: [CMDOSFRQ]
         names: [frequency]
         forms: [medication]
-      - item: Start and stop dates
-        cdash: [CMSTDTC, CMSTDAT, CMENDTC, CMENDAT]
-        names: [medication start, medication stop, medication end]
+      - item: Medication start date
+        cdash: [CMSTDTC, CMSTDAT]
+        names: [medication start, start date of medication]
+      - item: Medication stop date
+        cdash: [CMENDTC, CMENDAT]
+        names: [medication stop, medication end, stop date of medication, end date of medication]
 
   - name: Adverse Events
     needed: always
@@ -115,7 +119,8 @@ forms:
     expects:
       - item: AE term
         cdash: [AETERM]
-        names: [adverse event term, adverse event]
+        names: [adverse event term, ae term, adverse event description, ae description]
+        exact_names: [adverse event, event term]
       - item: Start date
         cdash: [AESTDTC, AESTDAT]
         names: [ae start, adverse event start]

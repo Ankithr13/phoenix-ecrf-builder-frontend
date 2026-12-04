@@ -13,6 +13,8 @@ Neither changes the form. The report is for the builder and data manager to
 read before the form is locked.
 """
 
+from collections import Counter
+from collections.abc import Iterator
 from functools import lru_cache
 
 import yaml
@@ -47,31 +49,34 @@ def guidelines() -> list[dict]:
         return yaml.safe_load(f)["forms"]
 
 
-def _is_visit_date(f: FieldDef) -> bool:
-    return (f.cdash or "") in VISIT_DATE_CODES or "visit date" in f.name.lower()
-
-
-def _matches(f: FieldDef, where: str, rule: dict) -> bool:
+def _matches(f: FieldDef, where: str, rule: dict, code_counts: Counter[str]) -> bool:
+    code = (f.cdash or "").strip().upper()
+    if rule.get("not_done"):
+        is_visit_date = code in VISIT_DATE_CODES if code in code_counts else "visit date" in f.name.lower()
+        return f.allow_not_done and is_visit_date
+    codes = rule.get("cdash", [])
+    if code in codes and code_counts[code] == 1:
+        return True
+    # Shared codes (for example, DSDECOD) still need the label and form to disambiguate them.
+    if code in code_counts and code not in codes:
+        return False
     if rule.get("forms") and not any(w in where.lower() for w in rule["forms"]):
         return False
-    codes = set(rule.get("cdash", []))
-    if codes & VISIT_DATE_CODES:
-        return _is_visit_date(f)
-    if _is_visit_date(f):
-        return False
-    if f.cdash and f.cdash in codes:
-        return True
     name = f.name.lower()
-    return any(phrase in name for phrase in rule.get("names", []))
+    return name.strip() in rule.get("exact_names", []) or any(phrase in name for phrase in rule.get("names", []))
 
 
-def _where(visit: str, form: str) -> str:
-    return f"{visit} {form}"
+def _collected_fields(draft: DraftECRF) -> Iterator[tuple[str, str, FieldDef]]:
+    for fm in draft.forms:
+        for f in fm.fields:
+            if f.collected and f.status != "rejected":
+                yield fm.visit, fm.form, f
 
 
 def _guideline_rows(draft: DraftECRF) -> list[dict]:
-    collected = [(fm.visit, fm.form, f) for fm in draft.forms for f in fm.fields if f.collected]
-    visits = list(dict.fromkeys(fm.visit for fm in draft.forms))
+    collected = list(_collected_fields(draft))
+    visits = list(dict.fromkeys(fm.visit for fm in draft.forms if fm.visit != "Foundation"))
+    code_counts = Counter(code for g in guidelines() for rule in g["expects"] for code in rule.get("cdash", []))
     rows = []
     for g in guidelines():
         row = {"form": g["name"], "needed": g["needed"], "note": g["note"], "found": [], "missing": [], "where": []}
@@ -79,27 +84,25 @@ def _guideline_rows(draft: DraftECRF) -> list[dict]:
             row.update(status="covered", system=g["system"])
             rows.append(row)
             continue
+        partly_covered = False
         for rule in g["expects"]:
-            if rule.get("not_done"):
-                hits = [(v, fm, f) for v, fm, f in collected if _is_visit_date(f) and f.allow_not_done]
-                ok = bool(hits)
-            elif g.get("per_visit"):
-                hits = [(v, fm, f) for v, fm, f in collected if _matches(f, _where(v, fm), rule)]
-                # Foundation is the registration form, not a visit.
-                need = [v for v in visits if v != "Foundation"]
-                without = [v for v in need if not any(h[0] == v for h in hits)]
-                ok = bool(need) and not without
+            hits = [(v, f) for v, fm, f in collected if _matches(f, f"{v} {fm}", rule, code_counts)]
+            ok = bool(hits)
+            if g.get("per_visit"):
+                covered = {v for v, _ in hits}
+                without = [v for v in visits if v not in covered]
+                ok = bool(visits) and not without
+                partly_covered |= len(without) < len(visits)
                 if without:
-                    row.setdefault("visits_without", []).extend(without)
-            else:
-                hits = [(v, fm, f) for v, fm, f in collected if _matches(f, _where(v, fm), rule)]
-                ok = bool(hits)
+                    row.setdefault("missing_visits", {})[rule["item"]] = without
+                    if not rule.get("not_done"):
+                        row["visits_without"] = without
             (row["found"] if ok else row["missing"]).append(rule["item"])
-            row["where"] += [f"{f.name} ({v})" for v, _fm, f in hits[:2]]
+            row["where"] += [f"{f.name} ({v})" for v, f in hits[:2]]
         row["where"] = list(dict.fromkeys(row["where"]))[:6]
         if not row["missing"]:
             row["status"] = "present"
-        elif row["found"]:
+        elif row["found"] or partly_covered:
             row["status"] = "partial"
         else:
             row["status"] = "missing" if g["needed"] == "always" else "not_in_form"
@@ -108,10 +111,11 @@ def _guideline_rows(draft: DraftECRF) -> list[dict]:
 
 
 def _library_entry(f: FieldDef) -> tuple[str, dict] | None:
-    if f.cdash:
+    code = (f.cdash or "").strip().upper()
+    if code:
         for dom, d in cdash.library().items():
             for entry in d["fields"]:
-                if entry.get("cdash") == f.cdash:
+                if entry.get("cdash") == code:
                     return dom, entry
     return cdash.match(f.name)
 
@@ -127,11 +131,15 @@ def _differences(f: FieldDef, entry: dict) -> list[str]:
         out.append(f"no unit, library says {entry['unit']}")
     for side, label in (("min", "lowest"), ("max", "highest")):
         lib, mine = entry.get(side), getattr(f, side)
-        if lib is not None and mine is not None and float(lib) != float(mine):
+        if lib is None:
+            continue
+        if mine is None:
+            out.append(f"no {label} value, library says {float(lib):g}")
+        elif float(lib) != float(mine):
             out.append(f"{label} value is {mine:g}, library says {float(lib):g}")
-    if entry.get("choices") and f.choices:
+    if entry.get("choices"):
         lib = {_choice(c): c for c in entry["choices"]}
-        mine = {_choice(c): c for c in f.choices}
+        mine = {_choice(c): c for c in f.choices or []}
         if set(lib) != set(mine):
             extra = sorted(mine[k] for k in set(mine) - set(lib))
             absent = sorted(lib[k] for k in set(lib) - set(mine))
@@ -142,27 +150,29 @@ def _differences(f: FieldDef, entry: dict) -> list[str]:
 
 
 def _library_rows(draft: DraftECRF) -> list[dict]:
-    seen: dict[str, dict] = {}
-    for fm in draft.forms:
-        for f in fm.fields:
-            if not f.collected:
-                continue
-            key = f.name.lower()
-            if key in seen:
-                seen[key]["visits"].append(fm.visit)
-                continue
-            hit = _library_entry(f)
-            row = {"field": f.name, "visits": [fm.visit], "library_field": None, "domain": None,
-                   "result": "not_in_library", "differences": []}
-            if hit:
-                dom, entry = hit
-                diffs = _differences(f, entry)
-                row.update(library_field=entry["name"], domain=f"{dom}: {cdash.library()[dom]['label']}",
-                           result="differs" if diffs else "matches", differences=diffs)
-            seen[key] = row
-    for row in seen.values():
-        row["visits"] = list(dict.fromkeys(row["visits"]))
-    return list(seen.values())
+    groups: dict[tuple[str, str | None, str | None], dict] = {}
+    for visit, form, f in _collected_fields(draft):
+        hit = _library_entry(f)
+        domain, library_field, differences = None, None, []
+        if hit:
+            dom, entry = hit
+            domain = f"{dom}: {cdash.library()[dom]['label']}"
+            library_field = entry["name"]
+            differences = _differences(f, entry)
+        key = (f.name.lower(), domain, library_field)
+        row = groups.setdefault(key, {
+            "field": f.name, "visits": [], "library_field": library_field, "domain": domain,
+            "result": "matches" if hit else "not_in_library", "differences": [],
+        })
+        row["visits"].append(visit)
+        if differences:
+            row["result"] = "differs"
+            where = visit if visit == form else f"{visit} / {form}"
+            row["differences"].extend(f"{where}: {diff}" for diff in differences)
+    for row in groups.values():
+        row["visits"] = sorted(set(row["visits"]))
+        row["differences"] = sorted(set(row["differences"]))
+    return list(groups.values())
 
 
 def check(draft: DraftECRF) -> dict:
