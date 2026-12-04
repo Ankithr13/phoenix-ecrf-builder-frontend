@@ -153,15 +153,14 @@ def test_builtin_check_owners_match_spec(code):
     assert builtin.OWNERS[code] == SPEC_OWNERS[code]
 
 
-def test_generated_checks_carry_their_owner_and_custom_defaults_to_dm(client, demo_accounts):
+def test_generated_checks_carry_their_owner(client, demo_accounts):
     pid, dm, _bgh = _site()
     rows = dm.get(f"/api/protocols/{pid}/checks").json()
     made = {c["code"]: c["owner"] for c in rows}
     assert made["EC-005"] == "Site" and made["EC-001"] == "DM" and made["REQ"] == "DM"
     assert "system" not in made.values()
-    field = next(c for c in rows if c["code"] == "EC-001")["field_ids"]
-    r = dm.post(f"/api/protocols/{pid}/checks", json={"type": "required", "field_ids": field, "message": "Please check"})
-    assert r.status_code == 200 and r.json()["owner"] == "DM"
+    # Custom checks are not offered any more, so there is no route to add one.
+    assert dm.post(f"/api/protocols/{pid}/checks", json={"type": "required", "field_ids": [], "message": "x"}).status_code == 405
 
 
 def test_migration_owner_table_matches_spec():

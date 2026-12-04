@@ -174,9 +174,6 @@ def _cross_form(check, ctx):
 
 
 _TEMPORAL = {"before": "<", "on_or_before": "<=", "after": ">", "on_or_after": ">="}
-# The operators each comparing type accepts. api/checks.py refuses anything
-# else when a check is saved, so evaluation never meets an unknown one.
-OPERATORS = {"cross_field": tuple(_OPS), "cross_form": tuple(_OPS), "temporal": tuple(_TEMPORAL)}
 
 
 def _temporal(check, ctx):
