@@ -729,6 +729,19 @@
     "sites"
    ]
   },
+  "GET /api/protocols/{protocol_id}/standards": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
   "GET /api/protocols/{protocol_id}/study-lock": {
    "body": {},
    "parameters": [

@@ -18,7 +18,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ecrf import cdash, extraction, foundation, ingest, jobs, notify, pipeline
+from ecrf import cdash, extraction, foundation, ingest, jobs, notify, pipeline, standards
 from ecrf.auth import scope
 from ecrf.auth.permissions import CurrentUser, require
 from ecrf.checks import run as checks
@@ -510,6 +510,21 @@ def _library_entry(code: str) -> tuple[str, dict] | None:
             if entry.get("cdash") == code:
                 return dom, entry
     return None
+
+
+
+
+
+@router.get("/{protocol_id}/standards")
+def standards_check(protocol_id: int, cu: CurrentUser = Depends(require("protocol.view")),
+                    s: Session = Depends(db.get_session)):
+    """The latest version of the form, draft or locked, checked against
+    Phoenix's Completion Guidelines and CRF library. Read only."""
+    scope.protocol_or_404(s, cu, protocol_id)
+    v = db.latest_version(s, protocol_id)
+    if not v:
+        raise HTTPException(409, "Extract the form first")
+    return {"version": v.version, "state": v.state, **standards.check(DraftECRF.model_validate(v.content))}
 
 
 class ReviewRequest(BaseModel):

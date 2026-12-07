@@ -8,7 +8,7 @@ import type {
   AccessEvent, AdminOrg, AdminUser, CdashEntry, ChainRow, CheckWarning, DashboardResponse, DataRow,
   DraftResponse, EditCheck, FieldChange, FieldComment, FormHistoryRow, Health, HistoryRow, Job,
   JobStatus, LabRange, ListingResponse, Me, NewQuery, NotificationRow, PageStatus, Plan,
-  ProtocolListItem, Queries360, QueryRow, Reading, Role, SapItem, SapItemIn, SapResponse, Traceability,
+  ProtocolListItem, Queries360, QueryRow, Reading, Role, SapItem, SapItemIn, SapResponse, StandardsReport, Traceability,
   SignoffRow, SiteRow, StudyListItem, StudyLockState, SubjectCreate, SubjectRow, Summary,
   VersionRow,
 } from "./types";
@@ -220,6 +220,7 @@ export const api = {
   sapDelete: (id: number, itemId: number) => req<{ deleted: number }>(`/api/protocols/${id}/sap/${itemId}`, { method: "DELETE" }),
   traceability: (id: number) => req<Traceability>(`/api/protocols/${id}/traceability`),
   traceabilityPdf: (id: number) => download(`/api/protocols/${id}/pdf/traceability`, `traceability_${id}.pdf`),
+  standards: (id: number) => req<StandardsReport>(`/api/protocols/${id}/standards`),
 
   listingForms: (id: number) => req<{ forms: string[] }>(`/api/listing/${id}`),
   listing: (id: number, form: string) => req<ListingResponse>(`/api/listing/${id}/${encodeURIComponent(form)}`),

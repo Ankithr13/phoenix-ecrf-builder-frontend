@@ -735,6 +735,17 @@
 {"account": "site_data_entry", "expected": "forbidden", "method": "DELETE", "path": "/api/protocols/{protocol_id}/sites/{site_org_id}"}
 {"account": "other_site_coordinator", "expected": "forbidden", "method": "DELETE", "path": "/api/protocols/{protocol_id}/sites/{site_org_id}"}
 {"account": "other_investigator", "expected": "forbidden", "method": "DELETE", "path": "/api/protocols/{protocol_id}/sites/{site_org_id}"}
+{"account": "anonymous", "expected": "unauthenticated", "method": "GET", "path": "/api/protocols/{protocol_id}/standards"}
+{"account": "admin", "expected": "allowed", "method": "GET", "path": "/api/protocols/{protocol_id}/standards"}
+{"account": "builder", "expected": "allowed", "method": "GET", "path": "/api/protocols/{protocol_id}/standards"}
+{"account": "data_manager", "expected": "allowed", "method": "GET", "path": "/api/protocols/{protocol_id}/standards"}
+{"account": "monitor", "expected": "allowed", "method": "GET", "path": "/api/protocols/{protocol_id}/standards"}
+{"account": "read_only", "expected": "allowed", "method": "GET", "path": "/api/protocols/{protocol_id}/standards"}
+{"account": "investigator", "expected": "allowed", "method": "GET", "path": "/api/protocols/{protocol_id}/standards"}
+{"account": "site_coordinator", "expected": "allowed", "method": "GET", "path": "/api/protocols/{protocol_id}/standards"}
+{"account": "site_data_entry", "expected": "allowed", "method": "GET", "path": "/api/protocols/{protocol_id}/standards"}
+{"account": "other_site_coordinator", "expected": "allowed", "method": "GET", "path": "/api/protocols/{protocol_id}/standards"}
+{"account": "other_investigator", "expected": "allowed", "method": "GET", "path": "/api/protocols/{protocol_id}/standards"}
 {"account": "anonymous", "expected": "unauthenticated", "method": "GET", "path": "/api/protocols/{protocol_id}/study-lock"}
 {"account": "admin", "expected": "forbidden", "method": "GET", "path": "/api/protocols/{protocol_id}/study-lock"}
 {"account": "builder", "expected": "forbidden", "method": "GET", "path": "/api/protocols/{protocol_id}/study-lock"}

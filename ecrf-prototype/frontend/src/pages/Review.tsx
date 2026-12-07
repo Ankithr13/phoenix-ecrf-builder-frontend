@@ -4,6 +4,7 @@ import { api } from "../api/client";
 import type { CdashEntry, DraftResponse, FieldChange, FieldComment, FieldDef, LabRange, Status, VersionRow } from "../api/types";
 import FieldCard from "../components/FieldCard";
 import HistoryDrawer, { type HistoryLine } from "../components/HistoryDrawer";
+import StandardsPanel from "../components/StandardsPanel";
 import Stat from "../components/Stat";
 import { useAuth } from "../auth/useAuth";
 import { costText } from "../format";
@@ -437,6 +438,8 @@ export default function Review() {
           </>
         )}
       </div>
+
+      <StandardsPanel protocolId={id} version={resp.version} state={resp.state} />
 
       <details className="panel mt-4" onToggle={(e) => { if ((e.target as HTMLDetailsElement).open && !versions) loadVersions(); }}>
         <summary>Version history</summary>

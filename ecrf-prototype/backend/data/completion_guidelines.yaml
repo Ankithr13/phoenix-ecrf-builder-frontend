@@ -1,0 +1,173 @@
+# What a form should collect, form by form.
+#
+# Transcribed from section 4, "Form-by-Form Completion Guide", of Phoenix's
+# eCRF Completion Guidelines (Denise, Clinical Data Management). The client
+# document is not part of this repository. Each `expects` line is an item the
+# guideline names; `cdash` and `names` are how ecrf/standards.py recognises it
+# on a form. Unambiguous CDASH codes take precedence. For name matching,
+# `names` contains phrases, `exact_names` contains entire labels, and
+# `forms` limits the search to matching forms or visits.
+#
+# `needed`:
+#   always       every interventional study collects it
+#   if_protocol  only when the protocol calls for it, so "missing" is a
+#                prompt to check the protocol, not an error
+
+forms:
+  - name: Subject Identification
+    needed: always
+    note: Confirm study-assigned subject ID. Do not enter name or initials unless approved.
+    system: The system gives every patient a study code, such as BGH-011, at registration. No name is stored.
+    expects: []
+
+  - name: Informed Consent
+    needed: always
+    note: Enter consent date, version and other required consent fields from the consent documentation.
+    expects:
+      - item: Consent obtained
+        cdash: [DSDECOD]
+        names: [informed consent, consent obtained]
+      - item: Consent date
+        cdash: [RFICDTC, DSSTDTC]
+        names: [consent date, date of consent]
+      - item: Consent version
+        names: [consent version, icf version]
+
+  - name: Demographics
+    needed: always
+    note: Transcribe protocol-required demographic data from source. Follow protocol and eCRF categories exactly.
+    expects:
+      - item: Date or year of birth
+        cdash: [BRTHDAT, BRTHDTC, BRTHYR]
+        names: [birth, age]
+      - item: Sex
+        cdash: [SEX]
+        names: [sex, gender]
+      - item: Race
+        cdash: [RACE]
+        names: [race]
+      - item: Ethnicity
+        cdash: [ETHNIC]
+        names: [ethnic]
+
+  - name: Eligibility
+    needed: always
+    note: Complete each criterion from documented source and investigator assessment. Do not mark eligible if criteria remain unresolved.
+    expects:
+      - item: Eligibility decision
+        cdash: [IEYN, IEORRES]
+        names: [eligib, inclusion, exclusion]
+
+  - name: Visit Forms
+    needed: always
+    note: Record the actual visit or procedure date and completion status. If a required procedure was not done, use the not-done field and reason.
+    per_visit: true
+    expects:
+      - item: Visit date on every visit
+        cdash: [SVSTDTC, VISITDAT]
+        names: [visit date]
+      - item: A way to record a visit or procedure not done
+        not_done: true
+
+  - name: Medical History
+    needed: if_protocol
+    note: Record conditions required by the protocol. Apply study-defined onset and ongoing conventions.
+    expects:
+      - item: Condition
+        cdash: [MHTERM]
+        names: [medical history, condition]
+      - item: Onset date
+        cdash: [MHSTDTC, MHSTDAT]
+        names: [onset]
+      - item: Ongoing
+        cdash: [MHONGO, MHENRF]
+        names: [ongoing]
+        forms: [history]
+
+  - name: Concomitant Medications
+    needed: if_protocol
+    note: Record medication name, indication, dose, route, frequency and dates when collected.
+    expects:
+      - item: Medication name
+        cdash: [CMTRT]
+        names: [medication name, name of medication, drug name]
+        exact_names: [medication, concomitant medication]
+      - item: Indication
+        cdash: [CMINDC]
+        names: [indication]
+      - item: Dose
+        cdash: [CMDOSE, CMDSTXT]
+        names: [dose]
+        forms: [medication]
+      - item: Route
+        cdash: [CMROUTE]
+        names: [route]
+      - item: Frequency
+        cdash: [CMDOSFRQ]
+        names: [frequency]
+        forms: [medication]
+      - item: Medication start date
+        cdash: [CMSTDTC, CMSTDAT]
+        names: [medication start, start date of medication]
+      - item: Medication stop date
+        cdash: [CMENDTC, CMENDAT]
+        names: [medication stop, medication end, stop date of medication, end date of medication]
+
+  - name: Adverse Events
+    needed: always
+    note: Record AE dates, severity, relationship, action, outcome and seriousness as applicable.
+    expects:
+      - item: AE term
+        cdash: [AETERM]
+        names: [adverse event term, ae term, adverse event description, ae description]
+        exact_names: [adverse event, event term]
+      - item: Start date
+        cdash: [AESTDTC, AESTDAT]
+        names: [ae start, adverse event start]
+      - item: End date
+        cdash: [AEENDTC, AEENDAT]
+        names: [ae end, adverse event end]
+      - item: Severity
+        cdash: [AESEV, AETOXGR]
+        names: [severity, toxicity grade]
+      - item: Relationship to study treatment
+        cdash: [AEREL]
+        names: [relationship, causality, related]
+      - item: Action taken
+        cdash: [AEACN]
+        names: [action taken]
+      - item: Outcome
+        cdash: [AEOUT]
+        names: [outcome]
+        forms: [adverse, ae, safety]
+      - item: Seriousness
+        cdash: [AESER]
+        names: [serious]
+
+  - name: Device or Intervention
+    needed: if_protocol
+    note: Record required administration or use details and dates. Reconcile with visit and accountability records.
+    expects:
+      - item: Administration or use details
+        cdash: [EXTRT, EXDOSE, DAORRES]
+        names: [study drug, dose administered, dosing, device, administration, exposure]
+      - item: Administration dates
+        cdash: [EXSTDTC, EXSTDAT, EXENDTC]
+        names: [dose date, administration date, dosing date]
+
+  - name: Study Completion
+    needed: always
+    note: Select final status and enter date and reason as applicable.
+    expects:
+      - item: Final status
+        cdash: [DSDECOD]
+        names: [completion status, study status, completed the study, disposition, discontinu, withdraw]
+        forms: [termination, completion, end of study, discontinu, withdraw, disposition, follow]
+      - item: Completion or discontinuation date
+        cdash: [DSSTDTC, DSSTDAT]
+        names: [date]
+        forms: [termination, completion, end of study, discontinu, withdraw, disposition]
+      - item: Reason
+        cdash: [DSTERM]
+        names: [reason]
+        forms: [termination, completion, end of study, discontinu, withdraw, disposition]
