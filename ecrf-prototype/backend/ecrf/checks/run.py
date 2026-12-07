@@ -74,7 +74,7 @@ def failures(s: Session, p: Protocol, draft: DraftECRF, subj: Subject, visit: st
         answers[(visit, name, repeat)] = pair
     ctx = context_from(draft, answers)
     checks = s.scalars(select(EditCheck).where(
-        EditCheck.protocol_id == p.id, EditCheck.enabled.is_(True)).order_by(EditCheck.id))
+        EditCheck.protocol_id == p.id, EditCheck.origin == "builtin", EditCheck.enabled.is_(True)).order_by(EditCheck.id))
     out = []
     for check in checks:
         if _relevant(check, visit, ctx):
@@ -150,7 +150,8 @@ def sync_queries(s: Session, p: Protocol, draft: DraftECRF, subj: Subject, visit
         Query.protocol_id == p.id, Query.subject_ref == subj.id, Query.raised_by == "system",
         Query.status.in_(LIVE_QUERY), Query.check_key.is_not(None)))}
     raised: list[Query] = []
-    for check in s.scalars(select(EditCheck).where(EditCheck.protocol_id == p.id).order_by(EditCheck.id)):
+    for check in s.scalars(select(EditCheck).where(
+        EditCheck.protocol_id == p.id, EditCheck.origin == "builtin").order_by(EditCheck.id)):
         q = live.get(str(check.id))
         hit = fails.get(check.id)
         if check.id not in failing:

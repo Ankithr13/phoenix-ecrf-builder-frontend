@@ -114,7 +114,8 @@ raise queries.
 3. **Review**: every field quotes the protocol, and quotes that are not
    found were already deleted. Each protocol also gets a Foundation form and a
    visit date on every visit. Filter by status or source, edit a field, accept
-   the library suggestions, approve the rest. **Edit checks** lists the checks.
+   the library suggestions, approve the rest. See the [built-in checks guide](docs/edit-checks.md)
+   for the checks that run automatically.
 4. As `dm@phoenix.demo`: **Review**, then **Lock form**. **Sites**: assign Boston General.
 5. As `crc@bgh.demo`: open the study, register a patient, enter data. Values save
    as you go. A value out of range saves with a note and raises a query on submit;

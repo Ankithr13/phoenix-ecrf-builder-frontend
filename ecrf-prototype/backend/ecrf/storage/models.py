@@ -225,9 +225,9 @@ class FormFieldHistory(Base):
 
 
 class EditCheck(Base):
-    """One edit check on one protocol, as data. Built-in ones are generated at
-    lock; a builder can add more of the same types. Soft checks raise a query,
-    hard checks block the save, and only format checks are hard."""
+    """One edit check on a protocol. Built-in checks are generated at lock.
+    Soft checks raise queries and hard format checks block invalid entries.
+    Custom rows from earlier versions are retained for history."""
 
     __tablename__ = "edit_check"
 

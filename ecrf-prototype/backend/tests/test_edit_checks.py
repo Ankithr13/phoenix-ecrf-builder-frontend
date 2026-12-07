@@ -4,7 +4,10 @@ import os
 
 import pytest
 import yaml
-from conftest import APPROVER, BGH, BUILDER, login
+from alembic import command
+from conftest import BGH, BUILDER, login
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import Session
 from test_lock_sites_data import (
     SBP,
     entry,
@@ -19,6 +22,8 @@ from ecrf import foundation
 from ecrf.checks import builtin, engine, run
 from ecrf.config import config
 from ecrf.schema import DraftECRF, FieldDef, Source, VisitForm
+from ecrf.storage import db, migrate
+from ecrf.storage.models import EditCheck, Observation, Organisation, Protocol
 
 SRC = Source(section="1", quote="a quote that is long enough to pass")
 
@@ -66,23 +71,88 @@ def test_submit_moves_draft_to_submitted_and_runs_checks(client, demo_accounts):
     assert dm.post("/api/data/submit", json={"protocol_id": pid, "subject_id": "BGH-001", "visit": "Week 4"}).status_code == 403
 
 
-def test_hard_check_blocks_submit(client, demo_accounts):
+def test_builtin_format_check_is_hard(client, demo_accounts):
     pid, dm, bgh = _site()
-    bgh.post("/api/data/enter", json=entry(pid, "BGH-001", "v1", visit="Foundation", field="Consent version"))
-    draft = dm.get(f"/api/protocols/{pid}/draft").json()["draft"]
-    version = next(f for f in draft["forms"][0]["fields"] if f["name"] == "Consent version")
-    r = dm.post(f"/api/protocols/{pid}/checks", json={
-        "type": "format", "severity": "hard", "form": "Foundation", "field_ids": [version["field_id"]],
-        "logic": {"kind": "pattern", "pattern": r"V\d+\.\d+"}, "message": "Consent version looks like V1.0"})
-    assert r.status_code == 200, r.text
+    codes = {c["code"]: c for c in dm.get(f"/api/protocols/{pid}/checks").json()}
+    assert codes["FMT"]["severity"] == "hard" and codes["FMT"]["origin"] == "builtin"
+    # A date field holding something else is refused at the save, and nothing is stored.
+    bad = entry(pid, "BGH-001", "not a date", visit="Foundation", field="Consent date")
+    assert bgh.post("/api/data/enter", json=bad).status_code == 422
+    assert bgh.get(f"/api/protocols/{pid}/data").json() == []
+    good = entry(pid, "BGH-001", "2026-01-15", visit="Foundation", field="Consent date")
+    assert bgh.post("/api/data/enter", json=good).status_code == 200
+    version = entry(pid, "BGH-001", "V1.0", visit="Foundation", field="Consent version")
+    assert bgh.post("/api/data/enter", json=version).status_code == 200
+    # Simulate a draft saved before the invalid date was caught at entry.
+    with db.session() as s:
+        date = s.scalars(select(Observation).where(
+            Observation.protocol_id == pid, Observation.field_name == "Consent date")).one()
+        date.value_text = "not a date"
     body = {"protocol_id": pid, "subject_id": "BGH-001", "visit": "Foundation"}
     r = bgh.post("/api/data/submit", json=body)
-    assert r.status_code == 422 and "Consent version#1" in r.json()["detail"]["errors"]
-    assert bgh.get(f"/api/protocols/{pid}/data").json()[0]["status"] == "draft", "nothing moved"
-    # A hard check blocks the save too; a good value then submits.
-    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", "bad", visit="Foundation", field="Consent version")).status_code == 422
-    assert bgh.post("/api/data/enter", json=entry(pid, "BGH-001", "V1.0", visit="Foundation", field="Consent version")).status_code == 200
-    assert bgh.post("/api/data/submit", json=body).status_code == 200
+    assert r.status_code == 422
+    assert r.json()["detail"]["errors"] == {"Consent date#1": "Consent date must be a valid date."}
+    rows = bgh.get(f"/api/protocols/{pid}/data").json()
+    assert {row["field"]: (row["value"], row["status"]) for row in rows} == {
+        "Consent date": ("not a date", "draft"), "Consent version": ("V1.0", "draft"),
+    }
+    assert dm.get(f"/api/protocols/{pid}/data").json() == []
+    assert bgh.post("/api/data/enter", json=good).status_code == 200
+    r = bgh.post("/api/data/submit", json=body)
+    assert r.status_code == 200 and r.json()["submitted"] == 2
+
+
+def test_legacy_custom_format_check_is_hidden_and_does_not_block_entry(client, demo_accounts):
+    pid, dm, bgh = _site()
+    draft = dm.get(f"/api/protocols/{pid}/draft").json()
+    field = next(f for fm in draft["draft"]["forms"] if fm["visit"] == "Foundation"
+                 for f in fm["fields"] if f["name"] == "Consent version")
+    with db.session() as s:
+        s.add(EditCheck(
+            protocol_id=pid, code="CUSTOM-1", form="Foundation", field_ids=[field["field_id"]], type="format",
+            logic={"kind": "pattern", "pattern": "LEGACY"}, message="Expected the legacy format",
+            severity="hard", owner="DM", origin="custom", form_version=draft["version"],
+        ))
+
+    rows = dm.get(f"/api/protocols/{pid}/checks").json()
+    assert rows and all(row["origin"] == "builtin" for row in rows)
+    r = bgh.post("/api/data/enter", json=entry(pid, "BGH-001", "V1.0", visit="Foundation", field="Consent version"))
+    assert r.status_code == 200, r.text
+    assert submit(bgh, pid, "BGH-001", visit="Foundation")["submitted"] == 1
+
+
+def test_upgrade_reenables_disabled_builtin_checks_only(tmp_path):
+    url = f"sqlite:///{tmp_path / 'old-checks.db'}"
+    cfg = migrate.alembic_config()
+    cfg.set_main_option("sqlalchemy.url", url)
+    command.upgrade(cfg, "0023")
+    engine = create_engine(url)
+    try:
+        with Session(engine) as s, s.begin():
+            org = s.scalars(select(Organisation).where(Organisation.code == "PHX")).one()
+            protocol = Protocol(
+                name="Legacy study", filename="sample.pdf", text_hash="test", normalised="test",
+                sections=[], pages=1, tokens_estimate=1, uploaded_by="test", org_id=org.id,
+            )
+            s.add(protocol)
+            s.flush()
+            for code, origin, enabled in (
+                ("EC-006", "builtin", False),
+                ("FMT", "builtin", True),
+                ("CUSTOM-1", "custom", False),
+                ("CUSTOM-2", "custom", True),
+            ):
+                s.add(EditCheck(
+                    protocol_id=protocol.id, code=code, field_ids=[], type="range", logic={},
+                    message="Test check", severity="soft", owner="DM", enabled=enabled, origin=origin, form_version=1,
+                ))
+        command.upgrade(cfg, "head")
+        with Session(engine) as s:
+            assert dict(s.execute(select(EditCheck.code, EditCheck.enabled)).all()) == {
+                "EC-006": True, "FMT": True, "CUSTOM-1": False, "CUSTOM-2": True,
+            }
+    finally:
+        engine.dispose()
 
 
 def test_soft_check_raises_system_query_once(client, demo_accounts):
@@ -254,22 +324,6 @@ def test_ec_007_compares_every_pair_of_readings():
     assert sbp
 
 
-def test_comparing_checks_refuse_an_operator_their_type_does_not_know(client, demo_accounts):
-    # Review: switching a check to temporal left the operator on "<", which
-    # saved and then failed at data entry.
-    pid = sponsor_draft()
-    b = site_client(BUILDER)
-    draft = b.get(f"/api/protocols/{pid}/draft").json()["draft"]
-    w4 = next(f for f in draft["forms"] if f["visit"] == "Week 4")
-    d1, d2 = (f["field_id"] for f in w4["fields"][:2])
-    body = {"type": "temporal", "form": "Week 4", "field_ids": [d1, d2], "message": "Check the dates"}
-    assert b.post(f"/api/protocols/{pid}/checks", json={**body, "logic": {"a": d1, "b": d2, "op": "<"}}).status_code == 422
-    assert b.post(f"/api/protocols/{pid}/checks", json={**body, "logic": {"a": d1}}).status_code == 422
-    assert b.post(f"/api/protocols/{pid}/checks", json={**body, "logic": {"a": d1, "b": d2, "op": "before"}}).status_code == 200
-    cross = {**body, "type": "cross_field", "logic": {"a": d1, "b": d2, "op": "before"}}
-    assert b.post(f"/api/protocols/{pid}/checks", json=cross).status_code == 422
-
-
 def test_ec_008():
     d = _draft(("Day 1", [_f("AE start", "date", "AESTDTC"), _f("AE end", "date", "AEENDTC")]))
     assert _fails(d, "EC-008", {("Day 1", "AE start"): "2026-03-02", ("Day 1", "AE end"): "2026-03-01"})
@@ -309,61 +363,6 @@ def test_not_done_counts_as_answered_for_required():
     ctx = run.context_from(d, {("Day 1", "Visit date", 1): (None, "not_done")})
     spec = next(s for s in builtin.specs(d) if s.code == "EC-005")
     assert engine.evaluate(spec, ctx) is None
-
-
-def test_custom_check_crud_and_evaluation(client, demo_accounts):
-    pid = sponsor_draft()
-    b = site_client(BUILDER)
-    draft = b.get(f"/api/protocols/{pid}/draft").json()["draft"]
-    w4 = next(f for f in draft["forms"] if f["visit"] == "Week 4")
-    hr = next(f for f in w4["fields"] if f["name"] == "Fasting Plasma Glucose")["field_id"]
-    sbp = next(f for f in w4["fields"] if f["name"] == SBP)["field_id"]
-    body = {"type": "cross_field", "form": "Week 4", "field_ids": [hr, sbp], "logic": {"a": hr, "b": sbp, "op": "<"},
-            "message": "Glucose should be below systolic pressure"}
-    # Try it before saving it.
-    r = b.post(f"/api/protocols/{pid}/checks/test", json={**body, "sample": {hr: 200, sbp: 120}})
-    assert r.json() == {"passes": False}
-    assert b.post(f"/api/protocols/{pid}/checks/test", json={**body, "sample": {hr: 70, sbp: 120}}).json() == {"passes": True}
-    assert b.post(f"/api/protocols/{pid}/checks/test", json={"type": "manual", "field_ids": [hr]}).json()["passes"] is None
-
-    c = b.post(f"/api/protocols/{pid}/checks", json=body).json()
-    assert c["code"] == "CUSTOM-1" and c["severity"] == "soft" and c["enabled"] is True
-    assert b.post(f"/api/protocols/{pid}/checks", json={**body, "severity": "hard"}).status_code == 422, "only format is hard"
-    assert b.post(f"/api/protocols/{pid}/checks", json={**body, "type": "nonsense"}).status_code == 422
-    assert b.post(f"/api/protocols/{pid}/checks", json={**body, "field_ids": ["nope"]}).status_code == 422
-    assert b.patch(f"/api/protocols/{pid}/checks/{c['id']}", json={"enabled": False}).json()["enabled"] is False
-    b.patch(f"/api/protocols/{pid}/checks/{c['id']}", json={"enabled": True})
-
-    dm = lock_and_assign(pid, "BGH")
-    codes = {x["code"] for x in dm.get(f"/api/protocols/{pid}/checks").json()}
-    assert {"CUSTOM-1", "EC-001", "EC-005", "EC-006", "EC-007", "FMT"} <= codes
-
-    bgh = site_client(BGH)
-    bgh.post(f"/api/studies/{pid}/subjects")
-    for field, value in ((SBP, 120), ("Fasting Plasma Glucose", 200)):
-        bgh.post("/api/data/enter", json=entry(pid, "BGH-001", value, field=field))
-    assert any(q["code"] == "CUSTOM-1" for q in submit(bgh, pid, "BGH-001")["queries"])
-
-
-def test_check_change_after_lock_needs_dm_and_is_logged(client, demo_accounts):
-    pid = sponsor_draft()
-    b = site_client(BUILDER)
-    dm = lock_and_assign(pid)
-    rows = dm.get(f"/api/protocols/{pid}/checks").json()
-    ec6 = next(x for x in rows if x["code"] == "EC-006")
-    assert b.patch(f"/api/protocols/{pid}/checks/{ec6['id']}", json={"enabled": False}).status_code == 403
-    assert b.post(f"/api/protocols/{pid}/checks", json={"type": "manual", "field_ids": ec6["field_ids"], "message": "x"}).status_code == 403
-    r = dm.patch(f"/api/protocols/{pid}/checks/{ec6['id']}", json={"enabled": False, "reason": "per Denise"})
-    assert r.json()["enabled"] is False
-    row = dm.get(f"/api/protocols/{pid}/form-history").json()[0]
-    assert row["attribute"] == "edit_check:EC-006" and row["new_value"] == "enabled=False" and row["reason"] == "per Denise"
-    fmt = next(x for x in rows if x["code"] == "FMT")
-    assert dm.patch(f"/api/protocols/{pid}/checks/{fmt['id']}", json={"enabled": False}).status_code == 422
-    # Manual checks are stored and never fire.
-    r = dm.post(f"/api/protocols/{pid}/checks", json={"type": "manual", "field_ids": ec6["field_ids"], "message": "Look at the ECG"})
-    assert r.status_code == 200
-    login(client, APPROVER)
-    assert dm.get(f"/api/protocols/{pid}/form-history").json()[0]["new_value"].startswith("added: manual")
 
 
 def test_lab_reference_rows_all_have_source(client, demo_accounts):
