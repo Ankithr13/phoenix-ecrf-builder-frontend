@@ -103,6 +103,8 @@
     "repeats": "integer | null",
     "required": "boolean | null",
     "reviewer_note": "null | string",
+    "sdv": "boolean | null",
+    "show_if": "ShowIf | null",
     "status": "null | string",
     "type": "null | string",
     "unit": "null | string",
@@ -208,6 +210,16 @@
     "unit": "null | string"
    },
    "required": [
+    "field_id"
+   ]
+  },
+  "ShowIf": {
+   "fields": {
+    "equals": "string",
+    "field_id": "string"
+   },
+   "required": [
+    "equals",
     "field_id"
    ]
   },

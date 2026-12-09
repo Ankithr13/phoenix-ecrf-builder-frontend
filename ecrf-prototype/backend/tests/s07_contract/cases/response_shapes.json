@@ -1355,6 +1355,12 @@
             "required": {
              "type": "boolean"
             },
+            "sdv": {
+             "type": "boolean"
+            },
+            "show_if": {
+             "type": "null"
+            },
             "source": {
              "additionalProperties": false,
              "properties": {
@@ -1417,6 +1423,8 @@
             "origin",
             "repeats",
             "required",
+            "sdv",
+            "show_if",
             "source",
             "status",
             "suggested",

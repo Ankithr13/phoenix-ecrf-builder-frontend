@@ -248,12 +248,15 @@ def _not_given(f: FieldDef) -> list:
     return [Spacer(1, 2), row]
 
 
-def _paper_field(f: FieldDef, *, sign_visit: bool) -> Table:
+def _paper_field(f: FieldDef, names: dict[str, str], *, sign_visit: bool) -> Table:
+    """`names` maps every live field id to how this page should name it."""
     label = [Paragraph(escape(f.name) + (' <font color="#b0413e">*</font>' if f.required else ""), LABEL)]
     if derive.role_of(f, derive.DERIVED):
         label.append(_p("Calculated from other answers on this form", HINT))
     elif f.repeats > 1:
         label.append(_p(f"Record {f.repeats} readings", HINT))
+    if f.show_if and f.show_if.field_id in names:
+        label.append(_p(f"Complete only if {names[f.show_if.field_id]} is {f.show_if.equals}", HINT))
     answers = _answer_rows(f)
     answers[-1].extend(_not_given(f))
     rows = [[label, answers[0]], *[["", answer] for answer in answers[1:]]]
@@ -298,11 +301,14 @@ def blank_ecrf(name: str, version: int, locked_at: str, draft: DraftECRF) -> byt
     story: list = [_p(f"{name}: case report form", H1),
                    _p(f"Form version {version}, locked {locked_at}.", META), Spacer(1, 4),
                    _p(INSTRUCTIONS, HINT)]
+    live = [(fm.visit, f) for fm in draft.forms for f in fm.fields if f.collected]
     visit_headers = {}
     for index, (visit, forms) in enumerate(visits.items()):
         template = f"visit-{index}"
         visit_headers[template] = [_p(visit, H1), _identification(), Spacer(1, 6)]
         story += [NextPageTemplate(template), PageBreak()]
+        # A condition on another visit names that visit too.
+        names = {f.field_id: f.name if at == visit else f"{f.name} at {at}" for at, f in live}
         sections = [(form.form, [f for f in form.fields if f.collected]) for form in forms]
         sections = [(title, fields) for title, fields in sections if fields]
         for section_index, (title, fields) in enumerate(sections):
@@ -310,7 +316,7 @@ def blank_ecrf(name: str, version: int, locked_at: str, draft: DraftECRF) -> byt
                 story.append(_p(title, H2))
             for field_index, field in enumerate(fields):
                 sign_visit = section_index == len(sections) - 1 and field_index == len(fields) - 1
-                story.append(_paper_field(field, sign_visit=sign_visit))
+                story.append(_paper_field(field, names, sign_visit=sign_visit))
         if not sections:
             story.append(KeepTogether(_signatures()))
     return _build(f"Blank eCRF: {name}", f"{name} · form version {version} · locked {locked_at} · case report form",

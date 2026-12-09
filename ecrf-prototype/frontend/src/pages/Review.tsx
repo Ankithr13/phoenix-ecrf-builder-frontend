@@ -222,6 +222,8 @@ export default function Review() {
       allow_not_done: c.allow_not_done ?? f.allow_not_done,
       allow_not_applicable: c.allow_not_applicable ?? f.allow_not_applicable,
       allow_unknown: c.allow_unknown ?? f.allow_unknown,
+      sdv: c.sdv ?? f.sdv,
+      show_if: c.show_if !== undefined ? (c.show_if.field_id ? c.show_if : null) : f.show_if,
     };
   };
 
@@ -274,6 +276,9 @@ export default function Review() {
   const rows = shownForms.flatMap((fm) => fm.fields.map((f) => ({ visit: fm.visit, original: f.name, field: merged(f, fm.visit) })));
   const visible = rows.filter((x) => matches(x.field, shownStatus(x.visit, x.original, x.field)));
   const countBy = (pred: (f: FieldDef) => boolean) => rows.filter((x) => pred(x.field)).length;
+  const everyField = draft.forms.flatMap((fm) => fm.fields.map((f) => ({ visit: fm.visit, field: merged(f, fm.visit) })));
+  const allFields = everyField.map((x) => x.field);
+  const visitOf = Object.fromEntries(everyField.map((x) => [x.field.field_id, x.visit]));
   const approver = resp.approver ?? null;
   const editable = !locked && can("form.edit");
   const mayDecide = !locked && (approver ? approver.id === me?.user.id : can("form.edit"));
@@ -544,6 +549,9 @@ export default function Review() {
                         canDecide={mayDecide}
                         canFlag={editable || mayDecide}
                         decideNote={decideNote}
+                        siblings={allFields}
+                        visitOf={visitOf}
+                        ownVisit={visit}
                         visitLabel={active === ALL ? visit : undefined}
                         comments={comments.filter((c) => c.field_id === f.field_id)}
                         onComment={can("form.edit") || can("protocol.lock")

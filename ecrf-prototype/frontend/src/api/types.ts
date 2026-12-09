@@ -37,6 +37,15 @@ export interface FieldDef {
   allow_not_done: boolean;
   allow_not_applicable: boolean;
   allow_unknown: boolean;
+  // shown, and required, only while another field on the form (any visit) has this answer
+  show_if: ShowIf | null;
+  // the monitor checks this value against the source document
+  sdv: boolean;
+}
+
+export interface ShowIf {
+  field_id: string;
+  equals: string;
 }
 
 export interface VisitForm {
@@ -235,6 +244,9 @@ export interface FieldChange {
   allow_not_done?: boolean;
   allow_not_applicable?: boolean;
   allow_unknown?: boolean;
+  sdv?: boolean;
+  // an empty field_id clears it
+  show_if?: ShowIf;
 }
 
 /* A field the protocol reading missed. A visit not on the form yet is added. */

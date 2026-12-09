@@ -357,7 +357,35 @@ export default function DataEntry() {
     );
   }
 
+  // Progressive display: a field with a condition shows while its controlling
+  // field has that answer. One that already holds a value stays visible with
+  // a note, so nothing entered is hidden from the person who must clear it.
+  // The controlling field may be at another visit; then its saved value counts.
+  const where: Record<string, { visit: string; field: FieldDef }> = {};
+  for (const fm of resp.draft.forms) for (const f of fm.fields) if (f.status === "approved" && f.collected !== false) where[f.field_id] = { visit: fm.visit, field: f };
+  const answerOf = (id: string): string | null => {
+    const hit = where[id];
+    if (!hit) return null;
+    const ctrl = hit.field;
+    const raw = hit.visit === visit
+      ? values[slot(ctrl.name, 1)] ?? ""
+      : (() => { const r = rows.find((x) => x.visit === hit.visit && x.field === ctrl.name && x.repeat === 1); return r ? rowValue(r, ctrl.type) : ""; })();
+    return ctrl.type === "boolean" ? (raw === "true" ? "Yes" : raw === "false" ? "No" : "") : raw;
+  };
+  const conditionMet = (f: FieldDef): boolean => {
+    if (!f.show_if) return true;
+    const a = answerOf(f.show_if.field_id);
+    return a === null || a === f.show_if.equals;
+  };
+  const hasValue = (f: FieldDef) => Array.from({ length: Math.max(1, f.repeats) }, (_, i) => slot(f.name, i + 1))
+    .some((k) => (values[k] ?? "") !== "" || (completion[k] && completion[k].status !== "value"));
+  const controlName = (f: FieldDef) => {
+    const hit = f.show_if ? where[f.show_if.field_id] : undefined;
+    return hit ? (hit.visit === visit ? hit.field.name : `${hit.field.name} at ${hit.visit}`) : "";
+  };
+
   const shownField = (f: FieldDef) => {
+    if (!conditionMet(f) && !hasValue(f)) return false;
     if (!show) return true;
     return Array.from({ length: Math.max(1, f.repeats) }, (_, i) => rowAt[slot(f.name, i + 1)]).some((r) =>
       show === "queries" ? (r?.open_query_count ?? 0) > 0 : r?.completion_status === "not_done");
@@ -462,11 +490,14 @@ export default function DataEntry() {
                 <div className="entry-field" key={k}>
                   <label className="label" htmlFor={k}>
                     {label}{f.required && <span className="req" aria-label="required">*</span>}
+                    {f.sdv && <span className="pill entry-status" title="The monitor checks this value against the source document">SDV</span>}
                     {row && row.status !== "draft" && <span className="pill entry-status">{row.status.replace("_", " ")}</span>}
                     {(row?.open_query_count ?? 0) > 0 && <span className="pill chip-rust entry-status">{row.open_query_count} open query</span>}
                     {dirty.has(k) && <span className="pill chip-amber entry-status">changed</span>}
                   </label>
                   {cascaded && <span className="hint">Not applicable: visit not performed</span>}
+                  {f.show_if && conditionMet(f) && <span className="hint">Asked because {controlName(f)} is {f.show_if.equals}</span>}
+                  {!conditionMet(f) && <span className="check-note">Only asked when {controlName(f)} is {f.show_if?.equals}. Clear this value, or change {controlName(f)}.</span>}
                   {allowed.length > 0 && !cascaded && (
                     <select className="input input-sm completion" value={c?.status ?? "value"} aria-label={`How ${label} was completed`}
                             onChange={(e) => {

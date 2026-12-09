@@ -30,6 +30,7 @@ from ecrf.schema import (
     ExtractionPlan,
     FieldDef,
     FieldType,
+    ShowIf,
     Source,
     Status,
     VisitForm,
@@ -496,11 +497,14 @@ class FieldChange(BaseModel):
     allow_not_done: bool | None = None
     allow_not_applicable: bool | None = None
     allow_unknown: bool | None = None
+    sdv: bool | None = None
+    # An empty field_id clears the condition.
+    show_if: ShowIf | None = None
 
 
 # Reviewer-editable attributes, applied in this order.
 _EDITABLE = ("type", "unit", "min", "max", "required", "repeats", "choices",
-             "allow_not_done", "allow_not_applicable", "allow_unknown")
+             "allow_not_done", "allow_not_applicable", "allow_unknown", "sdv")
 # The ones a reviewer may clear by sending null. An attribute left out of
 # the change is not touched; one sent as null is removed.
 _CLEARABLE = ("unit", "min", "max", "choices")
@@ -567,6 +571,25 @@ def _only_approver(s: Session, p: Protocol) -> str:
     return f"Only {who} approves or rejects fields on this form. You can edit, flag and comment."
 
 
+def _show_if_text(v: ShowIf | None, names: dict[str, str]) -> str | None:
+    return f"when {names.get(v.field_id, v.field_id)} is {v.equals}" if v else None
+
+
+def _check_show_if(draft: DraftECRF, fld: FieldDef, cond: ShowIf) -> None:
+    """The controlling field is on the form, at this visit or another, is a
+    choice or a yes/no, and the answer is one it can actually take."""
+    ctrl = next((f for form in draft.forms for f in form.fields if f.field_id == cond.field_id), None)
+    if ctrl is None or ctrl.field_id == fld.field_id:
+        raise HTTPException(422, f"{fld.name}: show it depending on another field on the form")
+    if ctrl.type not in ("choice", "boolean"):
+        raise HTTPException(422, f"{fld.name}: only a choice or yes/no field can control what is shown")
+    allowed = ["Yes", "No"] if ctrl.type == "boolean" else (ctrl.choices or [])
+    if cond.equals not in allowed:
+        raise HTTPException(422, f"{fld.name}: {ctrl.name} has no answer {cond.equals!r}")
+    if ctrl.show_if is not None and ctrl.show_if.field_id == fld.field_id:
+        raise HTTPException(422, f"{fld.name} and {ctrl.name} cannot each depend on the other")
+
+
 @router.post("/{protocol_id}/review")
 def review(protocol_id: int, body: ReviewRequest,
            cu: CurrentUser = Depends(require("form.edit", "protocol.lock")),
@@ -591,6 +614,7 @@ def review(protocol_id: int, body: ReviewRequest,
     draft = DraftECRF.model_validate(v.content)
 
     by_key = {(f.visit, fld.name): fld for f in draft.forms for fld in f.fields}
+    names = {fld.field_id: fld.name for f in draft.forms for fld in f.fields}
     applied = 0
     # The reason given on the field being changed, used for every attribute it changes.
     why: dict[str, str | None] = {"now": None}
@@ -656,6 +680,13 @@ def review(protocol_id: int, body: ReviewRequest,
             raise HTTPException(422, f"{ch.name}: min {fld.min} is above max {fld.max}")
         if not rejecting and fld.type == "choice" and not fld.choices:
             raise HTTPException(422, f"{ch.name}: a choice field needs at least one choice")
+        if ch.show_if is not None:
+            cond = ch.show_if if ch.show_if.field_id else None
+            if cond is not None:
+                _check_show_if(draft, fld, cond)
+            if cond != fld.show_if:
+                record(fld, "show_if", _show_if_text(fld.show_if, names), _show_if_text(cond, names))
+                fld.show_if = cond
         new_name = (ch.new_name or "").strip()
         if new_name and new_name != fld.name:
             if (ch.visit, new_name) in by_key:

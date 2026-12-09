@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { CdashEntry, FieldChange, FieldComment, FieldDef, FieldType, LabRange, Status } from "../api/types";
+import type { CdashEntry, FieldChange, FieldComment, FieldDef, FieldType, LabRange, ShowIf, Status } from "../api/types";
 import Badge from "./Badge";
 import { HistoryButton } from "./HistoryDrawer";
 
@@ -12,6 +12,10 @@ interface Props {
   canDecide?: boolean;
   canFlag?: boolean;
   decideNote?: string;
+  // Every field on the form, for "show only when", and the visit each is on.
+  siblings?: FieldDef[];
+  visitOf?: Record<string, string>;
+  ownVisit?: string;
   // Shown on the card when the list mixes visits.
   visitLabel?: string;
   comments?: FieldComment[];
@@ -29,6 +33,11 @@ const FLASH_LABEL: Partial<Record<Status, string>> = { approved: "Approved", fla
 const OPTIONAL_FOUNDATION = ["Race", "Ethnicity"];
 
 const TYPES: FieldType[] = ["integer", "decimal", "text", "date", "choice", "boolean"];
+
+function answersOf(f: FieldDef | undefined): string[] {
+  if (!f) return [];
+  return f.type === "boolean" ? ["Yes", "No"] : f.type === "choice" ? f.choices ?? [] : [];
+}
 
 function metaLine(f: FieldDef): string {
   const parts: string[] = [f.type];
@@ -60,6 +69,9 @@ interface Form {
   allow_not_done: boolean;
   allow_not_applicable: boolean;
   allow_unknown: boolean;
+  sdv: boolean;
+  showField: string;
+  showEquals: string;
 }
 
 function formFrom(f: FieldDef): Form {
@@ -75,14 +87,22 @@ function formFrom(f: FieldDef): Form {
     allow_not_done: f.allow_not_done ?? false,
     allow_not_applicable: f.allow_not_applicable ?? false,
     allow_unknown: f.allow_unknown ?? false,
+    sdv: f.sdv ?? false,
+    showField: f.show_if?.field_id ?? "",
+    showEquals: f.show_if?.equals ?? "",
   };
 }
 
-export default function FieldCard({ field, onChange, onShowSection, readOnly = false, canDecide = !readOnly, canFlag = !readOnly, decideNote, visitLabel, comments = [], onComment, onResolve, onHistory, library, labRanges = [], flash = null, moved = false }: Props) {
+export default function FieldCard({ field, onChange, onShowSection, readOnly = false, canDecide = !readOnly, canFlag = !readOnly, decideNote, siblings = [], visitOf = {}, ownVisit, visitLabel, comments = [], onComment, onResolve, onHistory, library, labRanges = [], flash = null, moved = false }: Props) {
   // One reason box for every decision. Rejecting and restoring need one, so
   // "why was this dropped?" has an answer later; approving and flagging may.
   const [reason, setReason] = useState("");
   const [needReason, setNeedReason] = useState(false);
+  const controllers = siblings.filter((x) => x.field_id !== field.field_id && (x.type === "boolean" || (x.type === "choice" && (x.choices ?? []).length > 0)) && x.status !== "rejected");
+  const nameOf = (id: string) => {
+    const name = siblings.find((x) => x.field_id === id)?.name ?? "another field";
+    return visitOf[id] && visitOf[id] !== ownVisit ? `${name} at ${visitOf[id]}` : name;
+  };
   const decide = (status: Status, required: boolean) => {
     const note = reason.trim();
     if (required && !note) { setNeedReason(true); return; }
@@ -136,9 +156,12 @@ export default function FieldCard({ field, onChange, onShowSection, readOnly = f
     const choices = form.type === "choice" ? form.choices.split(",").map((c) => c.trim()).filter(Boolean) : null;
     if (form.type === "choice" && (!choices || choices.length === 0)) { setProblem("A choice field needs at least one choice, separated by commas."); return; }
     if (JSON.stringify(choices) !== JSON.stringify(field.choices ?? null)) change.choices = choices;
-    for (const key of ["allow_not_done", "allow_not_applicable", "allow_unknown"] as const) {
+    for (const key of ["allow_not_done", "allow_not_applicable", "allow_unknown", "sdv"] as const) {
       if (form[key] !== (field[key] ?? false)) change[key] = form[key];
     }
+    if (form.showField && !form.showEquals) { setProblem("Pick the answer that shows this field."); return; }
+    const want: ShowIf | null = form.showField ? { field_id: form.showField, equals: form.showEquals } : null;
+    if (JSON.stringify(want) !== JSON.stringify(field.show_if ?? null)) change.show_if = want ?? { field_id: "", equals: "" };
     if (Object.keys(change).length > 0) onChange(change);
     setEditing(false);
   };
@@ -154,6 +177,7 @@ export default function FieldCard({ field, onChange, onShowSection, readOnly = f
           : !foundation && <span className="pill chip-amber">no CDASH code</span>}
         {foundation && <span className="pill chip-brand">foundation</span>}
         {field.origin === "manual" && <span className="pill chip-teal">added by hand</span>}
+        {field.sdv && <span className="pill" title="The monitor checks this value against the source document">SDV</span>}
         {visitLabel && <span className="pill">{visitLabel}</span>}
         {!field.collected && <span className="pill">not collected</span>}
         <span className="grow" />
@@ -166,6 +190,7 @@ export default function FieldCard({ field, onChange, onShowSection, readOnly = f
       </div>
       <div className="field-meta">
         {metaLine(field)}
+        {field.show_if && <span className="pill chip-brand">shown only when {nameOf(field.show_if.field_id)} is {field.show_if.equals}</span>}
         {field.suggested && field.suggested.length > 0 && field.suggested_from === "protocol" && (
           <span className="pill chip-teal suggested" title={`${field.suggested.join(", ")} found stated in the protocol text; the sentence is in the note`}>
             {field.suggested.join(" · ")} found in protocol
@@ -321,6 +346,26 @@ export default function FieldCard({ field, onChange, onShowSection, readOnly = f
             <input type="checkbox" checked={form.allow_unknown} onChange={(e) => set({ allow_unknown: e.target.checked })} aria-label="Allow unknown" />
             unknown allowed
           </label>
+          <label className="ctl">
+            <input type="checkbox" checked={form.sdv} onChange={(e) => set({ sdv: e.target.checked })} aria-label="Source data verification" />
+            SDV: monitor checks against source
+          </label>
+          {controllers.length > 0 && (
+            <label className="ctl ctl-wide">
+              show only when
+              <select className="input input-sm input-auto" value={form.showField} aria-label="Show only when this field"
+                      onChange={(e) => set({ showField: e.target.value, showEquals: "" })}>
+                <option value="">always shown</option>
+                {controllers.map((c) => <option key={c.field_id} value={c.field_id}>{nameOf(c.field_id)}</option>)}
+              </select>
+              {form.showField && (
+                <select className="input input-sm input-auto" value={form.showEquals} aria-label="has this answer" onChange={(e) => set({ showEquals: e.target.value })}>
+                  <option value="">is…</option>
+                  {answersOf(siblings.find((x) => x.field_id === form.showField)).map((a) => <option key={a} value={a}>is {a}</option>)}
+                </select>
+              )}
+            </label>
+          )}
           <span className="grow" />
           {problem && <span className="error small">{problem}</span>}
           <button type="button" className="btn btn-primary btn-sm" onClick={apply}>Apply</button>
