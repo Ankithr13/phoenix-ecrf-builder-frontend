@@ -120,13 +120,14 @@ function QueriesTab({ id }: { id: number }) {
 /* ---------------------------------------------------------- Page status */
 
 const COLUMNS: { key: keyof PageStatusNumbers; label: string }[] = [
-  { key: "expected", label: "Expected" }, { key: "not_started", label: "Not started" }, { key: "draft", label: "Draft" },
+  { key: "expected", label: "Expected" }, { key: "not_started", label: "Not started" },
+  { key: "skipped", label: "Skipped" }, { key: "draft", label: "Draft" },
   { key: "submitted", label: "Submitted" }, { key: "monitor_reviewed", label: "Monitor reviewed" },
   { key: "approved", label: "Approved" }, { key: "signed", label: "Signed" },
   { key: "needs_review", label: "Needs review" }, { key: "needs_approval", label: "Needs approval" },
   { key: "needs_signoff", label: "Needs sign-off" }, { key: "open_queries", label: "Open queries" },
 ];
-const ACTION = new Set<keyof PageStatusNumbers>(["needs_review", "needs_approval", "needs_signoff", "open_queries"]);
+const ACTION = new Set<keyof PageStatusNumbers>(["skipped", "needs_review", "needs_approval", "needs_signoff", "open_queries"]);
 
 function Numbers({ row }: { row: PageStatusNumbers }) {
   return (
@@ -163,7 +164,8 @@ function PagesTab({ id }: { id: number }) {
     <div className="card">
       <p className="muted small mb-3">
         Expected is the {d.visits} visits on the locked form times the subjects. A visit counts once, at its least advanced
-        value. There is no overdue column, because the system has no visit windows to measure it against.
+        value. Skipped is a visit not started although a later visit for that patient has data. There is no overdue
+        column by date yet, because the system has no visit windows to measure it against.
       </p>
       <div className="table-scroll">
         <table className="table table-compact">

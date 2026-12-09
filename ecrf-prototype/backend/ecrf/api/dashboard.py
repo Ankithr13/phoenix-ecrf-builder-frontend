@@ -212,7 +212,10 @@ def page_status(protocol_id: int, cu: CurrentUser = Depends(require("dashboard.s
                 s: Session = Depends(db.get_session)):
     """Per site, then per subject. A visit counts once, at its least advanced
     value. A signed visit counts as approved and as signed. There is no overdue
-    column, because there are no visit windows to measure it against."""
+    column, because there are no visit windows to measure it against. A
+    visit is counted as skipped when it has not been started but a later
+    visit for the same patient has data: a missing form, past due by the
+    patient's own progress."""
     p = scope.protocol_or_404(s, cu, protocol_id)
     v = db.locked_version(s, protocol_id)
     if v is None:
@@ -233,7 +236,7 @@ def page_status(protocol_id: int, cu: CurrentUser = Depends(require("dashboard.s
     for ref in s.scalars(select(Query.subject_ref).where(Query.protocol_id == protocol_id, Query.status.in_(LIVE_QUERY))):
         live[ref] = live.get(ref, 0) + 1
 
-    numbers = ("expected", "not_started", "draft", "submitted", "monitor_reviewed", "approved", "signed",
+    numbers = ("expected", "not_started", "skipped", "draft", "submitted", "monitor_reviewed", "approved", "signed",
                "needs_review", "needs_approval", "needs_signoff", "open_queries")
     orgs = {o.id: o for o in s.scalars(select(Organisation).where(
         Organisation.id.in_({x.site_org_id for x in subjects})))}
@@ -241,10 +244,14 @@ def page_status(protocol_id: int, cu: CurrentUser = Depends(require("dashboard.s
     for subj in subjects:
         row = {"id": subj.id, "code": subj.code, **dict.fromkeys(numbers, 0)}
         row["expected"], row["open_queries"] = len(visits), live.get(subj.id, 0)
-        for visit in visits:
+        started = [i for i, visit in enumerate(visits) if (subj.id, visit) in states]
+        last = started[-1] if started else -1
+        for i, visit in enumerate(visits):
             state = states.get((subj.id, visit))
             if state is None:
                 row["not_started"] += 1
+                if i < last:
+                    row["skipped"] += 1
                 continue
             row[state] += 1
             if state == "submitted" and p.monitor_review_required:
