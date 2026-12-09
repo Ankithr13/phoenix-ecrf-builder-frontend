@@ -105,6 +105,11 @@ export default function Review() {
     catch (e) { setError((e as Error).message); }
   };
 
+  const preview = async (annotated: boolean) => {
+    setError(null);
+    try { await api.blankPdf(id, { draft: true, annotated }); } catch (e) { setError((e as Error).message); }
+  };
+
   const addField = async () => {
     if (!adding) return;
     setAddError(null);
@@ -319,21 +324,27 @@ export default function Review() {
       </div>
 
       <div className="card mb-4">
-        <div className="row row-wrap">
-          <span className="label">Approver</span>
-          {approverInfo?.can_set && !locked ? (
-            <select className="input input-sm input-auto" value={approver?.id ?? ""} onChange={(e) => changeApprover(e.target.value)} aria-label="Approver">
-              <option value="">Any form builder</option>
-              {approverInfo.candidates.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.role.replace("_", " ")})</option>)}
-            </select>
-          ) : (
-            <span className="strong">{approver ? approver.name : "Any form builder"}</span>
-          )}
-          <span className="small muted">
-            {approver
-              ? `Only ${approver.id === me?.user.id ? "you" : approver.name} can approve, reject or restore. Everyone else can edit, flag, add fields and comment.`
-              : "Name one person to make the decisions, for example in the CRF review meeting."}
-          </span>
+        <div className="row row-wrap row-between">
+          <div className="row row-wrap">
+            <span className="label">Approver</span>
+            {approverInfo?.can_set && !locked ? (
+              <select className="input input-sm input-auto" value={approver?.id ?? ""} onChange={(e) => changeApprover(e.target.value)} aria-label="Approver">
+                <option value="">Any form builder</option>
+                {approverInfo.candidates.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.role.replace("_", " ")})</option>)}
+              </select>
+            ) : (
+              <span className="strong">{approver ? approver.name : "Any form builder"}</span>
+            )}
+            <span className="small muted">
+              {approver
+                ? `Only ${approver.id === me?.user.id ? "you" : approver.name} can approve, reject or restore. Everyone else can edit, flag, add fields and comment.`
+                : "Name one person to make the decisions, for example in the CRF review meeting."}
+            </span>
+          </div>
+          <div className="row">
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => preview(false)} title="This version as a site would print it">Preview form (PDF)</button>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => preview(true)} title="With visit, form, field, CDASH code and codelist names">Annotated (PDF)</button>
+          </div>
         </div>
       </div>
 

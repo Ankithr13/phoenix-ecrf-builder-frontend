@@ -135,12 +135,15 @@ def _build(
 #
 # The blank eCRF is a form a site can print and fill in by hand. The protocol
 # quotes and CDASH codes are how a field was checked during the build; they
-# are kept in the system, not printed on the form.
+# are kept in the system, not printed on the form. The annotated eCRF is the
+# same pages with the names data management needs printed in blue: visit,
+# form, field, CDASH code and domain, type, codelist, and SDV.
 
 LABEL = ParagraphStyle("label", fontName=BOLD, fontSize=9, leading=11.5, textColor=INK)
 HINT = ParagraphStyle("hint", fontName=FONT, fontSize=7.5, leading=9.5, textColor=MUTED)
 OPTION = ParagraphStyle("option", fontName=FONT, fontSize=8.5, leading=10.5, textColor=INK)
 SMALL = ParagraphStyle("small", fontName=FONT, fontSize=7.5, leading=10, textColor=INK)
+ANNOTATION = ParagraphStyle("annotation", fontName=FONT, fontSize=7, leading=9, textColor=colors.HexColor("#1f4fa3"))
 ANSWER_W = 4.25 * inch
 LABEL_W = 2.75 * inch
 INSTRUCTIONS = (
@@ -248,7 +251,26 @@ def _not_given(f: FieldDef) -> list:
     return [Spacer(1, 2), row]
 
 
-def _paper_field(f: FieldDef, names: dict[str, str], *, sign_visit: bool) -> Table:
+def _annotation(f: FieldDef) -> str:
+    parts = [f"Field: {f.name}", f.type]
+    if f.cdash:
+        parts.append(f"CDASH {f.cdash}" + (f" ({f.domain})" if f.domain else ""))
+    if f.unit:
+        parts.append(f"unit {f.unit}")
+    if f.min is not None or f.max is not None:
+        lo = "…" if f.min is None else f"{f.min:g}"
+        hi = "…" if f.max is None else f"{f.max:g}"
+        parts.append(f"range {lo} to {hi}")
+    if f.choices:
+        parts.append("codelist: " + " | ".join(f.choices))
+    if f.origin == "manual":
+        parts.append("added by hand")
+    if f.sdv:
+        parts.append("SDV")
+    return " · ".join(parts)
+
+
+def _paper_field(f: FieldDef, names: dict[str, str], *, sign_visit: bool, annotated: bool = False) -> Table:
     """`names` maps every live field id to how this page should name it."""
     label = [Paragraph(escape(f.name) + (' <font color="#b0413e">*</font>' if f.required else ""), LABEL)]
     if derive.role_of(f, derive.DERIVED):
@@ -257,6 +279,8 @@ def _paper_field(f: FieldDef, names: dict[str, str], *, sign_visit: bool) -> Tab
         label.append(_p(f"Record {f.repeats} readings", HINT))
     if f.show_if and f.show_if.field_id in names:
         label.append(_p(f"Complete only if {names[f.show_if.field_id]} is {f.show_if.equals}", HINT))
+    if annotated:
+        label.append(_p(_annotation(f), ANNOTATION))
     answers = _answer_rows(f)
     answers[-1].extend(_not_given(f))
     rows = [[label, answers[0]], *[["", answer] for answer in answers[1:]]]
@@ -291,35 +315,46 @@ def _signatures() -> list:
     return [Spacer(1, 6), _p("I confirm the data on this visit's pages are accurate and complete.", HINT), table]
 
 
-def blank_ecrf(name: str, version: int, locked_at: str, draft: DraftECRF) -> bytes:
-    """The locked form as a paper eCRF to print and fill in by hand. Each visit
+def blank_ecrf(name: str, version: int, locked_at: str, draft: DraftECRF, annotated: bool = False,
+               state: str | None = None) -> bytes:
+    """The form as a paper eCRF to print and fill in by hand. Each visit
     starts on a new page, repeats its identification box on every page, and
-    ends with the completed-by and investigator signature lines."""
+    ends with the completed-by and investigator signature lines. Rejected
+    fields are left off. `state` replaces "locked <date>" for a draft preview."""
     visits: dict[str, list] = {}
     for form in draft.forms:
         visits.setdefault(form.visit, []).append(form)
-    story: list = [_p(f"{name}: case report form", H1),
-                   _p(f"Form version {version}, locked {locked_at}.", META), Spacer(1, 4),
+    stamp = state or f"locked {locked_at}"
+    kind = "annotated case report form" if annotated else "case report form"
+    story: list = [_p(f"{name}: {kind}", H1),
+                   _p(f"Form version {version}, {stamp}.", META), Spacer(1, 4),
                    _p(INSTRUCTIONS, HINT)]
-    live = [(fm.visit, f) for fm in draft.forms for f in fm.fields if f.collected]
+    if annotated:
+        story += [Spacer(1, 4), _p("Blue text is the annotation for data management and is not part of the form a "
+                                   "site fills in.", ANNOTATION)]
+    live = [(fm.visit, f) for fm in draft.forms for f in fm.fields if f.collected and f.status != "rejected"]
     visit_headers = {}
     for index, (visit, forms) in enumerate(visits.items()):
         template = f"visit-{index}"
-        visit_headers[template] = [_p(visit, H1), _identification(), Spacer(1, 6)]
+        header = [_p(visit, H1)]
+        if annotated:
+            header.append(_p(f"Visit: {visit} · Form: {', '.join(dict.fromkeys(f.form for f in forms))}", ANNOTATION))
+        visit_headers[template] = [*header, _identification(), Spacer(1, 6)]
         story += [NextPageTemplate(template), PageBreak()]
         # A condition on another visit names that visit too.
         names = {f.field_id: f.name if at == visit else f"{f.name} at {at}" for at, f in live}
-        sections = [(form.form, [f for f in form.fields if f.collected]) for form in forms]
+        sections = [(form.form, [f for f in form.fields if f.collected and f.status != "rejected"]) for form in forms]
         sections = [(title, fields) for title, fields in sections if fields]
         for section_index, (title, fields) in enumerate(sections):
             if title != visit:
                 story.append(_p(title, H2))
             for field_index, field in enumerate(fields):
                 sign_visit = section_index == len(sections) - 1 and field_index == len(fields) - 1
-                story.append(_paper_field(field, names, sign_visit=sign_visit))
+                story.append(_paper_field(field, names, sign_visit=sign_visit, annotated=annotated))
         if not sections:
             story.append(KeepTogether(_signatures()))
-    return _build(f"Blank eCRF: {name}", f"{name} · form version {version} · locked {locked_at} · case report form",
+    title = "Annotated eCRF" if annotated else "Blank eCRF"
+    return _build(f"{title}: {name}", f"{name} · form version {version} · {stamp} · {kind}",
                   story, visit_headers=visit_headers)
 
 
