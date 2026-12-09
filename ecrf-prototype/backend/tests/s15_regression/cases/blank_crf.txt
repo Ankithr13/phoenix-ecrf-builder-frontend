@@ -1,222 +1,212 @@
-PHX-401-201 (synthetic sample) · version 2 · locked <date>
+PHX-401-201 (synthetic sample) · form version 2 · locked <date> · case report form
+PHX-401-201 (synthetic sample): case report form
+Form version 2, locked <date>.
+Write clearly in black ink. Use the patient code only, never a name or initials. Tick one box unless told otherwise. Write dates as
+DD/MMM/YYYY, for example 05/MAR/2026. Do not guess a value you do not have: tick Not done, Not applicable or Unknown where
+offered, and give the reason. To correct an entry, strike it through once so it stays readable, write the new value beside it, and add
+your initials, the date and the reason. * marks a required field.
+Page 1 of 7
+PHX-401-201 (synthetic sample) · form version 2 · locked <date> · case report form
 Foundation
-Informed consent obtained
-boolean · CDASH DSDECOD · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Consent date
-date · CDASH RFICDTC · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Consent version
-text · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Year of birth
-integer · range 1900 to · CDASH BRTHDTC · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Age at consent
-integer · years · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Sex
-choice · CDASH SEX · required
-Choices: M / F / U / UNDIFFERENTIATED
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Race
-choice · CDASH RACE · required
-Choices: AMERICAN INDIAN OR ALASKA NATIVE / ASIAN / BLACK OR AFRICAN AMERICAN / NATIVE HAWAIIAN OR OTHER
-PACIFIC ISLANDER / WHITE / MULTIPLE / OTHER / UNKNOWN / NOT REPORTED
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Ethnicity
-choice · CDASH ETHNIC · required
-Choices: HISPANIC OR LATINO / NOT HISPANIC OR LATINO / UNKNOWN / NOT REPORTED
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Height
-decimal · cm · range 50 to 250 · CDASH VSORRES/HEIGHT · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Weight
-decimal · kg · range 2 to 300 · CDASH VSORRES/WEIGHT · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-BMI
-decimal · kg/m2 · range 10 to 80 · CDASH BMI · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Eligible
-boolean · CDASH IEYN · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Page 1
-PHX-401-201 (synthetic sample) · version 2 · locked <date>
+Site Patient code
+Informed consent obtained * Yes No
+Consent date * / /
+DD / MMM / YYYY
+Consent version *
+Year of birth *
+Age at consent *
+years
+Calculated from other answers on this form
+Sex * M F
+U UNDIFFERENTIATED
+Race * AMERICAN INDIAN OR ALASKA NATIVE
+ASIAN
+BLACK OR AFRICAN AMERICAN
+NATIVE HAWAIIAN OR OTHER PACIFIC ISLANDER
+WHITE
+MULTIPLE
+OTHER
+UNKNOWN
+NOT REPORTED
+Ethnicity * HISPANIC OR LATINO NOT HISPANIC OR LATINO
+UNKNOWN NOT REPORTED
+Height *
+cm
+Weight *
+kg
+BMI *
+kg/m2
+Calculated from other answers on this form
+Eligible * Yes No
+I confirm the data on this visit's pages are accurate and complete.
+Completed by (name) Date
+Investigator signature Date
+Page 2 of 7
+PHX-401-201 (synthetic sample) · form version 2 · locked <date> · case report form
 Screening
+Site Patient code
 Screening Assessments
-Visit date
-date · CDASH SVSTDTC · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Date of Birth
-date · CDASH BRTHDAT · required
-Protocol 7.1: "Date of birth and sex will be recorded at Screening"
-Sex
-choice · CDASH SEX · required
-Choices: Male / Female
-Protocol 7.1: "Date of birth and sex will be recorded at Screening"
-Systolic Blood Pressure
-integer · 3 readings · mmHg · range 60 to 250 · CDASH SYSBP · required
-Protocol 7.3.2: "Systolic values outside 60 to 250 mmHg and diastolic values outside 30 to 150 mmHg must be re-confirmed"
-Diastolic Blood Pressure
-integer · 3 readings · mmHg · range 30 to 150 · CDASH DIABP · required
-Protocol 7.3.2: "diastolic values outside 30 to 150 mmHg must be re-confirmed before the visit is closed"
-Position
-choice · CDASH VSPOS · required
-Choices: Seated / Supine
-Protocol 7.3.2: "The position of the subject during measurement must be recorded as seated or supine"
-Weight
-decimal · kg · range 2 to 300 · CDASH WEIGHT · required
-Protocol 7.2: "Body weight will be recorded in kilograms to one decimal place"
-Height
-decimal · cm · range 50 to 250 · CDASH HEIGHT · required
-Protocol 7.2: "Height will be measured in centimetres at Screening only"
-ECG Performed
-boolean · required
-Protocol 7.4: "The investigator will record whether the ECG was performed"
-ECG Result
-choice · CDASH EGINTPR · required
-Choices: Normal / Abnormal not clinically significant / Abnormal clinically significant
-Protocol 7.4: "the overall interpretation as normal, abnormal not clinically significant, or abnormal clinically significant"
-QTcF Interval
-integer · ms · range 250 to 700 · CDASH QTCF · required
-Protocol 7.4: "and the QTcF interval in milliseconds"
-Fasting Plasma Glucose
-decimal · mmol/L · range 1.1 to 44.4 · CDASH GLUC · required
-Protocol 7.5: "Fasting plasma glucose will be measured in mmol/L and HbA1c as a percentage"
-Page 2
-PHX-401-201 (synthetic sample) · version 2 · locked <date>
-HbA1c
-decimal · % · range 3 to 20 · CDASH HBA1C · required
-Protocol 7.5: "Fasting plasma glucose will be measured in mmol/L and HbA1c as a percentage"
-Page 3
-PHX-401-201 (synthetic sample) · version 2 · locked <date>
+Visit date * / /
+DD / MMM / YYYY
+Not done Reason
+Date of Birth * / /
+DD / MMM / YYYY
+Sex * Male Female
+Systolic Blood Pressure *
+Reading 1 mmHg
+Record 3 readings
+Reading 2 mmHg
+Reading 3 mmHg
+Diastolic Blood Pressure *
+Reading 1 mmHg
+Record 3 readings
+Reading 2 mmHg
+Reading 3 mmHg
+Position * Seated Supine
+Weight *
+kg
+Height *
+cm
+ECG Performed * Yes No
+Not done Reason
+ECG Result * Normal
+Abnormal not clinically significant
+Abnormal clinically significant
+Not done Reason
+QTcF Interval *
+ms
+Calculated from other answers on this form
+Fasting Plasma Glucose *
+mmol/L
+HbA1c *
+%
+I confirm the data on this visit's pages are accurate and complete.
+Completed by (name) Date
+Investigator signature Date
+Page 3 of 7
+PHX-401-201 (synthetic sample) · form version 2 · locked <date> · case report form
 Day 1
+Site Patient code
 Baseline Assessments
-Visit date
-date · CDASH SVSTDTC · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Systolic Blood Pressure
-integer · 3 readings · mmHg · range 60 to 250 · CDASH SYSBP · required
-Protocol 7.3.2: "Seated systolic and diastolic blood pressure will be measured in triplicate using a calibrated automated device"
-Diastolic Blood Pressure
-integer · 3 readings · mmHg · range 30 to 150 · CDASH DIABP · required
-Protocol 7.3.2: "diastolic values outside 30 to 150 mmHg must be re-confirmed before the visit is closed"
-Position
-choice · CDASH VSPOS · required
-Choices: Seated / Supine
-Protocol 7.3.2: "The position of the subject during measurement must be recorded as seated or supine"
-Weight
-decimal · kg · range 2 to 300 · CDASH WEIGHT · required
-Protocol 7.2: "Body weight will be recorded in kilograms to one decimal place"
+Visit date * / /
+DD / MMM / YYYY
+Not done Reason
+Systolic Blood Pressure *
+Reading 1 mmHg
+Record 3 readings
+Reading 2 mmHg
+Reading 3 mmHg
+Diastolic Blood Pressure *
+Reading 1 mmHg
+Record 3 readings
+Reading 2 mmHg
+Reading 3 mmHg
+Position * Seated Supine
+Weight *
+kg
 Adverse Event Term
-text · CDASH AETERM · optional
-Protocol 7.6: "the investigator will record the event term, the start date, and the severity"
-AE Start Date
-date · CDASH AESTDTC · optional
-Protocol 7.6: "the investigator will record the event term, the start date, and the severity"
-AE Severity
-choice · CDASH AESEV · optional
-Choices: Mild / Moderate / Severe
-Protocol 7.6: "the severity graded as mild, moderate or severe"
-Page 4
-PHX-401-201 (synthetic sample) · version 2 · locked <date>
+AE Start Date / /
+DD / MMM / YYYY
+AE Severity Mild Moderate Severe
+I confirm the data on this visit's pages are accurate and complete.
+Completed by (name) Date
+Investigator signature Date
+Page 4 of 7
+PHX-401-201 (synthetic sample) · form version 2 · locked <date> · case report form
 Week 4
+Site Patient code
 Week 4 Assessments
-Visit date
-date · CDASH SVSTDTC · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Systolic Blood Pressure
-integer · 3 readings · mmHg · range 60 to 250 · CDASH SYSBP · required
-Protocol 7.3.2: "after the subject has rested in the seated position for 5 minutes"
-Diastolic Blood Pressure
-integer · 3 readings · mmHg · range 30 to 150 · CDASH DIABP · required
-Protocol 7.3.2: "rested in the seated position for five minutes"
-Position
-choice · CDASH VSPOS · required
-Choices: Seated / Supine
-Protocol 7.3.2: "The position of the subject during measurement must be recorded as seated or supine"
-Fasting Plasma Glucose
-decimal · mmol/L · range 1.1 to 44.4 · CDASH GLUC · required
-Protocol 7.5: "Fasting plasma glucose will be measured in mmol/L and HbA1c as a percentage"
-HbA1c
-decimal · % · range 3 to 20 · CDASH HBA1C · required
-Protocol 7.5: "Fasting plasma glucose will be measured in mmol/L and HbA1c as a percentage"
+Visit date * / /
+DD / MMM / YYYY
+Not done Reason
+Systolic Blood Pressure *
+Reading 1 mmHg
+Record 3 readings
+Reading 2 mmHg
+Reading 3 mmHg
+Diastolic Blood Pressure *
+Reading 1 mmHg
+Record 3 readings
+Reading 2 mmHg
+Reading 3 mmHg
+Position * Seated Supine
+Fasting Plasma Glucose *
+mmol/L
+HbA1c *
+%
 Adverse Event Term
-text · CDASH AETERM · optional
-Protocol 7.6: "the investigator will record the event term, the start date, and the severity"
-AE Start Date
-date · CDASH AESTDTC · optional
-Protocol 7.6: "the investigator will record the event term, the start date, and the severity"
-AE Severity
-choice · CDASH AESEV · optional
-Choices: Mild / Moderate / Severe
-Protocol 7.6: "the severity graded as mild, moderate or severe"
-Page 5
-PHX-401-201 (synthetic sample) · version 2 · locked <date>
+AE Start Date / /
+DD / MMM / YYYY
+AE Severity Mild Moderate Severe
+I confirm the data on this visit's pages are accurate and complete.
+Completed by (name) Date
+Investigator signature Date
+Page 5 of 7
+PHX-401-201 (synthetic sample) · form version 2 · locked <date> · case report form
 Week 12
+Site Patient code
 Week 12 Assessments
-Visit date
-date · CDASH SVSTDTC · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Systolic Blood Pressure
-integer · 3 readings · mmHg · range 60 to 250 · CDASH SYSBP · required
-Protocol 7.3.2: "Seated systolic and diastolic blood pressure will be measured in triplicate using a calibrated automated device"
-Diastolic Blood Pressure
-integer · 3 readings · mmHg · range 30 to 150 · CDASH DIABP · required
-Protocol 7.3.2: "diastolic values outside 30 to 150 mmHg must be re-confirmed before the visit is closed"
-Position
-choice · CDASH VSPOS · required
-Choices: Seated / Supine
-Protocol 7.3.2: "The position of the subject during measurement must be recorded as seated or supine"
-Weight
-decimal · kg · range 2 to 300 · CDASH WEIGHT · required
-Protocol 7.2: "Body weight will be recorded in kilograms to one decimal place"
-ECG Performed
-boolean · required
-Protocol 7.4: "The investigator will record whether the ECG was performed"
-ECG Result
-choice · CDASH EGINTPR · required
-Choices: Normal / Abnormal not clinically significant / Abnormal clinically significant
-Protocol 7.4: "the overall interpretation as normal, abnormal not clinically significant, or abnormal clinically significant"
-QTcF Interval
-integer · ms · range 250 to 700 · CDASH QTCF · required
-Protocol 7.4: "and the QTcF interval in milliseconds"
-Fasting Plasma Glucose
-decimal · mmol/L · range 1.1 to 44.4 · CDASH GLUC · required
-Protocol 7.5: "Fasting plasma glucose will be measured in mmol/L and HbA1c as a percentage"
-HbA1c
-decimal · % · range 3 to 20 · CDASH HBA1C · required
-Protocol 7.5: "Fasting plasma glucose will be measured in mmol/L and HbA1c as a percentage"
+Visit date * / /
+DD / MMM / YYYY
+Not done Reason
+Systolic Blood Pressure *
+Reading 1 mmHg
+Record 3 readings
+Reading 2 mmHg
+Reading 3 mmHg
+Diastolic Blood Pressure *
+Reading 1 mmHg
+Record 3 readings
+Reading 2 mmHg
+Reading 3 mmHg
+Position * Seated Supine
+Weight *
+kg
+ECG Performed * Yes No
+Not done Reason
+ECG Result * Normal
+Abnormal not clinically significant
+Abnormal clinically significant
+Not done Reason
+QTcF Interval *
+ms
+Calculated from other answers on this form
+Fasting Plasma Glucose *
+mmol/L
+HbA1c *
+%
 Adverse Event Term
-text · CDASH AETERM · optional
-Protocol 7.6: "the investigator will record the event term, the start date, and the severity"
-AE Severity
-choice · CDASH AESEV · optional
-Choices: Mild / Moderate / Severe
-Protocol 7.6: "the severity graded as mild, moderate or severe"
-Page 6
-PHX-401-201 (synthetic sample) · version 2 · locked <date>
+AE Severity Mild Moderate Severe
+I confirm the data on this visit's pages are accurate and complete.
+Completed by (name) Date
+Investigator signature Date
+Page 6 of 7
+PHX-401-201 (synthetic sample) · form version 2 · locked <date> · case report form
 Early Termination
+Site Patient code
 Early Termination Assessments
-Visit date
-date · CDASH SVSTDTC · required
-Standard field the system puts on every protocol. Not quoted from the protocol.
-Systolic Blood Pressure
-integer · 3 readings · mmHg · range 60 to 250 · CDASH SYSBP · required
-Protocol 7.3.2: "Seated systolic and diastolic blood pressure will be measured in triplicate using a calibrated automated device"
-Diastolic Blood Pressure
-integer · 3 readings · mmHg · range 30 to 150 · CDASH DIABP · required
-Protocol 7.3.2: "diastolic values outside 30 to 150 mmHg must be re-confirmed before the visit is closed"
-Weight
-decimal · kg · range 2 to 300 · CDASH WEIGHT · required
-Protocol 7.2: "Body weight will be recorded in kilograms to one decimal place"
-ECG Performed
-boolean · required
-Protocol 7.4: "The investigator will record whether the ECG was performed"
-QTcF Interval
-integer · ms · range 250 to 700 · CDASH QTCF · required
-Protocol 7.4: "and the QTcF interval in milliseconds"
+Visit date * / /
+DD / MMM / YYYY
+Not done Reason
+Systolic Blood Pressure *
+Reading 1 mmHg
+Record 3 readings
+Reading 2 mmHg
+Reading 3 mmHg
+Diastolic Blood Pressure *
+Reading 1 mmHg
+Record 3 readings
+Reading 2 mmHg
+Reading 3 mmHg
+Weight *
+kg
+ECG Performed * Yes No
+Not done Reason
+QTcF Interval *
+ms
+Calculated from other answers on this form
 Adverse Event Term
-text · CDASH AETERM · optional
-Protocol 7.6: "the investigator will record the event term, the start date, and the severity"
-Page 7
+I confirm the data on this visit's pages are accurate and complete.
+Completed by (name) Date
+Investigator signature Date
+Page 7 of 7

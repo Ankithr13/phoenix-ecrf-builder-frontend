@@ -40,7 +40,7 @@ Diastolic Blood Pressure 2 88 mmHg approved value 0 0
 Diastolic Blood Pressure 3 90 mmHg approved value 0 0
 Fasting Plasma Glucose 1 6.5 mmol/L approved value 0 0
 HbA1c 1 5.3 % approved value 0 0
-Page 1
+Page 1 of 2
 PHX-401-201 (synthetic sample) · BGH-010 · BGH
 Field Rep Value Unit Status Answer Edits Open
 .
@@ -66,4 +66,4 @@ Investigator sign-off: not signed.
 Early Termination
 Nothing entered.
 Investigator sign-off: not signed.
-Page 2
+Page 2 of 2
