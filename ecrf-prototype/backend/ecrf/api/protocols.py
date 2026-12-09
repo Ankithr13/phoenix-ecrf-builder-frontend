@@ -33,6 +33,7 @@ from ecrf.storage.models import (
     FieldComment,
     FormFieldHistory,
     Protocol,
+    User,
     utcnow,
 )
 
@@ -411,6 +412,7 @@ def get_draft(protocol_id: int,
         "monitor_review_required": p.monitor_review_required,
         "investigator_signature_required": p.investigator_signature_required,
         "study_locked_at": p.study_locked_at.isoformat() if p.study_locked_at else None,
+        "approver": _person(s.get(User, p.form_approver_id)) if p.form_approver_id else None,
     }
 
 
@@ -494,6 +496,9 @@ _EDITABLE = ("type", "unit", "min", "max", "required", "repeats", "choices",
 # The ones a reviewer may clear by sending null. An attribute left out of
 # the change is not touched; one sent as null is removed.
 _CLEARABLE = ("unit", "min", "max", "choices")
+# What a designated approver without the builder's permission may send.
+_DECISION_ONLY = {"visit", "name", "status", "reviewer_note"}
+DECISIONS = ("approved", "rejected")
 # Foundation fields are fixed: later checks bind to them.
 _FOUNDATION_FIXED = ("new_name", "type")
 
@@ -536,12 +541,40 @@ class ReviewRequest(BaseModel):
     include_guesses: bool = False
 
 
+def _person(u: User | None) -> dict | None:
+    return {"id": u.id, "name": u.name, "email": u.email, "role": u.role} if u else None
+
+
+def _may_decide(p: Protocol, cu: CurrentUser) -> bool:
+    """With an approver named, only they approve or reject. Without one, any
+    form builder does, as before."""
+    if p.form_approver_id is not None:
+        return p.form_approver_id == cu.user.id
+    return cu.can("form.edit")
+
+
+def _only_approver(s: Session, p: Protocol) -> str:
+    u = s.get(User, p.form_approver_id) if p.form_approver_id else None
+    who = u.name if u else "the named approver"
+    return f"Only {who} approves or rejects fields on this form. You can edit, flag and comment."
+
+
 @router.post("/{protocol_id}/review")
 def review(protocol_id: int, body: ReviewRequest,
-           cu: CurrentUser = Depends(require("form.edit")),
+           cu: CurrentUser = Depends(require("form.edit", "protocol.lock")),
            s: Session = Depends(db.get_session)):
-    """Apply reviewer edits and write a NEW version. Never updates in place."""
+    """Apply reviewer edits and write a NEW version. Never updates in place.
+
+    The builder edits; approving and rejecting belong to the named approver
+    when there is one. An approver who is not a builder sends decisions and
+    reasons only."""
     p = scope.protocol_or_404(s, cu, protocol_id)
+    builder = cu.can("form.edit")
+    may_decide = _may_decide(p, cu)
+    if not builder and not may_decide:
+        raise HTTPException(403, f"Your role ({cu.role}) cannot do this")
+    if body.action != "save" and not may_decide:
+        raise HTTPException(403, _only_approver(s, p))
     v = db.latest_version(s, protocol_id)
     if not v:
         raise HTTPException(404, "no draft to review")
@@ -551,18 +584,29 @@ def review(protocol_id: int, body: ReviewRequest,
 
     by_key = {(f.visit, fld.name): fld for f in draft.forms for fld in f.fields}
     applied = 0
+    # The reason given on the field being changed, used for every attribute it changes.
+    why: dict[str, str | None] = {"now": None}
     # (field_id, attribute, old, new, reason), written once the version exists.
     moved: list[tuple[str, str, str | None, str | None, str | None]] = []
     notes: list[tuple[str, str]] = []
 
     def record(fld, attr: str, old, new, reason: str | None = None) -> None:
         if _text(old) != _text(new):
-            moved.append((fld.field_id, attr, _text(old), _text(new), reason or body.note))
+            moved.append((fld.field_id, attr, _text(old), _text(new), reason or why["now"] or body.note))
 
     for ch in body.changes:
         fld = by_key.get((ch.visit, ch.name))
         if not fld:
             continue
+        why["now"] = (ch.reviewer_note or "").strip() or None
+        if not builder:
+            sent = {k for k, val in ch.model_dump(exclude_none=True).items()}
+            if sent - _DECISION_ONLY:
+                raise HTTPException(403, "Only the form builder edits fields. You can approve, reject and comment.")
+        deciding = ch.status is not None and ch.status != fld.status and (
+            ch.status in DECISIONS or fld.status in DECISIONS)
+        if deciding and not may_decide:
+            raise HTTPException(403, _only_approver(s, p))
         if ch.repeats is not None and ch.repeats < 1:
             raise HTTPException(422, f"{ch.name}: repeats must be at least 1")
         if fld.origin == "foundation":
@@ -654,6 +698,52 @@ def review(protocol_id: int, body: ReviewRequest,
         s.add(FieldComment(protocol_id=p.id, version=nv.version, field_id=field_id, author=cu.user.email, body=note))
     s.commit()
     return {"version": nv.version, "applied": applied}
+
+
+# ------------------------------------------------------------ approver
+
+APPROVER_ROLES = ("builder", "data_manager")
+
+
+class ApproverRequest(BaseModel):
+    user_id: int | None = None
+
+
+@router.get("/{protocol_id}/approver")
+def get_approver(protocol_id: int, cu: CurrentUser = Depends(require("protocol.view")),
+                 s: Session = Depends(db.get_session)):
+    """Who approves or rejects fields, and who could. Sponsor side only."""
+    scope.require_sponsor_side(cu)
+    p = scope.protocol_or_404(s, cu, protocol_id)
+    people = s.scalars(select(User).where(User.org_id == p.org_id, User.role.in_(APPROVER_ROLES),
+                                          User.is_active.is_(True)).order_by(User.name))
+    return {"approver": _person(s.get(User, p.form_approver_id)) if p.form_approver_id else None,
+            "candidates": [_person(u) for u in people],
+            "can_set": cu.can("protocol.lock") or cu.can("users.manage")}
+
+
+@router.put("/{protocol_id}/approver")
+def set_approver(protocol_id: int, body: ApproverRequest,
+                 cu: CurrentUser = Depends(require("protocol.lock", "users.manage")),
+                 s: Session = Depends(db.get_session)):
+    """Name the one person who approves or rejects, or clear it. The change
+    goes in the form history like any other."""
+    scope.require_sponsor_side(cu)
+    p = scope.protocol_or_404(s, cu, protocol_id)
+    u = None
+    if body.user_id is not None:
+        u = s.get(User, body.user_id)
+        if u is None or u.org_id != p.org_id or u.role not in APPROVER_ROLES or not u.is_active:
+            raise HTTPException(422, "The approver must be an active form builder or data manager on the sponsor's team")
+    old = s.get(User, p.form_approver_id) if p.form_approver_id else None
+    if (old.id if old else None) != (u.id if u else None):
+        v = db.latest_version(s, protocol_id)
+        s.add(FormFieldHistory(protocol_id=p.id, version=v.version if v else 0, field_id=None, attribute="approver",
+                               old_value=old.email if old else None, new_value=u.email if u else None,
+                               by=cu.user.email))
+        p.form_approver_id = u.id if u else None
+        s.commit()
+    return {"approver": _person(u)}
 
 
 # ----------------------------------------------- comments and form history

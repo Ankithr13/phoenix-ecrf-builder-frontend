@@ -1,5 +1,5 @@
 {
- "revision": "0024",
+ "revision": "0025",
  "tables": {
   "ecrf_version": {
    "columns": {
@@ -653,6 +653,10 @@
      "nullable": false,
      "type": "text"
     },
+    "form_approver_id": {
+     "nullable": true,
+     "type": "integer"
+    },
     "id": {
      "nullable": false,
      "type": "integer"
@@ -715,6 +719,7 @@
     }
    },
    "foreign_keys": [
+    "form_approver_id -> user.id",
     "org_id -> organisation.id"
    ],
    "indexes": [

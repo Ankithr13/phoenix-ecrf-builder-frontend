@@ -18,6 +18,12 @@
     "observation_ids"
    ]
   },
+  "ApproverRequest": {
+   "fields": {
+    "user_id": "integer | null"
+   },
+   "required": []
+  },
   "Body_upload_api_protocols_upload_post": {
    "fields": {
     "file": "string"
@@ -547,6 +553,19 @@
    "parameters": [],
    "responses": [
     "200"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "GET /api/protocols/{protocol_id}/approver": {
+   "body": {},
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
    ],
    "tags": [
     "protocols"
@@ -1357,6 +1376,21 @@
    ],
    "tags": [
     "admin"
+   ]
+  },
+  "PUT /api/protocols/{protocol_id}/approver": {
+   "body": {
+    "application/json": "ApproverRequest"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
    ]
   },
   "PUT /api/protocols/{protocol_id}/sap/{item_id}": {

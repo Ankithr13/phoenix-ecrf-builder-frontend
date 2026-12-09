@@ -1260,6 +1260,9 @@
   "schema": {
    "additionalProperties": false,
    "properties": {
+    "approver": {
+     "type": "null"
+    },
     "created_at": {
      "type": "string"
     },
@@ -1852,6 +1855,7 @@
     }
    },
    "required": [
+    "approver",
     "created_at",
     "created_by",
     "draft",

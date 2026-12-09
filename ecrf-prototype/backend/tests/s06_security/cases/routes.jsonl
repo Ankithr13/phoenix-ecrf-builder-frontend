@@ -37,6 +37,8 @@
 {"guard": "permission", "method": "GET", "path": "/api/protocols/library/lab-ranges", "permissions": ["form.edit"]}
 {"guard": "permission", "method": "POST", "path": "/api/protocols/sample", "permissions": ["protocol.upload"]}
 {"guard": "permission", "method": "POST", "path": "/api/protocols/upload", "permissions": ["protocol.upload"]}
+{"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/approver", "permissions": ["protocol.view"]}
+{"guard": "permission", "method": "PUT", "path": "/api/protocols/{protocol_id}/approver", "permissions": ["protocol.lock", "users.manage"]}
 {"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/checks", "permissions": ["protocol.view"]}
 {"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/comments", "permissions": ["protocol.view"]}
 {"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/comments", "permissions": ["form.edit", "protocol.lock"]}
@@ -54,7 +56,7 @@
 {"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/monitor-review", "permissions": ["data.monitor_review"]}
 {"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/pdf/blank", "permissions": ["report.pdf"]}
 {"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/pdf/traceability", "permissions": ["dashboard.view"]}
-{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/review", "permissions": ["form.edit"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/review", "permissions": ["form.edit", "protocol.lock"]}
 {"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/sap", "permissions": ["dashboard.view"]}
 {"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/sap", "permissions": ["sap.edit"]}
 {"guard": "permission", "method": "DELETE", "path": "/api/protocols/{protocol_id}/sap/{item_id}", "permissions": ["sap.edit"]}
