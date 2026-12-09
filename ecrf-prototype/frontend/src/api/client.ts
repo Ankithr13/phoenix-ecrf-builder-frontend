@@ -7,7 +7,7 @@
 import type {
   AccessEvent, AdminOrg, AdminUser, ApproverInfo, CdashEntry, ChainRow, CheckWarning, DashboardResponse, DataRow,
   DraftResponse, EditCheck, FieldChange, FieldComment, FormHistoryRow, Health, HistoryRow, Job,
-  JobStatus, LabRange, ListingResponse, Me, NewQuery, NotificationRow, PageStatus, Plan,
+  JobStatus, LabRange, ListingResponse, Me, NewField, NewQuery, NotificationRow, PageStatus, Plan,
   ProtocolListItem, Queries360, QueryRow, Reading, Role, SapItem, SapItemIn, SapResponse, StandardsReport, Traceability,
   SignoffRow, SiteRow, StudyListItem, StudyLockState, SubjectCreate, SubjectRow, Summary,
   VersionRow,
@@ -164,6 +164,8 @@ export const api = {
     req<{ version: number; applied: number }>(`/api/protocols/${id}/review`, post({ changes, note, action, include_guesses })),
 
   comments: (id: number) => req<FieldComment[]>(`/api/protocols/${id}/comments`),
+  addField: (id: number, body: NewField) =>
+    req<{ version: number; field_id: string; new_visit: boolean }>(`/api/protocols/${id}/fields`, post(body)),
   approver: (id: number) => req<ApproverInfo>(`/api/protocols/${id}/approver`),
   setApprover: (id: number, user_id: number | null) =>
     req<{ approver: ApproverInfo["approver"] }>(`/api/protocols/${id}/approver`, { method: "PUT", body: JSON.stringify({ user_id }) }),

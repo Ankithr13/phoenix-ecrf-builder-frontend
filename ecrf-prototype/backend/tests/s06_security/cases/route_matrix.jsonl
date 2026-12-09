@@ -570,6 +570,17 @@
 {"account": "site_data_entry", "expected": "forbidden", "method": "POST", "path": "/api/protocols/{protocol_id}/extract/visits"}
 {"account": "other_site_coordinator", "expected": "forbidden", "method": "POST", "path": "/api/protocols/{protocol_id}/extract/visits"}
 {"account": "other_investigator", "expected": "forbidden", "method": "POST", "path": "/api/protocols/{protocol_id}/extract/visits"}
+{"account": "anonymous", "expected": "unauthenticated", "method": "POST", "path": "/api/protocols/{protocol_id}/fields"}
+{"account": "admin", "expected": "forbidden", "method": "POST", "path": "/api/protocols/{protocol_id}/fields"}
+{"account": "builder", "expected": "allowed", "method": "POST", "path": "/api/protocols/{protocol_id}/fields"}
+{"account": "data_manager", "expected": "forbidden", "method": "POST", "path": "/api/protocols/{protocol_id}/fields"}
+{"account": "monitor", "expected": "forbidden", "method": "POST", "path": "/api/protocols/{protocol_id}/fields"}
+{"account": "read_only", "expected": "forbidden", "method": "POST", "path": "/api/protocols/{protocol_id}/fields"}
+{"account": "investigator", "expected": "forbidden", "method": "POST", "path": "/api/protocols/{protocol_id}/fields"}
+{"account": "site_coordinator", "expected": "forbidden", "method": "POST", "path": "/api/protocols/{protocol_id}/fields"}
+{"account": "site_data_entry", "expected": "forbidden", "method": "POST", "path": "/api/protocols/{protocol_id}/fields"}
+{"account": "other_site_coordinator", "expected": "forbidden", "method": "POST", "path": "/api/protocols/{protocol_id}/fields"}
+{"account": "other_investigator", "expected": "forbidden", "method": "POST", "path": "/api/protocols/{protocol_id}/fields"}
 {"account": "anonymous", "expected": "unauthenticated", "method": "GET", "path": "/api/protocols/{protocol_id}/form-history"}
 {"account": "admin", "expected": "allowed", "method": "GET", "path": "/api/protocols/{protocol_id}/form-history"}
 {"account": "builder", "expected": "allowed", "method": "GET", "path": "/api/protocols/{protocol_id}/form-history"}

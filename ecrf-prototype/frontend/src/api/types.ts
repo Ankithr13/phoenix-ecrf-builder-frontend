@@ -32,7 +32,7 @@ export interface FieldDef {
   suggested: string[];
   suggested_from: "protocol" | "library" | "heuristic" | null;
   field_id: string;
-  origin: "model" | "foundation";
+  origin: "model" | "foundation" | "manual";
   collected: boolean;
   allow_not_done: boolean;
   allow_not_applicable: boolean;
@@ -235,6 +235,20 @@ export interface FieldChange {
   allow_not_done?: boolean;
   allow_not_applicable?: boolean;
   allow_unknown?: boolean;
+}
+
+/* A field the protocol reading missed. A visit not on the form yet is added. */
+export interface NewField {
+  visit: string;
+  name: string;
+  type: FieldType;
+  reason: string;
+  unit?: string | null;
+  min?: number | null;
+  max?: number | null;
+  choices?: string[] | null;
+  required?: boolean;
+  repeats?: number;
 }
 
 export interface Person {

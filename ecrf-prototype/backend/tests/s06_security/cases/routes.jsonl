@@ -50,6 +50,7 @@
 {"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/extract", "permissions": ["protocol.extract"]}
 {"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/extract/fields", "permissions": ["protocol.extract"]}
 {"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/extract/visits", "permissions": ["protocol.extract"]}
+{"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/fields", "permissions": ["form.edit"]}
 {"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/form-history", "permissions": ["protocol.view"]}
 {"guard": "permission", "method": "GET", "path": "/api/protocols/{protocol_id}/jobs", "permissions": ["protocol.view"]}
 {"guard": "permission", "method": "POST", "path": "/api/protocols/{protocol_id}/lock", "permissions": ["protocol.lock"]}

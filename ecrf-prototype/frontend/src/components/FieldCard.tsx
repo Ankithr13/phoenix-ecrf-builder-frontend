@@ -12,6 +12,8 @@ interface Props {
   canDecide?: boolean;
   canFlag?: boolean;
   decideNote?: string;
+  // Shown on the card when the list mixes visits.
+  visitLabel?: string;
   comments?: FieldComment[];
   onComment?: (body: string) => Promise<void>;
   onResolve?: (commentId: number) => void;
@@ -76,7 +78,7 @@ function formFrom(f: FieldDef): Form {
   };
 }
 
-export default function FieldCard({ field, onChange, onShowSection, readOnly = false, canDecide = !readOnly, canFlag = !readOnly, decideNote, comments = [], onComment, onResolve, onHistory, library, labRanges = [], flash = null, moved = false }: Props) {
+export default function FieldCard({ field, onChange, onShowSection, readOnly = false, canDecide = !readOnly, canFlag = !readOnly, decideNote, visitLabel, comments = [], onComment, onResolve, onHistory, library, labRanges = [], flash = null, moved = false }: Props) {
   // One reason box for every decision. Rejecting and restoring need one, so
   // "why was this dropped?" has an answer later; approving and flagging may.
   const [reason, setReason] = useState("");
@@ -151,6 +153,8 @@ export default function FieldCard({ field, onChange, onShowSection, readOnly = f
           ? <span className="pill">{field.cdash}</span>
           : !foundation && <span className="pill chip-amber">no CDASH code</span>}
         {foundation && <span className="pill chip-brand">foundation</span>}
+        {field.origin === "manual" && <span className="pill chip-teal">added by hand</span>}
+        {visitLabel && <span className="pill">{visitLabel}</span>}
         {!field.collected && <span className="pill">not collected</span>}
         <span className="grow" />
         {flash && FLASH_LABEL[flash] && <span className="flash-label" role="status">{FLASH_LABEL[flash]}</span>}
@@ -182,6 +186,11 @@ export default function FieldCard({ field, onChange, onShowSection, readOnly = f
       {foundation ? (
         <div className="quote">
           <div className="small muted">Standard foundation field requested by the sponsor. It is on every protocol and quotes nothing, so the quote check does not apply.</div>
+        </div>
+      ) : field.origin === "manual" ? (
+        <div className="quote">
+          <div className="small">{field.source.quote}</div>
+          <div className="xs muted mt-2">Added by a reviewer, not read from the protocol, so the quote check does not apply. The reason above stays with the field.</div>
         </div>
       ) : (
       <div className={`quote quote-${field.verdict}`}>
