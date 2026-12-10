@@ -9,15 +9,16 @@ name: eCRF CI
 #   test ─┘
 
 # The eCRF project lives in ecrf-prototype/ of the BU Spark repository,
-# next to code that belongs to another project. The file is named
-# ecrf-ci.yml because the repository already has a ci.yml, and the paths
-# filter means this pipeline only runs when eCRF files change.
+# next to code that belongs to another project. GitHub only reads workflows
+# from the repository root's .github/, so this file lives here rather than
+# beside the project. It is named ecrf-ci.yml because the repository already
+# has a ci.yml, and the paths filter means it only runs when eCRF files change.
 on:
   push:
-    branches: [main, dev, spark-test]
+    branches: [main, dev, staging]
     paths: ["ecrf-prototype/**", ".github/workflows/ecrf-ci.yml"]
   pull_request:
-    branches: [main, dev, spark-test]
+    branches: [main, dev, staging]
     paths: ["ecrf-prototype/**", ".github/workflows/ecrf-ci.yml"]
   workflow_dispatch:
 
@@ -46,7 +47,7 @@ jobs:
         if: hashFiles('ecrf-prototype/frontend/package.json') != ''
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: ecrf-prototype/frontend/package-lock.json
 
@@ -85,7 +86,7 @@ jobs:
         env:
           ECRF_BACKEND: mock
           ECRF_CONTEXT: auto
-        run: pytest -v --junitxml=results.xml
+        run: pytest -q -p no:cacheprovider --junitxml=results.xml
 
       - name: Summarise results
         if: always()
@@ -101,9 +102,10 @@ jobs:
           print(f"| passed | failed | errors | skipped |")
           print(f"| --- | --- | --- | --- |")
           print(f"| {total - fail - err - skip} | {fail} | {err} | {skip} |\n")
+          # Thousands of tests pass; list only the ones that did not.
           for case in s.iter("testcase"):
-              bad = case.find("failure") is not None or case.find("error") is not None
-              print(f"- {'FAIL' if bad else 'pass'} `{case.get('name')}`")
+              if case.find("failure") is not None or case.find("error") is not None:
+                  print(f"- FAIL `{case.get('classname')}::{case.get('name')}`")
           PY
 
       - name: Upload test report
@@ -125,7 +127,7 @@ jobs:
         if: hashFiles('ecrf-prototype/frontend/package.json') != ''
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: ecrf-prototype/frontend/package-lock.json
 
@@ -133,6 +135,11 @@ jobs:
         if: hashFiles('ecrf-prototype/frontend/package.json') != ''
         working-directory: ecrf-prototype/frontend
         run: npm ci
+
+      - name: Frontend tests
+        if: hashFiles('ecrf-prototype/frontend/package.json') != ''
+        working-directory: ecrf-prototype/frontend
+        run: npm test
 
       # tsc type-checks the whole project, then vite bundles it.
       - name: Compile and bundle
