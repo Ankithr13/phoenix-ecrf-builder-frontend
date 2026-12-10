@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import { ApiError } from "../api/client";
+import { safeNext } from "../auth/next";
 import { useAuth } from "../auth/useAuth";
 
 /* Development only: import.meta.env.DEV is false in a production build, so
@@ -26,7 +27,7 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  if (!loading && me) return <Navigate to={params.get("next") || "/"} replace />;
+  if (!loading && me) return <Navigate to={safeNext(params.get("next"))} replace />;
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();

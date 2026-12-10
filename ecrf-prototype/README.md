@@ -310,6 +310,12 @@ file held 159 clean pages. `test_protocols/` holds four that are known to work.
 - The first extraction call sends the whole protocol, so providers with a small
   per-request limit fail on long protocols.
 - Scanned PDFs are refused rather than read.
+- The wrong-password limit (`LOGIN_MAX_FAILURES`) is counted in memory by each
+  server process. With several uvicorn workers or replicas an attacker gets
+  that many more guesses, and a restart resets the count. Railway's one
+  service runs one process; moving the count into the database would fix it.
+- No Content-Security-Policy header is sent yet. The other standard security
+  headers are; a policy needs testing in a browser before it is turned on.
 - Statistics are pooled. There are no treatment arms or analysis populations.
 - Investigator sign-off is a recorded action. Nothing here claims compliance
   with any regulation on electronic records or signatures.
@@ -338,6 +344,8 @@ this prototype:
 - Tune the quote match threshold against forms Phoenix has approved.
 - Check that a cited quote actually supports its field, not only that it exists.
 - Read scanned PDFs with OCR.
+- Keep the wrong-password count in the database, so it holds across workers.
+- Add a Content-Security-Policy, tested against every page.
 - Treatment arms and analysis populations in the statistics.
 - Upgrade React Router and Vite to clear the remaining advisories.
 - Electronic signatures and audit controls to the standard a regulated study

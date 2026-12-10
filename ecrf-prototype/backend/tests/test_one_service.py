@@ -99,3 +99,22 @@ def test_requirements_cover_the_backend():
     listed = {line.split(">")[0].split("[")[0] for line in (PROTOTYPE / "requirements.txt").read_text().splitlines()
               if line and not line.startswith("#")}
     assert wanted <= listed, wanted - listed
+
+
+def test_index_html_is_never_cached_but_assets_may_be(tmp_path):
+    """After a deploy the browser must fetch the index.html that names the new
+    bundles; a cached one would load bundles that no longer exist."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from ecrf.api import frontend
+
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "index.html").write_text("<div id=root></div>")
+    (tmp_path / "assets" / "app.js").write_text("console.log(1)")
+    app = FastAPI()
+    frontend.mount(app, tmp_path)
+    c = TestClient(app)
+    for path in ("/", "/index.html", "/site/s/1/patients/BGH-001"):
+        assert c.get(path).headers["cache-control"] == "no-cache", path
+    assert "no-cache" not in c.get("/assets/app.js").headers.get("cache-control", "")

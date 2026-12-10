@@ -66,18 +66,27 @@ class ChangePassword(BaseModel):
 
 
 @router.post("/change-password")
-def change_password(body: ChangePassword, cu: CurrentUser = Depends(current_user),
+def change_password(body: ChangePassword, request: Request, cu: CurrentUser = Depends(current_user),
                     s: Session = Depends(db.get_session)):
     """Open to any signed-in user, and the one thing a temporary password can do."""
     user = s.get(User, cu.user.id)
+    # Wrong current passwords count against the same per-email limit as the
+    # login form, so a stolen session cookie is not a way round that limit.
+    if sessions.too_many_failures(user.email):
+        raise HTTPException(429, "Too many attempts. Try again in a few minutes.")
     if not passwords.verify_password(body.current_password, user.password_hash):
+        sessions.record_failure(user.email)
         raise HTTPException(403, "Current password is incorrect")
     if len(body.new_password) < 8:
         raise HTTPException(422, "A new password needs at least 8 characters")
     if body.new_password == body.current_password:
         raise HTTPException(422, "Choose a password different from the current one")
+    sessions.clear_failures(user.email)
     user.password_hash = passwords.hash_password(body.new_password)
     user.must_change_password = False
+    # Every other session was opened with the old password; end them. This
+    # one stays, so the person who just changed it is not signed out.
+    sessions.revoke_others(s, user, request)
     s.add(UserAccessEvent(user_id=user.id, action="password_changed", by=user.email))
     s.commit()
     return _me(build(s, user))

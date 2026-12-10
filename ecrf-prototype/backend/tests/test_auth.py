@@ -2,7 +2,7 @@
 
 from datetime import timedelta
 
-from conftest import BGH, BUILDER, PASSWORD, login
+from conftest import BGH, BUILDER, PASSWORD, fresh_client, login
 from sqlalchemy import select
 
 from ecrf.storage import db
@@ -68,3 +68,44 @@ def test_five_failures_in_a_row_lock_the_email_out(client, demo_accounts):
 
 def test_email_is_case_insensitive(client, demo_accounts):
     assert login(client, "Builder@Phoenix.Demo")["user"]["email"] == BUILDER
+
+
+def test_changing_the_password_ends_every_other_session(client, demo_accounts):
+    """A session opened with the old password (a stolen cookie, a shared
+    computer) stops working; the browser that made the change stays in."""
+    other = fresh_client()
+    with other:
+        login(other, BUILDER)
+        login(client, BUILDER)
+        r = client.post("/api/auth/change-password",
+                        json={"current_password": PASSWORD, "new_password": "a-new-pass-9"})
+        assert r.status_code == 200, r.text
+        assert client.get("/api/auth/me").status_code == 200, "the changer stays signed in"
+        assert other.get("/api/auth/me").status_code == 401, "the other session is revoked"
+    with db.session() as s:
+        rows = s.scalars(select(UserSession)).all()
+        assert len(rows) == 2 and sum(r.revoked_at is None for r in rows) == 1
+
+
+def test_a_failed_password_change_leaves_other_sessions_alone(client, demo_accounts):
+    other = fresh_client()
+    with other:
+        login(other, BUILDER)
+        login(client, BUILDER)
+        r = client.post("/api/auth/change-password",
+                        json={"current_password": "wrong", "new_password": "a-new-pass-9"})
+        assert r.status_code == 403
+        assert other.get("/api/auth/me").status_code == 200
+
+
+def test_wrong_current_passwords_are_limited_like_logins(client, demo_accounts):
+    """A stolen session cookie must not allow unlimited guesses at the
+    password through the change-password form."""
+    login(client, BUILDER)
+    wrong = {"current_password": "x", "new_password": "a-new-pass-9"}
+    for _ in range(5):
+        assert client.post("/api/auth/change-password", json=wrong).status_code == 403
+    right = {"current_password": PASSWORD, "new_password": "a-new-pass-9"}
+    assert client.post("/api/auth/change-password", json=right).status_code == 429
+    # The same count guards the login form.
+    assert client.post("/api/auth/login", json={"email": BUILDER, "password": PASSWORD}).status_code == 429

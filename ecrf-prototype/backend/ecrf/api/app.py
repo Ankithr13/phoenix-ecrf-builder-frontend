@@ -7,6 +7,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.datastructures import MutableHeaders
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from ecrf import __version__
 from ecrf.api import (
@@ -57,19 +59,66 @@ app = FastAPI(title="eCRF Pipeline", version=__version__, lifespan=lifespan, **d
 def _form_locked(_request, _exc):
     return JSONResponse(status_code=409, content={"detail": protocols.LOCKED})
 
-# Comma separated list, e.g. "https://ecrf-web.up.railway.app". Local dev
-# origins are always allowed so nothing changes on a laptop.
-_origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
-_origins += [o.strip().rstrip("/") for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
+
+DEV_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")
+
+
+def cors_origins(env: str, allowed: str) -> list[str]:
+    """Origins allowed to send the session cookie cross-site.
+
+    `allowed` is ALLOWED_ORIGINS, comma separated, e.g.
+    "https://ecrf-web.up.railway.app". The Vite dev server's origins are added
+    outside production so nothing changes on a laptop; in production only the
+    listed origins count. Railway's one service serves the pages and the API
+    from one origin, so it needs none at all."""
+    origins = [] if env == "prod" else list(DEV_ORIGINS)
+    origins += [o.strip().rstrip("/") for o in allowed.split(",") if o.strip()]
+    return origins
+
 
 # Credentials are allowed because the session is a cookie. Only the origins
 # listed above may send it; a wildcard origin is never used.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=_origins,
+    allow_origins=cors_origins(config.env, os.getenv("ALLOWED_ORIGINS", "")),
     allow_credentials=True,
     allow_methods=["*"], allow_headers=["*"],
 )
+
+# Sent on every response, pages and API alike. No Content-Security-Policy
+# yet: one strict enough to matter needs testing in a browser first.
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+}
+
+
+class SecurityHeaders:
+    """Plain ASGI middleware, so streamed and file responses pass through
+    untouched apart from the headers. A header a route set itself wins."""
+
+    def __init__(self, inner: ASGIApp):
+        self.inner = inner
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.inner(scope, receive, send)
+            return
+
+        async def send_with_headers(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                message.setdefault("headers", [])   # optional in the ASGI spec
+                headers = MutableHeaders(scope=message)
+                for name, value in SECURITY_HEADERS.items():
+                    headers.setdefault(name, value)
+            await send(message)
+
+        await self.inner(scope, receive, send_with_headers)
+
+
+# Added after CORS, so it is the outer layer and covers preflight replies too.
+app.add_middleware(SecurityHeaders)
 
 # Named once here so the route walk in the permission tests sees all of them.
 ROUTERS = (auth.router, admin.router, protocols.router, checks.router, studies.router,
