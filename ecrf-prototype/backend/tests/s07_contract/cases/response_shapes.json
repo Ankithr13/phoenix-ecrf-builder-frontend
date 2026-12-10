@@ -2405,6 +2405,21 @@
    "type": "array"
   }
  },
+ "/api/queries/pending-count": {
+  "asked_as": "data_manager",
+  "schema": {
+   "additionalProperties": false,
+   "properties": {
+    "for_me": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "for_me"
+   ],
+   "type": "object"
+  }
+ },
  "/api/studies": {
   "asked_as": "site_coordinator",
   "schema": {

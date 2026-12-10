@@ -22,11 +22,17 @@ export default function Dashboard() {
   const { me, can } = useAuth();
   const [tab, setTab] = useState<Tab>("queries");
   const [error, setError] = useState<string | null>(null);
-  const [name, setName] = useState("");
+  // One dashboard response per protocol: the title reads it and the Results
+  // tab shows it, so opening Results does not compute every statistic again.
+  const [dash, setDash] = useState<DashboardResponse | null>(null);
+  const [dashError, setDashError] = useState<string | null>(null);
 
-  useEffect(() => {
-    api.dashboard(id).then((d) => setName(d.protocol.name)).catch((e) => setError((e as Error).message));
+  const loadDash = useCallback(async () => {
+    try { setDash(await api.dashboard(id)); setDashError(null); }
+    catch (e) { setDashError((e as Error).message); }
   }, [id]);
+  useEffect(() => { loadDash(); }, [loadDash]);
+  const name = dash?.protocol.name ?? "";
 
   const blank = async (annotated = false) => {
     setError(null);
@@ -57,8 +63,8 @@ export default function Dashboard() {
       </div>
       {tab === "queries" && <QueriesTab id={id} />}
       {tab === "pages" && <PagesTab id={id} />}
-      {tab === "results" && <ResultsTab id={id} />}
-      {error && <p className="error mt-3">{error}</p>}
+      {tab === "results" && <ResultsTab id={id} d={dash} dashError={dashError} reload={loadDash} />}
+      {(error || dashError) && <p className="error mt-3">{error || dashError}</p>}
     </div>
   );
 }
@@ -258,10 +264,15 @@ function FrequencyTable({ st }: { st: StatResult }) {
   );
 }
 
-function ResultsTab({ id }: { id: number }) {
+function ResultsTab({ id, d, dashError, reload }: {
+  id: number;
+  d: DashboardResponse | null;
+  dashError: string | null;
+  reload: () => Promise<void>;
+}) {
   const { me, can } = useAuth();
-  const [d, setD] = useState<DashboardResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [ownError, setError] = useState<string | null>(null);
+  const error = ownError || dashError;
   const [seeding, setSeeding] = useState(false);
   // The rows behind the cards, for Add result and Edit, and the matrix when open.
   const [plan, setPlan] = useState<SapResponse | null>(null);
@@ -269,15 +280,14 @@ function ResultsTab({ id }: { id: number }) {
   const [matrix, setMatrix] = useState<Traceability | null>(null);
   const manage = can("sap.edit");
 
+  // The plan rows are this tab's own. The dashboard response comes from the
+  // page, which fetched it once; after a change both are fetched again.
+  const loadPlan = useCallback(async () => { setPlan(await api.sap(id).catch(() => null)); }, [id]);
+  useEffect(() => { loadPlan(); }, [loadPlan]);
   const load = useCallback(async () => {
-    try {
-      const [dash, rows] = await Promise.all([api.dashboard(id), api.sap(id).catch(() => null)]);
-      setD(dash);
-      setPlan(rows);
-      setError(null);
-    } catch (e) { setError((e as Error).message); }
-  }, [id]);
-  useEffect(() => { load(); }, [load]);
+    setError(null);
+    await Promise.all([reload(), loadPlan()]);
+  }, [reload, loadPlan]);
 
   const saved = async () => {
     setEditing(null);

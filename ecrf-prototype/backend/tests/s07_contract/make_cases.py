@@ -34,7 +34,7 @@ READS = [
     "/api/protocols/{pid}/signoffs", "/api/protocols/{pid}/study-lock", "/api/protocols/{pid}/sap",
     "/api/protocols/{pid}/form-history", "/api/protocols/{pid}/comments", "/api/data/{pid}/subjects",
     "/api/dashboard/{pid}", "/api/dashboard/{pid}/page-status", "/api/dashboard/{pid}/queries",
-    "/api/dashboard/calculations", "/api/queries", "/api/notifications", "/api/notifications/unread-count",
+    "/api/dashboard/calculations", "/api/queries", "/api/queries/pending-count", "/api/notifications", "/api/notifications/unread-count",
     "/api/listing/{pid}", "/api/listing/{pid}/Screening Assessments", "/api/admin/users", "/api/admin/orgs",
     "/api/admin/chain", "/api/admin/access-log", "/api/studies", "/api/studies/{pid}/subjects",
 ]

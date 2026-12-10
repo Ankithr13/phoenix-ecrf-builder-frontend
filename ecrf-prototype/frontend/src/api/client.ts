@@ -8,7 +8,7 @@ import type {
   AccessEvent, AdminOrg, AdminUser, ApproverInfo, CdashEntry, ChainRow, CheckWarning, DashboardResponse, DataRow,
   DraftResponse, EditCheck, FieldChange, FieldComment, FormHistoryRow, Health, HistoryRow, Job,
   JobStatus, LabRange, ListingResponse, Me, NewField, NewQuery, NotificationRow, PageStatus, Plan,
-  ProtocolListItem, Queries360, QueryRow, Reading, Role, SapItem, SapItemIn, SapResponse, StandardsReport, Traceability,
+  ProtocolListItem, Queries360, QueryPendingCount, QueryRow, Reading, Role, SapItem, SapItemIn, SapResponse, StandardsReport, Traceability,
   SignoffRow, SiteRow, StudyListItem, StudyLockState, SubjectCreate, SubjectRow, Summary,
   VersionRow,
 } from "./types";
@@ -238,6 +238,7 @@ export const api = {
   casebookPdf: (subjectRef: number, code: string) => download(`/api/subjects/${subjectRef}/pdf`, `casebook_${code}.pdf`),
 
   queries: (status?: string) => req<QueryRow[]>(`/api/queries${status ? `?status=${status}` : ""}`),
+  queriesPending: () => req<QueryPendingCount>("/api/queries/pending-count"),
   raiseQuery: (observationId: number, text: string) => req<QueryRow>(`/api/data/${observationId}/queries`, post({ text })),
   newQuery: (body: NewQuery) => req<QueryRow>("/api/queries", post(body)),
   answerQuery: (queryId: number, text: string, new_value?: string) =>

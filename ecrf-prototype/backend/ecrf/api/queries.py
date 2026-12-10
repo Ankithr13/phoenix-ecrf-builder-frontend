@@ -109,43 +109,83 @@ def _value_unchanged(s: Session, q: Query) -> bool:
         ObservationHistory.changed_at >= q.raised_at)).first() is None
 
 
-def _row(s: Session, q: Query, cu: CurrentUser | None = None) -> dict:
-    p = s.get(Protocol, q.protocol_id)
-    o = s.get(Observation, q.observation_id) if q.observation_id else None
-    subj = s.get(Subject, q.subject_ref) if q.subject_ref else None
-    site = s.get(Organisation, q.site_org_id) if q.site_org_id else None
+def _for_me(cu: CurrentUser | None, q: Query) -> bool:
+    """Whether it is the caller's turn: to answer an open query, or to close
+    one that has been answered. The nav badge counts these."""
     live = q.status in LIVE_QUERY
     can_answer = cu is not None and live and _may_answer(cu, q)
     can_close = cu is not None and live and cu.can("query.close")
-    return {
-        "id": q.id, "protocol_id": q.protocol_id, "protocol_name": p.name if p else None,
-        "about": _about(q),
-        "site": site.code if site else None, "site_name": site.name if site else None,
-        "subject": subj.code if subj else (o.subject_id if o else None),
-        "visit": q.visit or (o.visit if o else None),
-        "observation_id": o.id if o else None,
-        "field": o.field_name if o else None, "repeat": o.repeat_num if o else None,
-        "value": shown(o) if o else None, "observation_status": o.status if o else None,
-        "open_query_count": open_query_counts(s, [o.id]).get(o.id, 0) if o else 0,
-        "check_code": q.check_code,
-        "status": q.status, "text": q.text,
-        "raised_by": q.raised_by, "raised_by_org": q.raised_by_org, "raised_at": q.raised_at.isoformat(),
-        "answer_text": q.answer_text, "answered_by": q.answered_by,
-        "answered_at": q.answered_at.isoformat() if q.answered_at else None,
-        # Every answer, oldest first. The three fields above are the latest.
-        "answers": [{"text": a.text, "new_value": a.new_value, "answered_by": a.answered_by,
-                     "answered_at": a.answered_at.isoformat()}
-                    for a in s.scalars(select(QueryAnswer).where(QueryAnswer.query_id == q.id)
-                                       .order_by(QueryAnswer.id))],
-        "closed_by": q.closed_by, "closed_at": q.closed_at.isoformat() if q.closed_at else None,
-        "close_reason": q.close_reason, "raised_by_role": q.raised_by_role,
-        "cancelled_at": q.cancelled_at.isoformat() if q.cancelled_at else None, "cancel_reason": q.cancel_reason,
-        "can_cancel": cu is not None and live and cu.org.type == "sponsor" and q.raised_by == cu.user.email,
-        "needs_close_reason": live and _value_unchanged(s, q),
-        # For the caller: whether it is their turn to answer, or theirs to close.
-        "can_answer": can_answer, "can_close": can_close,
-        "for_me": (can_answer and q.status == "open") or (can_close and q.status == "answered"),
-    }
+    return (can_answer and q.status == "open") or (can_close and q.status == "answered")
+
+
+def _rows(s: Session, queries: list[Query], cu: CurrentUser | None = None) -> list[dict]:
+    """The rows for a list of queries. What each row names (protocol, value,
+    patient, site, answers) is loaded for the whole list at once, one
+    statement per kind, so a long list costs no more statements than a short one."""
+    if not queries:
+        return []
+    qids = [q.id for q in queries]
+
+    def by_id(model, ids):
+        ids = sorted({i for i in ids if i})
+        return {x.id: x for x in s.scalars(select(model).where(model.id.in_(ids)))} if ids else {}
+
+    protocols = by_id(Protocol, (q.protocol_id for q in queries))
+    observations = by_id(Observation, (q.observation_id for q in queries))
+    subjects = by_id(Subject, (q.subject_ref for q in queries))
+    sites = by_id(Organisation, (q.site_org_id for q in queries))
+    counts = open_query_counts(s, list(observations)) if observations else {}
+    answers: dict[int, list[QueryAnswer]] = {}
+    for a in s.scalars(select(QueryAnswer).where(QueryAnswer.query_id.in_(qids)).order_by(QueryAnswer.id)):
+        answers.setdefault(a.query_id, []).append(a)
+    # The same test as _value_unchanged, for every query at once: a history
+    # row on the query's value written at or after the query was raised.
+    changed = set(s.scalars(select(Query.id).join(
+        ObservationHistory, ObservationHistory.observation_id == Query.observation_id).where(
+        Query.id.in_(qids), ObservationHistory.changed_at >= Query.raised_at).distinct()))
+
+    out = []
+    for q in queries:
+        p = protocols.get(q.protocol_id)
+        o = observations.get(q.observation_id) if q.observation_id else None
+        subj = subjects.get(q.subject_ref) if q.subject_ref else None
+        site = sites.get(q.site_org_id) if q.site_org_id else None
+        live = q.status in LIVE_QUERY
+        can_answer = cu is not None and live and _may_answer(cu, q)
+        can_close = cu is not None and live and cu.can("query.close")
+        out.append({
+            "id": q.id, "protocol_id": q.protocol_id, "protocol_name": p.name if p else None,
+            "about": _about(q),
+            "site": site.code if site else None, "site_name": site.name if site else None,
+            "subject": subj.code if subj else (o.subject_id if o else None),
+            "visit": q.visit or (o.visit if o else None),
+            "observation_id": o.id if o else None,
+            "field": o.field_name if o else None, "repeat": o.repeat_num if o else None,
+            "value": shown(o) if o else None, "observation_status": o.status if o else None,
+            "open_query_count": counts.get(o.id, 0) if o else 0,
+            "check_code": q.check_code,
+            "status": q.status, "text": q.text,
+            "raised_by": q.raised_by, "raised_by_org": q.raised_by_org, "raised_at": q.raised_at.isoformat(),
+            "answer_text": q.answer_text, "answered_by": q.answered_by,
+            "answered_at": q.answered_at.isoformat() if q.answered_at else None,
+            # Every answer, oldest first. The three fields above are the latest.
+            "answers": [{"text": a.text, "new_value": a.new_value, "answered_by": a.answered_by,
+                         "answered_at": a.answered_at.isoformat()}
+                        for a in answers.get(q.id, [])],
+            "closed_by": q.closed_by, "closed_at": q.closed_at.isoformat() if q.closed_at else None,
+            "close_reason": q.close_reason, "raised_by_role": q.raised_by_role,
+            "cancelled_at": q.cancelled_at.isoformat() if q.cancelled_at else None, "cancel_reason": q.cancel_reason,
+            "can_cancel": cu is not None and live and cu.org.type == "sponsor" and q.raised_by == cu.user.email,
+            "needs_close_reason": live and bool(q.observation_id) and q.id not in changed,
+            # For the caller: whether it is their turn to answer, or theirs to close.
+            "can_answer": can_answer, "can_close": can_close,
+            "for_me": _for_me(cu, q),
+        })
+    return out
+
+
+def _row(s: Session, q: Query, cu: CurrentUser | None = None) -> dict:
+    return _rows(s, [q], cu)[0]
 
 
 _REASON_MAX = ObservationHistory.__table__.c.reason.type.length
@@ -354,17 +394,30 @@ def cancel_query(query_id: int, body: CancelRequest, cu: CurrentUser = Depends(r
     return _row(s, q, cu)
 
 
+def _listed(s: Session, cu: CurrentUser, status: str | None = None) -> list[Query]:
+    """Every query the caller may see, newest first within each protocol.
+    The list and the badge count both read this, so they cannot disagree."""
+    out = []
+    for p in s.scalars(scope.visible_protocols(cu)).all():
+        q = _visible_queries(s, cu, p.id)
+        if status:
+            q = q.where(Query.status == status)
+        out.extend(s.scalars(q.order_by(Query.raised_at.desc())).all())
+    return out
+
+
 @router.get("/api/queries")
 def list_queries(status: str | None = None,
                  cu: CurrentUser = Depends(require("query.raise", "query.answer", "query.close")),
                  s: Session = Depends(db.get_session)):
     """Scoped as everything else: sponsors see queries on their protocols,
     sites and monitors see queries that belong to their sites."""
-    out = []
-    for p in s.scalars(scope.visible_protocols(cu)).all():
-        q = _visible_queries(s, cu, p.id)
-        if status:
-            q = q.where(Query.status == status)
-        for row in s.scalars(q.order_by(Query.raised_at.desc())).all():
-            out.append(_row(s, row, cu))
-    return out
+    return _rows(s, _listed(s, cu, status), cu)
+
+
+@router.get("/api/queries/pending-count")
+def pending_count(cu: CurrentUser = Depends(require("query.raise", "query.answer", "query.close")),
+                  s: Session = Depends(db.get_session)):
+    """For the nav badge: how many of the queries in the list above have
+    for_me set, without building every row. Same permission, same scope."""
+    return {"for_me": sum(1 for q in _listed(s, cu) if _for_me(cu, q))}

@@ -655,6 +655,11 @@ export interface QueryRow {
   for_me: boolean;
 }
 
+// The nav badge: how many of the caller's QueryRows have for_me set.
+export interface QueryPendingCount {
+  for_me: number;
+}
+
 export interface NewQuery {
   protocol_id: number;
   text: string;

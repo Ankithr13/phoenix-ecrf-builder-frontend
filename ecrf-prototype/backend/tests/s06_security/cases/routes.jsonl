@@ -77,6 +77,7 @@
 {"guard": "permission", "method": "PUT", "path": "/api/protocols/{protocol_id}/visits", "permissions": ["protocol.extract"]}
 {"guard": "permission", "method": "GET", "path": "/api/queries", "permissions": ["query.answer", "query.close", "query.raise"]}
 {"guard": "permission", "method": "POST", "path": "/api/queries", "permissions": ["query.raise"]}
+{"guard": "permission", "method": "GET", "path": "/api/queries/pending-count", "permissions": ["query.answer", "query.close", "query.raise"]}
 {"guard": "permission", "method": "POST", "path": "/api/queries/{query_id}/answer", "permissions": ["query.answer", "query.close"]}
 {"guard": "permission", "method": "POST", "path": "/api/queries/{query_id}/cancel", "permissions": ["query.raise"]}
 {"guard": "permission", "method": "POST", "path": "/api/queries/{query_id}/close", "permissions": ["query.close"]}

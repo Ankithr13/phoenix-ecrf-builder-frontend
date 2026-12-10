@@ -646,3 +646,46 @@ def test_traceability_pdf_renders_one_row_per_result(client, demo_accounts):
     assert [" ".join((c or "").split()) for c in rows[0]] == MATRIX
     labels = [(row[0] or "").strip() for row in rows[1:]]
     assert labels == ["Endpoint 1", "Endpoint 2", "Baseline 1"]
+
+
+def test_the_independent_side_reads_once_for_every_row(client, demo_accounts):
+    """The dashboard asks the verifier for every SAP row at once. That must
+    give, row for row, what asking for each row alone gives, at every scope,
+    and its reads must not grow with the number of rows."""
+    from sqlalchemy import event
+
+    from ecrf.config import config
+    from verification import expected_results as er
+
+    pid, dm = _locked()
+    _changes(pid, "MRC")
+    _positions(pid)
+    _endpoint(dm, pid, rule={"on": "change", "op": "<=", "value": -10})
+    _baseline_row(dm, pid)
+    url = config.database_url
+    with db.session() as s:
+        ids = list(s.scalars(select(SapItem.id).where(SapItem.protocol_id == pid)))
+    for sites in (None, [_org_id("BGH")], [_org_id("MRC")], []):
+        every = er.protocol_results(url, pid, sites)
+        assert sorted(every) == sorted(ids)
+        assert every == {i: er.item_results(url, pid, i, sites) for i in ids}, sites
+    assert er.protocol_results(url, 999999) == {}
+
+    def reads() -> int:
+        seen = []
+        with er._connect(url) as con:
+            engine = con.engine
+
+        def count(*_):
+            seen.append(1)
+        event.listen(engine, "before_cursor_execute", count)
+        try:
+            er.protocol_results(url, pid)
+        finally:
+            event.remove(engine, "before_cursor_execute", count)
+        return len(seen)
+
+    before = reads()
+    for _ in range(3):
+        _endpoint(dm, pid)
+    assert reads() == before

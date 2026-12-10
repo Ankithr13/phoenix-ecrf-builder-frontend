@@ -860,6 +860,16 @@
     "queries"
    ]
   },
+  "GET /api/queries/pending-count": {
+   "body": {},
+   "parameters": [],
+   "responses": [
+    "200"
+   ],
+   "tags": [
+    "queries"
+   ]
+  },
   "GET /api/studies": {
    "body": {},
    "parameters": [],
