@@ -73,6 +73,7 @@ One queued extraction run for the background worker, with its heartbeat so a run
 | `status` | String(20) | no |  |
 | `backend` | String(50) | yes |  |
 | `refresh` | BOOLEAN | no |  |
+| `kind` | String(20) | no |  |
 | `requested_by` | String(100) | no |  |
 | `attempts` | INTEGER | no |  |
 | `worker_id` | String(100) | yes |  |

@@ -485,6 +485,9 @@ class ExtractionJob(Base):
     status: Mapped[str] = mapped_column(String(20), index=True, default="queued")
     backend: Mapped[str | None] = mapped_column(String(50), nullable=True)
     refresh: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    # "full": both passes with no human step. "fields": pass two on the visit
+    # list a person confirmed on the Visits page (what the Extract button does).
+    kind: Mapped[str] = mapped_column(String(20), default="full", server_default="full")
     requested_by: Mapped[str] = mapped_column(String(100))
     attempts: Mapped[int] = mapped_column(Integer, default=0)
     worker_id: Mapped[str | None] = mapped_column(String(100), nullable=True)

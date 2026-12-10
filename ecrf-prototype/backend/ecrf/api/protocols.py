@@ -24,7 +24,6 @@ from ecrf.auth.permissions import CurrentUser, require
 from ecrf.checks import run as checks
 from ecrf.config import config
 from ecrf.extract import get_extractor
-from ecrf.extract.base import Usage
 from ecrf.schema import (
     DraftECRF,
     ExtractionPlan,
@@ -376,22 +375,25 @@ def extract_fields(protocol_id: int, backend: str | None = None, force: bool = F
                    s: Session = Depends(db.get_session)):
     """Pass two on the confirmed visit list, then verification, enrichment
     and a new version. Usage from pass one is folded into the summary so
-    calls = visits + 1 still reads correctly."""
+    calls = visits + 1 still reads correctly.
+    Queue mode (production): store a job and return 202 at once; the worker
+    makes the per-visit calls, which take minutes on a real protocol. Poll
+    GET /api/jobs/{job_id}. Inline mode (local dev, tests): run now."""
     p = scope.protocol_or_404(s, cu, protocol_id)
     _guard_extract(s, protocol_id, force)
     replaced = _replaces_draft(s, protocol_id)
     if not p.extraction_plan or not p.extraction_plan.get("visits"):
         raise HTTPException(409, "Extract the visits first")
-    plan = ExtractionPlan(visits=p.extraction_plan["visits"], forms=p.extraction_plan.get("forms", []))
-    doc = _doc_from_protocol(p)
-    ex = get_extractor(backend)
-    ex.begin_run(doc.hash, force=force)
-    pass_one = Usage.from_summary(p.extraction_plan.get("usage") or {})
+    if config.extract_mode == "queue":
+        j = jobs.enqueue(s, p.id, cu.user.email, backend, refresh=force, kind="fields")
+        s.commit()
+        return JSONResponse(status_code=202, content={"job": jobs.to_dict(j), "replaced_draft": replaced})
     try:
-        draft = pipeline.run_fields(doc, plan, ex, protocol_id, pass_one_usage=pass_one)
+        draft, note = extraction.compute_fields(_doc_from_protocol(p), dict(p.extraction_plan),
+                                                protocol_id, backend=backend, refresh=force)
     except Exception as e:
         raise HTTPException(502, f"extraction failed: {type(e).__name__}: {e}") from e
-    v = db.save_version(s, p, draft.model_dump(), cu.user.email, note="initial extraction")
+    v = extraction.save_result(s, p, draft, note, cu.user.email, backend=backend)
     s.commit()
     return {"version": v.version, "summary": draft.summary, "replaced_draft": replaced}
 

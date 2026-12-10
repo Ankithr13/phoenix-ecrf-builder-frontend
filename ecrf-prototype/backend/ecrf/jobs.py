@@ -38,6 +38,7 @@ def to_dict(j: ExtractionJob) -> dict:
         "id": j.id, "protocol_id": j.protocol_id, "status": j.status,
         "attempts": j.attempts, "error": j.error, "result_version": j.result_version,
         "refresh": bool(j.refresh),
+        "kind": j.kind or "full",
         "requested_by": j.requested_by,
         "created_at": j.created_at.isoformat() if j.created_at else None,
         "started_at": j.started_at.isoformat() if j.started_at else None,
@@ -55,7 +56,7 @@ def active_job(s: Session, protocol_id: int) -> ExtractionJob | None:
 
 
 def enqueue(s: Session, protocol_id: int, user: str, backend: str | None = None,
-            refresh: bool = False) -> ExtractionJob:
+            refresh: bool = False, kind: str = "full") -> ExtractionJob:
     """Add a job, or return the one already queued or running for this
     protocol. Clicking Extract twice must not pay for two runs.
 
@@ -68,7 +69,7 @@ def enqueue(s: Session, protocol_id: int, user: str, backend: str | None = None,
     existing = active_job(s, protocol_id)
     if existing:
         return existing
-    j = ExtractionJob(protocol_id=protocol_id, status="queued", backend=backend,
+    j = ExtractionJob(protocol_id=protocol_id, status="queued", backend=backend, kind=kind,
                       refresh=refresh, requested_by=user, attempts=0, created_at=_now())
     s.add(j)
     s.flush()
@@ -177,7 +178,13 @@ def _still_owned(s: Session, job_id: int, worker_id: str, attempt: int) -> Extra
 def process(job_id: int, worker_id: str | None = None, attempt: int | None = None) -> str:
     """Run one claimed job to completion. Returns the final status, or
     "superseded" if the job was taken over meanwhile, in which case nothing
-    from this attempt is saved."""
+    from this attempt is saved.
+
+    Three steps, so that no database transaction stays open while the model
+    runs (minutes on a real protocol; Postgres may drop an idle transaction
+    or its connection in that time, after the calls have been paid for):
+    read what the run needs, run it with no session, then save in one short
+    transaction that first checks this attempt still owns the job."""
     with db.session() as s:
         j = s.get(ExtractionJob, job_id)
         p = s.get(Protocol, j.protocol_id) if j else None
@@ -187,21 +194,36 @@ def process(job_id: int, worker_id: str | None = None, attempt: int | None = Non
             return "failed"
         worker_id = worker_id or j.worker_id
         attempt = attempt if attempt is not None else j.attempts
-        try:
-            with _Heartbeat(job_id, worker_id, attempt):
-                v, draft = extraction.run_extraction(
-                    s, p, j.requested_by, backend=j.backend, refresh=bool(j.refresh),
+        kind, backend, refresh, user = j.kind or "full", j.backend, bool(j.refresh), j.requested_by
+        protocol_id = p.id
+        doc = extraction.document_from_protocol(p)
+        plan = dict(p.extraction_plan or {})
+        hit = extraction.cached_result(s, p.text_hash, backend, refresh) if kind == "full" else None
+
+    try:
+        with _Heartbeat(job_id, worker_id, attempt):
+            if kind == "fields":
+                if not plan.get("visits"):
+                    raise RuntimeError("no confirmed visit list to extract fields for")
+                draft, note = extraction.compute_fields(doc, plan, protocol_id,
+                                                        backend=backend, refresh=refresh)
+            else:
+                draft, note = extraction.compute_draft(
+                    doc, protocol_id, backend=backend, refresh=refresh, hit=hit,
                     log=lambda msg: log.info("job %s: %s", job_id, msg))
+        with db.session() as s:
             j = _still_owned(s, job_id, worker_id, attempt)
             if j is None:
-                s.rollback()  # discard this attempt's version and cache rows
                 log.warning("job %s: taken over by another attempt; result discarded", job_id)
                 return "superseded"
+            v = extraction.save_result(s, s.get(Protocol, protocol_id), draft, note, user,
+                                       backend=backend, cache_it=kind == "full" and hit is None)
             j.status, j.result_version, j.finished_at = "done", v.version, _now()
-            log.info("job %s done: protocol %s -> v%s %s", job_id, p.id, v.version,
+            log.info("job %s done: protocol %s -> v%s %s", job_id, protocol_id, v.version,
                      draft.summary.get("fields_kept"))
-        except Exception as e:  # report the provider's error to the user plainly
-            s.rollback()
+            return "done"
+    except Exception as e:  # report the provider's error to the user plainly
+        with db.session() as s:
             j = _still_owned(s, job_id, worker_id, attempt)
             if j is None:
                 log.warning("job %s: failed after being taken over; ignoring", job_id)
@@ -209,7 +231,7 @@ def process(job_id: int, worker_id: str | None = None, attempt: int | None = Non
             j.status, j.finished_at = "failed", _now()
             j.error = f"{type(e).__name__}: {e}"[:2000]
             log.exception("job %s failed", job_id)
-        return j.status
+            return "failed"
 
 
 def run_once(worker_id: str) -> int | None:

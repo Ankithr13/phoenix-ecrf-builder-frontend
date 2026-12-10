@@ -1,5 +1,5 @@
 {
- "revision": "0025",
+ "revision": "0026",
  "tables": {
   "ecrf_version": {
    "columns": {
@@ -194,6 +194,10 @@
     "id": {
      "nullable": false,
      "type": "integer"
+    },
+    "kind": {
+     "nullable": false,
+     "type": "text"
     },
     "protocol_id": {
      "nullable": false,

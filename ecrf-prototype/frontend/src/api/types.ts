@@ -117,6 +117,8 @@ export interface Job {
   error: string | null;
   result_version: number | null;
   refresh: boolean;
+  /** "full": both passes; "fields": pass two on a confirmed visit list. */
+  kind: "full" | "fields";
   requested_by: string;
   created_at: string | null;
   started_at: string | null;
