@@ -122,12 +122,27 @@ def _pdf(content: bytes, filename: str) -> Response:
 
 
 @router.get("/api/protocols/{protocol_id}/pdf/blank")
-def blank_pdf(protocol_id: int, cu: CurrentUser = Depends(require("report.pdf")),
+def blank_pdf(protocol_id: int, annotated: bool = False, draft: bool = False,
+              cu: CurrentUser = Depends(require("report.pdf")),
               s: Session = Depends(db.get_session)):
+    """The paper form. `annotated` adds the visit, form, field, code and
+    codelist names. `draft` prints the latest version before it is locked,
+    so the sponsor can see the form as it is being built; sites only ever
+    get the locked one."""
     p = scope.protocol_or_404(s, cu, protocol_id)
-    v, draft = _locked(s, protocol_id)
+    kind = "annotated_ecrf" if annotated else "blank_ecrf"
+    if draft:
+        scope.require_sponsor_side(cu)
+        v = db.latest_version(s, protocol_id)
+        if v is None:
+            raise HTTPException(409, "Extract the form first")
+        if v.state != "locked":
+            content = DraftECRF.model_validate(v.content)
+            return _pdf(pdf.blank_ecrf(p.name, v.version, "", content, annotated, state="DRAFT, not locked"),
+                        f"{kind}_{protocol_id}_v{v.version}_draft")
+    v, content = _locked(s, protocol_id)
     locked = v.locked_at.date().isoformat() if v.locked_at else "date not recorded"
-    return _pdf(pdf.blank_ecrf(p.name, v.version, locked, draft), f"blank_ecrf_{protocol_id}_v{v.version}")
+    return _pdf(pdf.blank_ecrf(p.name, v.version, locked, content, annotated), f"{kind}_{protocol_id}_v{v.version}")
 
 
 @router.get("/api/protocols/{protocol_id}/pdf/traceability")

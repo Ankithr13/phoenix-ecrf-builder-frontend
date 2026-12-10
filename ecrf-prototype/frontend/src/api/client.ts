@@ -230,7 +230,11 @@ export const api = {
   listingForms: (id: number) => req<{ forms: string[] }>(`/api/listing/${id}`),
   listing: (id: number, form: string) => req<ListingResponse>(`/api/listing/${id}/${encodeURIComponent(form)}`),
   listingExport: (id: number, form: string) => download(`/api/listing/${id}/${encodeURIComponent(form)}/export`, `listing_${id}_${form}.csv`),
-  blankPdf: (id: number) => download(`/api/protocols/${id}/pdf/blank`, `blank_ecrf_${id}.pdf`),
+  blankPdf: (id: number, opts: { annotated?: boolean; draft?: boolean } = {}) => {
+    const q = new URLSearchParams(Object.entries(opts).filter(([, v]) => v).map(([k]) => [k, "true"]));
+    const name = `${opts.annotated ? "annotated" : "blank"}_ecrf_${id}${opts.draft ? "_draft" : ""}.pdf`;
+    return download(`/api/protocols/${id}/pdf/blank${q.toString() ? `?${q}` : ""}`, name);
+  },
   casebookPdf: (subjectRef: number, code: string) => download(`/api/subjects/${subjectRef}/pdf`, `casebook_${code}.pdf`),
 
   queries: (status?: string) => req<QueryRow[]>(`/api/queries${status ? `?status=${status}` : ""}`),

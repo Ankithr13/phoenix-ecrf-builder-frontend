@@ -28,9 +28,9 @@ export default function Dashboard() {
     api.dashboard(id).then((d) => setName(d.protocol.name)).catch((e) => setError((e as Error).message));
   }, [id]);
 
-  const blank = async () => {
+  const blank = async (annotated = false) => {
     setError(null);
-    try { await api.blankPdf(id); } catch (e) { setError((e as Error).message); }
+    try { await api.blankPdf(id, { annotated }); } catch (e) { setError((e as Error).message); }
   };
 
   return (
@@ -38,7 +38,13 @@ export default function Dashboard() {
       <div className="page-head">
         <div className="row row-between row-wrap">
           <h1 className="page-title">{name || "Dashboard"}</h1>
-          {can("report.pdf") && <button type="button" className="btn btn-secondary btn-sm" onClick={blank}>Blank eCRF PDF</button>}
+          {can("report.pdf") && (
+            <div className="row">
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => blank()}>Blank eCRF PDF</button>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => blank(true)}
+                      title="The same pages with visit, form, field, CDASH code and codelist names for data management">Annotated eCRF PDF</button>
+            </div>
+          )}
         </div>
         {me?.org.type === "site" && <div className="muted small">Your site's numbers only.</div>}
         {!can("dashboard.subject_level") && <div className="muted small">Queries about the form only. Page status is for the people who work with subjects' data.</div>}

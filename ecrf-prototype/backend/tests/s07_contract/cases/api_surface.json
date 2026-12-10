@@ -703,7 +703,9 @@
   "GET /api/protocols/{protocol_id}/pdf/blank": {
    "body": {},
    "parameters": [
-    "path:protocol_id:required:integer"
+    "path:protocol_id:required:integer",
+    "query:annotated:optional:boolean",
+    "query:draft:optional:boolean"
    ],
    "responses": [
     "200",
