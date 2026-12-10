@@ -129,6 +129,26 @@
     "password"
    ]
   },
+  "NewField": {
+   "fields": {
+    "choices": "array of string | null",
+    "max": "null | number",
+    "min": "null | number",
+    "name": "string",
+    "reason": "string",
+    "repeats": "integer",
+    "required": "boolean",
+    "type": "string",
+    "unit": "null | string",
+    "visit": "string"
+   },
+   "required": [
+    "name",
+    "reason",
+    "type",
+    "visit"
+   ]
+  },
   "NewQueryRequest": {
    "fields": {
     "observation_id": "integer | null",
@@ -1180,6 +1200,21 @@
     "path:protocol_id:required:integer",
     "query:backend:optional:null | string",
     "query:force:optional:boolean"
+   ],
+   "responses": [
+    "200",
+    "422"
+   ],
+   "tags": [
+    "protocols"
+   ]
+  },
+  "POST /api/protocols/{protocol_id}/fields": {
+   "body": {
+    "application/json": "NewField"
+   },
+   "parameters": [
+    "path:protocol_id:required:integer"
    ],
    "responses": [
     "200",

@@ -68,9 +68,11 @@ class FieldDef(BaseModel):
     suggested_from: Literal["protocol", "library", "heuristic"] | None = None
     # Stable across versions and renames, so comments and history stay attached.
     field_id: str = ""
-    # "foundation" fields are put there by code, not proposed by the model, and
-    # are the only ones the quote check skips.
-    origin: Literal["model", "foundation"] = "model"
+    # "foundation" fields are put there by code, not proposed by the model.
+    # "manual" fields were added by a reviewer for data the protocol reading
+    # missed; their source holds the reason given, not a protocol quote. The
+    # quote check skips both, by origin, which the model cannot set.
+    origin: Literal["model", "foundation", "manual"] = "model"
     # False on a foundation field the study has chosen not to collect.
     collected: bool = True
     # Which answers other than a value this field accepts. Each needs a reason.

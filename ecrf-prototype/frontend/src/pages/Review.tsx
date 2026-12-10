@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api/client";
-import type { ApproverInfo, CdashEntry, DraftResponse, FieldChange, FieldComment, FieldDef, LabRange, Status, VersionRow } from "../api/types";
+import type { ApproverInfo, CdashEntry, DraftResponse, FieldChange, FieldComment, FieldDef, FieldType, LabRange, Status, VersionRow } from "../api/types";
 import FieldCard from "../components/FieldCard";
 import HistoryDrawer, { type HistoryLine } from "../components/HistoryDrawer";
 import StandardsPanel from "../components/StandardsPanel";
@@ -46,6 +46,11 @@ const GROUPS: { title: string; has: (s: Status) => boolean }[] = [
   { title: "Rejected", has: (s) => s === "rejected" },
 ];
 const FLASH_MS = 1000;
+// The tab that lists every visit at once.
+const ALL = "\u0000all";
+const FIELD_TYPES: FieldType[] = ["text", "integer", "decimal", "date", "choice", "boolean"];
+type AddForm = { visit: string; newVisit: string; name: string; type: FieldType; unit: string; min: string; max: string; choices: string; required: boolean; reason: string };
+const EMPTY_ADD: AddForm = { visit: "", newVisit: "", name: "", type: "text", unit: "", min: "", max: "", choices: "", required: true, reason: "" };
 const MOVE_MS = 350;
 
 export default function Review() {
@@ -64,7 +69,10 @@ export default function Review() {
   const [fIssue, setFIssue] = useState<string>("");
   const [fSuggest, setFSuggest] = useState<"" | "protocol" | "library" | "heuristic" | "none">("");
   const [fText, setFText] = useState("");
+  const [fOrigin, setFOrigin] = useState<"" | "model" | "foundation" | "manual">("");
   const [approverInfo, setApproverInfo] = useState<ApproverInfo | null>(null);
+  const [adding, setAdding] = useState<AddForm | null>(null);
+  const [addError, setAddError] = useState<string | null>(null);
   const [comments, setComments] = useState<FieldComment[]>([]);
   const [library, setLibrary] = useState<CdashEntry[] | undefined>(undefined);
   const [labRanges, setLabRanges] = useState<LabRange[]>([]);
@@ -80,7 +88,7 @@ export default function Review() {
       const r = await api.draft(id);
       setResp(r);
       setError(null);
-      setActive((a) => (a && r.draft?.forms.some((f) => f.visit === a) ? a : r.draft?.forms[0]?.visit ?? null));
+      setActive((a) => (a && (a === ALL || r.draft?.forms.some((f) => f.visit === a)) ? a : r.draft?.forms[0]?.visit ?? null));
     } catch (e) {
       setError((e as Error).message);
     }
@@ -95,6 +103,29 @@ export default function Review() {
     setError(null);
     try { await api.setApprover(id, value ? Number(value) : null); loadApprover(); await load(); }
     catch (e) { setError((e as Error).message); }
+  };
+
+  const addField = async () => {
+    if (!adding) return;
+    setAddError(null);
+    const visit = adding.visit === "__new" ? adding.newVisit.trim() : adding.visit;
+    const numeric = adding.type === "integer" || adding.type === "decimal";
+    const num = (x: string) => (x.trim() === "" ? null : Number(x));
+    if (!visit) { setAddError("Pick a visit, or name the new one."); return; }
+    if (!adding.name.trim()) { setAddError("The field needs a name."); return; }
+    if (adding.reason.trim().length < 5) { setAddError("Say why it is needed, so the decision can be explained later."); return; }
+    if (numeric && [adding.min, adding.max].some((x) => x.trim() !== "" && !Number.isFinite(Number(x)))) { setAddError("Min and max must be numbers."); return; }
+    try {
+      await api.addField(id, {
+        visit, name: adding.name.trim(), type: adding.type, reason: adding.reason.trim(), required: adding.required,
+        unit: numeric ? adding.unit.trim() || null : null, min: numeric ? num(adding.min) : null, max: numeric ? num(adding.max) : null,
+        choices: adding.type === "choice" ? adding.choices.split(",").map((c) => c.trim()).filter(Boolean) : null,
+      });
+      setAdding(null);
+      await load();
+      setActive(visit);
+      if (versions) await loadVersions();
+    } catch (e) { setAddError((e as Error).message); }
   };
 
   const loadComments = useCallback(() => { api.comments(id).then(setComments).catch(() => setComments([])); }, [id]);
@@ -167,7 +198,8 @@ export default function Review() {
   };
 
   const draft = resp?.draft ?? null;
-  const form = useMemo(() => draft?.forms.find((f) => f.visit === active) ?? null, [draft, active]);
+  const form = useMemo(() => (active === ALL ? null : draft?.forms.find((f) => f.visit === active) ?? null), [draft, active]);
+  const shownForms = useMemo(() => (active === ALL ? draft?.forms ?? [] : form ? [form] : []), [draft, form, active]);
   const pending = Object.keys(changes).length;
 
   // Merge pending local edits into the field so the card reflects them.
@@ -235,14 +267,13 @@ export default function Review() {
     if (fIssue && f.issue !== fIssue) return false;
     if (fSuggest === "none" && f.suggested?.length) return false;
     if ((fSuggest === "protocol" || fSuggest === "library" || fSuggest === "heuristic") && f.suggested_from !== fSuggest) return false;
+    if (fOrigin && f.origin !== fOrigin) return false;
     if (fText && !`${f.name} ${f.cdash ?? ""} ${f.source.quote}`.toLowerCase().includes(fText.toLowerCase())) return false;
     return true;
   };
-  const visible = form
-    ? form.fields.map((f) => ({ original: f.name, field: merged(f, form.visit) }))
-        .filter((x) => matches(x.field, shownStatus(form.visit, x.original, x.field)))
-    : [];
-  const countBy = (pred: (f: FieldDef) => boolean) => (form ? form.fields.map((f) => merged(f, form.visit)).filter(pred).length : 0);
+  const rows = shownForms.flatMap((fm) => fm.fields.map((f) => ({ visit: fm.visit, original: f.name, field: merged(f, fm.visit) })));
+  const visible = rows.filter((x) => matches(x.field, shownStatus(x.visit, x.original, x.field)));
+  const countBy = (pred: (f: FieldDef) => boolean) => rows.filter((x) => pred(x.field)).length;
   const approver = resp.approver ?? null;
   const editable = !locked && can("form.edit");
   const mayDecide = !locked && (approver ? approver.id === me?.user.id : can("form.edit"));
@@ -295,7 +326,7 @@ export default function Review() {
           )}
           <span className="small muted">
             {approver
-              ? `Only ${approver.id === me?.user.id ? "you" : approver.name} can approve, reject or restore. Everyone else can edit, flag and comment.`
+              ? `Only ${approver.id === me?.user.id ? "you" : approver.name} can approve, reject or restore. Everyone else can edit, flag, add fields and comment.`
               : "Name one person to make the decisions, for example in the CRF review meeting."}
           </span>
         </div>
@@ -359,6 +390,9 @@ export default function Review() {
 
       <div className="mt-5">
         <div className="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected={active === ALL} className={`tab${active === ALL ? " active" : ""}`} onClick={() => setActive(ALL)}>
+            All visits<span className="tab-count">{formFields}</span>
+          </button>
           {draft.forms.map((f) => (
             <button
               key={f.visit}
@@ -371,12 +405,78 @@ export default function Review() {
               {f.visit}<span className="tab-count">{f.fields.length}</span>
             </button>
           ))}
+          {editable && (
+            <button type="button" className="tab" onClick={() => { setAdding({ ...EMPTY_ADD, visit: form && form.visit !== draft.forms[0]?.visit ? form.visit : "" }); setAddError(null); }}>
+              + Add field or visit
+            </button>
+          )}
         </div>
 
-        {form && (
+        {adding && (
+          <div className="card mb-4">
+            <div className="section-title">Add a field the protocol reading missed</div>
+            <p className="small muted mb-3">
+              It starts as a draft and needs a decision like any other field. It quotes nothing from the protocol, so it is marked
+              as added by hand and carries your reason instead. Picking a new visit adds that visit, with its visit date.
+            </p>
+            <div className="field-editor">
+              <label className="ctl">
+                visit
+                <select className="input input-sm input-auto" value={adding.visit} onChange={(e) => setAdding({ ...adding, visit: e.target.value })} aria-label="Visit">
+                  <option value="">choose…</option>
+                  {draft.forms.slice(1).map((f) => <option key={f.visit} value={f.visit}>{f.visit}</option>)}
+                  <option value="__new">New visit…</option>
+                </select>
+              </label>
+              {adding.visit === "__new" && (
+                <label className="ctl">
+                  new visit name
+                  <input className="input input-sm" value={adding.newVisit} onChange={(e) => setAdding({ ...adding, newVisit: e.target.value })} placeholder="e.g. Week 24" aria-label="New visit name" />
+                </label>
+              )}
+              <label className="ctl ctl-wide">
+                name
+                <input className="input input-sm input-grow" value={adding.name} onChange={(e) => setAdding({ ...adding, name: e.target.value })} aria-label="Field name" />
+              </label>
+              <label className="ctl">
+                type
+                <select className="input input-sm" value={adding.type} onChange={(e) => setAdding({ ...adding, type: e.target.value as FieldType })} aria-label="Field type">
+                  {FIELD_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+                </select>
+              </label>
+              {(adding.type === "integer" || adding.type === "decimal") && (
+                <>
+                  <label className="ctl">unit<input className="input input-sm" value={adding.unit} onChange={(e) => setAdding({ ...adding, unit: e.target.value })} aria-label="Unit" /></label>
+                  <label className="ctl">min<input className="input input-sm input-mono" type="number" value={adding.min} onChange={(e) => setAdding({ ...adding, min: e.target.value })} aria-label="Minimum" /></label>
+                  <label className="ctl">max<input className="input input-sm input-mono" type="number" value={adding.max} onChange={(e) => setAdding({ ...adding, max: e.target.value })} aria-label="Maximum" /></label>
+                </>
+              )}
+              {adding.type === "choice" && (
+                <label className="ctl ctl-wide">
+                  choices
+                  <input className="input input-sm input-grow" value={adding.choices} onChange={(e) => setAdding({ ...adding, choices: e.target.value })} placeholder="Negative, Positive, Not done" aria-label="Choices, comma separated" />
+                </label>
+              )}
+              <label className="ctl">
+                <input type="checkbox" checked={adding.required} onChange={(e) => setAdding({ ...adding, required: e.target.checked })} aria-label="Required" />
+                required
+              </label>
+              <label className="ctl ctl-wide">
+                reason
+                <input className="input input-sm input-grow" value={adding.reason} onChange={(e) => setAdding({ ...adding, reason: e.target.value })} placeholder="e.g. Sponsor standard; agreed in the CRF review meeting" aria-label="Reason" />
+              </label>
+              <span className="grow" />
+              {addError && <span className="error small">{addError}</span>}
+              <button type="button" className="btn btn-primary btn-sm" onClick={addField}>Add</button>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setAdding(null)}>Cancel</button>
+            </div>
+          </div>
+        )}
+
+        {shownForms.length > 0 && (
           <>
-            {form.fields.length === 0 && <p className="muted">No fields survived verification for this visit.</p>}
-            {form.fields.length > 0 && (
+            {rows.length === 0 && <p className="muted">No fields survived verification for this visit.</p>}
+            {rows.length > 0 && (
               <div className="filter-bar">
                 <div className="row row-wrap">
                   {([
@@ -393,6 +493,12 @@ export default function Review() {
                   ))}
                 </div>
                 <div className="row row-wrap mt-2">
+                  <select className="input filter-select" value={fOrigin} onChange={(e) => setFOrigin(e.target.value as typeof fOrigin)} aria-label="Where the field came from">
+                    <option value="">Any origin</option>
+                    <option value="model">proposed by the AI</option>
+                    <option value="foundation">foundation</option>
+                    <option value="manual">added by hand</option>
+                  </select>
                   <select className="input filter-select" value={fIssue} onChange={(e) => setFIssue(e.target.value)} aria-label="Issue">
                     <option value="">Any issue</option>
                     <option value="missing">missing</option>
@@ -409,35 +515,36 @@ export default function Review() {
                     <option value="none">nothing suggested</option>
                   </select>
                   <input className="input filter-text" placeholder="Search name, code or quote" value={fText} onChange={(e) => setFText(e.target.value)} />
-                  <span className="small muted">{visible.length} of {form.fields.length}</span>
-                  {(fStatus !== "all" || fIssue || fSuggest || fText) && (
-                    <button type="button" className="btn-link" onClick={() => { setFStatus("all"); setFIssue(""); setFSuggest(""); setFText(""); }}>clear</button>
+                  <span className="small muted">{visible.length} of {rows.length}{active === ALL ? " across all visits" : ""}</span>
+                  {(fStatus !== "all" || fIssue || fSuggest || fText || fOrigin) && (
+                    <button type="button" className="btn-link" onClick={() => { setFStatus("all"); setFIssue(""); setFSuggest(""); setFText(""); setFOrigin(""); }}>clear</button>
                   )}
                 </div>
               </div>
             )}
-            {form.fields.length > 0 && visible.length === 0 && <p className="muted small">No fields match the filter.</p>}
+            {rows.length > 0 && visible.length === 0 && <p className="muted small">No fields match the filter.</p>}
             {GROUPS.map((group) => {
-              const members = visible.filter((x) => group.has(shownStatus(form.visit, x.original, x.field)));
+              const members = visible.filter((x) => group.has(shownStatus(x.visit, x.original, x.field)));
               if (members.length === 0) return null;
               return (
                 <div className="field-group" key={group.title}>
                   <div className="field-group-title">{group.title} <span className="tab-count">{members.length}</span></div>
-                  {members.map(({ original, field: f }) => {
-                    const k = key(form.visit, original);
+                  {members.map(({ visit, original, field: f }) => {
+                    const k = key(visit, original);
                     return (
                       <FieldCard
-                        key={`${form.visit}-${original}`}
+                        key={`${visit}-${original}`}
                         field={f}
                         onChange={(c) => {
                           if (c.status && c.status !== f.status) decided(k, f.status, c.status);
-                          onChange(form.visit, original, c);
+                          onChange(visit, original, c);
                         }}
                         onShowSection={showSection}
                         readOnly={!editable}
                         canDecide={mayDecide}
                         canFlag={editable || mayDecide}
                         decideNote={decideNote}
+                        visitLabel={active === ALL ? visit : undefined}
                         comments={comments.filter((c) => c.field_id === f.field_id)}
                         onComment={can("form.edit") || can("protocol.lock")
                           ? async (body) => { await api.addComment(id, f.field_id, body); loadComments(); }
@@ -457,20 +564,22 @@ export default function Review() {
               );
             })}
 
-            <details className="panel mt-4">
-              <summary>Library also defines… <span className="mono muted-2">{(sugg[form.visit] ?? []).length}</span></summary>
-              <div className="panel-body">
-                <p className="muted small mb-3">
-                  Standard fields from the CDASH library not found in this protocol. Not grounded. Shown for reference only.
-                </p>
-                <div className="row row-wrap">
-                  {(sugg[form.visit] ?? []).map((x) => (
-                    <span className="pill" key={x.cdash}>{x.name} · {x.cdash}</span>
-                  ))}
-                  {(sugg[form.visit] ?? []).length === 0 && <span className="muted small">Nothing further.</span>}
+            {form && (
+              <details className="panel mt-4">
+                <summary>Library also defines… <span className="mono muted-2">{(sugg[form.visit] ?? []).length}</span></summary>
+                <div className="panel-body">
+                  <p className="muted small mb-3">
+                    Standard fields from the CDASH library not found in this protocol. Not grounded. Shown for reference only.
+                  </p>
+                  <div className="row row-wrap">
+                    {(sugg[form.visit] ?? []).map((x) => (
+                      <span className="pill" key={x.cdash}>{x.name} · {x.cdash}</span>
+                    ))}
+                    {(sugg[form.visit] ?? []).length === 0 && <span className="muted small">Nothing further.</span>}
+                  </div>
                 </div>
-              </div>
-            </details>
+              </details>
+            )}
           </>
         )}
       </div>

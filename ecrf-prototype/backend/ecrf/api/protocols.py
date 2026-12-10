@@ -25,7 +25,15 @@ from ecrf.checks import run as checks
 from ecrf.config import config
 from ecrf.extract import get_extractor
 from ecrf.extract.base import Usage
-from ecrf.schema import DraftECRF, ExtractionPlan, FieldType, Status
+from ecrf.schema import (
+    DraftECRF,
+    ExtractionPlan,
+    FieldDef,
+    FieldType,
+    Source,
+    Status,
+    VisitForm,
+)
 from ecrf.storage import db
 from ecrf.storage.models import (
     ECRFVersion,
@@ -744,6 +752,77 @@ def set_approver(protocol_id: int, body: ApproverRequest,
         p.form_approver_id = u.id if u else None
         s.commit()
     return {"approver": _person(u)}
+
+
+# ------------------------------------------------------- add by hand
+
+class NewField(BaseModel):
+    """A field the protocol reading missed. `visit` may name a visit that is
+    not on the form yet, which adds that visit."""
+    visit: str
+    name: str
+    type: FieldType
+    reason: str
+    unit: str | None = None
+    min: float | None = None
+    max: float | None = None
+    choices: list[str] | None = None
+    required: bool = True
+    repeats: int = 1
+
+
+@router.post("/{protocol_id}/fields")
+def add_field(protocol_id: int, body: NewField, cu: CurrentUser = Depends(require("form.edit")),
+              s: Session = Depends(db.get_session)):
+    """Add a field, and its visit if new, as a NEW version. The field starts
+    as a draft and needs a decision like any other. It quotes nothing, so it
+    carries the reason given instead and is marked as added by hand."""
+    p = scope.protocol_or_404(s, cu, protocol_id)
+    v = db.latest_version(s, protocol_id)
+    if not v:
+        raise HTTPException(404, "Extract the form first")
+    if v.state == "locked":
+        raise HTTPException(409, LOCKED)
+    visit, name, reason = body.visit.strip(), body.name.strip(), body.reason.strip()
+    if not visit or not name:
+        raise HTTPException(422, "A new field needs a visit and a name")
+    if len(reason) < 5:
+        raise HTTPException(422, "Say why the field is needed, so the decision can be explained later")
+    if visit == foundation.VISIT:
+        raise HTTPException(422, f"{foundation.VISIT} is fixed; add the field to a visit")
+    choices = [c.strip() for c in (body.choices or []) if c.strip()] or None
+    if body.type == "choice" and not choices:
+        raise HTTPException(422, "A choice field needs at least one choice")
+    if body.min is not None and body.max is not None and body.min > body.max:
+        raise HTTPException(422, f"min {body.min} is above max {body.max}")
+    if body.repeats < 1:
+        raise HTTPException(422, "repeats must be at least 1")
+    draft = DraftECRF.model_validate(v.content)
+    form = next((f for f in draft.forms if f.visit == visit), None)
+    new_visit = form is None
+    if new_visit:
+        template = next((f.form for f in draft.forms if f.visit != foundation.VISIT), "Assessments")
+        form = VisitForm(visit=visit, form=template, fields=[foundation.visit_date()])
+        draft.forms.append(form)
+    if any(f.name.casefold() == name.casefold() for f in form.fields):
+        raise HTTPException(422, f"{visit} already has a field called {name}")
+    numeric = body.type in ("integer", "decimal")
+    fld = FieldDef(name=name, type=body.type, required=body.required, repeats=body.repeats,
+                   unit=(body.unit or "").strip() or None if numeric else None,
+                   min=body.min if numeric else None, max=body.max if numeric else None,
+                   choices=choices if body.type == "choice" else None,
+                   source=Source(section="added by hand", quote=f"Added by hand: {reason}"[:2000]),
+                   origin="manual", verdict="unchecked")
+    form.fields.append(fld)
+    draft = DraftECRF.model_validate(draft.model_dump())
+    added = next(f for f in next(x for x in draft.forms if x.visit == visit).fields if f.name == name)
+    draft.version = v.version + 1
+    nv = db.save_version(s, p, draft.model_dump(), cu.user.email,
+                         note=f"added {name} to {visit}" + (" (new visit)" if new_visit else "") + " by hand")
+    s.add(FormFieldHistory(protocol_id=p.id, version=nv.version, field_id=added.field_id, attribute="added",
+                           old_value=None, new_value=f"{visit}: {name}", by=cu.user.email, reason=reason))
+    s.commit()
+    return {"version": nv.version, "field_id": added.field_id, "new_visit": new_visit}
 
 
 # ----------------------------------------------- comments and form history
