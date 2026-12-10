@@ -867,6 +867,17 @@
 {"account": "site_data_entry", "expected": "forbidden", "method": "POST", "path": "/api/queries"}
 {"account": "other_site_coordinator", "expected": "allowed", "method": "POST", "path": "/api/queries"}
 {"account": "other_investigator", "expected": "allowed", "method": "POST", "path": "/api/queries"}
+{"account": "anonymous", "expected": "unauthenticated", "method": "GET", "path": "/api/queries/pending-count"}
+{"account": "admin", "expected": "forbidden", "method": "GET", "path": "/api/queries/pending-count"}
+{"account": "builder", "expected": "forbidden", "method": "GET", "path": "/api/queries/pending-count"}
+{"account": "data_manager", "expected": "allowed", "method": "GET", "path": "/api/queries/pending-count"}
+{"account": "monitor", "expected": "allowed", "method": "GET", "path": "/api/queries/pending-count"}
+{"account": "read_only", "expected": "forbidden", "method": "GET", "path": "/api/queries/pending-count"}
+{"account": "investigator", "expected": "allowed", "method": "GET", "path": "/api/queries/pending-count"}
+{"account": "site_coordinator", "expected": "allowed", "method": "GET", "path": "/api/queries/pending-count"}
+{"account": "site_data_entry", "expected": "allowed", "method": "GET", "path": "/api/queries/pending-count"}
+{"account": "other_site_coordinator", "expected": "allowed", "method": "GET", "path": "/api/queries/pending-count"}
+{"account": "other_investigator", "expected": "allowed", "method": "GET", "path": "/api/queries/pending-count"}
 {"account": "anonymous", "expected": "unauthenticated", "method": "POST", "path": "/api/queries/{query_id}/answer"}
 {"account": "admin", "expected": "forbidden", "method": "POST", "path": "/api/queries/{query_id}/answer"}
 {"account": "builder", "expected": "forbidden", "method": "POST", "path": "/api/queries/{query_id}/answer"}

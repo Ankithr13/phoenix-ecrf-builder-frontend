@@ -94,12 +94,14 @@ def _results(s: Session, cu: CurrentUser, protocol_id: int, df) -> list[dict]:
     draft = DraftECRF.model_validate(v.content)
     subjects = len(s.scalars(scope.visible_subjects(cu, protocol_id)).all())
     sites = None if cu.site_ids is None else sorted(cu.site_ids)
+    # The independent side reads its data once for every row, not once per row.
+    every = independent.protocol_results(config.database_url, protocol_id, sites)
     out = []
     for item in items:
         analysis = registry.resolve(item, draft, subjects)
         names = registry.applicable(item.kind, item.responder_rule, analysis.field_type if analysis else None)
         ours = {name: registry.run(name, df, analysis) for name in names} if analysis else {}
-        theirs = independent.item_results(config.database_url, protocol_id, item.id, sites)
+        theirs = every.get(item.id, {})
         for name in names:
             app, ind = ours.get(name), theirs.get(name)
             status = _status(app, ind)

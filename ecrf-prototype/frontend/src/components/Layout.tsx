@@ -20,11 +20,12 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   // The badge is the alert: queries where it is this user's turn, either
   // to answer the other side or to close one they raised that has been
-  // answered. The server works that out per row. Refreshed on navigation.
+  // answered. The server counts them, so navigation does not fetch the
+  // whole query list. Refreshed on navigation.
   const hasQueries = can("query.raise") || can("query.answer") || can("query.close");
   useEffect(() => {
     if (!me || !hasQueries) return;
-    api.queries().then((q) => setOpenItems(q.filter((x) => x.for_me).length)).catch(() => setOpenItems(0));
+    api.queriesPending().then((r) => setOpenItems(r.for_me)).catch(() => setOpenItems(0));
   }, [me, pathname, hasQueries]);
 
   const [unread, setUnread] = useState(0);

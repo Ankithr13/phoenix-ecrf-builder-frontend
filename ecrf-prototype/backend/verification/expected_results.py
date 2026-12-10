@@ -212,22 +212,50 @@ def _missing(rows, field, slots, subjects):
     return {"percent": 100.0 * (expected - len(present)) / expected, "expected": expected, "present": len(present)}
 
 
+_ITEM_COLUMNS = "id, kind, field_id, baseline_visit_id, analysis_visit_id, responder_rule"
+
+
 def item_results(database_url: str, protocol_id: int, item_id: int, site_ids=None) -> dict:
     """Every calculation that applies to one SAP row, or {} if it cannot run."""
     con = _connect(database_url)
     try:
-        found = con.execute(sql_text("SELECT kind, field_id, baseline_visit_id, analysis_visit_id, responder_rule "
-                                 "FROM sap_item WHERE id = :item AND protocol_id = :pid"),
+        found = con.execute(sql_text(f"SELECT {_ITEM_COLUMNS} FROM sap_item WHERE id = :item AND protocol_id = :pid"),
                             {"item": item_id, "pid": protocol_id}).fetchone()
         form = _locked_form(con, protocol_id)
         if found is None or form is None:
             return {}
-        kind, field_id, baseline, analysis, rule_json = found
-        rule = _json(rule_json) if rule_json else None
         rows = _approved(con, protocol_id, site_ids)
         subjects = _subject_count(con, protocol_id, site_ids)
     finally:
         con.close()
+    return _item(found, form, rows, subjects)
+
+
+def protocol_results(database_url: str, protocol_id: int, site_ids=None) -> dict:
+    """item_results for every SAP row of a protocol: {item id: results}.
+
+    The approved rows, the locked form and the subject count are read once
+    and every row is computed from them, so a dashboard with many rows does
+    not read the same data once per row. The numbers are the ones
+    item_results gives for each row on its own."""
+    con = _connect(database_url)
+    try:
+        items = con.execute(sql_text(f"SELECT {_ITEM_COLUMNS} FROM sap_item WHERE protocol_id = :pid ORDER BY id"),
+                            {"pid": protocol_id}).fetchall()
+        form = _locked_form(con, protocol_id)
+        if not items or form is None:
+            return {}
+        rows = _approved(con, protocol_id, site_ids)
+        subjects = _subject_count(con, protocol_id, site_ids)
+    finally:
+        con.close()
+    return {found[0]: _item(found, form, rows, subjects) for found in items}
+
+
+def _item(found, form, rows, subjects) -> dict:
+    """One SAP row's results from data already read."""
+    _, kind, field_id, baseline, analysis, rule_json = found
+    rule = _json(rule_json) if rule_json else None
 
     field, date_field, field_type = None, None, None
     per_visit = {}

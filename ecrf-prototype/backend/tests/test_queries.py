@@ -1,7 +1,21 @@
 """Stage 5: queries in both directions."""
 
-from conftest import BGH, BUILDER, MONITOR, MRC, fresh_client, login
-from sqlalchemy import select
+from contextlib import contextmanager
+
+from conftest import (
+    ADMIN,
+    APPROVER,
+    AUDITOR,
+    BGH,
+    BUILDER,
+    ENTRY,
+    MONITOR,
+    MRC,
+    PI,
+    fresh_client,
+    login,
+)
+from sqlalchemy import event, select
 from test_lock_sites_data import entry, lock_and_assign, people, site_client, sponsor_draft, submit
 
 from ecrf.storage import db
@@ -219,3 +233,87 @@ def test_an_answer_does_not_reopen_a_query_closed_meanwhile(client, demo_account
     with db.session() as s:
         assert s.get(Query, q["id"]).status == "closed"
         assert s.get(Observation, row["id"]).value_num == 130, "the corrected value is rolled back with the answer"
+
+
+# ------------------------------------------------- list cost and the badge
+
+def _mixed_queries():
+    """Queries in every state, both directions, at both sites, so the
+    turn-to-act rules give each role a different count."""
+    pid, sponsor, bgh, row = _setup()
+    mrc = site_client(MRC)
+    mrc.post(f"/api/studies/{pid}/subjects")
+    assert mrc.post("/api/data/enter", json=entry(pid, "MRC-001", 125)).status_code == 200
+    submit(mrc, pid, "MRC-001")
+    mrc_row = next(r for r in sponsor.get(f"/api/protocols/{pid}/data").json() if r["subject"] == "MRC-001")
+
+    def raised(c, body):
+        r = c.post("/api/queries", json={"protocol_id": pid, **body})
+        assert r.status_code == 200, r.text
+        return r.json()["id"]
+
+    raised(sponsor, {"observation_id": row["id"], "text": "open, BGH to answer"})
+    answered = raised(sponsor, {"observation_id": mrc_row["id"], "text": "answered, sponsor to close"})
+    assert mrc.post(f"/api/queries/{answered}/answer", json={"text": "checked"}).status_code == 200
+    raised(bgh, {"text": "open, sponsor to answer"})
+    raised(mrc, {"text": "open, sponsor to answer"})
+    closed = raised(sponsor, {"subject_code": "BGH-001", "text": "closed"})
+    assert bgh.post(f"/api/queries/{closed}/answer", json={"text": "done"}).status_code == 200
+    assert sponsor.post(f"/api/queries/{closed}/close", json={"reason": "settled"}).status_code == 200
+    return pid, sponsor, bgh
+
+
+def test_pending_count_matches_the_list_for_every_role(client, demo_accounts):
+    _mixed_queries()
+    counts = {}
+    for email in (ADMIN, BUILDER, APPROVER, MONITOR, AUDITOR, PI, BGH, ENTRY, MRC):
+        c = site_client(email)
+        listed, badge = c.get("/api/queries"), c.get("/api/queries/pending-count")
+        # Same permission: whoever may not list may not count either.
+        assert badge.status_code == listed.status_code, email
+        if listed.status_code == 200:
+            counts[email] = badge.json()["for_me"]
+            assert badge.json() == {"for_me": sum(1 for q in listed.json() if q["for_me"])}, email
+    # The counts mean something: both sides have queries waiting, and the
+    # monitor, limited to BGH, misses the two MRC ones the data manager sees.
+    assert counts[APPROVER] > 0 and counts[BGH] > 0 and counts[MRC] > 0
+    assert counts[MONITOR] < counts[APPROVER], "the monitor does not see the MRC queries"
+
+
+@contextmanager
+def _statements():
+    """Counts the SQL statements sent while the block runs."""
+    seen = []
+
+    def count(*_):
+        seen.append(1)
+    engine = db.engine()
+    event.listen(engine, "before_cursor_execute", count)
+    try:
+        yield seen
+    finally:
+        event.remove(engine, "before_cursor_execute", count)
+
+
+def test_listing_queries_costs_the_same_statements_however_many_there_are(client, demo_accounts):
+    pid, sponsor, bgh, row = _setup()
+    bgh_org = next(o["org_id"] for o in sponsor.get(f"/api/protocols/{pid}/sites").json() if o["code"] == "BGH")
+
+    def statements_for_list() -> tuple[int, int]:
+        with _statements() as seen:
+            r = sponsor.get("/api/queries")
+        assert r.status_code == 200
+        return len(r.json()), len(seen)
+
+    # Start with queries of every kind (value, patient, study, answered),
+    # so every related lookup is exercised, then add many more.
+    q = sponsor.post(f"/api/data/{row['id']}/queries", json={"text": "value"}).json()
+    assert bgh.post(f"/api/queries/{q['id']}/answer", json={"text": "ok"}).status_code == 200
+    sponsor.post("/api/queries", json={"protocol_id": pid, "subject_code": "BGH-001", "text": "patient"})
+    few, cost_few = statements_for_list()
+    for i in range(12):
+        sponsor.post("/api/queries", json={"protocol_id": pid, "site_org_id": bgh_org, "text": f"study {i}"})
+        sponsor.post("/api/queries", json={"protocol_id": pid, "subject_code": "BGH-001", "text": f"patient {i}"})
+    many, cost_many = statements_for_list()
+    assert many >= few + 24
+    assert cost_many == cost_few, f"{few} queries took {cost_few} statements, {many} took {cost_many}"
