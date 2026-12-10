@@ -167,20 +167,19 @@ def _parse(text):
 
 
 def _teae(rows, field, date_field, baseline):
-    first, at_baseline, events = {}, {}, defaultdict(list)
+    # With a baseline visit, only a date at that visit starts treatment: a
+    # subject without one is left out, not given an earlier visit instead.
+    started, events = {}, defaultdict(list)
     for subject, visit, name, _repeat, _num, text in rows:
         day = _parse(text)
         if day is None:
             continue
-        if name == date_field:
-            first[subject] = min(first.get(subject, day), day)
-            if visit == baseline:
-                at_baseline[subject] = min(at_baseline.get(subject, day), day)
+        if name == date_field and (not baseline or visit == baseline):
+            started[subject] = min(started.get(subject, day), day)
         if name == field:
             events[subject].append(day)
-    if not first:
+    if not started:
         return None
-    started = {**first, **at_baseline}
     count = 0
     for subject, begin in started.items():
         if any(day >= begin for day in events.get(subject, [])):

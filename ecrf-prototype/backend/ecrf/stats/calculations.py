@@ -152,16 +152,19 @@ def teae_count(df: pd.DataFrame, a: Analysis) -> dict | None:
     treatment. The item's field is the AE start date.
 
     The start is the date of the item's baseline visit when one is set, which
-    is how a plan points at the first dosing visit. Otherwise it is the
-    subject's first visit date. The denominator is subjects with a start date:
-    without one, nothing can be said about whether an event came after it.
+    is how a plan points at the first dosing visit. A subject with no date at
+    that visit, such as one who left after screening, never started treatment
+    and is left out; there is no fallback to an earlier visit. With no
+    baseline visit set, the start is the subject's first visit date. The
+    denominator is subjects with a start date: without one, nothing can be
+    said about whether an event came after it.
     """
     visits = _dates(df, a.visit_date)
+    if a.baseline:
+        visits = visits[visits.visit == a.baseline]
     if visits.empty:
         return None
     start = visits.groupby("subject_id").day.min().to_dict()
-    if a.baseline:
-        start.update(visits[visits.visit == a.baseline].groupby("subject_id").day.min().to_dict())
     events = _dates(df, a.field)
     emergent = {x.subject_id for x in events.itertuples() if x.subject_id in start and x.day >= start[x.subject_id]}
     return {"subjects": len(emergent), "denominator": len(start), "percent": 100.0 * len(emergent) / len(start)}

@@ -89,7 +89,7 @@ subject first. Nothing is imputed.
 | `frequency` | n, missing, count and percent per category | For a choice, yes/no or status field, at the baseline visit for a baseline item and the analysis visit otherwise. Percent is of n, the subjects with an approved answer. Missing is reported separately. A numeric field is refused. |
 | `change_from_baseline` | n, mean, SD, 95% CI, t, p | Analysis minus baseline, paired by subject. Subjects without both values are left out, never counted as no change. CI from the t distribution, p from a paired t-test. Needs two pairs. |
 | `responder_rate` | responders, n, rate, Wilson 95% CI | Subjects meeting the rule, out of those with both values |
-| `teae_count` | subjects, denominator, percent | Subjects with an AE starting on or after their start date. The start is the date at the row's baseline visit if set, otherwise the subject's first visit date. The denominator is subjects with such a date. |
+| `teae_count` | subjects, denominator, percent | Subjects with an AE starting on or after their start date. The start is the date at the row's baseline visit if set, otherwise the subject's first visit date. With a baseline visit set, a subject with no date at it (for example one who left after screening) is left out rather than given an earlier date. The denominator is subjects with a start date. |
 | `percent_missing` | percent, expected, present | Expected is the form's slots for this field at these visits, times registered subjects. Present is slots holding an approved value. Not done and Not applicable count as missing. |
 
 ## How the numbers are checked
