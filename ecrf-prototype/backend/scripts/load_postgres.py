@@ -227,7 +227,6 @@ def _build_story(workdir: Path) -> Path:
     source = workdir / "demo.db"
     env = os.environ | {
         "DATABASE_URL": f"sqlite:///{source}",
-        "ECRF_UPLOAD_DIR": str(workdir / "uploads"),
         "ECRF_BACKEND": "mock",
         "ECRF_ENV": "dev",
         "DEMO_PASSWORD": config.demo_password,

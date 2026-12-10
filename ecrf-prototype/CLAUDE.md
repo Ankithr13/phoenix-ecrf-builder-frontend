@@ -41,7 +41,7 @@ Breaking any of these breaks the point of the project.
 ## Things that have already bitten us
 
 - **Tests use a temporary database.** `tests/conftest.py` points
-  `DATABASE_URL` and `ECRF_UPLOAD_DIR` at a temp folder before anything from
+  `DATABASE_URL` at a temp folder before anything from
   `ecrf` is imported, so `run.sh test` no longer touches `backend/ecrf.db`.
   An earlier version deleted it, and a running uvicorn kept a handle on the
   deleted file. If you see "attempt to write a readonly database", a database

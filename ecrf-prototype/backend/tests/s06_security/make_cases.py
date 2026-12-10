@@ -57,7 +57,6 @@ def _app():
     if "ecrf" not in sys.modules and "DATABASE_URL" not in os.environ:
         tmp = tempfile.mkdtemp(prefix="ecrf-routes-")
         os.environ["DATABASE_URL"] = f"sqlite:///{tmp}/routes.db"
-        os.environ["ECRF_UPLOAD_DIR"] = tmp
     sys.path.insert(0, str(BACKEND))
     from ecrf.api.app import app
     return app

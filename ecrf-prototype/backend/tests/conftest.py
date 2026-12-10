@@ -22,7 +22,6 @@ if not os.environ.get("DATABASE_URL", "").startswith(("postgres://", "postgresql
     os.environ["DATABASE_URL"] = f"sqlite:///{_TMP}/test.db"
 os.environ["ECRF_BACKEND"] = "mock"
 os.environ["ECRF_CONTEXT"] = "auto"
-os.environ["ECRF_UPLOAD_DIR"] = f"{_TMP}/uploads"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

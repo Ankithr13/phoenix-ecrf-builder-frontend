@@ -2,6 +2,7 @@
 patient registration and protocol upload."""
 
 import io
+import tempfile
 
 import pytest
 from ecrf_testkit import dbtools
@@ -63,10 +64,17 @@ class TestUpload:
         assert r.status_code == 400 and "Only PDF" in r.text
 
     @pytest.mark.parametrize("name", ["../../evil.pdf", "..\\..\\evil.pdf", "/etc/cron.d/evil.pdf", "C:\\Windows\\evil.pdf"])
-    def test_a_path_in_the_file_name_cannot_leave_the_upload_folder(self, empty, name):
+    def test_a_path_in_the_file_name_cannot_leave_the_temporary_folder(self, empty, name, tmp_path, monkeypatch):
+        # An upload is only ever written to a temporary folder, under a fixed
+        # name, and deleted. The client's file name is never used as a path.
+        folder = tmp_path / "a" / "tmp"
+        folder.mkdir(parents=True)
+        monkeypatch.setattr(tempfile, "tempdir", str(folder))
         r = self._upload(empty, name)
         assert r.status_code in (400, 422)
         assert dbtools.table_counts()["protocol"] == 0
+        assert list(folder.iterdir()) == [], "the temporary copy is deleted"
+        assert sorted(p.name for p in tmp_path.rglob("*")) == ["a", "tmp"], "nothing written beside it"
 
     @pytest.mark.parametrize("content", [b"", b"not a pdf at all", b"%PDF-1.4\n%%EOF", b"\x00" * 2048, b"<html></html>"])
     def test_a_file_that_is_not_a_real_pdf_is_refused_without_a_crash(self, empty, content):

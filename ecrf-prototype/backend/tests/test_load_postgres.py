@@ -207,7 +207,7 @@ print(f"subjects={subjects()} scratch={scratch_left()}")
 
 def _drive(step: str, tmp_path) -> str:
     env = {k: v for k, v in os.environ.items() if k not in ("DATABASE_PUBLIC_URL",)}
-    env.update(DATABASE_URL=PG, DEMO_PASSWORD="a-private-pass", ECRF_UPLOAD_DIR=str(tmp_path / "uploads"))
+    env.update(DATABASE_URL=PG, DEMO_PASSWORD="a-private-pass")
     r = subprocess.run([sys.executable, "-c", DRIVER, str(SCRIPT), step], env=env, capture_output=True, text=True,
                        timeout=600, cwd=SCRIPT.parent.parent)
     assert r.returncode == 0, r.stdout + r.stderr

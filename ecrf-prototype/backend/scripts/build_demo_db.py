@@ -90,8 +90,7 @@ def walkthrough_on_copy(database: Path) -> list[str]:
     with tempfile.TemporaryDirectory(prefix="ecrf-walkthrough-") as tmp:
         copy = Path(tmp) / "walkthrough.db"
         demo_seed.copy_database(str(database), str(copy))
-        env = os.environ | {"DATABASE_URL": f"sqlite:///{copy}", "ECRF_UPLOAD_DIR": str(Path(tmp) / "uploads"),
-                            "ECRF_BACKEND": "mock"}
+        env = os.environ | {"DATABASE_URL": f"sqlite:///{copy}", "ECRF_BACKEND": "mock"}
         r = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--walkthrough"], env=env,
                            capture_output=True, text=True, cwd=HERE.parent)
     if r.returncode != 0:

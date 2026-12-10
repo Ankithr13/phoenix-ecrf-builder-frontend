@@ -1,12 +1,14 @@
 """A file that is not a valid PDF is refused, with or without poppler.
 
-With poppler, pdffonts finds no fonts and the file is refused as having no
-text layer. Without it, the fallback opens the file with pdfplumber, which
-raised an uncaught error and crashed the upload. The GitHub runner has no
-poppler, which is how this was found.
+With poppler, pdffonts exits non-zero on a file it cannot open. That exit
+code used to be ignored, the empty output read as "no fonts", and a corrupt
+file was reported as a scan. Without poppler, the fallback opens the file
+with pdfplumber, which raised an uncaught error and crashed the upload. The
+GitHub runner has no poppler, which is how that one was found.
 """
 
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -46,3 +48,38 @@ def test_the_fallback_names_the_real_problem(tmp_path, monkeypatch):
 def test_the_sample_protocol_still_loads_without_poppler(monkeypatch):
     monkeypatch.setattr(ingest.shutil, "which", lambda name, *a, **k: None)
     assert ingest.load(str(SAMPLE)).pages > 0
+
+
+@pytest.mark.parametrize("content", BAD)
+def test_a_corrupt_file_is_not_called_a_scan(tmp_path, poppler, content):
+    path = tmp_path / "protocol.pdf"
+    path.write_bytes(content)
+    with pytest.raises(ingest.UnreadablePDFError, match="could not be read as a PDF"):
+        ingest.load(str(path))
+
+
+def test_a_real_scan_is_still_called_a_scan(tmp_path, poppler):
+    pytest.importorskip("PIL")
+    from PIL import Image
+    path = tmp_path / "scan.pdf"
+    Image.new("RGB", (200, 200), "white").save(path)   # a page that is only an image
+    with pytest.raises(ingest.ScannedPDFError, match="no text layer") as e:
+        ingest.load(str(path))
+    assert not isinstance(e.value, ingest.UnreadablePDFError)
+
+
+def test_the_sample_protocol_still_loads_with_poppler(poppler):
+    assert ingest.load(str(SAMPLE)).pages > 0
+
+
+def test_pdffonts_that_hangs_is_unreadable(tmp_path, monkeypatch):
+    monkeypatch.setattr(ingest.shutil, "which", lambda name, *a, **k: "/usr/bin/pdffonts")
+    seen = {}
+
+    def hang(cmd, **kwargs):
+        seen.update(kwargs)
+        raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout"))
+    monkeypatch.setattr(ingest.subprocess, "run", hang)
+    with pytest.raises(ingest.UnreadablePDFError, match="could not be read as a PDF"):
+        ingest.has_text_layer(str(tmp_path / "protocol.pdf"))
+    assert seen["timeout"] == ingest.PDFFONTS_TIMEOUT_SECONDS

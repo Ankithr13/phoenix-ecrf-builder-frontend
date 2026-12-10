@@ -5,9 +5,7 @@ permission table; what they may see comes from the scope helpers."""
 
 import os
 import re
-import shutil
 import tempfile
-import uuid
 from pathlib import Path
 from typing import Literal
 
@@ -49,8 +47,6 @@ from ecrf.storage.models import (
 router = APIRouter(prefix="/api/protocols", tags=["protocols"])
 
 SAMPLE_PDF = config.data_dir / "sample" / "PHX-401-201_protocol.pdf"
-UPLOAD_DIR = config.upload_dir
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def _doc_from_protocol(p: Protocol) -> ingest.Document:
@@ -102,41 +98,56 @@ def list_protocols(cu: CurrentUser = Depends(require("protocol.view")),
 # --------------------------------------------------------------- upload
 
 @router.post("/upload")
-async def upload(file: UploadFile = File(...),
-                 cu: CurrentUser = Depends(require("protocol.upload")),
-                 s: Session = Depends(db.get_session)):
-    # The name only ever labels the protocol. The file is stored under a
-    # generated name, so nothing a client sends can choose a path.
+def upload(file: UploadFile = File(...),
+           cu: CurrentUser = Depends(require("protocol.upload")),
+           s: Session = Depends(db.get_session)):
+    # A plain def on purpose: FastAPI runs it in a worker thread, so copying
+    # the file, parsing the PDF and the queries never block the event loop.
+    #
+    # The name only ever labels the protocol. It is never used as a path.
     original = os.path.basename((file.filename or "").replace("\\", "/"))
     if not original.lower().endswith(".pdf") or original.lower() == ".pdf":
         raise HTTPException(400, "Only PDF protocols are supported in the prototype")
 
-    # Every check runs on a temporary copy. A file reaches the upload folder
-    # only once it is known to be a new, readable protocol, so a failed or
-    # duplicate upload can never touch a stored PDF.
-    with tempfile.TemporaryDirectory() as tmp:
+    # By now the server has spooled the body to its own temporary file
+    # (memory holds at most 1 MB of it) and knows the size, so an oversized
+    # file is refused before it is copied or parsed. The count while copying
+    # covers a client that sent no usable size.
+    limit = config.max_upload_mb * 1024 * 1024
+    too_big = HTTPException(413, f"This PDF is larger than the {config.max_upload_mb} MB upload limit.")
+    if file.size is not None and file.size > limit:
+        raise too_big
+
+    # The PDF is read from a temporary copy that is always deleted. Only the
+    # extracted text is kept: nothing reads the PDF again, and a container's
+    # disk is neither persistent nor writable by the app user.
+    with tempfile.TemporaryDirectory(prefix="ecrf-upload-") as tmp:
         probe = Path(tmp) / "upload.pdf"
+        copied = 0
         with probe.open("wb") as f:
-            shutil.copyfileobj(file.file, f)
+            while chunk := file.file.read(1024 * 1024):
+                copied += len(chunk)
+                if copied > limit:
+                    raise too_big
+                f.write(chunk)
         try:
             doc = ingest.load(str(probe))
         except ingest.ScannedPDFError as e:
             raise HTTPException(422, str(e)) from e
 
-        # The same document uploaded twice must not become two protocols that
-        # drift apart under review. Match on the hash of the normalised text,
-        # so a renamed file still counts as the same protocol.
-        existing = s.scalars(select(Protocol).where(
-            Protocol.text_hash == doc.hash, Protocol.org_id == cu.org.id)).first()
-        if existing:
-            return {"id": existing.id, "name": existing.name, "pages": existing.pages,
-                    "tokens_estimate": existing.tokens_estimate, "already_loaded": True}
+    # The same document uploaded twice must not become two protocols that
+    # drift apart under review. Match on the hash of the normalised text,
+    # so a renamed file still counts as the same protocol.
+    existing = s.scalars(select(Protocol).where(
+        Protocol.text_hash == doc.hash, Protocol.org_id == cu.org.id)).first()
+    if existing:
+        return {"id": existing.id, "name": existing.name, "pages": existing.pages,
+                "tokens_estimate": existing.tokens_estimate, "already_loaded": True}
 
-        stored = f"{uuid.uuid4().hex}.pdf"
-        shutil.move(str(probe), UPLOAD_DIR / stored)
-
+    # stored_filename stays empty, as it always has for the bundled sample:
+    # no copy of the PDF is stored.
     p = Protocol(
-        name=Path(original).stem.replace("_", " "), filename=original, stored_filename=stored,
+        name=Path(original).stem.replace("_", " "), filename=original,
         text_hash=doc.hash, normalised=doc.text,
         sections=[{"number": x.number, "title": x.title, "page": x.page_start,
                    "start": x.start, "end": x.end} for x in doc.sections],
