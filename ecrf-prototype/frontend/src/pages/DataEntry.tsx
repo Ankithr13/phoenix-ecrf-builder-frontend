@@ -5,6 +5,7 @@ import type { CheckWarning, CompletionStatus, DataRow, DraftResponse, FieldDef, 
 import { useAuth } from "../auth/useAuth";
 import HistoryDrawer, { HistoryButton, type HistoryLine } from "../components/HistoryDrawer";
 import { DERIVED, INPUTS, LABEL, compute, fieldValue, roleOf } from "../derive";
+import { dateTimeText } from "../format";
 
 type Values = Record<string, string>;
 type Completion = Record<string, { status: CompletionStatus; reason: string }>;
@@ -79,7 +80,7 @@ export default function DataEntry() {
   const [show, setShow] = useState<"" | "queries" | "not_done">("");
   const [asking, setAsking] = useState<{ id: number; text: string } | null>(null);
   const [askBusy, setAskBusy] = useState(false);
-  const [drawer, setDrawer] = useState<{ title: string; lines: HistoryLine[] | null } | null>(null);
+  const [drawer, setDrawer] = useState<{ title: string; lines: HistoryLine[] | null; error?: string } | null>(null);
   // Saves go one at a time. Two at once would each miss the other's value, and
   // a derived value such as BMI needs both of its inputs on file.
   const saves = useRef<Promise<unknown>>(Promise.resolve());
@@ -342,8 +343,10 @@ export default function DataEntry() {
   const showHistory = async (r: DataRow) => {
     const title = `${r.field} · history`;
     setDrawer({ title, lines: null });
-    const hist = await api.history(id, r.id);
-    setDrawer({ title, lines: hist.map((h, i) => ({ key: i, old_value: h.old_value, new_value: h.new_value, who: h.changed_by, when: h.changed_at, reason: h.reason })) });
+    try {
+      const hist = await api.history(id, r.id);
+      setDrawer({ title, lines: hist.map((h, i) => ({ key: i, old_value: h.old_value, new_value: h.new_value, who: h.changed_by, when: h.changed_at, reason: h.reason })) });
+    } catch (e) { setDrawer({ title, lines: null, error: `Could not load the history: ${(e as Error).message}` }); }
   };
 
   if (!resp) return <div className="page">{message ? <p className="error">{message.text}</p> : <p className="muted">Loading…</p>}</div>;
@@ -587,7 +590,7 @@ export default function DataEntry() {
       {resp.investigator_signature_required && visitRows.length > 0 && (
         <div className={`card mt-4${undone ? " card-rust" : ""}`}>
           <div className="section-title">Investigator sign-off</div>
-          {validSignoff && <p className="small">Signed by {validSignoff.signed_by} on {new Date(validSignoff.signed_at).toLocaleString()}.</p>}
+          {validSignoff && <p className="small">Signed by {validSignoff.signed_by} on {dateTimeText(validSignoff.signed_at)}.</p>}
           {undone && <p className="small strong">Needs re-sign. A value changed after this visit was signed.</p>}
           {!validSignoff && !readyToSign && (
             <p className="muted small">
@@ -657,7 +660,7 @@ export default function DataEntry() {
           </div>
         )}
       </div>
-      {drawer && <HistoryDrawer title={drawer.title} lines={drawer.lines} onClose={() => setDrawer(null)} />}
+      {drawer && <HistoryDrawer title={drawer.title} lines={drawer.lines} error={drawer.error} onClose={() => setDrawer(null)} />}
     </div>
   );
 }

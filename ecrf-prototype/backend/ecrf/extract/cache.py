@@ -9,6 +9,7 @@ import json
 from urllib.parse import urlparse
 
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 
 from ecrf.storage import db
 from ecrf.storage.models import LLMCall
@@ -47,5 +48,12 @@ def put(key: str, model: str, messages: list[dict], response_text: str, usage: d
             row.model, row.request_json = model, {"messages": messages}
             row.response_text, row.usage_json = response_text, usage
             return
-        s.add(LLMCall(key=key, model=model, request_json={"messages": messages},
-                      response_text=response_text, usage_json=usage))
+        # Two runs asking the same thing at once can both miss above and
+        # both insert. The key is unique, so the second insert fails; the
+        # savepoint confines that failure, and the row already there stays.
+        try:
+            with s.begin_nested():
+                s.add(LLMCall(key=key, model=model, request_json={"messages": messages},
+                              response_text=response_text, usage_json=usage))
+        except IntegrityError:
+            pass

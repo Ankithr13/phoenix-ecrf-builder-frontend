@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import datetime
 
 from sqlalchemy import (
     JSON,
@@ -350,10 +350,12 @@ class Query(Base):
     (the site that asked, the patient's site, or the site a sponsor chose
     to ask), which is what keeps a site's traffic its own. The other side
     answers (a site may attach a corrected value when the query is about
-    one value; a sponsor cannot, data entry is the site's job) and the side
-    that raised it closes it, which sends a queried value back to 'entered'
-    so it is approved again on purpose. `raised_by_org` is the
-    organisation type that asked, which decides who answers and who closes."""
+    one value; a sponsor cannot, data entry is the site's job). The sponsor
+    closes it, whichever side raised it, and the sponsor-side person who
+    raised it may cancel it with a reason. A queried value keeps its status
+    while the query is live and cannot be approved until it is closed (see
+    api/queries.py). `raised_by_org` is the organisation type that asked,
+    which decides who answers."""
 
     __tablename__ = "query"
     # One live query per entered value from a person, enforced by the
@@ -491,7 +493,7 @@ class ExtractionJob(Base):
     heartbeat_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
     result_version: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     started_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
@@ -509,4 +511,4 @@ class ExtractionCache(Base):
     backend: Mapped[str] = mapped_column(String(50))
     model: Mapped[str] = mapped_column(String(200))
     content: Mapped[dict] = mapped_column(JSON)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

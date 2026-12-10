@@ -33,6 +33,7 @@ import sys
 from dataclasses import dataclass
 from xml.etree import ElementTree as ET
 
+from ecrf.csvsafe import safe_cell
 from ecrf.schema import DraftECRF, FieldDef
 
 ODM_NS = "http://www.cdisc.org/ns/odm/v1.3"
@@ -234,7 +235,9 @@ def to_csv(rows: list[dict]) -> str:
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=SDTM_COLUMNS, lineterminator="\n")
     w.writeheader()
-    w.writerows(rows)
+    # The same escaping as the listing export: a value a site typed must not
+    # run as a formula when the table is opened in a spreadsheet.
+    w.writerows({k: safe_cell(v) for k, v in row.items()} for row in rows)
     return buf.getvalue()
 
 

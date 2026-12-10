@@ -16,7 +16,7 @@ A value out of range or a blank required field is a soft check, which raises a
 query at submit and never overwrites what was entered.
 """
 
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
@@ -607,12 +607,31 @@ def list_data(protocol_id: int, site: str | None = None, visit: str | None = Non
     return rows
 
 
+def _seen_times(seen: dict[int, str | None]) -> dict[int, datetime | None]:
+    """The `seen` timestamps as naive UTC, the way updated_at is stored. A
+    value that is not a timestamp is the caller's mistake, so a 422, not a 500."""
+    out = {}
+    for oid, text in seen.items():
+        if not text:
+            out[oid] = None
+            continue
+        try:
+            at = datetime.fromisoformat(text)
+        except ValueError:
+            raise HTTPException(422, f"seen[{oid}] is not a timestamp: {text!r}") from None
+        if at.tzinfo is not None:
+            at = at.astimezone(UTC).replace(tzinfo=None)
+        out[oid] = at
+    return out
+
+
 @review_router.post("/{protocol_id}/data/approve")
 def approve_data(protocol_id: int, body: ApproveRequest,
                  cu: CurrentUser = Depends(require("data.approve")),
                  s: Session = Depends(db.get_session)):
     p = scope.protocol_or_404(s, cu, protocol_id)
     scope.check_study_open(p)
+    seen_at = _seen_times(body.seen)
     rows = s.scalars(select(Observation).where(Observation.protocol_id == protocol_id, Observation.status != "draft",
                                                 Observation.id.in_(body.observation_ids))).all()
     live = open_query_counts(s, list(body.observation_ids))
@@ -626,22 +645,23 @@ def approve_data(protocol_id: int, body: ApproveRequest,
             raise HTTPException(409, {"unreviewed": unreviewed,
                                       "message": "This study needs monitor review before approval"})
     now = utcnow()
-    stale, touched = [], set()
+    stale, touched, approved = [], set(), 0
     for o in rows:
         if o.status == "approved":
-            continue
+            continue  # already approved: left alone and not counted again
         q = update(Observation).where(Observation.id == o.id, Observation.status == o.status)
-        if o.id in body.seen:
+        if o.id in seen_at:
             # Compare and set in one statement, so an edit that lands
             # between the read and this write is caught as well.
-            seen = body.seen[o.id]
-            q = q.where(Observation.updated_at == datetime.fromisoformat(seen)) if seen \
+            seen = seen_at[o.id]
+            q = q.where(Observation.updated_at == seen) if seen \
                 else q.where(Observation.updated_at.is_(None))
         done = s.execute(q.values(status="approved", approved_by=cu.user.email,
                                   approved_at=now)).rowcount
         if not done:
             stale.append(o.id)
             continue
+        approved += 1
         touched.add((o.subject_ref, o.subject_id, o.visit))
     if stale:
         s.rollback()
@@ -659,7 +679,7 @@ def approve_data(protocol_id: int, body: ApproveRequest,
             if p.investigator_signature_required:
                 notify.signoff_needed(s, p, site_id, code, visit)
     s.commit()
-    return {"approved": len(rows)}
+    return {"approved": approved}
 
 
 @review_router.get("/{protocol_id}/data/{observation_id}/history")

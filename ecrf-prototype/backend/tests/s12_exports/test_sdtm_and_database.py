@@ -83,6 +83,15 @@ def test_csv_has_the_standard_columns_and_reads_back(tables):
     assert rows[0]["TESTCD"] == tables["VS"][0]["TESTCD"] and "\r" not in text
 
 
+def test_csv_cells_cannot_run_as_formulas(tables):
+    """The CLI's SDTM tables use the same escaping as the listing export: a
+    value a site typed is never run by a spreadsheet, and numbers stay numbers."""
+    row = {**tables["VS"][0], "ORRES": "=HYPERLINK(\"http://x\")", "REASND": "@SUM(A1)", "STRESN": "-5"}
+    out = next(csv.DictReader(io.StringIO(export.to_csv([row]))))
+    assert out["ORRES"] == "'=HYPERLINK(\"http://x\")" and out["REASND"] == "'@SUM(A1)"
+    assert out["STRESN"] == "-5" and out["SEQ"] == str(row["SEQ"])
+
+
 def test_no_values_means_no_datasets():
     assert export.build_sdtm(study.STUDY_OID, study.draft(), []) == {}
 

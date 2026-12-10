@@ -97,7 +97,10 @@ def derivation_text(calc: str | None, field: str, before: str | None, after: str
 
 
 def _placed(draft: DraftECRF) -> list[tuple[str, str, FieldDef]]:
-    return [(form.visit, form.form, f) for form in draft.forms for f in form.fields]
+    """Every field on the form, by visit. A field the builder rejected is not
+    on the locked form, so it is not offered for, or matched to, an analysis."""
+    return [(form.visit, form.form, f) for form in draft.forms for f in form.fields
+            if f.status != "rejected"]
 
 
 def _forms_for(draft: DraftECRF, field: FieldDef | None, kind: str, before: str | None, after: str | None) -> str | None:

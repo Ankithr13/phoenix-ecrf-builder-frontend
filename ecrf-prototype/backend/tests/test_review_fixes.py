@@ -6,6 +6,7 @@ import os
 from dataclasses import replace
 
 import pytest
+import sqlalchemy as sa
 from conftest import APPROVER, BGH, BUILDER, login
 from test_lock_sites_data import SBP, lock_and_assign, site_client, sponsor_draft, submit
 
@@ -79,6 +80,33 @@ def test_forced_refresh_replaces_the_cached_answer(client):
     assert text == "new" and usage == {"prompt_tokens": 2}
 
 
+def test_a_concurrent_insert_of_the_same_key_keeps_the_stored_answer(client, monkeypatch):
+    """Two runs that both missed insert the same key; the second must not
+    fail the run, and the row already stored stays."""
+    cache.put("race", "m", [{"role": "user", "content": "x"}], "first", {"prompt_tokens": 1})
+    # The second run's read happened before the first run's insert committed,
+    # so it finds no row and inserts.
+    monkeypatch.setattr(cache, "select", lambda *a: sa.select(*a).where(sa.false()))
+    cache.put("race", "m", [{"role": "user", "content": "x"}], "second", {"prompt_tokens": 2})
+    monkeypatch.undo()
+    assert cache.get("race") == ("first", {"prompt_tokens": 1})
+
+
+def test_prompt_version_covers_every_model_facing_schema(monkeypatch):
+    """The per-form strategy's schemas are part of the cache key too."""
+    import importlib
+
+    from ecrf import schema
+    from ecrf.extract import prompts
+    before = prompts.PROMPT_VERSION
+    for name in ("model_plan_schema", "model_form_schema", "model_field_schema", "model_visits_schema"):
+        real = getattr(schema, name)
+        monkeypatch.setattr(schema, name, lambda real=real: {**real(), "x-changed": True})
+        assert importlib.reload(prompts).PROMPT_VERSION != before, name
+        monkeypatch.undo()
+    assert importlib.reload(prompts).PROMPT_VERSION == before
+
+
 # ------------------------------------------------------------ approvals
 
 WHY = "corrected after checking the source"
@@ -111,6 +139,35 @@ def test_approval_is_refused_when_the_value_changed_after_loading(client, demo_a
     assert r.json() == {"approved": 1}
     row = approver.get(f"/api/protocols/{pid}/data").json()[0]
     assert row["value"] == "150" and row["approved_by"] == APPROVER
+
+
+def test_approval_with_a_malformed_seen_time_is_refused_not_crashed(client, demo_accounts):
+    pid = sponsor_draft()
+    approver = lock_and_assign(pid, "BGH")
+    bgh = site_client(BGH)
+    bgh.post(f"/api/studies/{pid}/subjects")
+    bgh.post("/api/data/enter", json=_entry(pid, "BGH-001", [(SBP, 130)]))
+    submit(bgh, pid, "BGH-001")
+    row = approver.get(f"/api/protocols/{pid}/data").json()[0]
+    r = approver.post(f"/api/protocols/{pid}/data/approve",
+                      json={"observation_ids": [row["id"]], "seen": {str(row["id"]): "yesterday"}})
+    assert r.status_code == 422, r.text
+    assert approver.get(f"/api/protocols/{pid}/data").json()[0]["status"] == "submitted"
+
+
+def test_approval_count_leaves_out_values_already_approved(client, demo_accounts):
+    pid = sponsor_draft()
+    approver = lock_and_assign(pid, "BGH")
+    bgh = site_client(BGH)
+    bgh.post(f"/api/studies/{pid}/subjects")
+    bgh.post("/api/data/enter", json=_entry(pid, "BGH-001", [(SBP, 130), (DBP, 80)]))
+    submit(bgh, pid, "BGH-001")
+    rows = {r["field"]: r for r in approver.get(f"/api/protocols/{pid}/data").json()}
+    first = approver.post(f"/api/protocols/{pid}/data/approve", json={"observation_ids": [rows[SBP]["id"]]})
+    assert first.json() == {"approved": 1}
+    both = [rows[SBP]["id"], rows[DBP]["id"]]
+    assert approver.post(f"/api/protocols/{pid}/data/approve", json={"observation_ids": both}).json() == {"approved": 1}
+    assert approver.post(f"/api/protocols/{pid}/data/approve", json={"observation_ids": both}).json() == {"approved": 0}
 
 
 def test_partly_approved_visit_stays_editable(client, demo_accounts):

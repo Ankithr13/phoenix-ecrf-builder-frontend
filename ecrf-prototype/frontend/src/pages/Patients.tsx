@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api } from "../api/client";
 import type { SubjectCreate, SubjectRow } from "../api/types";
 import { useAuth } from "../auth/useAuth";
+import { dateText } from "../format";
 
 /* A site's patients on one study. Registration holds what a case report
    form may hold: a study code, year of birth, sex, enrolment date. No name,
@@ -169,7 +170,7 @@ export default function Patients() {
                     {r.needs_signoff && <span className="pill chip-amber entry-status">needs sign-off</span>}
                     {r.needs_resign.length > 0 && <span className="pill chip-rust entry-status">needs re-sign</span>}
                   </td>
-                  <td className="small muted">{new Date(r.created_at).toLocaleDateString()} · {r.created_by}</td>
+                  <td className="small muted">{dateText(r.created_at)} · {r.created_by}</td>
                   <td className="num"><Link className="btn btn-secondary btn-sm" to={`/site/s/${id}/patients/${encodeURIComponent(r.code)}`}>{can("data.enter") ? "Enter data" : "Open"}</Link></td>
                 </tr>
               ))}

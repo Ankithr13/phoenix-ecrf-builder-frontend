@@ -118,9 +118,17 @@ def form_fields_messages(protocol_text: str, form: str, form_visits: list[str],
             f"protocol states them. Respond with JSON matching this schema:\n{schema}"
         )},
     ]
+
+
 # Part of the extraction cache key: a cached result is only reused if it
-# was produced by exactly this prompt and output schema.
-PROMPT_VERSION = hashlib.sha256(
-    (SYSTEM + json.dumps(model_field_schema(), sort_keys=True)
-     + json.dumps(model_visits_schema(), sort_keys=True)).encode()
-).hexdigest()[:12]
+# was produced by exactly these prompts and output schemas. Each prompt is
+# built once from placeholder inputs, so the system text, every task's
+# wording and every model-facing schema (the plan and form schemas of the
+# per-form strategy included) are all in it: changing any one of them
+# retires the cached results produced under the old one.
+PROMPT_VERSION = hashlib.sha256(json.dumps([
+    visits_messages("{protocol}"),
+    fields_messages("{protocol}", "{visit}", ["{visits}"]),
+    plan_messages("{protocol}"),
+    form_fields_messages("{protocol}", "{form}", ["{form_visits}"], ["{visits}"]),
+], sort_keys=True).encode()).hexdigest()[:12]

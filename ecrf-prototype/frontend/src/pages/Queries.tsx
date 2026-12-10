@@ -3,6 +3,7 @@ import { api } from "../api/client";
 import type { QueryRow, QueryStatus } from "../api/types";
 import { useAuth } from "../auth/useAuth";
 import NewQuery from "../components/NewQuery";
+import { dateTimeText } from "../format";
 
 const CHIP: Record<QueryStatus, string> = { open: "chip-rust", answered: "chip-amber", closed: "chip-teal", cancelled: "" };
 
@@ -152,21 +153,21 @@ export default function Queries() {
 
           <div className="query-thread mt-3">
             <div className="query-msg">
-              <div className="xs muted">{q.raised_by} · {new Date(q.raised_at).toLocaleString()}</div>
+              <div className="xs muted">{q.raised_by} · {dateTimeText(q.raised_at)}</div>
               <div>{q.text}</div>
             </div>
             {q.answers.map((a, i) => (
               <div className="query-msg query-answer" key={i}>
-                <div className="xs muted">{a.answered_by} · {new Date(a.answered_at).toLocaleString()}</div>
+                <div className="xs muted">{a.answered_by} · {dateTimeText(a.answered_at)}</div>
                 <div>{a.text}</div>
                 {a.new_value !== null && <div className="xs muted">corrected value: {a.new_value}</div>}
               </div>
             ))}
             {q.status === "closed" && (
-              <div className="xs muted">closed by {q.closed_by}{q.closed_at && ` · ${new Date(q.closed_at).toLocaleString()}`}{q.close_reason ? `: ${q.close_reason}` : ""}</div>
+              <div className="xs muted">closed by {q.closed_by}{q.closed_at && ` · ${dateTimeText(q.closed_at)}`}{q.close_reason ? `: ${q.close_reason}` : ""}</div>
             )}
             {q.status === "cancelled" && (
-              <div className="xs muted">cancelled{q.cancelled_at && ` · ${new Date(q.cancelled_at).toLocaleString()}`}: {q.cancel_reason}</div>
+              <div className="xs muted">cancelled{q.cancelled_at && ` · ${dateTimeText(q.cancelled_at)}`}: {q.cancel_reason}</div>
             )}
           </div>
 

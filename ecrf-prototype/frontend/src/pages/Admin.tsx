@@ -3,7 +3,7 @@ import { Navigate, NavLink } from "react-router-dom";
 import { api } from "../api/client";
 import type { AccessEvent, AdminOrg, AdminUser, ChainRow, Role } from "../api/types";
 import { useAuth } from "../auth/useAuth";
-import { ROLE_LABEL } from "../format";
+import { ROLE_LABEL, dateTimeText } from "../format";
 
 type Tab = "users" | "log" | "chain";
 
@@ -132,7 +132,7 @@ function Users() {
                   <span className={`pill ${u.is_active ? "chip-teal" : "chip-rust"}`}>{u.is_active ? "active" : "deactivated"}</span>
                   {u.must_change_password && <div className="xs muted mt-2">must change password</div>}
                 </td>
-                <td className="small muted">{u.last_login_at ? new Date(u.last_login_at).toLocaleString() : "never"}</td>
+                <td className="small muted">{u.last_login_at ? dateTimeText(u.last_login_at) : "never"}</td>
                 <td className="num">
                   <span className="row row-wrap admin-actions">
                     {u.id === me?.user.id ? (
@@ -258,7 +258,7 @@ function AccessLog() {
         <tbody>
           {(rows ?? []).map((e) => (
             <tr key={e.id}>
-              <td className="small muted">{new Date(e.at).toLocaleString()}</td>
+              <td className="small muted">{dateTimeText(e.at)}</td>
               <td className="mono small">{e.user}</td>
               <td>{e.action.replace(/_/g, " ")}</td>
               <td className="mono small">{e.by}</td>

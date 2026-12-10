@@ -1,3 +1,5 @@
+import { dateTimeText } from "../format";
+
 export interface HistoryLine {
   key: string | number;
   label?: string;
@@ -21,14 +23,17 @@ export function HistoryButton({ onClick, label }: { onClick: () => void; label: 
 }
 
 /* Old value, new value, who, when, why: for a value or for a form field. */
-export default function HistoryDrawer({ title, lines, onClose }: { title: string; lines: HistoryLine[] | null; onClose: () => void }) {
+/* `error` replaces the list when it could not be loaded, so the drawer
+   never sits on "Loading…" after a failed request. */
+export default function HistoryDrawer({ title, lines, error, onClose }: { title: string; lines: HistoryLine[] | null; error?: string | null; onClose: () => void }) {
   return (
     <aside className="side-panel" aria-label={title}>
       <div className="row row-between mb-3">
         <div className="section-title" style={{ marginBottom: 0 }}>{title}</div>
         <button type="button" className="btn btn-secondary btn-sm" onClick={onClose}>Close</button>
       </div>
-      {lines === null && <p className="muted small">Loading…</p>}
+      {error && <p className="error small">{error}</p>}
+      {!error && lines === null && <p className="muted small">Loading…</p>}
       {lines && lines.length === 0 && <p className="muted small">No changes recorded.</p>}
       {lines && lines.map((h) => (
         <div className="history-row" key={h.key}>
@@ -36,7 +41,7 @@ export default function HistoryDrawer({ title, lines, onClose }: { title: string
           <div className="mono small">
             <span className="muted">{h.old_value ?? "—"}</span> → {h.new_value ?? "—"}
           </div>
-          <div className="xs muted">{h.who} · {new Date(h.when).toLocaleString()}</div>
+          <div className="xs muted">{h.who} · {dateTimeText(h.when)}</div>
           {h.reason && <div className="small">{h.reason}</div>}
         </div>
       ))}

@@ -7,7 +7,7 @@ import HistoryDrawer, { type HistoryLine } from "../components/HistoryDrawer";
 import StandardsPanel from "../components/StandardsPanel";
 import Stat from "../components/Stat";
 import { useAuth } from "../auth/useAuth";
-import { costText } from "../format";
+import { costText, dateTimeText } from "../format";
 
 type SectionView = { number: string; title: string; page: number | null; text: string; located_by?: "number" | "title" | "text" };
 
@@ -368,7 +368,7 @@ export default function Review() {
       {locked && (
         <div className="lock-banner">
           <span className="strong">Locked</span>
-          <span>by {resp.locked_by}{resp.locked_at && <> on {new Date(resp.locked_at).toLocaleString()}</>}. This version is frozen; sites enter data against it and nothing here can change.</span>
+          <span>by {resp.locked_by}{resp.locked_at && <> on {dateTimeText(resp.locked_at)}</>}. This version is frozen; sites enter data against it and nothing here can change.</span>
         </div>
       )}
 
@@ -617,7 +617,7 @@ export default function Review() {
               <span className="muted">·</span>
               <span>{v.created_by}</span>
               <span className="muted">·</span>
-              <span className="muted">{new Date(v.created_at).toLocaleString()}</span>
+              <span className="muted">{dateTimeText(v.created_at)}</span>
             </div>
           ))}
         </div>

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "../api/client";
 import type { StudyListItem } from "../api/types";
 import { useAuth } from "../auth/useAuth";
+import { dateText } from "../format";
 
 /* The site portal's home: studies this site has been assigned to. A study
    appears here only once the sponsor has locked the form and assigned the
@@ -39,7 +40,7 @@ export default function Studies() {
               <div className="strong">{s.name}</div>
               <div className="muted small mt-2">
                 {s.visits.length} visits · {s.subjects} patient{s.subjects === 1 ? "" : "s"} at this site
-                {s.locked_at && <> · form locked {new Date(s.locked_at).toLocaleDateString()}</>}
+                {s.locked_at && <> · form locked {dateText(s.locked_at)}</>}
               </div>
             </div>
             <Link className="btn btn-primary btn-sm" to={`/site/s/${s.id}/patients`}>Patients</Link>

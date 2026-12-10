@@ -95,3 +95,25 @@ def test_key_changes_with_settings(monkeypatch):
     monkeypatch.setattr(extraction, "config", replace(config, quote_match_threshold=80))
     assert extraction.cache_key("abc", "mock") != a
     assert extraction.cache_key("abd", "mock") != extraction.cache_key("abc", "mock")
+
+
+def test_job_and_cache_timestamps_default_to_the_app_clock_in_naive_utc(client, sample_id):
+    """Like every other timestamp in the schema: naive UTC from ecrf.clock,
+    never an aware datetime that the database then treats differently."""
+    from datetime import datetime
+
+    from ecrf import clock
+    from ecrf.storage.models import ExtractionJob
+    at = datetime(2026, 3, 1, 12, 0, 0)
+    clock.set_to(at)
+    try:
+        with db.session() as s:
+            job = ExtractionJob(protocol_id=sample_id, requested_by="test")
+            row = ExtractionCache(cache_key="t" * 64, protocol_hash="h", backend="mock", model="m", content={})
+            s.add_all([job, row])
+            s.flush()
+            assert job.created_at == at and row.created_at == at
+            assert job.created_at.tzinfo is None and row.created_at.tzinfo is None
+            s.rollback()
+    finally:
+        clock.set_to(None)
