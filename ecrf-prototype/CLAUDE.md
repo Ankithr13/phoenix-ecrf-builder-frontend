@@ -11,9 +11,10 @@ model is never trusted on its word: it must quote the protocol for every
 field it proposes, and separate code searches the document for that quote
 and deletes the field if it is not found.
 
-`BUILD.md` is the original specification the project was built from. It is
-long but it explains why most things are the way they are. When something
-looks odd, check there before changing it.
+Why most things are the way they are is written down beside them: in the
+comments in the code, in `docs/ARCHITECTURE.md` for the hosting and the job
+queue, and in the other files under `docs/`. When something looks odd, read
+those before changing it.
 
 ## Invariants
 

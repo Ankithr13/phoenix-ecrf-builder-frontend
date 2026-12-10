@@ -12,7 +12,7 @@ references, both from Phoenix:
 
 | Reference | File | What is checked |
 |---|---|---|
-| eCRF Completion Guidelines, section 4 "Form-by-Form Completion Guide" (Denise) | `data/completion_guidelines.yaml` | For each kind of form the guideline names, whether the eCRF collects the items it lists. For example, Adverse Events should have term, start and end dates, severity, relationship, action taken, outcome and seriousness. |
+| eCRF Completion Guidelines, section 4 "Form-by-Form Completion Guide", from Phoenix's data management lead | `data/completion_guidelines.yaml` | For each kind of form the guideline names, whether the eCRF collects the items it lists. For example, Adverse Events should have term, start and end dates, severity, relationship, action taken, outcome and seriousness. |
 | CRF library, CDASH modules DM, VS, EG, LB, AE | `data/cdash_library.yaml` | For each field the library also defines, whether type, unit, range and choices agree with it |
 
 **Guideline status**
@@ -48,25 +48,34 @@ normal for study-specific fields and for Foundation fields such as Year of birth
 protocol, because none has been provided. With one, `standards.check` could gain a third
 reference.
 
-## The blank eCRF is a paper form
+## The paper eCRF: blank, annotated and draft preview
 
-**Blank eCRF PDF** (Dashboard, after the form is locked) is a case report form to print
-and fill in by hand. The protocol quotes and CDASH codes check each field during the
-build. They stay in the system and are not printed.
+The same paper-style PDF comes in three forms, all built by `ecrf/pdf.py`. None prints
+the protocol quotes: those check each field during the build and stay in the system.
+
+| Output | Where | What it is |
+|---|---|---|
+| **Blank eCRF PDF** | Dashboard, once the form is locked | The locked form as a case report form to print and fill in by hand |
+| **Annotated eCRF PDF** | Dashboard, once the form is locked | The same pages with an annotation in blue under each field for data management: field name, type, CDASH code and domain, unit, range, codelist, and whether it was added by hand or needs SDV. Each visit heading also names its visit and forms |
+| **Preview form (PDF)** and **Annotated (PDF)** | Review page, sponsor side only | The blank and annotated forms for the latest saved version, stamped "DRAFT, not locked" instead of the lock date, so the paper form can be checked before it is locked. Once the form is locked they give the locked form |
+
+What the blank form contains:
 
 - A first page with completion rules from the Completion Guidelines: black ink, the
   patient code only, DD/MMM/YYYY dates, don't guess, how to correct an entry, and that
   `*` marks a required field.
-- One visit per page, with a Site / Patient code box at the top.
+- One visit per page, with a Site / Patient code box at the top of every page.
 - The answer space depends on the field type:
   - a number gets a line with its unit, and one line per reading when it is measured
     more than once
   - a date gets DD / MMM / YYYY boxes
   - a choice or yes/no field gets tick boxes
   - a text field gets two lines
-- Calculated fields, such as BMI, are labelled as calculated.
+- Calculated fields, such as BMI, are labelled as calculated, and a conditional field
+  says when to complete it.
 - Not done, Not applicable and Unknown tick boxes with a reason line appear only where
   the form allows them.
+- Rejected and not-collected fields are left off.
 - Each visit ends with "Completed by" and "Investigator signature" lines, each with a
   date.
-- Every PDF the app makes now has "Page X of Y" in its footer.
+- Every PDF the app makes has "Page X of Y" in its footer.

@@ -1,12 +1,32 @@
 # Demo data: which patient shows what
 
-`./demo.sh start` (or `./demo.sh reset`) in `midterm-assets/demo` builds this. It
-contains PHX-401-201 with its form locked, Boston General (BGH) and Mercy (MRC)
-assigned, and 16 synthetic patients. Their story runs over the 28 days before the
+`./demo.sh start` in `midterm-assets/demo` builds this, and builds it again when the
+code's migrations move on. It contains PHX-401-201 with its form locked, Boston
+General (BGH) and Mercy (MRC) assigned, and 16 synthetic patients. Their story runs over the 28 days before the
 build. Every step went through the real API as the right account. The password
 is `demo1234` for every account. Baseline is **Day 1** and the final visit is
 **Week 12**. Foundation, Screening and Week 4 are filled in too. Early Termination
-is empty, because nobody withdraws. BGH-011 is left free for the live walkthrough.
+is empty, because nobody withdraws. BGH-011 is left free for the live walkthrough
+in section 5.
+
+The database is built with the mock extractor, so building it makes no model
+calls; `scripts/build_demo_db.py` checks every state below is present and fails
+loudly if one is missing. For a role-by-role tour of the app itself, see
+[walkthrough.md](walkthrough.md).
+
+## Running it
+
+```bash
+cd midterm-assets/demo
+./demo.sh start
+```
+
+Open <http://localhost:5173>. The login page lists the ten demo accounts, and
+clicking one fills in the form. Run `./demo.sh start` again before each retake:
+it starts from a clean copy. `./demo.sh stop` goes back to your normal database.
+The server follows your `.env`, so if that names a paid model, extracting an
+uploaded PDF in demo mode is a live, paid call; `ECRF_BACKEND=mock ./demo.sh start`
+avoids it.
 
 Pages: Data review is `/sponsor/p/1/data?subject=CODE` (dm, cra). A patient page
 is `/site/s/1/patients/CODE` (crc, pi). The Dashboard has the Results and
@@ -51,7 +71,8 @@ The counts are high because every submit and every approval notifies.
 | Closed | 2: BGH-005, BGH-008 |
 | Cancelled | 1: BGH-009 |
 
-Queries 360 has three weekly points, from the weeks of 26 October, 2 November and 9 November.
+Queries 360 has three weekly points, covering the weeks before the build (for a build
+on 12 November 2026, the weeks of 26 October, 2 November and 9 November).
 
 ## 4. Results (Dashboard, Results tab)
 
@@ -65,7 +86,61 @@ Every card is **PASS**: the app and the independent script agree.
 | Endpoint 2: systolic responders, drop of 10 or more | 6 of 13, 46.2%, 95% CI 23.2% to 70.9% | 9.4% |
 | Safety 1: AE start date, TEAE count after Day 1 | 3 of 16 patients, 18.8% | 90.6%. The AE date is blank when there is no AE |
 
-## 5. Changed or skipped, and why
+## 5. The live walkthrough
+
+From a locked form to a signed visit and a PDF, on BGH-011. It extracts nothing, so
+it makes no model calls. The build runs these same steps on a copy of the database
+and fails if any of them breaks.
+
+**1. The form proves itself.** Sign in as `dm@phoenix.demo`. Open `/sponsor/p/1/review`.
+
+- Every field quotes the protocol.
+- **Dropped by verification** shows what the quote check deleted.
+
+**2. A site registers a patient.** Sign in as `crc@bgh.demo`. Open the study's
+**Patients** (`/site/s/1/patients`). Click **Register patient**, then **Register**. The
+system assigns BGH-011, never a name. Click **Enter data** on its row.
+
+**3. Enter the Foundation form.** Consent Yes, a consent date, version `v1`, year of
+birth `1970`, then sex, race and ethnicity, and Eligible Yes. Enter height `150` and
+weight `190`.
+
+- BMI fills in as 84.4, and the note says "above 80: this will raise a query on submit".
+- The value still saves. Nothing is refused for being out of range.
+
+**4. Submit.** Click **Submit visit**. The confirmation lists the EC-006 query, "BMI is
+outside the expected range 10 to 80". Click **Submit visit** again. The screen says how
+many values were submitted for Foundation and "1 query raised."
+
+**5. The sponsor sees the query.** Sign in as `dm@phoenix.demo`. Open **Queries**
+(`/sponsor/queries`), **open** tab: the query says it was raised by an edit check, and on
+which value. Open went from 4 to 5. The value has not changed, so closing asks why. Type
+`Confirmed with the site` and click **Close query**.
+
+**6. Approve.** Open `/sponsor/p/1/data?subject=BGH-011`. Tick the box at the top of the
+table and click **Approve selected**. The screen says how many values were approved.
+
+**7. Investigator sign-off.** Sign in as `pi@bgh.demo`. **Notifications** (`/notifications`)
+has "Sign-off needed" for BGH-011. Open `/site/s/1/patients/BGH-011`: the page is read
+only, because an investigator reviews and does not enter data. Click **Sign off this
+visit**, enter the password again and click **Sign**. The page shows who signed and when.
+
+**8. The blank eCRF.** Sign in as `dm@phoenix.demo`. On `/sponsor/p/1/dashboard`, click
+**Blank eCRF PDF**. The locked form downloads as a paper form to fill in by hand: a page
+of completion rules, then each visit on a new page with a Site / Patient code box, an
+answer space for each field and the signature lines. Protocol quotes and CDASH codes are
+not printed on it; **Annotated eCRF PDF** adds the CDASH code, domain, type, unit, range
+and codelist for each field.
+
+### Why BMI 84.4 and not 52
+
+The client's library sets BMI's expected range at 10 to 80. A BMI of 52 is inside it, so
+it saves and raises nothing: the confirmation says "Every check passes". To show EC-006,
+the value has to be outside the range. Height 150 and weight 190 give 84.4.
+
+BMI is calculated, so it cannot be typed. Change the height or weight to change it.
+
+## 6. Changed or skipped, and why
 
 - **Visits.** The form's first visit is Foundation, which has no blood pressure, and its last is Early Termination. So baseline is Day 1 and final is Week 12.
 - **No full dates of birth.** The Screening form had a required Date of Birth field. The builder rejects it at review, before the lock. Foundation's Year of birth stays.
