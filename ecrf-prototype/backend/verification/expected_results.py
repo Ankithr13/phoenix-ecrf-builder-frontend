@@ -40,7 +40,15 @@ def _connect(database_url: str):
     if eng is None:
         # pool_pre_ping: after a Postgres restart, test each pooled
         # connection before use instead of failing the dashboard with a 500.
-        eng = _ENGINES[database_url] = create_engine(database_url, pool_pre_ping=True)
+        # This engine is separate from the app's on purpose (nothing here is
+        # shared with ecrf/), so it counts against the database's connection
+        # limit too. It reads the same DB_POOL_SIZE / DB_MAX_OVERFLOW settings
+        # straight from the environment; the app's defaults are 5 and 5.
+        opts = {"pool_pre_ping": True}
+        if not database_url.startswith("sqlite"):
+            opts["pool_size"] = int(os.getenv("DB_POOL_SIZE", "5"))
+            opts["max_overflow"] = int(os.getenv("DB_MAX_OVERFLOW", "5"))
+        eng = _ENGINES[database_url] = create_engine(database_url, **opts)
     return eng.connect()
 
 

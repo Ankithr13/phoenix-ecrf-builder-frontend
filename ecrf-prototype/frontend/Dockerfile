@@ -2,7 +2,7 @@
 # Railway: Root Directory = ecrf-prototype/frontend. Set VITE_API_BASE_URL
 # on the service (it is read at build time, so redeploy after changing it).
 
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
