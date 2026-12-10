@@ -5,7 +5,7 @@ The original tests in `tests/test_*.py` do not use it and are not changed by it.
 
 | Module | What it gives a test |
 | --- | --- |
-| `accounts` | The nine demo accounts by a short key (`admin`, `data_manager`, `site_coordinator`, …). |
+| `accounts` | The ten demo accounts by a short key (`admin`, `data_manager`, `site_coordinator`, …). |
 | `clients` | One signed-in HTTP client per account, reused. `ok(response, "what")` asserts success and shows the body on failure. |
 | `worlds` | A study at a chosen stage, built through the real API: `empty`, `draft`, `reviewed`, `locked`, `enrolled`, `seeded`, `approved`. |
 | `entry` | Data-entry requests. `clean_visit(draft, visit)` is a complete visit that raises no query; override one value to test one rule. |

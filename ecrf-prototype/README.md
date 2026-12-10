@@ -38,20 +38,31 @@ managers, monitors, auditors) and site staff at hospitals running the study
 | --- | --- |
 | Extraction | Upload a protocol (or load the bundled sample). The model proposes the visit list, you confirm it, then it drafts fields visit by visit. Scanned PDFs are refused. |
 | Grounding check | Code deletes any field whose quote is not in the protocol. Fields with no stated unit or range are flagged, with suggestions from the protocol text, the CDASH library or a plausibility guess, each labelled. |
-| Review | Approve, edit or reject each field, with a reason on every decision. One named approver per form. Rejected fields can be restored. Fields and visits can be added by hand and are marked as manual. "Show only when" makes a field conditional on an answer at the same or another visit. Fields can be marked for source data verification (SDV). |
+| Review | Approve, edit or reject each field. A reason is kept with each decision and is required to reject or restore. One named approver per form. Rejected fields can be restored. Fields and visits can be added by hand and are marked as manual. "Show only when" makes a field conditional on an answer at the same or another visit. Fields can be marked for source data verification (SDV). |
 | Standards | CDASH and SDTM codes are attached from Phoenix's own library. A standards check compares each form against Phoenix's guidelines. |
-| Forms out | Blank eCRF as a paper-style PDF, an annotated eCRF labelling each field with its CDASH code, domain, unit, range and codelist, a draft preview before locking, and a traceability report from field to protocol quote. Every approval is a new row, so the version history is the audit trail. |
+| Forms out | Blank eCRF as a paper-style PDF, an annotated eCRF labelling each field with its CDASH code, domain, unit, range and codelist, and a draft preview of both before locking. Every approval is a new row, so the version history is the audit trail. |
 | Sites and patients | Sponsors assign locked forms to sites. Sites register synthetic patients and enter visit data. Skipped visits are recorded and shown on Page status. |
 | Data cleaning | Built-in edit checks (range, required, format, cross-form such as a lab date before consent or an adverse event before treatment) raise queries automatically. Sponsor and site can raise and answer queries. |
 | Sign-off | Values move through monitor review, data manager approval and investigator sign-off to a study lock. The approval chain is configurable in Admin. Investigators can delegate data entry. |
-| Statistics | A dashboard built from a fixed registry of approved calculations, each recomputed by a separate script and shown side by side. There is no free-text query path. |
+| Statistics | A dashboard built from a fixed registry of approved calculations, each recomputed by a separate script and shown side by side, with an eCRF-to-SAP traceability matrix linking each result to its form fields. There is no free-text query path. |
 | Reports | Subject casebook PDF, data listings with CSV export, notifications, and a glossary of terms. ODM-XML and SDTM-style exports from the command line. |
 
-![pipeline](docs/pipeline.png)
+```mermaid
+flowchart TD
+    A["Read the PDF<br/>text, tables, sections (code)"] --> B["Find visits<br/>one model call"]
+    B --> C["A person confirms the visit list"]
+    C --> D["Extract fields, one call per visit<br/>model, on the worker in production"]
+    D --> E["Verify quotes (code)<br/>deletes any field whose quote is not in the protocol"]
+    E --> F["Standard codes and gap-filling (code)<br/>CDASH library, stated units, plausible ranges"]
+    F --> G["Review and lock (person)<br/>every save is a new version"]
+    G --> H["Data entry, edit checks,<br/>queries, sign-off"]
+    H --> I["Dashboard<br/>every statistic computed twice:<br/>by the app and independently"]
+```
 
-Only stage two uses a language model. Reading the PDF, checking the quotes,
-attaching standard codes and computing the statistics are ordinary code,
-which is what makes the result auditable.
+Only finding the visits and extracting the fields use a language model.
+Reading the PDF, checking the quotes, attaching standard codes and computing
+the statistics are ordinary code, and a person confirms the visits and
+decides every field, which is what makes the result auditable.
 
 ## Technical architecture
 
@@ -59,7 +70,7 @@ The hosted app is **one Railway service** plus a **Railway Postgres**
 database. The same FastAPI process serves the API under `/api` and the built
 React pages from `frontend/dist`, so pages and API share one domain and the
 session cookie needs no cross-site settings. An extraction worker runs in the
-same container.
+same container and makes the slow, per-visit model calls.
 
 ```mermaid
 flowchart LR
@@ -70,7 +81,8 @@ flowchart LR
     end
     A -- "SQL" --> P[(Railway Postgres)]
     W -- "takes queued jobs,<br/>saves versions" --> P
-    W -- "HTTPS, OpenAI chat format" --> O[OpenAI API<br/>gpt-6-luna]
+    A -- "Find visits:<br/>one call" --> O[OpenAI API<br/>gpt-6-luna]
+    W -- "fields, one call per visit<br/>(OpenAI chat format)" --> O
 ```
 
 How the parts talk:
@@ -78,19 +90,24 @@ How the parts talk:
 1. The browser loads the React app from the FastAPI service and calls
    `/api/...` on the same domain. Login sets an httpOnly session cookie.
 2. FastAPI handles uploads, review, data entry and the dashboard. It reads and
-   writes Postgres through SQLAlchemy. An uploaded PDF is read into the
-   database and the temporary file is deleted, so the container keeps no state.
-3. Clicking **Extract** stores a job row and returns at once
-   (`EXTRACT_MODE=queue`). The worker picks the job up from the Postgres job
-   table, calls the model, runs the grounding check and saves a new eCRF
-   version. The page polls the job until it finishes.
-4. Only the worker talks to the model. Results are cached by protocol text,
-   model and settings, so re-running the same protocol costs nothing.
+   writes Postgres through SQLAlchemy. Uploaded PDFs are not kept: each is
+   read from a temporary copy that is always deleted, and only its text goes
+   into the database, so the container keeps no state. Uploads over
+   `MAX_UPLOAD_MB` (50 by default) are refused.
+3. Extraction has two model steps with a person between them. **Find
+   visits** is one call and runs inside the request. **Confirm and extract
+   fields** makes one call per visit, which takes minutes, so it stores a job
+   row and returns at once (`EXTRACT_MODE=queue`). The worker picks the job
+   up from the Postgres job table, calls the model, runs the grounding check
+   and saves a new eCRF version; the Visits page polls the job until it
+   finishes. The worker holds no database transaction while the model runs.
+4. Every model call is cached by its exact request, so re-running the same
+   protocol costs nothing.
 
-Locally the same code runs on SQLite with extraction inside the request and
-the Vite dev server for the pages; nothing else changes. A three-service
-layout (separate web, API and worker services) is also supported. Details and
-the reasons for each decision are in
+Locally the same code runs on SQLite with both extraction steps inside the
+request and the Vite dev server for the pages; nothing else changes. A
+three-service layout (separate web, API and worker services) is also
+supported. Details and the reasons for each decision are in
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ### Directory structure
@@ -126,9 +143,10 @@ ecrf-prototype/
     src/pages/         one file per page
     src/components/    shared components; charts are hand-rolled SVG
     src/styles/        tokens.css holds every colour, size and font
-  docs/                architecture, deployment, roles, edit checks, schema, guides
+  docs/                architecture, deployment, CI, roles, edit checks, schema,
+                       the role-by-role walkthrough and the demo data
+  midterm-assets/demo/ demo.sh: the app on a ready-made demo database
   test_protocols/      real public protocols from ClinicalTrials.gov
-  BUILD.md             the original specification
   CLAUDE.md            invariants and pitfalls, for anyone changing the code
 ```
 
@@ -182,9 +200,10 @@ applies the database migrations (`alembic upgrade head`), adds the demo
 accounts, then starts both servers. The first run takes a few minutes.
 
 Open <http://localhost:5173> and sign in as `builder@phoenix.demo` with
-password `demo1234`. Click **Load sample**, then **Extract**. The login page
-lists every demo account in development. [instructions.md](instructions.md)
-walks through every role and page.
+password `demo1234`. Click **Load sample protocol**, then **Extract**, **Find
+visits** and **Confirm and extract fields**. The login page lists every demo
+account in development. [docs/walkthrough.md](docs/walkthrough.md) walks
+through every role and page.
 
 ### Using a real model
 
@@ -214,6 +233,12 @@ Postgres, set `DATABASE_URL=postgresql+psycopg://...` in `.env`; the same
 migrations apply. `backend/scripts/load_postgres.py` copies the demo study into
 a Postgres database (see [docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md)).
 
+Each web process opens up to `DB_POOL_SIZE` + `DB_MAX_OVERFLOW` connections
+(5 + 5 by default). The independent statistics check in `backend/verification`
+keeps its own pool of the same size, because by design it shares nothing with
+the app, so allow twice that per web process, plus one pool per worker,
+against the database's connection limit.
+
 ### Tests
 
 ```bash
@@ -226,7 +251,7 @@ cd backend && ruff check .
 The backend tests never touch `backend/ecrf.db`. To run them against
 Postgres instead, start pytest with `DATABASE_URL=postgresql://...` pointing
 at a database you can write to. CI runs all of the above on every push
-and pull request to `main`, `dev` and `staging`; see [CI_README.md](CI_README.md).
+and pull request to `main`, `dev` and `staging`; see [docs/ci.md](docs/ci.md).
 
 ## Deployment
 
@@ -243,8 +268,10 @@ deployed from the **`staging`** branch, with a Railway Postgres database.
 - **Build:** Railpack installs Python 3.12, Node 22 and `poppler-utils`, then
   builds the frontend (`npm ci && npm run build`).
 - **Start:** `railway-start.sh` applies the migrations, starts the extraction
-  worker in the background (restarted if it stops) and serves the API and the
-  pages with uvicorn.
+  worker in the background (restarted if it crashes) and serves the API and
+  the pages with uvicorn. When Railway stops a deploy, the script passes
+  `SIGTERM` on to both, so the worker finishes the job in hand before it
+  exits.
 - **Variables:** `DATABASE_URL=${{Postgres.DATABASE_URL}}`, a private
   `SECRET_KEY` and `DEMO_PASSWORD`, `ECRF_ENV=prod`, and `LLM_API_KEY` with the
   model settings from `.env.example`. Set them in Railway, never in the
@@ -256,19 +283,18 @@ in [docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md).
 
 ## More documents
 
-- [instructions.md](instructions.md): running it and a walk through every role
+- [docs/walkthrough.md](docs/walkthrough.md): using the app, role by role
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the hosted app fits together and why
 - [docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md): setting up Railway
 - [docs/roles-and-permissions.md](docs/roles-and-permissions.md): who can do what, and the approval chain
 - [docs/edit-checks.md](docs/edit-checks.md): the built-in edit checks and when they run
 - [docs/standards-check.md](docs/standards-check.md): the check against Phoenix's guidelines
-- [docs/sap-mapping.md](docs/sap-mapping.md): the analysis plan page and exactly which statistics exist
+- [docs/sap-mapping.md](docs/sap-mapping.md): results on the Dashboard, the traceability matrix and exactly which statistics exist
 - [docs/ecrf-completion-guidelines.md](docs/ecrf-completion-guidelines.md): a draft guide for site staff
 - [docs/db-schema.md](docs/db-schema.md): every table and column
-- [docs/demo-script.md](docs/demo-script.md) and [docs/demo-data.md](docs/demo-data.md): running a demo
-- [CI_README.md](CI_README.md): the CI pipeline
+- [docs/demo-data.md](docs/demo-data.md): the ready-made demo database and the live walkthrough
+- [docs/ci.md](docs/ci.md): the CI pipeline
 - [CLAUDE.md](CLAUDE.md): invariants and known pitfalls for anyone changing the code
-- [docs/archive/](docs/archive/): older reports kept for the record
 
 ## Finding protocols to test with
 

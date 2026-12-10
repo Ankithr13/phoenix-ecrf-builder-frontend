@@ -24,9 +24,12 @@ installs it too.
 
 `railway-start.sh` then applies the migrations, sets `EXTRACT_MODE=queue`
 unless the service sets it, starts the extraction worker in the background
-(restarted if it stops), and serves the API and the pages with uvicorn. Set
-`ECRF_WORKER=off` to leave extraction to a separate worker service instead;
-extractions are still queued, for that worker to pick up.
+(restarted if it crashes), and serves the API and the pages with uvicorn.
+On a redeploy it passes Railway's `SIGTERM` on to both, so the worker
+finishes the job in hand. Set `ECRF_WORKER=off` to leave extraction to a
+separate worker service instead; extractions are still queued, for that
+worker to pick up. Queue mode covers the per-visit field calls; the one
+Find visits call always runs in the API.
 
 Variables: `DATABASE_URL=${{Postgres.DATABASE_URL}}`, a private `SECRET_KEY`
 and `DEMO_PASSWORD`, `ECRF_ENV=prod`, and the model settings from
@@ -101,8 +104,9 @@ repository root, which is a different project. Reuse it as the API.
    takes no web traffic.
 6. Deploy. The log should show `worker ... started`.
 
-The worker is the service that calls the model, so it must have
-`LLM_API_KEY=${{shared.LLM_API_KEY}}` too.
+The worker makes the per-visit model calls, so it must have
+`LLM_API_KEY=${{shared.LLM_API_KEY}}` too. The API needs it as well, for
+the Find visits call.
 
 ## 3. Web service
 
