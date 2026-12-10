@@ -8,6 +8,10 @@ interface Props {
   onChange: (change: Partial<FieldChange>) => void;
   onShowSection: (section: string) => void;
   readOnly?: boolean;
+  // Approve, reject and restore. False when another person is the named approver.
+  canDecide?: boolean;
+  canFlag?: boolean;
+  decideNote?: string;
   comments?: FieldComment[];
   onComment?: (body: string) => Promise<void>;
   onResolve?: (commentId: number) => void;
@@ -72,7 +76,17 @@ function formFrom(f: FieldDef): Form {
   };
 }
 
-export default function FieldCard({ field, onChange, onShowSection, readOnly = false, comments = [], onComment, onResolve, onHistory, library, labRanges = [], flash = null, moved = false }: Props) {
+export default function FieldCard({ field, onChange, onShowSection, readOnly = false, canDecide = !readOnly, canFlag = !readOnly, decideNote, comments = [], onComment, onResolve, onHistory, library, labRanges = [], flash = null, moved = false }: Props) {
+  // One reason box for every decision. Rejecting and restoring need one, so
+  // "why was this dropped?" has an answer later; approving and flagging may.
+  const [reason, setReason] = useState("");
+  const [needReason, setNeedReason] = useState(false);
+  const decide = (status: Status, required: boolean) => {
+    const note = reason.trim();
+    if (required && !note) { setNeedReason(true); return; }
+    onChange({ status, ...(note ? { reviewer_note: note } : {}) });
+    setReason(""); setNeedReason(false);
+  };
   const [editing, setEditing] = useState(false);
   const [showComments, setShowComments] = useState(false);
   const [draftComment, setDraftComment] = useState("");
@@ -306,18 +320,37 @@ export default function FieldCard({ field, onChange, onShowSection, readOnly = f
         </div>
       )}
 
-      {!readOnly && !editing && <div className="field-controls">
-        <button type="button" className="btn btn-secondary btn-sm" onClick={() => setEditing(true)}>Edit</button>
-        <span className="grow" />
-        <button type="button" className="btn btn-teal btn-sm" onClick={() => onChange({ status: "approved" })}>Approve</button>
-        <button type="button" className="btn btn-secondary btn-sm" onClick={() => onChange({ status: "flagged" })}>Flag</button>
+      {(!readOnly || canDecide || canFlag) && !editing && <div className="field-controls">
+        {!readOnly && <button type="button" className="btn btn-secondary btn-sm" onClick={() => setEditing(true)}>Edit</button>}
+        {(canDecide || (canFlag && field.status !== "rejected"))
+          ? <input className={`input input-sm grow${needReason ? " input-invalid" : ""}`} value={reason}
+                   onChange={(e) => { setReason(e.target.value); setNeedReason(false); }}
+                   placeholder={field.status === "rejected" ? "Reason to restore (needed)" : "Reason (needed to reject, optional otherwise)"}
+                   aria-label={`Reason for the decision on ${field.name}`} />
+          : <span className="grow" />}
+        {decideNote && !canDecide && <span className="xs muted">{decideNote}</span>}
+        {field.status === "rejected" ? (
+          <button type="button" className="btn btn-secondary btn-sm" disabled={!canDecide} title={canDecide ? "Put it back as a draft to decide again" : decideNote}
+                  onClick={() => decide("draft", true)}>Restore</button>
+        ) : (
+          <button type="button" className="btn btn-teal btn-sm" disabled={!canDecide || field.status === "approved"} title={canDecide ? undefined : decideNote}
+                  onClick={() => decide("approved", false)}>Approve</button>
+        )}
+        {field.status !== "rejected" && (
+          <button type="button" className="btn btn-secondary btn-sm" disabled={!canFlag || field.status === "flagged" || (field.status === "approved" && !canDecide)}
+                  onClick={() => decide("flagged", false)}>Flag</button>
+        )}
         {foundation
-          ? OPTIONAL_FOUNDATION.includes(field.name) && (
+          ? !readOnly && OPTIONAL_FOUNDATION.includes(field.name) && (
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => onChange({ collected: !field.collected })}>
               {field.collected ? "Mark not collected" : "Collect this field"}
             </button>
           )
-          : <button type="button" className="btn btn-danger btn-sm" onClick={() => onChange({ status: "rejected" })}>Reject</button>}
+          : field.status !== "rejected" && (
+            <button type="button" className="btn btn-danger btn-sm" disabled={!canDecide} title={canDecide ? undefined : decideNote}
+                    onClick={() => decide("rejected", true)}>Reject</button>
+          )}
+        {needReason && <span className="error small">Give a reason first. It is kept with the field.</span>}
       </div>}
     </div>
   );

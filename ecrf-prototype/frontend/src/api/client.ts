@@ -5,7 +5,7 @@
    set at build time, e.g. https://ecrf-api.up.railway.app */
 
 import type {
-  AccessEvent, AdminOrg, AdminUser, CdashEntry, ChainRow, CheckWarning, DashboardResponse, DataRow,
+  AccessEvent, AdminOrg, AdminUser, ApproverInfo, CdashEntry, ChainRow, CheckWarning, DashboardResponse, DataRow,
   DraftResponse, EditCheck, FieldChange, FieldComment, FormHistoryRow, Health, HistoryRow, Job,
   JobStatus, LabRange, ListingResponse, Me, NewQuery, NotificationRow, PageStatus, Plan,
   ProtocolListItem, Queries360, QueryRow, Reading, Role, SapItem, SapItemIn, SapResponse, StandardsReport, Traceability,
@@ -164,6 +164,9 @@ export const api = {
     req<{ version: number; applied: number }>(`/api/protocols/${id}/review`, post({ changes, note, action, include_guesses })),
 
   comments: (id: number) => req<FieldComment[]>(`/api/protocols/${id}/comments`),
+  approver: (id: number) => req<ApproverInfo>(`/api/protocols/${id}/approver`),
+  setApprover: (id: number, user_id: number | null) =>
+    req<{ approver: ApproverInfo["approver"] }>(`/api/protocols/${id}/approver`, { method: "PUT", body: JSON.stringify({ user_id }) }),
   addComment: (id: number, field_id: string, body: string) => req<FieldComment>(`/api/protocols/${id}/comments`, post({ field_id, body })),
   resolveComment: (id: number, commentId: number) => req<FieldComment>(`/api/protocols/${id}/comments/${commentId}/resolve`, { method: "POST" }),
   formHistory: (id: number, fieldId: string) => req<FormHistoryRow[]>(`/api/protocols/${id}/form-history?field_id=${encodeURIComponent(fieldId)}`),

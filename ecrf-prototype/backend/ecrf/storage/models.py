@@ -140,6 +140,9 @@ class Protocol(Base):
     investigator_signature_required: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
     study_locked_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     study_locked_by: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    # The one person who approves or rejects fields on this form. Others may
+    # edit, flag, add and comment. None keeps the old rule: any form builder.
+    form_approver_id: Mapped[int | None] = mapped_column(ForeignKey("user.id"), nullable=True)
 
 
 class LLMCall(Base):

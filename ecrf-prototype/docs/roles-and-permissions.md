@@ -36,6 +36,11 @@ cell.
 | `study.lock` | Lock the study |  |  | yes |  |  |  |  |  |
 | `notifications.view` | Have a notifications inbox |  | yes | yes | yes | yes | yes | yes | yes |
 
+The Review page's decision route accepts `form.edit` or `protocol.lock`. The builder edits fields;
+the protocol's named approver, chosen on the Review page by the data manager, is the one person who
+approves, rejects or restores them. An approver without `form.edit` may send only a decision, its
+reason and the field's name and visit.
+
 Two layers decide what someone can do. `require("permission")` on each route decides
 whether their role may do this at all, and gives a 403 if not. The scope helpers in
 `auth/scope.py` decide whether they may see this particular row, and give a 404 if not,

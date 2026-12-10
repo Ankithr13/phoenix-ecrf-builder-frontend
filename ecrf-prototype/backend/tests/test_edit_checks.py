@@ -6,7 +6,7 @@ import pytest
 import yaml
 from alembic import command
 from conftest import BGH, BUILDER, login
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine, insert, select
 from sqlalchemy.orm import Session
 from test_lock_sites_data import (
     SBP,
@@ -130,12 +130,12 @@ def test_upgrade_reenables_disabled_builtin_checks_only(tmp_path):
     try:
         with Session(engine) as s, s.begin():
             org = s.scalars(select(Organisation).where(Organisation.code == "PHX")).one()
-            protocol = Protocol(
+            # A Core insert names only these columns, so the model may have
+            # columns that later migrations add.
+            protocol_id = s.execute(insert(Protocol.__table__).values(
                 name="Legacy study", filename="sample.pdf", text_hash="test", normalised="test",
                 sections=[], pages=1, tokens_estimate=1, uploaded_by="test", org_id=org.id,
-            )
-            s.add(protocol)
-            s.flush()
+            )).inserted_primary_key[0]
             for code, origin, enabled in (
                 ("EC-006", "builtin", False),
                 ("FMT", "builtin", True),
@@ -143,7 +143,7 @@ def test_upgrade_reenables_disabled_builtin_checks_only(tmp_path):
                 ("CUSTOM-2", "custom", True),
             ):
                 s.add(EditCheck(
-                    protocol_id=protocol.id, code=code, field_ids=[], type="range", logic={},
+                    protocol_id=protocol_id, code=code, field_ids=[], type="range", logic={},
                     message="Test check", severity="soft", owner="DM", enabled=enabled, origin=origin, form_version=1,
                 ))
         command.upgrade(cfg, "head")

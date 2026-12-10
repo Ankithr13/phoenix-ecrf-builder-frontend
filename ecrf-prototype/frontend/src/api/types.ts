@@ -167,6 +167,7 @@ export interface DraftResponse {
   monitor_review_required?: boolean;
   investigator_signature_required?: boolean;
   study_locked_at?: string | null;
+  approver?: Person | null;
 }
 
 export interface SignoffRow {
@@ -234,6 +235,19 @@ export interface FieldChange {
   allow_not_done?: boolean;
   allow_not_applicable?: boolean;
   allow_unknown?: boolean;
+}
+
+export interface Person {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+}
+
+export interface ApproverInfo {
+  approver: Person | null;
+  candidates: Person[];
+  can_set: boolean;
 }
 
 export interface EditCheck {

@@ -28,11 +28,12 @@ SPECIAL = {("POST", "/api/auth/login"), ("POST", "/api/auth/logout"), ("POST", "
 ROWS = [r for r in MATRIX if (r["method"], r["path"]) not in SPECIAL]
 
 # Routes narrower than their permission. protocol.view is held by every role,
-# and these five then let in only one side: the sponsor's working views of a
+# and these then let in only one side: the sponsor's working views of a
 # form, and the site portal's own list of studies. (scope.require_sponsor_side
 # and scope.require_site_side.) The permission table cannot express this, so
 # it is written down here and checked both ways.
 ONE_SIDE_ONLY = {
+    ("GET", "/api/protocols/{protocol_id}/approver"): "sponsor",
     ("GET", "/api/protocols/{protocol_id}/checks"): "sponsor",
     ("GET", "/api/protocols/{protocol_id}/comments"): "sponsor",
     ("GET", "/api/protocols/{protocol_id}/form-history"): "sponsor",

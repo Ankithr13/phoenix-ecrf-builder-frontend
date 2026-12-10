@@ -245,6 +245,7 @@ One uploaded protocol, with its normalised text and the two approval chain switc
 | `investigator_signature_required` | BOOLEAN | no |  |
 | `study_locked_at` | DateTime | yes |  |
 | `study_locked_by` | String(100) | yes |  |
+| `form_approver_id` | INTEGER | yes | → `user.id` |
 
 ## `protocol_site`
 

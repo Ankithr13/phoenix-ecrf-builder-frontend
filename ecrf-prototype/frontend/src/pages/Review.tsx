@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api/client";
-import type { CdashEntry, DraftResponse, FieldChange, FieldComment, FieldDef, LabRange, Status, VersionRow } from "../api/types";
+import type { ApproverInfo, CdashEntry, DraftResponse, FieldChange, FieldComment, FieldDef, LabRange, Status, VersionRow } from "../api/types";
 import FieldCard from "../components/FieldCard";
 import HistoryDrawer, { type HistoryLine } from "../components/HistoryDrawer";
 import StandardsPanel from "../components/StandardsPanel";
@@ -50,7 +50,7 @@ const MOVE_MS = 350;
 
 export default function Review() {
   const id = Number(useParams().id);
-  const { can } = useAuth();
+  const { can, me } = useAuth();
   const [resp, setResp] = useState<DraftResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [active, setActive] = useState<string | null>(null);
@@ -64,6 +64,7 @@ export default function Review() {
   const [fIssue, setFIssue] = useState<string>("");
   const [fSuggest, setFSuggest] = useState<"" | "protocol" | "library" | "heuristic" | "none">("");
   const [fText, setFText] = useState("");
+  const [approverInfo, setApproverInfo] = useState<ApproverInfo | null>(null);
   const [comments, setComments] = useState<FieldComment[]>([]);
   const [library, setLibrary] = useState<CdashEntry[] | undefined>(undefined);
   const [labRanges, setLabRanges] = useState<LabRange[]>([]);
@@ -86,6 +87,15 @@ export default function Review() {
   }, [id]);
 
   useEffect(() => { load(); }, [load]);
+
+  const loadApprover = useCallback(() => { api.approver(id).then(setApproverInfo).catch(() => setApproverInfo(null)); }, [id]);
+  useEffect(() => { loadApprover(); }, [loadApprover]);
+
+  const changeApprover = async (value: string) => {
+    setError(null);
+    try { await api.setApprover(id, value ? Number(value) : null); loadApprover(); await load(); }
+    catch (e) { setError((e as Error).message); }
+  };
 
   const loadComments = useCallback(() => { api.comments(id).then(setComments).catch(() => setComments([])); }, [id]);
   useEffect(() => { loadComments(); }, [loadComments]);
@@ -233,6 +243,10 @@ export default function Review() {
         .filter((x) => matches(x.field, shownStatus(form.visit, x.original, x.field)))
     : [];
   const countBy = (pred: (f: FieldDef) => boolean) => (form ? form.fields.map((f) => merged(f, form.visit)).filter(pred).length : 0);
+  const approver = resp.approver ?? null;
+  const editable = !locked && can("form.edit");
+  const mayDecide = !locked && (approver ? approver.id === me?.user.id : can("form.edit"));
+  const decideNote = approver && approver.id !== me?.user.id ? `Only ${approver.name} approves or rejects` : undefined;
   const blockers = resp.lock_blockers ?? { draft: 0, flagged: 0 };
   const left = blockers.draft + blockers.flagged;
 
@@ -265,6 +279,25 @@ export default function Review() {
               </button>
             </div>
           )}
+        </div>
+      </div>
+
+      <div className="card mb-4">
+        <div className="row row-wrap">
+          <span className="label">Approver</span>
+          {approverInfo?.can_set && !locked ? (
+            <select className="input input-sm input-auto" value={approver?.id ?? ""} onChange={(e) => changeApprover(e.target.value)} aria-label="Approver">
+              <option value="">Any form builder</option>
+              {approverInfo.candidates.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.role.replace("_", " ")})</option>)}
+            </select>
+          ) : (
+            <span className="strong">{approver ? approver.name : "Any form builder"}</span>
+          )}
+          <span className="small muted">
+            {approver
+              ? `Only ${approver.id === me?.user.id ? "you" : approver.name} can approve, reject or restore. Everyone else can edit, flag and comment.`
+              : "Name one person to make the decisions, for example in the CRF review meeting."}
+          </span>
         </div>
       </div>
 
@@ -401,7 +434,10 @@ export default function Review() {
                           onChange(form.visit, original, c);
                         }}
                         onShowSection={showSection}
-                        readOnly={locked || !can("form.edit")}
+                        readOnly={!editable}
+                        canDecide={mayDecide}
+                        canFlag={editable || mayDecide}
+                        decideNote={decideNote}
                         comments={comments.filter((c) => c.field_id === f.field_id)}
                         onComment={can("form.edit") || can("protocol.lock")
                           ? async (body) => { await api.addComment(id, f.field_id, body); loadComments(); }
@@ -461,7 +497,7 @@ export default function Review() {
 
       {error && <p className="error mt-3">{error}</p>}
 
-      {can("form.edit") && !locked && <div className="sticky-bar">
+      {(editable || mayDecide) && <div className="sticky-bar">
         <span className="small muted">
           <span className="mono">{pending}</span> pending change{pending === 1 ? "" : "s"}
         </span>
@@ -474,7 +510,7 @@ export default function Review() {
         <button type="button" className="btn btn-primary" onClick={() => save("save")} disabled={saving || pending === 0}>
           {saving ? "Saving…" : "Save review"}
         </button>
-        {suggestedCount > 0 && (
+        {mayDecide && suggestedCount > 0 && (
           <button
             type="button" className="btn btn-secondary" onClick={() => save("approve_suggested")} disabled={saving}
             title="Flagged only because the protocol gave no unit, range or choices and the CDASH library has a standard one. Approving accepts the library's values."
@@ -482,7 +518,7 @@ export default function Review() {
             Accept {suggestedCount} library suggestion{suggestedCount === 1 ? "" : "s"}
           </button>
         )}
-        {guessedCount > 0 && (
+        {mayDecide && guessedCount > 0 && (
           <button
             type="button" className="btn btn-secondary" onClick={() => save("approve_suggested", true)} disabled={saving}
             title="Also approves fields whose range was guessed from the unit or name. Look at them first: they are plausibility limits, not clinical ranges."
@@ -490,9 +526,11 @@ export default function Review() {
             Accept {guessedCount} guessed range{guessedCount === 1 ? "" : "s"} too
           </button>
         )}
-        <button type="button" className="btn btn-secondary" onClick={() => save("approve_all_remaining")} disabled={saving}>
-          Approve all remaining
-        </button>
+        {mayDecide && (
+          <button type="button" className="btn btn-secondary" onClick={() => save("approve_all_remaining")} disabled={saving}>
+            Approve all remaining
+          </button>
+        )}
       </div>}
 
       {drawer && <HistoryDrawer title={drawer.title} lines={drawer.lines} onClose={() => setDrawer(null)} />}
