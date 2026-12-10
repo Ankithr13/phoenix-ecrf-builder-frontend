@@ -15,7 +15,7 @@ that have been independently recomputed.
 ```
 
 Then open http://localhost:5173, sign in as `builder@phoenix.demo` with password
-`demo1234`, click **Load sample**, then **Extract**. `../instructions.md` walks through
+`demo1234`, click **Load sample**, then **Extract**. `../../instructions.md` walks through
 every role and page.
 
 ## What runs where
