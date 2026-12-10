@@ -79,3 +79,33 @@ def test_a_rejected_field_can_be_restored_with_a_reason(client, demo_accounts):
     assert "Medical wants it back" in reasons and "Not collected here" in reasons
     # The reason is also kept as a comment on the field.
     assert any(c["body"] == "Medical wants it back" for c in client.get(f"/api/protocols/{pid}/comments").json())
+
+
+def test_an_approver_cannot_clear_a_value_by_sending_null(client, demo_accounts):
+    """Null clears a unit, range or choice list, so it is an edit, and an
+    approver who is not a builder sends decisions and reasons only."""
+    pid = sponsor_draft(approve_everything=False)
+    builder = site_client(BUILDER)
+    login(client, APPROVER)
+    assert client.put(f"/api/protocols/{pid}/approver", json={"user_id": _user_id(APPROVER)}).status_code == 200
+    sbp, position = _field(client, pid, "Screening", SBP), _field(client, pid, "Screening", "Position")
+
+    for change in ({"name": SBP, "unit": None}, {"name": SBP, "min": None}, {"name": SBP, "max": None},
+                   {"name": "Position", "choices": None}, {"name": SBP, "show_if": None},
+                   {"name": SBP, "sdv": None}, {"name": SBP, "status": "approved", "unit": None}):
+        r = _review(client, pid, {"visit": "Screening", **change})
+        assert r.status_code == 403, (change, r.text)
+    after = _field(client, pid, "Screening", SBP)
+    assert (after["unit"], after["min"], after["max"], after["status"]) == (sbp["unit"], sbp["min"], sbp["max"], sbp["status"])
+    assert _field(client, pid, "Screening", "Position")["choices"] == position["choices"]
+    # A decision with a null reason is still only a decision.
+    assert _review(client, pid, {"visit": "Screening", "name": SBP, "status": "approved",
+                                 "reviewer_note": None}).status_code == 200
+
+    # The builder clears the same values.
+    r = _review(builder, pid, {"visit": "Screening", "name": SBP, "unit": None, "min": None, "max": None},
+                {"visit": "Screening", "name": "Position", "type": "text", "choices": None})
+    assert r.status_code == 200, r.text
+    after = _field(builder, pid, "Screening", SBP)
+    assert (after["unit"], after["min"], after["max"]) == (None, None, None)
+    assert _field(builder, pid, "Screening", "Position")["choices"] is None
