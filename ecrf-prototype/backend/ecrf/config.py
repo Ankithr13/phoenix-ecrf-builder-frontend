@@ -78,7 +78,6 @@ class Config:
     db_pool_size: int
     db_max_overflow: int
     data_dir: Path
-    upload_dir: Path
 
     # Sessions. The cookie is httpOnly and SameSite=Lax; Secure is off by
     # default because dev runs on plain http through the Vite proxy.
@@ -94,6 +93,9 @@ class Config:
     # Wrong passwords allowed per account in 15 minutes before sign-in is
     # refused. 0 turns the limit off, for a demo where people share a password.
     login_max_failures: int = 5
+    # Largest protocol PDF accepted, in megabytes. A long protocol with
+    # scanned appendices is still well under this.
+    max_upload_mb: int = 50
 
 
 def _price(*names: str) -> float | None:
@@ -156,9 +158,6 @@ def load() -> Config:
         db_pool_size=int(os.getenv("DB_POOL_SIZE", "5")),
         db_max_overflow=int(os.getenv("DB_MAX_OVERFLOW", "5")),
         data_dir=Path(os.getenv("ECRF_DATA_DIR", ROOT / "data")),
-        # Separate from data_dir so tests can upload into a temporary folder
-        # without losing the bundled sample and library that live in data/.
-        upload_dir=Path(os.getenv("ECRF_UPLOAD_DIR", ROOT / "data" / "uploads")),
         session_hours=int(os.getenv("SESSION_HOURS", "12")),
         cookie_secure=env == "prod" or os.getenv("COOKIE_SECURE", "false").lower() == "true",
         demo_password=os.getenv("DEMO_PASSWORD", "demo1234"),
@@ -166,6 +165,7 @@ def load() -> Config:
         secret_key=os.getenv("SECRET_KEY", "" if env == "prod" else DEV_SECRET_KEY),
         seed_demo=os.getenv("SEED_DEMO", "") == "1",
         login_max_failures=int(os.getenv("LOGIN_MAX_FAILURES", "5")),
+        max_upload_mb=int(os.getenv("MAX_UPLOAD_MB", "50")),
     )
 
 

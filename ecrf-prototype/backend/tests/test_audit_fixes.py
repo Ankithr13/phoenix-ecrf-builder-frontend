@@ -1,6 +1,7 @@
 """Sprint 3, stage 1: the bugs the November audit found."""
 
-import os
+import inspect as pyinspect
+import tempfile
 from dataclasses import replace
 from pathlib import Path
 
@@ -23,7 +24,7 @@ from ecrf.api import dashboard as dash_mod
 from ecrf.api import protocols as protocols_mod
 from ecrf.config import DEV_SECRET_KEY, check_production, config, docs_settings
 from ecrf.storage import db
-from ecrf.storage.models import LLMCall, Observation
+from ecrf.storage.models import LLMCall, Observation, Protocol
 
 HERE = Path(__file__).resolve().parent
 SAMPLE = HERE.parent / "data" / "sample" / "PHX-401-201_protocol.pdf"
@@ -45,34 +46,69 @@ def _entered():
     return pid, sponsor, bgh, sponsor.get(f"/api/protocols/{pid}/data").json()[0]
 
 
-def test_upload_filename_cannot_escape_upload_folder(client, demo_accounts):
+@pytest.fixture
+def upload_tmp(tmp_path, monkeypatch):
+    """Point the temporary folder uploads are read from at an empty folder
+    the test can inspect."""
+    folder = tmp_path / "tmp"
+    folder.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(folder))
+    return folder
+
+
+def _stored_filename(pid: int):
+    with db.SessionLocal() as s:
+        return s.get(Protocol, pid).stored_filename
+
+
+def test_upload_filename_cannot_escape(client, demo_accounts, upload_tmp):
     login(client, BUILDER)
-    upload_dir = protocols_mod.UPLOAD_DIR
-    outside = upload_dir.parent / "escaped.pdf"
+    outside = upload_tmp.parent / "escaped.pdf"
     r = _upload(client, "../escaped.pdf", SAMPLE)
     assert r.status_code == 200 and not outside.exists()
     p = next(x for x in client.get("/api/protocols").json() if x["id"] == r.json()["id"])
     assert p["filename"] == "escaped.pdf", "only the base name is kept"
     assert _upload(client, "..\\..\\notes.txt", SAMPLE).status_code == 400
     assert _upload(client, "folder/.pdf", SAMPLE).status_code == 400
-    stored = [n for n in os.listdir(upload_dir) if n.endswith(".pdf")]
-    assert stored and all(len(n) == 36 for n in stored), "32 hex characters plus .pdf"
+    assert list(upload_tmp.iterdir()) == [] and list(upload_tmp.parent.iterdir()) == [upload_tmp]
 
 
-def test_upload_with_same_name_does_not_replace_stored_pdf(client, demo_accounts):
+def test_uploaded_pdf_is_never_kept(client, demo_accounts, upload_tmp):
+    """The PDF is read from a temporary copy and deleted whatever happens:
+    a new protocol, a duplicate, a corrupt file, or one over the limit. Only
+    the extracted text is stored."""
     login(client, BUILDER)
-    before = set(os.listdir(protocols_mod.UPLOAD_DIR))
-    assert _upload(client, "same.pdf", SAMPLE).status_code == 200
-    first = set(os.listdir(protocols_mod.UPLOAD_DIR)) - before
-    assert len(first) == 1
-    kept = protocols_mod.UPLOAD_DIR / first.pop()
-    original = kept.read_bytes()
-    assert _upload(client, "same.pdf", ROOT / "test_protocol2.pdf").status_code == 200
-    assert kept.read_bytes() == original
-    # A duplicate leaves nothing behind.
-    count = len(os.listdir(protocols_mod.UPLOAD_DIR))
-    assert _upload(client, "same.pdf", SAMPLE).json()["already_loaded"] is True
-    assert len(os.listdir(protocols_mod.UPLOAD_DIR)) == count
+    r = _upload(client, "kept.pdf", ROOT / "test_protocol2.pdf")
+    assert r.status_code == 200 and "already_loaded" not in r.json()
+    assert _stored_filename(r.json()["id"]) is None, "no stored copy to name"
+    assert list(upload_tmp.iterdir()) == []
+    assert _upload(client, "again.pdf", ROOT / "test_protocol2.pdf").json()["already_loaded"] is True
+    assert list(upload_tmp.iterdir()) == []
+    bad = client.post("/api/protocols/upload", files={"file": ("bad.pdf", b"not a pdf", "application/pdf")})
+    assert bad.status_code == 422 and "could not be read as a PDF" in bad.text
+    assert list(upload_tmp.iterdir()) == []
+
+
+def test_upload_over_the_size_limit_is_refused(client, demo_accounts, upload_tmp, monkeypatch):
+    login(client, BUILDER)
+    monkeypatch.setattr(protocols_mod, "config", replace(config, max_upload_mb=1))
+    before = len(client.get("/api/protocols").json())
+    big = b"%PDF-1.4\n" + b"0" * (1024 * 1024)
+    r = client.post("/api/protocols/upload", files={"file": ("big.pdf", big, "application/pdf")})
+    assert r.status_code == 413 and "1 MB" in r.json()["detail"]
+    assert len(client.get("/api/protocols").json()) == before
+    assert list(upload_tmp.iterdir()) == []
+    assert _upload(client, "small.pdf", ROOT / "test_protocol1.pdf").status_code == 200
+
+
+def test_upload_does_not_block_the_event_loop_or_need_a_writable_app_folder():
+    # A plain def runs in FastAPI's thread pool; an async def would run the
+    # copy, the PDF parse and the queries on the event loop.
+    assert not pyinspect.iscoroutinefunction(protocols_mod.upload)
+    # Importing the module used to create data/uploads, which crashed a
+    # container whose app folder belongs to root.
+    assert not hasattr(protocols_mod, "UPLOAD_DIR") and not hasattr(config, "upload_dir")
+    assert config.max_upload_mb == 50
 
 
 def test_site_cannot_close_a_query(client, demo_accounts):

@@ -48,7 +48,6 @@ def _prepare():
         os.environ.setdefault("DATABASE_URL", f"sqlite:///{tmp}/contract.db")
         os.environ.setdefault("ECRF_BACKEND", "mock")
         os.environ.setdefault("ECRF_CONTEXT", "auto")
-        os.environ.setdefault("ECRF_UPLOAD_DIR", f"{tmp}/uploads")
     for p in (str(BACKEND), str(BACKEND / "tests")):
         if p not in sys.path:
             sys.path.insert(0, p)

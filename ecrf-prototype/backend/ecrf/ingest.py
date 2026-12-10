@@ -37,6 +37,12 @@ class UnreadablePDFError(ScannedPDFError):
 # What pdfplumber raises for a file that is not a valid PDF.
 _PDF_ERRORS = (PdfminerException, PSException)
 
+UNREADABLE = "This file could not be read as a PDF."
+
+# pdffonts reads only the font tables, so a real protocol takes well under a
+# second. A file that keeps it busy this long is treated as unreadable.
+PDFFONTS_TIMEOUT_SECONDS = 30
+
 
 @dataclass
 class Section:
@@ -66,11 +72,23 @@ def has_text_layer(path: str) -> bool:
     Cheap gate. Without it a scanned protocol runs the whole pipeline and
     produces an empty extraction with a confusing error.
     Falls back to pdfplumber if poppler is not installed.
+
+    A scan opens fine and lists no fonts. A file pdffonts cannot open (it
+    exits non-zero) or that keeps it busy past the timeout is not taken for
+    a scan: it gets the pdfplumber check instead, which reads a file poppler
+    rejected if it can, and otherwise raises a parse error that load() turns
+    into UnreadablePDFError. Poppler and pdfminer tolerate different
+    defects, so one refusing a file does not mean the other must.
     """
     if shutil.which("pdffonts"):
-        out = subprocess.run(["pdffonts", path], capture_output=True, text=True)
-        lines = [ln for ln in out.stdout.splitlines() if ln.strip()]
-        return len(lines) > 2  # header + separator + at least one font
+        try:
+            out = subprocess.run(["pdffonts", path], capture_output=True, text=True,
+                                 timeout=PDFFONTS_TIMEOUT_SECONDS)
+        except subprocess.TimeoutExpired:
+            out = None
+        if out is not None and out.returncode == 0:
+            lines = [ln for ln in out.stdout.splitlines() if ln.strip()]
+            return len(lines) > 2  # header + separator + at least one font
     with pdfplumber.open(path) as pdf:
         return any((p.extract_text() or "").strip() for p in pdf.pages[:3])
 
@@ -139,7 +157,7 @@ def load(path: str) -> Document:
     try:
         return _load(path)
     except _PDF_ERRORS as e:
-        raise UnreadablePDFError("This file could not be read as a PDF.") from e
+        raise UnreadablePDFError(UNREADABLE) from e
 
 
 def _load(path: str) -> Document:

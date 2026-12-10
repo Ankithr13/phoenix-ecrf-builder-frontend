@@ -19,6 +19,11 @@ COPY pyproject.toml ./
 COPY ecrf/__init__.py ecrf/__init__.py
 RUN pip install .
 
+# The code stays owned by root and read-only to the app user, on purpose:
+# the app writes nothing under /app. An upload is copied to the system
+# temporary folder (/tmp), read, and deleted, and the database is external
+# (DATABASE_URL). Anything that does need to write under /app must chown
+# that one folder here, or the container fails as soon as it tries.
 COPY . .
 RUN pip install --no-deps . \
  && chmod +x start.sh \

@@ -11,7 +11,8 @@ http, is there a model key for the chosen backend, can uploads be written.
     python -m ecrf.preflight --strict   # warnings fail too
 
 It reads configuration and the database; it writes one temporary file to
-the upload folder and removes it. No route calls it.
+the system temporary folder, where uploads are read, and removes it. No
+route calls it.
 """
 
 import argparse
@@ -133,13 +134,11 @@ def check_database(engine, schema_status) -> Check:
     return Check("database", PASS, f"reachable, schema at {head}")
 
 
-def check_uploads(cfg) -> Check:
-    folder = _get(cfg, "upload_dir")
-    if folder is None:
-        return Check("upload folder", FAIL, "ECRF_UPLOAD_DIR is not set")
-    folder = Path(folder)
+def check_uploads(folder: str | Path | None = None) -> Check:
+    """An upload is copied to a temporary file, read, and deleted, so the
+    system temporary folder (or `folder`) must be writable."""
+    folder = Path(folder) if folder is not None else Path(tempfile.gettempdir())
     try:
-        folder.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=folder, prefix="preflight-", delete=True) as f:
             f.write(b"ok")
     except OSError as exc:
@@ -160,7 +159,7 @@ def run(cfg, engine=None, schema_status=None, dev_default: str | None = None) ->
               check_demo(cfg), check_model(cfg), check_threshold(cfg), check_database_url(cfg)]
     if engine is not None and schema_status is not None:
         checks.append(check_database(engine, schema_status))
-    checks += [check_uploads(cfg), check_data_files(cfg)]
+    checks += [check_uploads(), check_data_files(cfg)]
     return checks
 
 

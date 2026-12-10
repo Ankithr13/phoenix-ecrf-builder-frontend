@@ -51,7 +51,7 @@ ensure_clean() {
   [[ -f "$DB/clean.db" ]] && mv "$DB/clean.db" "$keep/"
   [[ -f "$DB/demo.db" ]] && mv "$DB/demo.db" "$keep/"
   echo "The demo database was behind the code, so it is being rebuilt. Old files: $keep"
-  (cd "$APP/backend" && DATABASE_URL="sqlite:///$DB/clean.db" ECRF_UPLOAD_DIR="$DB/uploads" "$PY" "$BUILD") \
+  (cd "$APP/backend" && DATABASE_URL="sqlite:///$DB/clean.db" "$PY" "$BUILD") \
     || { echo "Building the demo database failed."; exit 1; }
 }
 
@@ -59,10 +59,9 @@ case "$1" in
   start)
     stop_backend
     mkdir -p "$DB"
-    rm -rf "$DB/uploads"; mkdir -p "$DB/uploads"
     ensure_clean
     cp "$DB/clean.db" "$DB/demo.db"
-    (cd "$APP/backend" && DATABASE_URL="sqlite:///$DB/demo.db" ECRF_UPLOAD_DIR="$DB/uploads" \
+    (cd "$APP/backend" && DATABASE_URL="sqlite:///$DB/demo.db" \
       nohup .venv/bin/uvicorn ecrf.api.app:app --port $PORT > "$DB/backend.log" 2>&1 &)
     wait_for_backend "$DB/backend.log"
     start_frontend

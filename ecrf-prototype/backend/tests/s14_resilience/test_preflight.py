@@ -17,8 +17,7 @@ GEN = cases.generator(__file__)
 
 def config(case, tmp_path):
     values = {k: v for k, v in case.items() if k not in ("expected", "secret")}
-    return SimpleNamespace(**values, secret_key=GEN.SECRETS[case["secret"]], upload_dir=tmp_path / "uploads",
-                           data_dir=tmp_path)
+    return SimpleNamespace(**values, secret_key=GEN.SECRETS[case["secret"]], data_dir=tmp_path)
 
 
 @pytest.mark.parametrize("case", ROWS, ids=cases.ids(ROWS, "env", "secret", "backend"))
@@ -68,13 +67,12 @@ def test_database_check():
 def test_upload_folder_that_cannot_be_written(tmp_path):
     blocker = tmp_path / "file"
     blocker.write_text("x", encoding="utf-8")
-    result = preflight.check_uploads(SimpleNamespace(upload_dir=blocker / "inside"))
-    assert result.status == "fail"
-    assert preflight.check_uploads(SimpleNamespace(upload_dir=None)).status == "fail"
+    assert preflight.check_uploads(blocker / "inside").status == "fail"
+    assert preflight.check_uploads().status == "pass", "the system temporary folder"
 
 
 def test_the_probe_file_is_removed(tmp_path):
-    preflight.check_uploads(SimpleNamespace(upload_dir=tmp_path))
+    assert preflight.check_uploads(tmp_path).status == "pass"
     assert list(tmp_path.iterdir()) == []
 
 

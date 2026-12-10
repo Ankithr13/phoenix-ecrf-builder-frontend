@@ -122,7 +122,7 @@ class Protocol(Base):
     org_id: Mapped[int] = mapped_column(ForeignKey("organisation.id"))
     name: Mapped[str] = mapped_column(String(200))
     filename: Mapped[str] = mapped_column(String(300))        # as uploaded, never used as a path
-    stored_filename: Mapped[str | None] = mapped_column(String(300), nullable=True)  # <uuid>.pdf
+    stored_filename: Mapped[str | None] = mapped_column(String(300), nullable=True)  # unused: PDFs are not kept
     text_hash: Mapped[str] = mapped_column(String(64), index=True)
     normalised: Mapped[str] = mapped_column(Text)
     sections: Mapped[list] = mapped_column(JSON)       # [{number,title,start,end,page}]
