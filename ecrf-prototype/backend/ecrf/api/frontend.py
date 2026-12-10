@@ -2,8 +2,8 @@
 
 For hosts that run one process, such as Railway, so the pages and /api share
 one domain and the session cookie needs no cross-site settings. In local
-development Vite serves the pages, and on Vercel its CDN does; neither sets
-ECRF_FRONTEND_DIST, so this is never mounted there.
+development Vite serves the pages, and in the three-service layout nginx
+does; neither sets ECRF_FRONTEND_DIST, so this is never mounted there.
 """
 
 from pathlib import Path
