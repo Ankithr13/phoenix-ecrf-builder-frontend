@@ -317,6 +317,20 @@ file held 159 clean pages. `test_protocols/` holds four that are known to work.
   (development server only). Fixing them needs major upgrades (React Router 7,
   Vite 6 or later), which were left for a later change.
 
+## Not built
+
+Asked about or expected in a production eCRF system, but out of scope for
+this prototype:
+
+- Protocol amendments: a locked form cannot be revised into a new version
+  for an amended protocol; a new protocol upload starts over.
+- Separate development, test (UAT) and production environments for a study.
+- Randomisation and treatment arms.
+- Visit windows with overdue-by-date tracking; Page status shows progress,
+  not lateness.
+- Wiring the ODM-XML and SDTM exports into the app; they run from the command
+  line only.
+
 ## Future work
 
 - Trim the first extraction call to the schedule of activities and the section
