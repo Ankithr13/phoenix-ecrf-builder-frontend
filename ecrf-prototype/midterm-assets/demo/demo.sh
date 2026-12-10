@@ -4,9 +4,9 @@
 #   ./demo.sh start   A fresh demo database. Run it again before every retake.
 #   ./demo.sh stop    Back to the normal database.
 #
-# The demo database holds the nine demo accounts and the bundled sample protocol
-# with its form locked, Boston General and Mercy assigned, and 20 synthetic subjects
-# whose values wait for approval. It is built with the mock extractor, so building
+# The demo database holds the ten demo accounts and the bundled sample protocol
+# with its form locked, Boston General and Mercy assigned, and 16 synthetic patients
+# whose visits show every status and query state. It is built with the mock extractor, so building
 # it costs nothing. When the code's migrations move on, it is rebuilt from nothing,
 # and the old files are kept in db/stale-<date>.
 #
@@ -66,7 +66,7 @@ case "$1" in
       nohup .venv/bin/uvicorn ecrf.api.app:app --port $PORT > "$DB/backend.log" 2>&1 &)
     wait_for_backend "$DB/backend.log"
     start_frontend
-    echo "Demo ready. Open http://localhost:5173. The login page lists the nine accounts."
+    echo "Demo ready. Open http://localhost:5173. The login page lists the ten accounts."
     ;;
   stop)
     stop_backend

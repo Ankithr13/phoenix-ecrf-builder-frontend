@@ -11,7 +11,7 @@ world while one is open is a mistake in the test, and fails loudly.
 
 Stages, each including the one before:
 
-    empty      the nine demo accounts and three organisations
+    empty      the ten demo accounts and three organisations
     draft      + the sample protocol loaded and extracted (one field flagged)
     reviewed   + every field approved by the builder
     locked     + form locked by the data manager, both sites assigned
