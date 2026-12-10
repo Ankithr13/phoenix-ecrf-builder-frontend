@@ -6,7 +6,7 @@ Setup steps are in [DEPLOY_RAILWAY.md](DEPLOY_RAILWAY.md).
 ## How it is hosted: one service
 
 The live app (<https://phoenix-ecrf.up.railway.app>) is one Railway service,
-deployed from the `staging` branch, plus a Railway Postgres database.
+deployed from the `dev` branch, plus a Railway Postgres database.
 
 ```
                     browser

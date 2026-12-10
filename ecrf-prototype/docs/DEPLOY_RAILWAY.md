@@ -11,10 +11,19 @@ needs no cross-site settings.
 
 | Setting        | Value                  |
 |----------------|------------------------|
-| Source branch  | `staging` (a merge into it redeploys) |
+| Source branch  | `dev` (a merge into it redeploys) |
 | Root Directory | `/ecrf-prototype`      |
 | Builder        | Railpack (`railpack.json`; no config file path needed) |
 | Health check   | `/api/health`          |
+
+Until 10 December 2026 the service deployed from `staging`. That branch
+numbered its migrations differently (its 0020 is dev's 0025), so before the
+switch a one-off SQL script brought the live database onto dev's migration
+chain: it renamed two unique constraints, added the job, cache and query
+answer tables dev's earlier migrations create, copied the existing query
+answers across, and set the revision to 0025. `staging` is no longer
+deployed; do not point the service back at it without restoring a backup
+taken before that date.
 
 `railpack.json` installs Python 3.12, Node 22 and `poppler-utils`, and builds
 the frontend. `poppler-utils` provides `pdffonts`, which the upload check uses

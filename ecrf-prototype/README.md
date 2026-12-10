@@ -3,7 +3,7 @@
 BU Spark! Fall 2026 · DS519 · Client: Phoenix Clinical Research
 
 **Live:** <https://phoenix-ecrf.up.railway.app> (hosted on BU Spark's Railway,
-deployed from the `staging` branch)
+deployed from the `dev` branch)
 
 ## Overview
 
@@ -256,7 +256,7 @@ and pull request to `main`, `dev` and `staging`; see [docs/ci.md](docs/ci.md).
 ## Deployment
 
 The live app runs on **Railway** in BU Spark's workspace, as one service
-deployed from the **`staging`** branch, with a Railway Postgres database.
+deployed from the **`dev`** branch, with a Railway Postgres database.
 
 | Setting | Value |
 | --- | --- |
@@ -276,7 +276,7 @@ deployed from the **`staging`** branch, with a Railway Postgres database.
   `SECRET_KEY` and `DEMO_PASSWORD`, `ECRF_ENV=prod`, and `LLM_API_KEY` with the
   model settings from `.env.example`. Set them in Railway, never in the
   repository.
-- **Releasing:** merge into `staging` and Railway redeploys.
+- **Releasing:** merge into `dev` and Railway redeploys.
 
 Step-by-step setup, the three-service alternative and loading demo data are
 in [docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md).
