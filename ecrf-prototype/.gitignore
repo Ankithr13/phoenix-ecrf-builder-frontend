@@ -2,8 +2,14 @@
 # the rest of the repository.
 
 # ---- secrets -------------------------------------------------------
+# .env and its variants hold keys and passwords. docs/DEPLOY_RAILWAY.md
+# also has people write prod.env, demo.env and staging.env.
 .env
+.env.*
+!.env.example
+*.env
 *.key
+*.pem
 
 # ---- client material, deliberately NOT published --------------------
 # The client's CRF library and the meeting decks are internal documents.
@@ -21,9 +27,19 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 results.xml
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.hypothesis/
+.benchmarks/
+*.log
 
 # ---- app data (regenerated on first run) ----------------------------
 backend/ecrf.db
+backend/*.db-journal
+backend/*.db-wal
+backend/*.db-shm
 backend/data/uploads/
 backend/data/protocols/*.pdf
 
@@ -32,8 +48,13 @@ node_modules/
 dist/
 *.tsbuildinfo
 
-# ---- os -------------------------------------------------------------
+# ---- os and editors -------------------------------------------------
 .DS_Store
+__MACOSX/
+Thumbs.db
+.vscode/
+.idea/
+*.swp
 
 # ---- local only, never published ------------------------------------
 Screenshot*.png
