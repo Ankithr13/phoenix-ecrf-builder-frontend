@@ -62,12 +62,17 @@ form is simply not created.
 | EC-012 | `conditional` | DM | A completion status is recorded without its date or reason. |
 | REQ | `required` | DM | A required field not already covered above is blank. |
 | FMT | `format`, hard | DM | A date, integer or decimal field holds something else. |
+| XF-001 | `temporal` | DM | A lab collection date does not match the visit date on the same form. |
+| XF-002 | `temporal` | Safety/DM | An adverse event starts before the first treatment date, across forms. |
 
 Every built-in check is on. Upgrading re-enables built-in checks that were
 previously switched off.
 
 Owners come from the client's Edit Check Specification. REQ and FMT are not in its table,
-so they go to data management. An owner says who is responsible for the check, and does not
+so they go to data management. XF-001 and XF-002 are not in the specification either: they
+are the two cross-form examples the client gave in their feedback on the build. XF-002 is
+only created when the form has a first treatment date field (EXSTDTC, or a name such as
+"Date of first dose"). An owner says who is responsible for the check, and does not
 change who can answer the query it raises.
 
 ## When they run

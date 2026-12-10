@@ -173,7 +173,7 @@ def _cross_form(check, ctx):
     return _cross_field(check, ctx)
 
 
-_TEMPORAL = {"before": "<", "on_or_before": "<=", "after": ">", "on_or_after": ">="}
+_TEMPORAL = {"before": "<", "on_or_before": "<=", "after": ">", "on_or_after": ">=", "same_day": "=="}
 
 
 def _temporal(check, ctx):

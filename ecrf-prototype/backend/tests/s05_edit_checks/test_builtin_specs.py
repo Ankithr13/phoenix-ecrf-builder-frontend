@@ -200,5 +200,5 @@ def test_any_form_yields_checks_that_only_name_its_own_fields(seed):
 
 
 def test_owner_table_covers_every_numbered_check_but_ec011():
-    assert sorted(builtin.OWNERS) == [f"EC-{n:03d}" for n in range(1, 13) if n != 11]
+    assert sorted(builtin.OWNERS) == [f"EC-{n:03d}" for n in range(1, 13) if n != 11] + ["XF-001", "XF-002"]
     assert builtin.DEFAULT_OWNER == "DM"

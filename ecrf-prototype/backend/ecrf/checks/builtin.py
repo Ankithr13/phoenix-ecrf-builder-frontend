@@ -19,7 +19,9 @@ VISIT_DATE_CODE = "SVSTDTC"
 # The Owner column of the client's Edit Check Specification, section 4. REQ and
 # FMT are not in that table; they go to data management.
 OWNERS = {"EC-001": "DM", "EC-002": "DM", "EC-003": "DM/Monitor", "EC-004": "DM/Clinical", "EC-005": "Site",
-          "EC-006": "DM", "EC-007": "DM", "EC-008": "DM", "EC-009": "Safety/DM", "EC-010": "DM", "EC-012": "DM"}
+          "EC-006": "DM", "EC-007": "DM", "EC-008": "DM", "EC-009": "Safety/DM", "EC-010": "DM", "EC-012": "DM",
+          # Not in the specification: the cross-form examples the client gave in feedback.
+          "XF-001": "DM", "XF-002": "Safety/DM"}
 DEFAULT_OWNER = "DM"
 
 
@@ -99,6 +101,41 @@ def _conmed_dates(form: VisitForm) -> CheckSpec | None:
                      [stop.field_id, start.field_id], {"a": stop.field_id, "b": start.field_id, "op": "on_or_after"}, form.visit)
 
 
+def _lab_date(form: VisitForm, visit_date: FieldDef | None) -> CheckSpec | None:
+    """The client's example: a lab collection date that does not match the visit date."""
+    if visit_date is None or form.visit == FOUNDATION:
+        return None
+    lab = _find(form, ("LBDTC",), r"\b(lab|sample|specimen|blood)\b.*\b(collect\w*|draw\w*|taken)\b.*\bdate\b"
+                                  r"|\b(collection|draw) date\b")
+    if not lab or lab.type != "date":
+        return None
+    return CheckSpec("XF-001", "temporal", "The lab collection date does not match the visit date. Please check both dates.",
+                     [lab.field_id, visit_date.field_id], {"a": lab.field_id, "b": visit_date.field_id, "op": "same_day"},
+                     form.visit)
+
+
+def _ae_before_treatment(draft: DraftECRF) -> list[CheckSpec]:
+    """The client's other example: an adverse event that starts before the
+    first treatment date. Across forms, so it binds wherever each field is."""
+    first = None
+    for form in draft.forms:
+        first = _find(form, ("EXSTDTC",), r"\b(first|initial)\b.*\b(dose|treatment|administration)\b.*\bdate\b"
+                                         r"|\bdate of (first|initial) (dose|treatment)\b")
+        if first and first.type == "date":
+            break
+        first = None
+    if first is None:
+        return []
+    out = []
+    for form in draft.forms:
+        start = _find(form, ("AESTDTC",), r"\b(ae|adverse event)\b.*\bstart\b")
+        if start and start.type == "date" and start.field_id != first.field_id:
+            out.append(CheckSpec("XF-002", "temporal",
+                                 "The adverse event starts before the first treatment date. Please check both dates.",
+                                 [start.field_id, first.field_id], {"a": start.field_id, "b": first.field_id, "op": "on_or_after"}))
+    return out
+
+
 def _completion(form: VisitForm) -> CheckSpec | None:
     if form.visit == FOUNDATION:
         return None
@@ -158,6 +195,8 @@ def specs(draft: DraftECRF) -> list[CheckSpec]:
     out += _per_form(draft, _serious_criteria)
     out += _per_form(draft, _conmed_dates)
     out += _per_form(draft, _completion)
+    out += [c for form in visits if (c := _lab_date(form, visit_dates[form.visit]))]
+    out += _ae_before_treatment(draft)
 
     for form in draft.forms:
         for f in _live(form):
