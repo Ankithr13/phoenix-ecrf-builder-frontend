@@ -346,6 +346,8 @@ export interface Queries360 {
 export interface PageStatusNumbers {
   expected: number;
   not_started: number;
+  // not started, though a later visit for the patient has data
+  skipped: number;
   draft: number;
   submitted: number;
   monitor_reviewed: number;

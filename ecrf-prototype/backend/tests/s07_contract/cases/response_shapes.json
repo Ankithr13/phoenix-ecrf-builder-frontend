@@ -507,6 +507,9 @@
        "site_name": {
         "type": "string"
        },
+       "skipped": {
+        "type": "integer"
+       },
        "subjects": {
         "items": {
          "additionalProperties": false,
@@ -547,6 +550,9 @@
           "signed": {
            "type": "integer"
           },
+          "skipped": {
+           "type": "integer"
+          },
           "submitted": {
            "type": "integer"
           }
@@ -564,6 +570,7 @@
           "not_started",
           "open_queries",
           "signed",
+          "skipped",
           "submitted"
          ],
          "type": "object"
@@ -587,6 +594,7 @@
        "signed",
        "site",
        "site_name",
+       "skipped",
        "subjects",
        "submitted"
       ],
