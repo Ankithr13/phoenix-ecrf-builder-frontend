@@ -21,10 +21,21 @@ import subprocess
 from dataclasses import dataclass, field
 
 import pdfplumber
+from pdfminer.psparser import PSException
+from pdfplumber.utils.exceptions import PdfminerException
 
 
 class ScannedPDFError(Exception):
     """Raised when a PDF has no text layer. Out of scope for the MVP."""
+
+
+class UnreadablePDFError(ScannedPDFError):
+    """Raised when the file cannot be parsed as a PDF at all. A subclass of
+    ScannedPDFError so every caller that refuses a scan refuses this too."""
+
+
+# What pdfplumber raises for a file that is not a valid PDF.
+_PDF_ERRORS = (PdfminerException, PSException)
 
 
 @dataclass
@@ -124,7 +135,14 @@ def split_sections(text: str, page_of_offset) -> list[Section]:
 
 def load(path: str) -> Document:
     """Read a protocol PDF into a Document. Raises ScannedPDFError if the
-    PDF has no text layer."""
+    PDF has no text layer, and UnreadablePDFError if it is not a valid PDF."""
+    try:
+        return _load(path)
+    except _PDF_ERRORS as e:
+        raise UnreadablePDFError("This file could not be read as a PDF.") from e
+
+
+def _load(path: str) -> Document:
     if not has_text_layer(path):
         raise ScannedPDFError(
             "This PDF has no text layer (it is probably a scan). "
