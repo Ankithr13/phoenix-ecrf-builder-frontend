@@ -30,7 +30,14 @@ def mount(app: FastAPI, dist: Path) -> None:
             raise HTTPException(404, "Not Found")
         file = (dist / path).resolve()
         if path and file.is_file() and file.is_relative_to(dist):
-            return FileResponse(file)
+            return _index(file) if file == index else FileResponse(file)
         # Every other path is a page of the single-page app, such as
         # /site/s/1/patients/BGH-001 opened from a bookmark.
-        return FileResponse(index)
+        return _index(index)
+
+
+def _index(index: Path) -> FileResponse:
+    """index.html names the hashed bundles of the current build, so the
+    browser must check for a fresh copy after every deploy. The bundles under
+    /assets never change and may be cached as long as the browser likes."""
+    return FileResponse(index, headers={"Cache-Control": "no-cache"})
