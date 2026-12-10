@@ -155,8 +155,17 @@ export const api = {
   visits: (id: number) => req<Plan>(`/api/protocols/${id}/visits`),
   saveVisits: (id: number, visits: string[], renamed: Record<string, string> = {}) =>
     req<Plan>(`/api/protocols/${id}/visits`, { method: "PUT", body: JSON.stringify({ visits, renamed }) }),
-  extractFields: (id: number, force = false) =>
-    req<{ version: number; replaced_draft: boolean }>(`/api/protocols/${id}/extract/fields${force ? "?force=true" : ""}`, { method: "POST" }),
+  /** Pass two. In queue mode the server answers 202 with a job; this waits
+      for it, reporting Queued / Running through onStatus, so callers get the
+      new version either way. */
+  extractFields: async (id: number, force = false,
+                        opts: { onStatus?: (s: JobStatus) => void; signal?: AbortSignal } = {}) => {
+    const r = await req<{ version: number; replaced_draft: boolean } | { job: Job; replaced_draft: boolean }>(
+      `/api/protocols/${id}/extract/fields${force ? "?force=true" : ""}`, { method: "POST" });
+    if (!("job" in r)) return { version: r.version };
+    const job = await api.waitForJob(r.job, opts.onStatus, opts.signal);
+    return { version: job.result_version as number };
+  },
   draft: (id: number) => req<DraftResponse>(`/api/protocols/${id}/draft`),
   versions: (id: number) => req<VersionRow[]>(`/api/protocols/${id}/versions`),
   section: (id: number, n: string) => req<{ number: string; title: string; page: number; text: string }>(`/api/protocols/${id}/section/${encodeURIComponent(n)}`),

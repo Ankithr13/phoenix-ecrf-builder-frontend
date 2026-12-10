@@ -63,7 +63,7 @@ def test_failed_job_records_the_error(client, sample_id, monkeypatch):
     def boom(*_a, **_k):
         raise RuntimeError("provider said no")
 
-    monkeypatch.setattr(extraction, "run_extraction", boom)
+    monkeypatch.setattr(extraction, "compute_draft", boom)
     with db.session() as s:
         job_id = jobs.enqueue(s, sample_id, "test").id
     jobs.run_once("test-worker")
@@ -135,12 +135,12 @@ def test_long_job_with_recent_heartbeat_is_not_taken_over(sample_id):
 def test_heartbeat_is_sent_while_extraction_runs(sample_id, monkeypatch):
     import time
     monkeypatch.setattr(jobs, "config", replace(config, job_heartbeat_seconds=0.05))
-    real = extraction.run_extraction
+    real = extraction.compute_draft
 
     def slow(*a, **k):
         time.sleep(0.4)
         return real(*a, **k)
-    monkeypatch.setattr(extraction, "run_extraction", slow)
+    monkeypatch.setattr(extraction, "compute_draft", slow)
     with db.session() as s:
         job_id = jobs.enqueue(s, sample_id, "test").id
     with db.session() as s:
@@ -151,14 +151,14 @@ def test_heartbeat_is_sent_while_extraction_runs(sample_id, monkeypatch):
 
 
 def test_result_is_discarded_if_the_job_was_taken_over(sample_id, monkeypatch):
-    real = extraction.run_extraction
+    real = extraction.compute_draft
 
     def taken_over_midway(*a, **k):
         with db.session() as other:  # stale requeue + another worker's claim
             j = other.get(ExtractionJob, job_id)
             j.worker_id, j.attempts = "w2", 2
         return real(*a, **k)
-    monkeypatch.setattr(extraction, "run_extraction", taken_over_midway)
+    monkeypatch.setattr(extraction, "compute_draft", taken_over_midway)
     with db.session() as s:
         job_id = jobs.enqueue(s, sample_id, "test").id
         before = len(s.scalars(select(ECRFVersion)
@@ -208,3 +208,83 @@ def test_two_workers_never_requeue_the_same_stale_job(sample_id):
     finally:
         s1.rollback(), s2.rollback()
         s1.close(), s2.close()
+
+
+# ------------------------------------------- the Extract button's queue path
+
+def _confirm_visits(client, pid):
+    plan = client.post(f"/api/protocols/{pid}/extract/visits").json()
+    return client.put(f"/api/protocols/{pid}/visits", json={"visits": plan["visits"]}).json()
+
+
+def test_extract_fields_in_queue_mode_returns_a_job_and_worker_runs_it(client, sample_id, queue_mode):
+    plan = _confirm_visits(client, sample_id)
+    r = client.post(f"/api/protocols/{sample_id}/extract/fields")
+    assert r.status_code == 202
+    job = r.json()["job"]
+    assert (job["status"], job["kind"]) == ("queued", "fields")
+    with db.session() as s:
+        before = len(s.scalars(select(ECRFVersion).where(ECRFVersion.protocol_id == sample_id)).all())
+
+    assert jobs.run_once("test-worker") == job["id"]
+
+    done = client.get(f"/api/jobs/{job['id']}").json()
+    assert done["status"] == "done" and done["result_version"] == before + 1
+    draft = client.get(f"/api/protocols/{sample_id}/draft").json()["draft"]
+    # Pass two ran on the confirmed visit list.
+    assert draft["summary"]["visits"] == len(plan["visits"])
+    assert draft["forms"] and draft["summary"]["fields_kept"] > 0
+
+
+def test_extract_fields_inline_still_answers_with_the_version(client, sample_id):
+    _confirm_visits(client, sample_id)
+    r = client.post(f"/api/protocols/{sample_id}/extract/fields")
+    assert r.status_code == 200 and r.json()["version"] >= 1
+
+
+def test_a_fields_job_without_a_confirmed_visit_list_fails_plainly(client, sample_id):
+    with db.session() as s:
+        job_id = jobs.enqueue(s, sample_id, "test", kind="fields").id
+    jobs.run_once("test-worker")
+    j = client.get(f"/api/jobs/{job_id}").json()
+    assert j["status"] == "failed" and "visit list" in j["error"]
+
+
+def test_the_worker_holds_no_database_connection_while_the_model_runs(sample_id, monkeypatch):
+    # A real run is minutes of model calls. An open transaction across them
+    # can be dropped by Postgres after the calls are paid for.
+    monkeypatch.setattr(jobs, "config", replace(config, job_heartbeat_seconds=60))
+    real, seen = extraction.compute_draft, []
+
+    def watching(*a, **k):
+        seen.append(db._engine.pool.checkedout())
+        return real(*a, **k)
+    monkeypatch.setattr(extraction, "compute_draft", watching)
+    with db.session() as s:
+        job_id = jobs.enqueue(s, sample_id, "test").id
+    with db.session() as s:
+        jobs.claim_next(s, "w1")
+    assert jobs.process(job_id, "w1", 1) == "done"
+    assert seen == [0]
+
+
+def test_a_run_that_found_no_visits_is_not_cached(client, monkeypatch):
+    # The Foundation form is always added, so "has forms" never meant "found
+    # something"; the visit count does.
+    from ecrf.storage.models import ExtractionCache
+
+    pid = client.post("/api/protocols/sample").json()["id"]
+
+    real = extraction.compute_draft
+
+    def found_nothing(*a, **k):
+        draft, note = real(*a, **k)
+        draft.summary = {**draft.summary, "visits": 0}
+        return draft, note
+    monkeypatch.setattr(extraction, "compute_draft", found_nothing)
+    with db.session() as s:
+        s.execute(delete(ExtractionCache))
+    r = client.post(f"/api/protocols/{pid}/extract?refresh=true")
+    assert r.status_code == 200
+    with db.session() as s:
+        assert s.scalars(select(ExtractionCache)).first() is None

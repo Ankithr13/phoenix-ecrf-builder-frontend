@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { api, ApiError } from "../api/client";
-import type { Plan } from "../api/types";
+import { api, ApiError, isAbort } from "../api/client";
+import type { JobStatus, Plan } from "../api/types";
 import { useAuth } from "../auth/useAuth";
 import { costText } from "../format";
 
@@ -24,6 +24,11 @@ export default function Visits() {
   const [needsForce, setNeedsForce] = useState(false);
   const [newVisit, setNewVisit] = useState("");
   const [hasDraft, setHasDraft] = useState(false);
+  // Set while a queued extraction is waited on (production runs pass two in
+  // the background worker), so the button can say where it is.
+  const [jobStatus, setJobStatus] = useState<JobStatus | null>(null);
+  const polling = useRef<AbortController | null>(null);
+  useEffect(() => () => polling.current?.abort(), []);
 
   const load = useCallback(async () => {
     try {
@@ -74,10 +79,11 @@ export default function Visits() {
       const p = await api.saveVisits(id, visits, renamed());
       setPlan(p);
       reset(p);
-      await api.extractFields(id, force);
+      polling.current = new AbortController();
+      await api.extractFields(id, force, { onStatus: setJobStatus, signal: polling.current.signal });
       navigate(`/sponsor/p/${id}/review`);
-    } catch (e) { fail(e); }
-    finally { setBusy(null); }
+    } catch (e) { if (!isAbort(e)) fail(e); }
+    finally { setBusy(null); setJobStatus(null); }
   };
 
   const swap = <T,>(a: T[], i: number, j: number) => { const n = [...a]; [n[i], n[j]] = [n[j], n[i]]; return n; };
@@ -194,7 +200,7 @@ export default function Visits() {
           {can("protocol.extract") && (
             <div className="row row-wrap mt-4">
               <button type="button" className="btn btn-primary" onClick={() => confirmAndExtract(false)} disabled={busy !== null || visits.length === 0 || dupes}>
-                {busy === "fields" ? `Extracting fields, ${calls} calls…` : `Confirm and extract fields (${calls} call${calls === 1 ? "" : "s"})`}
+                {busy === "fields" ? (jobStatus === "queued" ? "Queued, waiting for the worker…" : `Extracting fields, ${calls} calls…`) : `Confirm and extract fields (${calls} call${calls === 1 ? "" : "s"})`}
               </button>
               <button type="button" className="btn btn-secondary" onClick={save} disabled={busy !== null || !dirty || dupes}>
                 {busy === "save" ? "Saving…" : "Save list"}
