@@ -1,13 +1,14 @@
 # Test protocols
 
-Three real, public clinical trial protocols for demonstrating the eCRF
-Builder. All are from completed trials on ClinicalTrials.gov, so there is
+Four real, public clinical trial protocols for demonstrating the eCRF
+Builder (protocols 1, 2, 3 and 6; the numbers have gaps). All are from completed trials on ClinicalTrials.gov, so there is
 nothing confidential in any of them.
 
 Protocols 1 and 2 are small enough to run on a free API tier. Protocol 3 is
 a full-length industry protocol at 76 pages, which is the realistic size,
 and needs a paid key: one run is ten API calls and about four cents on
-gpt-6-luna (it was roughly a dollar on gpt-5.1).
+gpt-6-luna (it was roughly a dollar on gpt-5.1). Protocol 6, at 31 pages,
+is described at the end and is the one used for live demos.
 
 | | test_protocol1.pdf | test_protocol2.pdf | test_protocol3.pdf |
 | --- | --- | --- | --- |
@@ -85,6 +86,7 @@ protocol no model had seen, for a live, uncached demo run.
     python scripts/fetch_ctgov_protocol.py NCT03541174
     python scripts/fetch_ctgov_protocol.py NCT02664558
     python scripts/fetch_ctgov_protocol.py NCT02630316
+    python scripts/fetch_ctgov_protocol.py NCT02251431
 
 The script reports pages, whether the PDF has a text layer, and the token
 estimate, which are the three things that decide whether a protocol can be

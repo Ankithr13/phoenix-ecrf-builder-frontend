@@ -1,5 +1,10 @@
 # Phoenix Engage Clinical
 
+> **Looking for the eCRF Builder (Fall 2026)?** It lives in
+> [`ecrf-prototype/`](ecrf-prototype/README.md) and runs live at
+> <https://phoenix-ecrf.up.railway.app>. This file and the Next.js app at the
+> repository root describe the earlier Phoenix Engage site-matching project.
+
 ## Project Goals
 
 Phoenix Engage Clinical is an automated clinical trial site matching service that parses study requirements and sponsor necessities to provide accurate matches between sponsor trials and host sites. This project aims to expedite all facets of this process to eliminate wasted time and unnecessary costs for sponsors looking to conduct their trials.

@@ -3,7 +3,57 @@
 How the eCRF Builder runs on Railway, and why it is shaped this way.
 Setup steps are in [DEPLOY_RAILWAY.md](DEPLOY_RAILWAY.md).
 
-## The four pieces
+## How it is hosted: one service
+
+The live app (<https://phoenix-ecrf.up.railway.app>) is one Railway service,
+deployed from the `staging` branch, plus a Railway Postgres database.
+
+```
+                    browser
+                       │  HTTPS, one domain: pages and /api
+                       ▼
+   ┌───────────────────────────────────────────────┐
+   │ Railway service   (root /ecrf-prototype)      │
+   │                                               │
+   │   uvicorn + FastAPI (ecrf.api.app)            │  API under /api, and the
+   │                                               │  built React app from
+   │                                               │  frontend/dist for every
+   │                                               │  other path
+   │                                               │
+   │   extraction worker (python -m ecrf.worker)   │  background process,
+   │                                               │  restarted if it stops
+   └───────────────────────────────────────────────┘
+          │  SQL                      │  SQL            │ HTTPS
+          ▼                           ▼                 ▼
+   ┌──────────────────────────────────────┐     language model API
+   │ Railway Postgres                     │     (OpenAI, gpt-6-luna)
+   │ protocols, eCRF versions (audit      │
+   │ trail), observations, queries, job   │
+   │ queue, extraction cache, sessions    │
+   └──────────────────────────────────────┘
+```
+
+- **Build** (`railpack.json`): Python 3.12, Node 22 and `poppler-utils`; the
+  frontend is built with `npm ci && npm run build`.
+- **Start** (`railway-start.sh`): `alembic upgrade head`, then the worker in
+  the background, then uvicorn serving the API and `frontend/dist`
+  (`ECRF_FRONTEND_DIST`, mounted last in `ecrf/api/app.py` so it never shadows
+  an API route).
+- Because the pages and the API share a domain, the session cookie works with
+  no cross-site settings and no `ALLOWED_ORIGINS` or `VITE_API_BASE_URL` is
+  needed.
+
+A request's path: the browser loads the React app, then calls `/api/...`
+with its session cookie. FastAPI checks the permission, reads or writes
+Postgres through SQLAlchemy and answers. Extraction is the one slow step, so
+it goes through the job queue described below; the worker is the only part
+that calls the model.
+
+## The alternative: three services
+
+The code also supports splitting the same pieces into three Railway
+services, which scale separately. Setup is in
+[DEPLOY_RAILWAY.md](DEPLOY_RAILWAY.md#three-services-the-alternative).
 
 ```
                     browser
@@ -22,9 +72,7 @@ Setup steps are in [DEPLOY_RAILWAY.md](DEPLOY_RAILWAY.md).
                        │  private network
                        ▼
    ┌──────────────────────────────────┐
-   │ Postgres                         │  protocols, eCRF versions (audit
-   │                                  │  trail), observations, job queue,
-   │                                  │  extraction cache
+   │ Postgres                         │
    └──────────────────────────────────┘
                        ▲
                        │  private network
@@ -38,7 +86,11 @@ Setup steps are in [DEPLOY_RAILWAY.md](DEPLOY_RAILWAY.md).
 ```
 
 `ecrf-api` and `ecrf-worker` are the same Docker image. `ROLE` picks what
-it runs (`backend/start.sh`).
+it runs (`backend/start.sh`). The one-service layout was chosen for the live
+app because it is cheaper, has one domain (so sign-in needs no cross-site
+cookie work) and is ample at this project's volume. Setting
+`ECRF_WORKER=off` on the one service leaves extraction to a separate worker
+service, which is the first step towards the split.
 
 ## Why each decision
 
@@ -81,17 +133,19 @@ without a migration fails CI.
 database and the temporary file is deleted. Nothing is written to the
 container disk, so replicas can be added and containers replaced freely.
 
-**The frontend is a separate static service.** It is built once and
-served by nginx, so it costs almost nothing and scales separately. The API
-address is baked in at build time with `VITE_API_BASE_URL`; the API only
-accepts browser calls from the origins in `ALLOWED_ORIGINS`.
+**The frontend is served by the API in the one-service layout.** It is
+built once at deploy time and FastAPI serves the files, so there is one
+domain and nothing extra to run. In the three-service layout it is a
+separate static service served by nginx instead; the API address is then
+baked in at build time with `VITE_API_BASE_URL`, and the API only accepts
+browser calls from the origins in `ALLOWED_ORIGINS`.
 
 ## Scaling
 
 | Pressure                         | What to change                                   |
 |----------------------------------|--------------------------------------------------|
-| Many extractions waiting         | Raise `ecrf-worker` replicas. No code change.    |
-| Slow pages under many users      | Raise `ecrf-api` replicas or `WEB_CONCURRENCY`.  |
+| Many extractions waiting         | Move to three services and raise `ecrf-worker` replicas. No code change. |
+| Slow pages under many users      | Raise replicas, or `WEB_CONCURRENCY` in the three-service layout. |
 | "too many connections" from DB   | Lower `DB_POOL_SIZE` / `DB_MAX_OVERFLOW`, or add a pooler. Each process opens up to pool + overflow connections. |
 | Provider rate limits             | Fewer worker replicas; extraction calls are the only model traffic. |
 | Model cost                       | Cache is on by default; check `estimated_cost_usd` in each summary. |

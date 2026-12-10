@@ -2,12 +2,16 @@
 
 ## One service (how the project is hosted)
 
+Live at <https://phoenix-ecrf.up.railway.app>, in BU Spark's Railway
+workspace, with a Railway Postgres database in the same project.
+
 One Railway service runs everything: the API, the built frontend and the
 extraction worker. Pages and `/api` share one domain, so the session cookie
 needs no cross-site settings.
 
 | Setting        | Value                  |
 |----------------|------------------------|
+| Source branch  | `staging` (a merge into it redeploys) |
 | Root Directory | `/ecrf-prototype`      |
 | Builder        | Railpack (`railpack.json`; no config file path needed) |
 | Health check   | `/api/health`          |
@@ -28,7 +32,13 @@ Variables: `DATABASE_URL=${{Postgres.DATABASE_URL}}`, a private `SECRET_KEY`
 and `DEMO_PASSWORD`, `ECRF_ENV=prod`, and the model settings from
 `.env.example`. To load the demo study into the database, run
 `python scripts/load_postgres.py` from `backend/` with `DATABASE_URL` set to
-the database's public URL.
+the database's public URL. On an empty database with no demo study,
+`SEED_DEMO=1 python scripts/seed_demo.py --missing` creates just the accounts
+(with `ECRF_ENV=prod` it also needs `DEMO_PASSWORD` set to something other
+than the development default).
+
+To check a deploy, open `/api/health`: it should show `"database":"postgres"`
+and `"database_ok":true`.
 
 ## Three services (the alternative)
 
@@ -132,7 +142,7 @@ The app now has accounts, and the session is a cookie. Two things are not
 set up for Railway yet:
 
 - **No accounts exist on a new database.** Locally `run.sh` creates the
-  demo accounts. On Railway, run `python scripts/seed_demo.py --if-empty`
+  demo accounts. On Railway, run `SEED_DEMO=1 python scripts/seed_demo.py --missing`
   once from the `ecrf-api` service shell.
 - **The cookie may not reach the API.** The web and API services have
   separate domains, which browsers can treat as different sites, and the

@@ -4,12 +4,15 @@ Protocol PDF in, draft electronic case report forms out, then a locked
 form that sites enter data into. Everything below runs locally on macOS
 or Linux. Windows works under WSL.
 
+The hosted version is at <https://phoenix-ecrf.up.railway.app>. This guide is
+for running your own copy.
+
 ## 1. Prerequisites
 
 | Need | Version | Check |
 |---|---|---|
 | Python | 3.11 or newer | `python3 --version` |
-| Node.js | 18 or newer | `node --version` |
+| Node.js | 22.6 or newer | `node --version` |
 | Git | any | `git --version` |
 | Poppler (optional) | any | `pdffonts -v` |
 
@@ -22,8 +25,8 @@ falls back to a slower check; nothing breaks.
 ## 2. Get the code
 
 ```bash
-git clone https://github.com/jigark712/phoenix-ecrf-builder.git
-cd phoenix-ecrf-builder/ecrf-prototype
+git clone https://github.com/BU-Spark/se-phoenix-clinical.git
+cd se-phoenix-clinical/ecrf-prototype
 ```
 
 ## 3. Configure
@@ -94,6 +97,7 @@ All demo accounts use the password `demo1234`.
 | `crc@bgh.demo` | Boston General (site) | site coordinator |
 | `entry@bgh.demo` | Boston General (site) | site data entry |
 | `crc@mrc.demo` | Mercy Hospital (site) | site coordinator |
+| `pi@mrc.demo` | Mercy Hospital (site) | investigator |
 
 In development the login page lists these. A production build does not.
 Who can do what is in `docs/roles-and-permissions.md`.
@@ -114,13 +118,23 @@ raise queries.
 3. **Review**: every field quotes the protocol, and quotes that are not
    found were already deleted. Each protocol also gets a Foundation form and a
    visit date on every visit. Filter by status or source, edit a field, accept
-   the library suggestions, approve the rest. See the [built-in checks guide](docs/edit-checks.md)
-   for the checks that run automatically.
-4. As `dm@phoenix.demo`: **Review**, then **Lock form**. **Sites**: assign Boston General.
+   the library suggestions, approve the rest. Every approve or reject takes a reason,
+   and a rejected field can be restored. **All visits** shows every field at once.
+   You can add a field or a visit by hand (marked *manual*), make a field appear
+   only when another answer has a given value (**Show only when**, at this visit or
+   another), and mark a field for source data verification (**SDV**). **Preview
+   form (PDF)** and **Annotated (PDF)** show the draft before it is locked. See the
+   [built-in checks guide](docs/edit-checks.md) for the checks that run automatically.
+4. As `dm@phoenix.demo`: **Review**. The **Approver** card can name one person; once
+   named, only they approve or reject fields, while others can still edit and comment.
+   Then **Lock form**. **Sites**: assign Boston General. The Dashboard has the
+   **Blank eCRF PDF** and the **Annotated eCRF PDF**, which labels each field with
+   its name, type, CDASH code and domain, unit, range and codelist.
 5. As `crc@bgh.demo`: open the study, register a patient, enter data. Values save
    as you go. A value out of range saves with a note and raises a query on submit;
    only a wrong format is refused. BMI, age and similar are computed from the
-   inputs. If a visit did not happen, mark its visit date Not done with a reason. **Submit
+   inputs. If a visit did not happen, mark its visit date Not done with a reason. Skipped
+   visits are counted on the Dashboard's **Page status**. **Submit
    visit** when done.
 6. As `dm@phoenix.demo`: **Queries** has tabs by status and filters by site, visit,
    who raised it and check. Close what the checks raised. **Data review**: approve
@@ -152,8 +166,8 @@ ready-made database, see `docs/demo-script.md`.
 ## 7. Tests
 
 ```bash
-./run.sh test          # backend, 318 tests, 1 skipped, uses a temporary database
-cd frontend && npm run build && npm run lint
+./run.sh test          # backend tests, against a temporary database
+cd frontend && npm test && npm run lint && npm run build
 ```
 
 ## 8. Where things are
@@ -170,7 +184,7 @@ ecrf-prototype/
     verification/      independent statistics; imports nothing from ecrf/
     ecrf.db            SQLite database, created on first run
   frontend/            React + TypeScript + Vite
-docs/                  roles, edit checks, analysis plan, database schema, sprint report
+docs/                  architecture, deployment, roles, edit checks, analysis plan, schema
 test_protocols/        public protocols from ClinicalTrials.gov, with a README of results
 ```
 
@@ -187,9 +201,9 @@ test_protocols/        public protocols from ClinicalTrials.gov, with a README o
   protocol (`test_protocol2.pdf`, 6 pages).
 - **Port in use**: stop whatever is on 8000 or 5173, or edit the ports in
   `run.sh` and `frontend/vite.config.ts`.
-- **Postgres**: not supported yet. The independent statistics read SQLite only, so
-  the dashboard's Results would fail, and hosting work was deferred before this was
-  tested.
+- **Postgres**: supported. Set `DATABASE_URL=postgresql+psycopg://...` in `.env`;
+  `./run.sh` applies the same migrations. The hosted app runs on Railway Postgres
+  (see `docs/DEPLOY_RAILWAY.md`).
 - **The backend refuses to start after pulling new code** on a database copied from
   somewhere else: it is behind the migrations. `./run.sh` migrates `backend/ecrf.db`,
   including moving old roles to the eight current ones. Back it up first if it matters.
