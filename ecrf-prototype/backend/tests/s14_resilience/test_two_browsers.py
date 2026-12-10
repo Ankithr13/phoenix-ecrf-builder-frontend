@@ -2,7 +2,7 @@
 from a stale screen, and two queries raised at once."""
 
 import pytest
-from ecrf_testkit import branch, dbtools, forms
+from ecrf_testkit import dbtools, forms
 from ecrf_testkit.clients import ok
 
 pytestmark = [pytest.mark.api, pytest.mark.concurrency]
@@ -25,20 +25,19 @@ class TestTwoBrowsers:
         history = ok(w.as_("data_manager").get(f"/api/protocols/{w.pid}/data/{row['id']}/history"), "history")
         assert [(h["new_value"], h["changed_by"]) for h in history[-2:]] == [("81", "crc@bgh.demo"), ("82", "entry@bgh.demo")]
 
-    @branch.gap("an approval names the values the reviewer saw, and is refused when one has changed since")
     def test_an_approval_from_a_stale_screen_is_refused(self, fresh_seeded):
         """The data manager opens the list, the site corrects a value, the data
         manager presses Approve on what they saw. They did not see the new value."""
         w = fresh_seeded
         row = w.row("BGH-001", "Screening", forms.WEIGHT)
-        seen = {str(row["id"]): row["value"]}
+        seen = {str(row["id"]): row["updated_at"]}  # what the screen was showing
         ok(w.enter_one("BGH-001", "Screening", forms.WEIGHT, 91.5, reason="corrected from source"), "site corrects")
         w.close_live_queries()
         r = w.approve([row["id"]], seen=seen)
         assert r.status_code == 409 and "changed" in r.json()["detail"], r.text
         assert w.row("BGH-001", "Screening", forms.WEIGHT)["status"] == "submitted"
         fresh = w.row("BGH-001", "Screening", forms.WEIGHT)
-        assert ok(w.approve([row["id"]], seen={str(row["id"]): fresh["value"]}), "approve what is there now")["approved"] == 1
+        assert ok(w.approve([row["id"]], seen={str(row["id"]): fresh["updated_at"]}), "approve what is there now")["approved"] == 1
 
     def test_two_people_raising_a_query_on_one_value_leaves_one_query(self, fresh_seeded):
         w = fresh_seeded

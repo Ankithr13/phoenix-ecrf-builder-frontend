@@ -6,7 +6,19 @@ from pathlib import Path
 
 import pdfplumber
 import pytest
-from conftest import ADMIN, AUDITOR, BGH, BUILDER, ENTRY, MONITOR, MRC, PASSWORD, PI
+from conftest import (
+    ADMIN,
+    AUDITOR,
+    BGH,
+    BUILDER,
+    ENTRY,
+    MONITOR,
+    MRC,
+    PASSWORD,
+    PI,
+    fresh_client,
+    login,
+)
 from sqlalchemy import select
 from test_lock_sites_data import _org_id, entry, lock_and_assign, site_client, sponsor_draft, submit
 
@@ -587,6 +599,27 @@ def test_add_result_autofills_form_unit_method_and_derivation(client, demo_accou
     assert edited["label"] == "Endpoint 1" and edited["analysis_derivation"].startswith("Responder: a rise of 5 or more")
     # The statistics behind a result are the same as before.
     assert {st["name"] for st in _stats(dm, pid) if st["item_id"] == item["id"]} >= {"change_from_baseline", "responder_rate"}
+
+
+def test_rejected_field_is_not_offered_for_a_result(client, demo_accounts):
+    """A field the builder rejected is not on the locked form, so the result
+    picker does not list it and a result cannot be built on it."""
+    pid = sponsor_draft()
+    builder = fresh_client()
+    with builder:
+        login(builder, BUILDER)
+        forms = builder.get(f"/api/protocols/{pid}/draft").json()["draft"]["forms"]
+        gone = next(f for form in forms if form["visit"] == "Day 1" for f in form["fields"]
+                    if f["name"] != SBP and f["type"] in ("integer", "decimal"))
+        r = builder.post(f"/api/protocols/{pid}/review", json={
+            "changes": [{"visit": "Day 1", "name": gone["name"], "status": "rejected"}]})
+        assert r.status_code == 200, r.text
+    dm = lock_and_assign(pid, "BGH")
+    offered = {(f["visit"], f["name"]) for f in dm.get(f"/api/protocols/{pid}/sap").json()["fields"]}
+    assert ("Day 1", SBP) in offered and ("Day 1", gone["name"]) not in offered
+    r = dm.post(f"/api/protocols/{pid}/sap", json={"field_id": gone["field_id"], "baseline_visit_id": "Day 1",
+                                                   "calculation": "descriptive"})
+    assert r.status_code in (404, 422), r.text
 
 
 def test_only_data_manager_can_add_edit_delete_results(client, demo_accounts):

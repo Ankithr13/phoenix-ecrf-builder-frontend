@@ -4,6 +4,7 @@ import { api } from "../api/client";
 import type { DataRow, ObservationStatus, StudyLockState } from "../api/types";
 import { useAuth } from "../auth/useAuth";
 import HistoryDrawer, { HistoryButton, type HistoryLine } from "../components/HistoryDrawer";
+import { dateTimeText } from "../format";
 
 const STATUS_CHIP: Record<ObservationStatus, string> = {
   draft: "", submitted: "chip-amber", monitor_reviewed: "chip-amber", approved: "chip-teal",
@@ -135,7 +136,7 @@ export default function DataReview() {
       {lockState && (
         <div className={`card${lockState.locked ? " lock-banner" : ""}`}>
           {lockState.locked
-            ? <p className="small"><span className="strong">Study locked</span> by {lockState.locked_by}{lockState.locked_at && ` on ${new Date(lockState.locked_at).toLocaleString()}`}. No data on it can change.</p>
+            ? <p className="small"><span className="strong">Study locked</span> by {lockState.locked_by}{lockState.locked_at && ` on ${dateTimeText(lockState.locked_at)}`}. No data on it can change.</p>
             : (
               <div className="row row-wrap row-between">
                 <div>

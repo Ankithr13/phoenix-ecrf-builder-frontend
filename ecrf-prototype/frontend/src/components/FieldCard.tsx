@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { CdashEntry, FieldChange, FieldComment, FieldDef, FieldType, LabRange, ShowIf, Status } from "../api/types";
 import Badge from "./Badge";
 import { HistoryButton } from "./HistoryDrawer";
+import { dateTimeText } from "../format";
 
 interface Props {
   field: FieldDef;
@@ -248,7 +249,7 @@ export default function FieldCard({ field, onChange, onShowSection, readOnly = f
           <button type="button" className="btn-link small" onClick={() => setShowRanges((v) => !v)}>Suggest range from reference table</button>
           {showRanges && (
             <div className="comment-thread">
-              <p className="xs muted">Unconfirmed until Denise confirms it. Nothing is applied unless you choose it, and the field stays yours to edit.</p>
+              <p className="xs muted">Unconfirmed until Phoenix's data management lead confirms it. Nothing is applied unless you choose it, and the field stays yours to edit.</p>
               {refRows.map((r) => (
                 <div className="row row-wrap mt-2" key={`${r.name}-${r.sex ?? ""}`}>
                   <span className="small">{r.name}{r.sex ? ` (${r.sex})` : ""}: <span className="mono">{r.low} to {r.high} {r.unit}</span></span>
@@ -266,7 +267,7 @@ export default function FieldCard({ field, onChange, onShowSection, readOnly = f
           {comments.length === 0 && <p className="muted small">No comments on this field.</p>}
           {comments.map((c) => (
             <div className={`comment${c.resolved_at ? " resolved" : ""}`} key={c.id}>
-              <div className="xs muted">{c.author} · {new Date(c.created_at).toLocaleString()} · v{c.version}{c.resolved_at ? ` · resolved by ${c.resolved_by}` : ""}</div>
+              <div className="xs muted">{c.author} · {dateTimeText(c.created_at)} · v{c.version}{c.resolved_at ? ` · resolved by ${c.resolved_by}` : ""}</div>
               <div className="small">{c.body}</div>
               {!c.resolved_at && onResolve && <button type="button" className="btn-link small" onClick={() => onResolve(c.id)}>Resolve</button>}
             </div>

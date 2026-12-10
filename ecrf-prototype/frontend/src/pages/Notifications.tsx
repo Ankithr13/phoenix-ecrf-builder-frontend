@@ -3,6 +3,7 @@ import { Navigate, useSearchParams } from "react-router-dom";
 import { api } from "../api/client";
 import type { NotificationRow } from "../api/types";
 import { useAuth } from "../auth/useAuth";
+import { dateTimeText } from "../format";
 
 const KIND_LABEL: Record<string, string> = {
   query_raised: "Query raised", query_answered: "Query answered", system_query: "System query",
@@ -92,7 +93,7 @@ function Inbox() {
               {n.subject && <span className="mono small">{n.subject}</span>}
               {n.visit && <span className="small">{n.visit}</span>}
             </div>
-            <div className="small muted">{n.protocol_name} · {new Date(n.created_at).toLocaleString()}</div>
+            <div className="small muted">{n.protocol_name} · {dateTimeText(n.created_at)}</div>
           </div>
           <div className="row row-between mt-2">
             <div className="small">{n.body}</div>

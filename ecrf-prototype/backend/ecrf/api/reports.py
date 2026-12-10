@@ -15,6 +15,7 @@ from ecrf.api.data import shown
 from ecrf.api.sap import matrix
 from ecrf.auth import scope
 from ecrf.auth.permissions import CurrentUser, require
+from ecrf.csvsafe import safe_cell
 from ecrf.schema import DraftECRF
 from ecrf.storage import db
 from ecrf.storage.models import (
@@ -87,15 +88,6 @@ def listing(protocol_id: int, form: str, cu: CurrentUser = Depends(require("list
     return _listing(s, cu, protocol_id, form)
 
 
-def _cell(value) -> str:
-    """A spreadsheet runs a cell starting with one of these as a formula, and
-    entered text should never be able to do that."""
-    text = "" if value is None else str(value)
-    if text[:1] in ("=", "+", "@", "\t", "\r") or (text[:1] == "-" and not re.fullmatch(r"-[\d.]+", text)):
-        return "'" + text
-    return text
-
-
 @router.get("/api/listing/{protocol_id}/{form}/export")
 def listing_export(protocol_id: int, form: str, cu: CurrentUser = Depends(require("listing.export")),
                    s: Session = Depends(db.get_session)):
@@ -103,9 +95,9 @@ def listing_export(protocol_id: int, form: str, cu: CurrentUser = Depends(requir
     data = _listing(s, cu, protocol_id, form)
     out = io.StringIO()
     w = csv.writer(out)
-    w.writerow(["Subject", "Site", "Visit", "Repeat", "Status", *data["columns"]])
+    w.writerow([safe_cell(x) for x in ("Subject", "Site", "Visit", "Repeat", "Status", *data["columns"])])
     for r in data["rows"]:
-        w.writerow([_cell(x) for x in (r["subject"], r["site"], r["visit"], r["repeat"], r["status"],
+        w.writerow([safe_cell(x) for x in (r["subject"], r["site"], r["visit"], r["repeat"], r["status"],
                                        *(r["values"].get(c) for c in data["columns"]))])
     s.add(UserAccessEvent(user_id=cu.user.id, action="export", by=cu.user.email,
                           detail=f"listing: protocol {protocol_id}, form {form}, {len(data['rows'])} rows"))
