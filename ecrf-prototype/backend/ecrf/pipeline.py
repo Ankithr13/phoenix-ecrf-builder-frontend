@@ -138,6 +138,8 @@ def run_fields(doc: Document, p: ExtractionPlan, ex: Extractor, protocol_id: int
         for fld in f.fields:
             # The model may not set origin; it is filled by the pipeline only.
             fld.origin = "model"
+            # Nor what only a reviewer decides: conditions and SDV.
+            fld.show_if, fld.sdv = None, False
             fld.allow_not_done = bool(_PROCEDURE.search(fld.name))
             counts[fld.verdict] += 1
             if fld.issue != "none":

@@ -35,6 +35,15 @@ class Source(BaseModel):
     )
 
 
+class ShowIf(BaseModel):
+    """Progressive display: the field is shown, and required, only while
+    another field on the form, at this visit or another, has this answer.
+    Booleans compare as the words Yes and No, which is how they are stored."""
+
+    field_id: str
+    equals: str
+
+
 class FieldDef(BaseModel):
     """One box on one form."""
 
@@ -79,6 +88,11 @@ class FieldDef(BaseModel):
     allow_not_done: bool = False
     allow_not_applicable: bool = False
     allow_unknown: bool = False
+    # Shown only while another field has a given answer, e.g. "Other,
+    # specify" while Race is Other. None means always shown.
+    show_if: ShowIf | None = None
+    # The monitor checks this value against the source document.
+    sdv: bool = False
 
 
 class VisitForm(BaseModel):

@@ -149,6 +149,17 @@ def _completion(form: VisitForm) -> CheckSpec | None:
                      {"if_field": status.field_id, "then_required": [when.field_id, why.field_id]}, form.visit)
 
 
+def _required_check(draft: DraftECRF, form: VisitForm, f: FieldDef) -> CheckSpec:
+    """A field shown only on a given answer is required only while shown. The
+    answer may be on another visit's form."""
+    live = {x.field_id for fm in draft.forms for x in _live(fm)}
+    if f.show_if and f.show_if.field_id in live:
+        return CheckSpec("REQ", "conditional", f"{f.name} is missing.", [f.field_id, f.show_if.field_id],
+                         {"if_field": f.show_if.field_id, "equals": f.show_if.equals, "then_required": [f.field_id]},
+                         form.visit)
+    return CheckSpec("REQ", "required", f"{f.name} is missing.", [f.field_id], {}, form.visit)
+
+
 def specs(draft: DraftECRF) -> list[CheckSpec]:
     out: list[CheckSpec] = []
     base = next((f for f in draft.forms if f.visit == FOUNDATION), None)
@@ -201,7 +212,7 @@ def specs(draft: DraftECRF) -> list[CheckSpec]:
     for form in draft.forms:
         for f in _live(form):
             if f.required and f.field_id not in covered:
-                out.append(CheckSpec("REQ", "required", f"{f.name} is missing.", [f.field_id], {}, form.visit))
+                out.append(_required_check(draft, form, f))
             if f.type in ("date", "integer", "decimal"):
                 out.append(CheckSpec("FMT", "format", f"{f.name} must be a valid {f.type}.", [f.field_id],
                                      {"kind": f.type}, form.visit, severity="hard"))

@@ -60,7 +60,7 @@ form is simply not created.
 | EC-010 | `temporal` | DM | A medication's stop date is before its start date. |
 | EC-011 | | DM | Not built. It needs an intervention form this system does not model. |
 | EC-012 | `conditional` | DM | A completion status is recorded without its date or reason. |
-| REQ | `required` | DM | A required field not already covered above is blank. |
+| REQ | `required` | DM | A required field not already covered above is blank. A field shown only on a given answer ("show only when") gets a `conditional` REQ instead, so it is required only while shown. |
 | FMT | `format`, hard | DM | A date, integer or decimal field holds something else. |
 | XF-001 | `temporal` | DM | A lab collection date does not match the visit date on the same form. |
 | XF-002 | `temporal` | Safety/DM | An adverse event starts before the first treatment date, across forms. |
