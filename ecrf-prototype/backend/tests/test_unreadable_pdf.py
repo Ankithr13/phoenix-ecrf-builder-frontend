@@ -72,14 +72,38 @@ def test_the_sample_protocol_still_loads_with_poppler(poppler):
     assert ingest.load(str(SAMPLE)).pages > 0
 
 
-def test_pdffonts_that_hangs_is_unreadable(tmp_path, monkeypatch):
+def _fake_pdffonts(monkeypatch, behaviour):
     monkeypatch.setattr(ingest.shutil, "which", lambda name, *a, **k: "/usr/bin/pdffonts")
     seen = {}
 
-    def hang(cmd, **kwargs):
+    def run(cmd, **kwargs):
         seen.update(kwargs)
-        raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout"))
-    monkeypatch.setattr(ingest.subprocess, "run", hang)
+        return behaviour(cmd, kwargs)
+    monkeypatch.setattr(ingest.subprocess, "run", run)
+    return seen
+
+
+def _hang(cmd, kwargs):
+    raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout"))
+
+
+def _refuse(cmd, _kwargs):
+    return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="Syntax Error")
+
+
+@pytest.mark.parametrize("behaviour", [_hang, _refuse], ids=["pdffonts-hangs", "pdffonts-refuses"])
+def test_a_broken_file_poppler_cannot_read_is_unreadable_not_scanned(tmp_path, monkeypatch, behaviour):
+    seen = _fake_pdffonts(monkeypatch, behaviour)
+    path = tmp_path / "protocol.pdf"
+    path.write_bytes(b"<html></html>")
     with pytest.raises(ingest.UnreadablePDFError, match="could not be read as a PDF"):
-        ingest.has_text_layer(str(tmp_path / "protocol.pdf"))
+        ingest.load(str(path))
     assert seen["timeout"] == ingest.PDFFONTS_TIMEOUT_SECONDS
+
+
+@pytest.mark.parametrize("behaviour", [_hang, _refuse], ids=["pdffonts-hangs", "pdffonts-refuses"])
+def test_a_real_protocol_poppler_trips_on_is_still_read(monkeypatch, behaviour):
+    # Poppler and pdfminer tolerate different defects; poppler failing must
+    # not turn away a protocol pdfplumber can read.
+    _fake_pdffonts(monkeypatch, behaviour)
+    assert ingest.load(str(SAMPLE)).pages > 0

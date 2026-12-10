@@ -73,20 +73,22 @@ def has_text_layer(path: str) -> bool:
     produces an empty extraction with a confusing error.
     Falls back to pdfplumber if poppler is not installed.
 
-    Raises UnreadablePDFError if pdffonts cannot open the file. A scan opens
-    fine and lists no fonts; a corrupt file makes pdffonts exit non-zero with
-    nothing on stdout, and must not be reported as a scan.
+    A scan opens fine and lists no fonts. A file pdffonts cannot open (it
+    exits non-zero) or that keeps it busy past the timeout is not taken for
+    a scan: it gets the pdfplumber check instead, which reads a file poppler
+    rejected if it can, and otherwise raises a parse error that load() turns
+    into UnreadablePDFError. Poppler and pdfminer tolerate different
+    defects, so one refusing a file does not mean the other must.
     """
     if shutil.which("pdffonts"):
         try:
             out = subprocess.run(["pdffonts", path], capture_output=True, text=True,
                                  timeout=PDFFONTS_TIMEOUT_SECONDS)
-        except subprocess.TimeoutExpired as e:
-            raise UnreadablePDFError(UNREADABLE) from e
-        if out.returncode != 0:
-            raise UnreadablePDFError(UNREADABLE)
-        lines = [ln for ln in out.stdout.splitlines() if ln.strip()]
-        return len(lines) > 2  # header + separator + at least one font
+        except subprocess.TimeoutExpired:
+            out = None
+        if out is not None and out.returncode == 0:
+            lines = [ln for ln in out.stdout.splitlines() if ln.strip()]
+            return len(lines) > 2  # header + separator + at least one font
     with pdfplumber.open(path) as pdf:
         return any((p.extract_text() or "").strip() for p in pdf.pages[:3])
 
