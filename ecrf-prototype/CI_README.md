@@ -5,7 +5,8 @@ out, one per study visit, with every field carrying the sentence from the
 protocol that requires it. Code then searches the protocol for that
 sentence and deletes any field whose quote is not there.
 
-The project lives on the `spark-test` branch. For setup and how to run it,
+The project lives in `ecrf-prototype/` on `dev` (the handoff branch) and
+`staging` (what the live site deploys). For setup and how to run it,
 see [README.md](README.md).
 
 ## The CI tool
@@ -14,7 +15,8 @@ see [README.md](README.md).
 to host, no account to add and no webhook to wire up, and results show on
 every commit and pull request where someone is already looking. The whole
 thing is one file,
-[.github/workflows/ecrf-ci.yml](.github/workflows/ecrf-ci.yml), registered
+[.github/workflows/ecrf-ci.yml](../.github/workflows/ecrf-ci.yml) at the
+repository root (GitHub reads workflows from nowhere else), registered
 as the workflow **eCRF CI**.
 
 ## Tasks implemented
@@ -47,7 +49,7 @@ test ─┘
 | --- | --- | --- |
 | Lint (ruff + eslint) | `ruff` over the Python backend, `eslint` over the TypeScript frontend | any lint error |
 | Unit tests (pytest) | `pytest` against a recorded fixture, no API key, no network | any test fails |
-| Build frontend | `tsc` type check, then a `vite` bundle | a type error or a bundle error |
+| Build frontend | `npm test`, then a `tsc` type check and a `vite` bundle | a failing test, a type error or a bundle error |
 
 The test job writes a pass and fail table into the run summary and uploads
 its JUnit XML as `pytest-results`. The build job uploads the bundle as
@@ -70,21 +72,21 @@ that and is not for merging.
 
 Any of these starts a run:
 
-- **Push to, or open a pull request into, `dev`, `spark-test` or `main`** with a change under `ecrf-prototype/`. This is the normal path.
+- **Push to, or open a pull request into, `dev`, `staging` or `main`** with a change under `ecrf-prototype/`. This is the normal path.
 - **Start it by hand.** Actions tab, eCRF CI in the sidebar, Run workflow.
   By API:
   ```bash
   gh api -X POST \
     repos/BU-Spark/se-phoenix-clinical/actions/workflows/ecrf-ci.yml/dispatches \
-    -f ref=spark-test
+    -f ref=dev
   ```
 - **Re-run an existing run** from the Re-run all jobs button.
 
-A full run takes about 70 seconds. The same checks run locally:
+A full run takes a few minutes now that the extended test suites run with it. The same checks run locally:
 
 ```bash
-cd ecrf-prototype/backend  && ruff check . && pytest -v
-cd ecrf-prototype/frontend && npm run lint && npm run build
+cd ecrf-prototype/backend  && ruff check . && pytest -q
+cd ecrf-prototype/frontend && npm run lint && npm test && npm run build
 ```
 
 ## Challenges faced
@@ -127,3 +129,9 @@ the dev database, and a running server keeps a handle on the deleted file,
 so every later write fails with a readonly database error that surfaces as
 a bare 500. Three live extractions were lost before we understood it. CI is
 unaffected since each run starts from a fresh checkout.
+
+**The workflow stopped running without anyone noticing.** When the project
+moved into `ecrf-prototype/` the workflow moved with it, to
+`ecrf-prototype/.github/workflows/`. GitHub only reads the repository
+root's `.github/`, so for weeks no backend test ran on `dev`, and snapshot
+tests went stale unnoticed. It now lives at the root again.

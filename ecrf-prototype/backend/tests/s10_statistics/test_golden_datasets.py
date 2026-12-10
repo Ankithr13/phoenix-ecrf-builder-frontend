@@ -1,5 +1,6 @@
 """ecrf.stats.calculations on the golden datasets, against reference.py."""
 
+import json
 import math
 
 import pandas as pd
@@ -69,10 +70,24 @@ def test_calculations_do_not_change_the_data(case):
     pd.testing.assert_frame_equal(df, before)
 
 
+def _close(a, b) -> bool:
+    """Equal, except that floats may differ in the last digits: numpy and scipy
+    versions round the 15th significant figure differently."""
+    if isinstance(a, float) or isinstance(b, float):
+        return isinstance(a, int | float) and isinstance(b, int | float) and math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-12)
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_close(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_close(x, y) for x, y in zip(a, b, strict=True))
+    return a == b
+
+
 def test_tables_are_current():
     gen = cases.generator(__file__)
     datasets, expected = gen.build()
-    assert cases.dumps(expected) == cases.read_text(__file__, "expected.jsonl")
+    fresh = [json.loads(line) for line in cases.dumps(expected).splitlines() if line.strip()]
+    stored = [json.loads(line) for line in cases.read_text(__file__, "expected.jsonl").splitlines() if line.strip()]
+    assert _close(fresh, stored), "expected.jsonl is out of date: run make_cases.py and commit the result"
     for name, rows in datasets.items():
         on_disk = cases.load_csv(__file__, f"datasets/{name}.csv")
         assert len(on_disk) == len(rows), name
