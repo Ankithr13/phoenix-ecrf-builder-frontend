@@ -199,11 +199,15 @@ def test_teae_count_uses_first_visit_date(client, demo_accounts):
     assert st["status"] == "pass"
     for side in (st["app"], st["independent"]):
         assert side == {"subjects": 2, "denominator": 3, "percent": pytest.approx(200 / 3)}
-    # A later baseline visit, such as first dosing, moves the start.
+    # A later baseline visit, such as first dosing, moves the start. Only
+    # BGH-001 has a Week 4 date; the others never reached it and are left
+    # out, not given their Day 1 date instead. BGH-001's AE came before Week 4.
     r = dm.put(f"/api/protocols/{pid}/sap/{item['id']}", json={**body, "baseline_visit_id": "Week 4"})
     assert r.status_code == 200
     st = _stats(dm, pid, "teae_count")[0]
-    assert st["status"] == "pass" and st["app"]["subjects"] == 1
+    assert st["status"] == "pass"
+    for side in (st["app"], st["independent"]):
+        assert side == {"subjects": 0, "denominator": 1, "percent": 0.0}
 
     # A safety item points at a date.
     assert dm.post(f"/api/protocols/{pid}/sap", json={**body, "field_id": _field_id(dm, pid, "Day 1", SBP)}).status_code == 422

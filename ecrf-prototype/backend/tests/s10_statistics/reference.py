@@ -172,20 +172,19 @@ def _day(text):
 
 
 def teae_count(rows, field, visit_date_field, baseline):
-    first, at_baseline = {}, {}
+    start = {}
     for r in rows:
         if r["field_name"] != visit_date_field:
             continue
+        if baseline and r["visit"] != baseline:
+            continue  # no date at the baseline visit: left out, no fallback
         d = _day(r["value_text"])
         if d is None:
             continue
         s = r["subject_id"]
-        first[s] = min(first.get(s, d), d)
-        if baseline and r["visit"] == baseline:
-            at_baseline[s] = min(at_baseline.get(s, d), d)
-    if not first:
+        start[s] = min(start.get(s, d), d)
+    if not start:
         return None
-    start = {**first, **at_baseline}
     emergent = set()
     for r in rows:
         if r["field_name"] == field:
