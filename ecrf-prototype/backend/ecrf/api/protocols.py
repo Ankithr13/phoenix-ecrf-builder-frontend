@@ -586,8 +586,44 @@ def _check_show_if(draft: DraftECRF, fld: FieldDef, cond: ShowIf) -> None:
     allowed = ["Yes", "No"] if ctrl.type == "boolean" else (ctrl.choices or [])
     if cond.equals not in allowed:
         raise HTTPException(422, f"{fld.name}: {ctrl.name} has no answer {cond.equals!r}")
-    if ctrl.show_if is not None and ctrl.show_if.field_id == fld.field_id:
-        raise HTTPException(422, f"{fld.name} and {ctrl.name} cannot each depend on the other")
+    if ctrl.status == "rejected":
+        raise HTTPException(422, f"{fld.name}: {ctrl.name} is rejected, so it cannot control what is shown")
+    # Each field has at most one condition, so following the chain from the
+    # controlling field either ends or comes back here. A loop of any length
+    # (A on B, B on C, C on A) would leave every field in it hidden for good.
+    by_id = {f.field_id: f for form in draft.forms for f in form.fields}
+    seen: set[str] = set()
+    step = ctrl
+    while step is not None and step.show_if is not None and step.field_id not in seen:
+        seen.add(step.field_id)
+        if step.show_if.field_id == fld.field_id:
+            raise HTTPException(422, f"{fld.name} cannot depend on {ctrl.name}: {ctrl.name} already depends, "
+                                     f"directly or through other fields, on {fld.name}")
+        step = by_id.get(step.show_if.field_id)
+
+
+def _check_dependents(draft: DraftECRF, changed: set[str]) -> None:
+    """A field whose type, choices or status changed in this review must still
+    be able to give the answer that shows each field depending on it. The
+    condition binds to the field's id, so renaming it is safe. Rejecting it is
+    refused rather than quietly dropping the condition, which would make the
+    dependent field always shown and always required; the reviewer clears the
+    condition, or rejects the dependent fields too, in the same save."""
+    by_id = {f.field_id: (form.visit, f) for form in draft.forms for f in form.fields}
+    broken: dict[str, list[str]] = {}
+    for visit, dep in by_id.values():
+        if dep.show_if is None or dep.show_if.field_id not in changed or dep.status == "rejected":
+            continue
+        ctrl = by_id[dep.show_if.field_id][1]
+        allowed = ["Yes", "No"] if ctrl.type == "boolean" else (ctrl.choices or []) if ctrl.type == "choice" else []
+        if ctrl.status == "rejected" or dep.show_if.equals not in allowed:
+            broken.setdefault(ctrl.field_id, []).append(f"{dep.name} ({visit})")
+    for ctrl_id, deps in broken.items():
+        ctrl = by_id[ctrl_id][1]
+        raise HTTPException(422, f"{ctrl.name} controls when {', '.join(deps)} "
+                                 f"{'is' if len(deps) == 1 else 'are'} shown. Change or clear "
+                                 f"{'that condition' if len(deps) == 1 else 'those conditions'} first, "
+                                 f"or reject {'that field' if len(deps) == 1 else 'those fields'} too.")
 
 
 @router.post("/{protocol_id}/review")
@@ -621,6 +657,8 @@ def review(protocol_id: int, body: ReviewRequest,
     # (field_id, attribute, old, new, reason), written once the version exists.
     moved: list[tuple[str, str, str | None, str | None, str | None]] = []
     notes: list[tuple[str, str]] = []
+    # Fields whose type, choices or rejection may break a condition on another field.
+    controllers_changed: set[str] = set()
 
     def record(fld, attr: str, old, new, reason: str | None = None) -> None:
         if _text(old) != _text(new):
@@ -632,8 +670,9 @@ def review(protocol_id: int, body: ReviewRequest,
             continue
         why["now"] = (ch.reviewer_note or "").strip() or None
         if not builder:
-            sent = {k for k, val in ch.model_dump(exclude_none=True).items()}
-            if sent - _DECISION_ONLY:
+            # Every attribute sent counts, null included: null clears a unit,
+            # range or choice list, which is an edit like any other.
+            if ch.model_fields_set - _DECISION_ONLY:
                 raise HTTPException(403, "Only the form builder edits fields. You can approve, reject and comment.")
         deciding = ch.status is not None and ch.status != fld.status and (
             ch.status in DECISIONS or fld.status in DECISIONS)
@@ -672,6 +711,8 @@ def review(protocol_id: int, body: ReviewRequest,
             record(fld, attr, getattr(fld, attr), val)
             setattr(fld, attr, val)
             edited.append(attr)
+        if "type" in edited or "choices" in edited:
+            controllers_changed.add(fld.field_id)
         # A field on its way off the form is never collected, so it does not
         # need a collectable definition: rejecting a choice field the model
         # left without choices must work, or it blocks the lock for good.
@@ -701,6 +742,8 @@ def review(protocol_id: int, body: ReviewRequest,
             if not fld.suggested:
                 fld.suggested_from = None
         if ch.status is not None:
+            if ch.status == "rejected" and fld.status != "rejected":
+                controllers_changed.add(fld.field_id)
             record(fld, "status", fld.status, ch.status)
             fld.status = ch.status
         if ch.status == "approved":
@@ -708,6 +751,9 @@ def review(protocol_id: int, body: ReviewRequest,
         if ch.reviewer_note and ch.reviewer_note.strip():
             notes.append((fld.field_id, ch.reviewer_note.strip()))
         applied += 1
+    # Checked once every change is in, so rejecting a field and the fields
+    # that depend on it in the same save is allowed.
+    _check_dependents(draft, controllers_changed)
 
     if body.action == "approve_all_remaining":
         for fld in by_key.values():
